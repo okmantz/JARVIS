@@ -1,0 +1,248 @@
+// Offline language understanding: dates, maths, and command matching. No DOM, no network.
+
+const NUM = { a:1, an:1, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10,
+  eleven:11, twelve:12, fifteen:15, twenty:20, thirty:30, 'forty five':45, 'forty-five':45, forty:40, fifty:50, sixty:60, ninety:90 };
+const NUM_RE = `(?:\\d+(?:\\.\\d+)?|${Object.keys(NUM).sort((a,b)=>b.length-a.length).join('|')})`;
+const toNum = s => NUM[s.toLowerCase()] ?? parseFloat(s);
+const DAYS = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+const UNIT_MS = { second:1e3, sec:1e3, minute:6e4, min:6e4, hour:36e5, hr:36e5 };
+
+export const tidy = s => s.replace(/\s+/g,' ').replace(/^[\s,.:;-]+|[\s,.:;!?-]+$/g,'').trim();
+
+export function parseDuration(text) {
+  const re = new RegExp(`\\b(${NUM_RE})[\\s-]*(second|sec|minute|min|hour|hr)s?\\b`, 'gi');
+  let ms = 0, m;
+  while ((m = re.exec(text))) ms += toNum(m[1]) * UNIT_MS[m[2].toLowerCase()];
+  if (/\bhalf an hour\b/i.test(text)) ms += 18e5;
+  return ms;
+}
+
+/** Pulls a date/time out of free text. Returns {date, hasTime, rest} (date is null when none). */
+export function parseWhen(input, now = new Date()) {
+  let rest = ` ${input} `;
+  const d = new Date(now); d.setSeconds(0, 0);
+  let day = false, time = false, evening = false, m;
+  const take = re => { const x = rest.match(re); if (x) rest = rest.replace(x[0], ' '); return x; };
+
+  if ((m = take(new RegExp(`\\bin (${NUM_RE}|half an) (second|minute|min|hour|hr|day|week|month)s?\\b`, 'i')))) {
+    const n = /half/i.test(m[1]) ? 0.5 : toNum(m[1]), u = m[2].toLowerCase();
+    if (u === 'day' || u === 'week') { d.setDate(d.getDate() + n * (u === 'week' ? 7 : 1)); day = true; }
+    else if (u === 'month') { d.setMonth(d.getMonth() + n); day = true; }
+    else return { date: new Date(now.getTime() + n * UNIT_MS[u]), hasTime: true, rest: tidy(rest) };
+  }
+
+  if (take(/\b(?:the )?day after tomorrow\b/i)) { d.setDate(d.getDate() + 2); day = true; }
+  else if (take(/\btomorrow\b/i)) { d.setDate(d.getDate() + 1); day = true; }
+  else if (take(/\btonight\b/i)) { day = true; evening = true; }
+  else if (take(/\btoday\b/i)) day = true;
+
+  if (!day && (m = take(new RegExp(`\\b(?:on |this |(next) )?(${DAYS.join('|')})\\b`, 'i')))) {
+    let diff = (DAYS.indexOf(m[2].toLowerCase()) - d.getDay() + 7) % 7;
+    if (diff === 0) diff = 7;
+    d.setDate(d.getDate() + diff); day = true;
+  }
+  const monthRe = `(${MONTHS.join('|')}|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)\\.?`;
+  if (!day && (m = take(new RegExp(`\\b(?:on )?${monthRe} (\\d{1,2})(?:st|nd|rd|th)?(?:,? (\\d{4}))?\\b`, 'i')))) {
+    const mo = MONTHS.findIndex(x => x.startsWith(m[1].toLowerCase().slice(0, 3)));
+    d.setFullYear(m[3] ? +m[3] : d.getFullYear(), mo, +m[2]); day = true;
+    if (!m[3] && d < now && d.toDateString() !== now.toDateString()) d.setFullYear(d.getFullYear() + 1);
+  }
+  if (!day && (m = take(/\b(?:on )?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))) {
+    d.setFullYear(m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : d.getFullYear(), +m[1] - 1, +m[2]); day = true;
+    if (!m[3] && d < now && d.toDateString() !== now.toDateString()) d.setFullYear(d.getFullYear() + 1);
+  }
+
+  if (take(/\b(?:at )?noon\b/i)) { d.setHours(12, 0); time = true; }
+  else if (take(/\b(?:at )?midnight\b/i)) { d.setHours(0, 0); time = true; if (!day) d.setDate(d.getDate() + 1); day = true; }
+  else if ((m = take(/\b(?:at )?(\d{1,2})(?::(\d{2}))? ?(a\.m\.|p\.m\.|am\b|pm\b)/i)) ||
+           (m = take(/\bat (\d{1,2})(?::(\d{2}))?(?: o'?clock)?\b/i)) ||
+           (m = take(/\b(\d{1,2}):(\d{2})\b/))) {
+    let h = +m[1]; const min = +(m[2] || 0), ap = (m[3] || '').toLowerCase().replace(/\./g, '');
+    if (h < 24 && min < 60) {
+      if (ap === 'pm' && h < 12) h += 12;
+      else if (ap === 'am' && h === 12) h = 0;
+      else if (!ap && h < 12 && (evening || /\b(evening|night|afternoon)\b/i.test(rest) || (h >= 1 && h <= 7 && !/\bmorning\b/i.test(rest)))) h += 12;
+      d.setHours(h, min); time = true;
+    }
+  }
+  const part = take(/\b(?:in the |this )?(morning|afternoon|evening)\b/i);
+  if (!time && (part || evening)) {
+    d.setHours(evening ? 20 : { morning: 9, afternoon: 14, evening: 18 }[part[1].toLowerCase()], 0); time = true; day = day || !!part;
+  }
+  if (!day && !time) return { date: null, hasTime: false, rest: tidy(input) };
+  if (time && !day && d <= now) d.setDate(d.getDate() + 1);
+  if (!time) d.setHours(9, 0);
+  return { date: d, hasTime: time, rest: tidy(rest.replace(/\s(at|on|for|by)\s*$/i, ' ')) };
+}
+
+/** Safe arithmetic (no eval). Returns a number or null. */
+export function calculate(expr) {
+  let s = expr.toLowerCase().replace(/(\d),(?=\d{3})/g, '$1')
+    .replace(/square root of/g, 'sqrt').replace(/to the power of/g, '^').replace(/\bsquared\b/g, '^2').replace(/\bcubed\b/g, '^3')
+    .replace(/multiplied by|\btimes\b|×|(?<=\d)\s*x\s*(?=\d)/g, '*').replace(/divided by|\bover\b|÷/g, '/')
+    .replace(/\bplus\b/g, '+').replace(/\bminus\b/g, '-')
+    .replace(/(\d+(?:\.\d+)?)\s*(?:%|percent) of/g, '($1/100)*').replace(/(\d+(?:\.\d+)?)\s*(?:%|percent)/g, '($1/100)')
+    .replace(/\$/g, '').replace(/\s+/g, '');
+  const tokens = s.match(/sqrt|\d*\.?\d+|[-+*/^()]/g);
+  if (!tokens || tokens.join('') !== s) return null;
+  let i = 0;
+  const peek = () => tokens[i], next = () => tokens[i++];
+  const atom = () => {
+    const t = next();
+    if (t === '(') { const v = sum(); if (next() !== ')') throw 0; return v; }
+    if (t === 'sqrt') return Math.sqrt(unary());
+    const v = Number(t); if (Number.isNaN(v)) throw 0; return v;
+  };
+  const power = () => { const b = atom(); if (peek() === '^') { next(); return b ** unary(); } return b; };
+  const unary = () => { if (peek() === '-') { next(); return -unary(); } if (peek() === '+') { next(); return unary(); } return power(); };
+  const prod = () => { let v = unary(); while (peek() === '*' || peek() === '/') v = next() === '*' ? v * unary() : v / unary(); return v; };
+  const sum = () => { let v = prod(); while (peek() === '+' || peek() === '-') v = next() === '+' ? v + prod() : v - prod(); return v; };
+  try { const v = sum(); return i === tokens.length && Number.isFinite(v) ? Math.round(v * 1e10) / 1e10 : null; }
+  catch { return null; }
+}
+
+const UNITS = {
+  length: { mm:.001, cm:.01, m:1, meter:1, km:1000, kilometer:1000, inch:.0254, inches:.0254, in:.0254, ft:.3048, foot:.3048, feet:.3048, yard:.9144, mile:1609.344 },
+  weight: { g:1, gram:1, kg:1000, kilogram:1000, kilo:1000, oz:28.3495, ounce:28.3495, lb:453.592, lbs:453.592, pound:453.592, ton:907185, tonne:1e6 },
+  volume: { ml:1, liter:1000, litre:1000, l:1000, cup:236.588, pint:473.176, quart:946.353, gallon:3785.41 },
+};
+const TEMP = { c:'c', celsius:'c', f:'f', fahrenheit:'f' };
+export function convert(value, from, to) {
+  const norm = (u, t) => { u = u.toLowerCase().replace(/^degrees? /, ''); return u in t ? u : u.replace(/s$/, ''); };
+  const a = norm(from, TEMP), b = norm(to, TEMP);
+  if (a in TEMP && b in TEMP) {
+    const c = TEMP[a] === 'f' ? (value - 32) * 5 / 9 : value;
+    return TEMP[b] === 'f' ? c * 9 / 5 + 32 : c;
+  }
+  for (const t of Object.values(UNITS)) {
+    const x = norm(from, t), y = norm(to, t);
+    if (x in t && y in t) return value * t[x] / t[y];
+  }
+  return null;
+}
+
+export const SITES = {
+  google:'https://www.google.com', gmail:'https://mail.google.com', youtube:'https://www.youtube.com', github:'https://github.com',
+  calendar:'https://calendar.google.com', 'google calendar':'https://calendar.google.com', drive:'https://drive.google.com',
+  'google docs':'https://docs.google.com', 'google sheets':'https://sheets.google.com', maps:'https://maps.google.com',
+  claude:'https://claude.ai', chatgpt:'https://chatgpt.com', gemini:'https://gemini.google.com', reddit:'https://www.reddit.com',
+  twitter:'https://x.com', x:'https://x.com', linkedin:'https://www.linkedin.com', facebook:'https://www.facebook.com',
+  instagram:'https://www.instagram.com', netflix:'https://www.netflix.com', spotify:'https://open.spotify.com', amazon:'https://www.amazon.com',
+  tradingview:'https://www.tradingview.com', outlook:'https://outlook.live.com', whatsapp:'https://web.whatsapp.com', slack:'https://app.slack.com',
+  notion:'https://www.notion.so', discord:'https://discord.com/app', zoom:'https://zoom.us',
+};
+const q = encodeURIComponent;
+export const ENGINES = {
+  google: s => `https://www.google.com/search?q=${q(s)}`,
+  youtube: s => `https://www.youtube.com/results?search_query=${q(s)}`,
+  images: s => `https://www.google.com/search?tbm=isch&q=${q(s)}`,
+  news: s => `https://news.google.com/search?q=${q(s)}`,
+  maps: s => `https://www.google.com/maps/search/${q(s)}`,
+  amazon: s => `https://www.amazon.com/s?k=${q(s)}`,
+  reddit: s => `https://www.reddit.com/search/?q=${q(s)}`,
+  github: s => `https://github.com/search?q=${q(s)}`,
+  wikipedia: s => `https://en.wikipedia.org/w/index.php?search=${q(s)}`,
+  scholar: s => `https://scholar.google.com/scholar?q=${q(s)}`,
+  spotify: s => `https://open.spotify.com/search/${q(s)}`,
+};
+
+const list = s => s.split(/\s*,\s*(?:and\s+)?|\s+and\s+/i).map(tidy).filter(Boolean);
+const cells = s => s.split(s.includes(',') ? /\s*,\s*/ : /\s+and\s+/i).map(tidy);
+
+// Ordered: first match wins. Each entry is [intent, regex, (match, now) => args | null].
+const R = [
+  ['routine_add', /^(?:when|whenever) i say ["“']?(.+?)["”']?\s*(?:,|then\b|:)\s*(.+)$/i, m => ({ phrase: tidy(m[1]), commands: tidy(m[2]) })],
+  ['routine_add', /^(?:create|add|make) (?:a )?routine (?:called |named )?(.+?)\s*(?::|that does |to )\s*(.+)$/i, m => ({ phrase: tidy(m[1]), commands: tidy(m[2]) })],
+  ['help', /^(?:help|what can you do|commands|show commands)\??$/i],
+  ['stop', /^(?:stop|be quiet|quiet|shut up|silence|cancel that|never ?mind)$/i],
+  ['briefing', /^(?:good (?:morning|afternoon|evening)|brief me|(?:give me )?(?:my |the )?(?:daily )?briefing|what'?s my day(?: like| look like)?)\b.*$/i],
+  ['time', /^(?:what(?:'s| is) the time|what time is it)\b.*$/i],
+  ['date', /^(?:what(?:'s| is) (?:the |today'?s )date|what day is (?:it|today))\b.*$/i],
+  ['remote', /^(?:on|using) (?:my |the )?(?:computer|desktop|pc|laptop|mac)[,:]?\s+(.+)$/i, m => ({ command: tidy(m[1]) })],
+  ['remote', /^(.+?)\s+(?:on|from) (?:my |the )(?:computer|desktop|pc|laptop|mac)$/i, m => ({ command: tidy(m[1]) })],
+  ['remote', /^(lock|sleep) (?:my |the )?(?:computer|desktop|pc|laptop|mac)$/i, m => ({ command: m[1].toLowerCase() })],
+  ['remote', /^put (?:my |the )?(?:computer|desktop|pc|laptop|mac) to sleep$/i, () => ({ command: 'sleep' })],
+  ['timer', /^(?:set |start |create )?(?:a |an )?(.*?)\s*timer\b\s*(?:for )?(.*)$/i, m => {
+    const ms = parseDuration(`${m[1]} ${m[2]}`); return ms ? { ms, label: tidy(`${m[1]} ${m[2]}`) } : null; }],
+  ['focus', /^(?:start |begin )?(?:a )?(?:focus|pomodoro)(?: mode| session| timer)?(?: for (.+))?$/i, m => ({ ms: (m[1] && parseDuration(m[1])) || 25 * 6e4 })],
+  ['remind', /^(?:remind me|set (?:a )?reminder)\b\s*(?:to |about |that |for )?(.+)$/i, (m, now) => {
+    const w = parseWhen(m[1], now); return { title: w.rest.replace(/^(?:to|about|that) /i, '') || 'Reminder', at: w.date?.getTime() ?? null }; }],
+  ['event', /^(?:schedule|book|put|add|create|set up|plan)\s+(?:an? |the )?(?:new )?(?:(?:event|appointment)\s*(?:called |named |for |to )?)(.+?)(?: (?:on|to|in) (?:my )?calendar)?$/i, evt],
+  ['event', /^(?:schedule|book)\s+(?:an? )?(.+)$/i, evt],
+  ['event', /^(?:add|put)\s+(.+?)\s+(?:on|to|in) (?:my )?calendar(.*)$/i, (m, now) => evt([0, `${m[1]} ${m[2]}`], now)],
+  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|remote|settings|notes) (?:page|tab|view|panel)$/i, m => ({ view: m[1].toLowerCase() })],
+  ['agenda', /^(?:show|open|what'?s on|check|list)(?: me)?(?: my)? (?:calendar|schedule|agenda|events|reminders)\b.*$/i],
+  ['task_add', /^(?:add|put)\s+(.+?)\s+(?:to|on) (?:my |the )?(?:to[- ]?do|task|tasks|shopping|grocery|todo)(?: list)?$/i, m => ({ titles: list(m[1]) })],
+  ['task_add', /^(?:add|create|new) (?:a )?(?:task|to[- ]?do)[:,]?\s+(?:to |called )?(.+)$/i, m => ({ titles: [tidy(m[1])] })],
+  ['task_done', /^(?:complete|finish|check off|mark off)\s+(?:the )?(?:task )?(.+)$/i, m => ({ query: tidy(m[1]) })],
+  ['task_done', /^mark\s+(.+?)\s+(?:as )?(?:done|complete|completed)$/i, m => ({ query: tidy(m[1]) })],
+  ['tasks_show', /^(?:show|open|list|read|what(?:'s| is| are))(?: me)?(?: on)?(?: my| the)? (?:to[- ]?do|todo|task)(?:s| list)?\b.*$/i],
+  ['table_create', /^(?:create|make|build|new|start)\s+(?:me )?(?:a |an )?(?:new )?(?:table|spreadsheet|tracker)\s*(?:(?:called|named|for|of)\s+)?(.*?)(?:\s+with (?:the )?(?:columns|headers|fields)?\s*:?\s*(.+))?$/i,
+    m => ({ name: tidy(m[1]) || 'Untitled table', columns: m[2] ? list(m[2]) : [] })],
+  ['row_add', /^add (?:a )?row (?:to|in) (?:the )?(.+?)(?: table)?\s*(?::|with )\s*(.+)$/i, m => ({ table: tidy(m[1]), values: cells(m[2]) })],
+  ['doc_create', /^(?:create|make|write|draft|start|new)\s+(?:me )?(?:a |an )?(?:new )?(document|doc|report|proposal|letter|meeting notes|plan|essay|outline|memo)\b\s*(?:(?:called|named|titled|about|on|for)\s+)?(.*)$/i,
+    m => ({ kind: m[1].toLowerCase(), topic: tidy(m[2]) })],
+  ['note', /^(?:take (?:a )?note|note(?: down)?|make (?:a )?note|jot (?:this )?down|new note)\b[:,]?\s*(?:that |of )?(.+)$/i, m => ({ text: m[1].trim() })],
+  ['remember', /^remember(?: that)?[:,]?\s+(.+)$/i, m => ({ text: m[1].trim() })],
+  ['recall', /^(?:what do you (?:remember|know)(?: about)?|recall)\s*(.*?)\??$/i, m => ({ query: tidy(m[1]).replace(/^me$/i, '') })],
+  ['forget', /^forget (?:about |that )?(.+)$/i, m => ({ query: tidy(m[1]) })],
+  ['research', /^(?:(?:do|start|run) (?:some |a )?(?:deep )?research (?:on|about|into)|(?:deep )?research|look into|investigate|find (?:me )?(?:articles|papers|sources|information|info) (?:on|about)|dig into)\s+(.+)$/i, m => ({ topic: tidy(m[1]) })],
+  ['weather', /^(?:(?:what'?s|how'?s|show|get|check)(?: me)? (?:the )?)?(?:weather|forecast|temperature)(?: like)?(?: (?:in|for|at) (.+?))?(?: today| right now)?\??$/i, m => ({ city: m[1] ? tidy(m[1]) : '' })],
+  ['convert', /^(?:convert |what(?:'s| is) |how much is )?(-?\d+(?:\.\d+)?)\s*(?:degrees? )?([a-z]+)\s+(?:to|in|into)\s+(?:degrees? )?([a-z]+)\??$/i,
+    m => { const out = convert(+m[1], m[2], m[3]); return out == null ? null : { value: +m[1], from: m[2], to: m[3], out }; }],
+  ['calc', /^(?:calculate|compute|what(?:'s| is)|how much is)?\s*([-\d(.$s].*?)\??=?$/i, m => {
+    const v = calculate(m[1]); return v == null || !/[+*/^%x×÷]|\d\s*-|sqrt|square|plus|minus|times|divided|percent|over|power|cubed/i.test(m[1]) ? null : { expr: tidy(m[1]), value: v }; }],
+  ['define', /^(?:define|what does (?=.+ mean))\s*(.+?)(?: mean)?\??$/i, m => ({ word: tidy(m[1]) })],
+  ['email', /^(?:send |write |draft |compose )?(?:an )?e-?mail (?:to )?(\S+@\S+|[\w .'-]+?)(?:\s+(?:about|subject|regarding)\s+(.+?))?(?:\s+(?:saying|that says)\s+(.+))?$/i,
+    m => ({ to: tidy(m[1]), subject: m[2] ? tidy(m[2]) : '', body: m[3] || '' })],
+  ['text', /^(?:send a )?(?:text|sms|message) (?:to )?(\+?[\d() -]{7,})(?:\s+(?:saying\s+)?(.+))?$/i, m => ({ to: m[1].replace(/[^\d+]/g, ''), body: m[2] || '' })],
+  ['call', /^(?:call|dial|phone) (\+?[\d() -]{7,})$/i, m => ({ to: m[1].replace(/[^\d+]/g, '') })],
+  ['directions', /^(?:directions|navigate|take me|drive|route)(?: me)? (?:to )?(.+)$/i, m => ({ place: tidy(m[1]) })],
+  ['play', /^(?:play|listen to)\s+(.+?)(?:\s+on (youtube|spotify))?$/i, m => ({ query: tidy(m[1]), engine: (m[2] || 'youtube').toLowerCase() })],
+  ['search', /^(?:search|look up) (google|youtube|images|news|maps|amazon|reddit|github|wikipedia|scholar) (?:for )?(.+)$/i, m => ({ engine: m[1].toLowerCase(), query: tidy(m[2]) })],
+  ['search', /^(?:search(?: for)?|google|look up)\s+(.+?)(?: on (google|youtube|amazon|reddit|github|wikipedia|maps))?$/i, m => ({ engine: (m[2] || 'google').toLowerCase(), query: tidy(m[1]) })],
+  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|remote|settings|notes)(?: (?:page|tab|view|panel))?$/i, m => ({ view: m[1].toLowerCase() })],
+  ['open', /^(?:open|launch|go to|pull up|visit)\s+(?:up )?(.+)$/i, m => {
+    const name = tidy(m[1]).toLowerCase().replace(/^(?:the|my) /, '');
+    if (SITES[name]) return { name, url: SITES[name] };
+    if (/^(?:https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(name)) return { name, url: /^http/.test(name) ? name : `https://${name}` };
+    return null; }],
+  ['coin', /^flip a coin$/i], ['dice', /^roll (?:a |the )?(?:die|dice)$/i],
+  ['password', /^(?:generate|create|make)(?: me)? (?:a )?(?:secure |strong )?password$/i],
+];
+
+function evt(m, now) {
+  const w = parseWhen(m[1], now);
+  const title = w.rest.replace(/^(?:called|named|for) /i, '') || 'Event';
+  return { title: title[0].toUpperCase() + title.slice(1), at: w.date?.getTime() ?? null, duration: parseDuration(w.rest) || 36e5 };
+}
+
+export const clean = text => text.trim()
+  .replace(/^(?:(?:hey|ok|okay|yo)[ ,]+)?jarvis\b[ ,.!:]*/i, '')
+  .replace(/^(?:(?:can|could|would|will) you |please |i need you to |i want you to )+/i, '')
+  .replace(/[ ,]+(?:please|for me|jarvis)[.!?]*$/i, '')
+  .replace(/[.!]+$/, '').trim();
+
+export function parse(text, now = new Date()) {
+  const s = clean(text);
+  if (!s) return null;
+  for (const [intent, re, fn] of R) {
+    const m = s.match(re);
+    if (!m) continue;
+    const args = fn ? fn(m, now) : {};
+    if (args) return { intent, args, text: s };
+  }
+  return null;
+}
+
+const VERB = '(?:open|search|research|remind|create|make|set|start|schedule|add|play|lock|take a note|note|show|check|email|flip|roll|do research|look up|google)';
+/** "open gmail and then remind me..." -> two commands. Free-text commands are left whole. */
+export function split(text) {
+  const s = clean(text);
+  if (/^(?:when|whenever) i say|routine/i.test(s)) return [s];
+  const free = /^(?:note|take (?:a )?note|make (?:a )?note|remember|remind|email|text|draft)\b/i.test(s);
+  const re = free ? new RegExp(`\\s*(?:\\band then\\b|;)\\s*(?=${VERB}\\b)`, 'i')
+    : new RegExp(`\\s*(?:;|,? \\b(?:and then|and also|then|and)\\b)\\s+(?=${VERB}\\b)`, 'i');
+  return s.split(re).map(x => x.trim()).filter(Boolean);
+}
