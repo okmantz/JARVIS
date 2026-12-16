@@ -5,12 +5,16 @@ Listens on 127.0.0.1 only unless you pass --lan. Every API call needs the pairin
 It also serves the JARVIS app itself and forwards to your local Ollama.
 """
 import argparse
+import base64
+import hashlib
 import hmac
+import html
 import io
 import ipaddress
 import json
 import os
 import platform
+import re
 import secrets
 import shutil
 import socket
@@ -23,7 +27,7 @@ import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path.home() / ".jarvis_companion.json"
@@ -77,6 +81,114 @@ if OS == "Windows":
 
 input_lock = threading.Lock()
 
+# Browsers can't call these services themselves, so the companion relays for the app.
+NOTION_API = "https://api.notion.com"
+NOTION_VERSION = "2026-03-11"
+NOTION_PATH = re.compile(r"/v1/(search|pages|blocks|data_sources|databases|users)(/[A-Za-z0-9_-]+)*")
+CANVA_API = "https://api.canva.com/rest/v1"
+CANVA_AUTHORIZE = "https://www.canva.com/api/oauth/authorize"
+CANVA_SCOPES = "design:meta:read design:content:write"
+canva_lock = threading.Lock()
+
+
+def b64url(raw):
+    return base64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+
+def fetch_json(url, data=None, headers=None, method=None):
+    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as res:  # noqa: S310 - fixed https hosts
+            return json.loads(res.read() or b"{}")
+    except urllib.error.HTTPError as exc:
+        try:
+            info = json.loads(exc.read())
+            message = info.get("message") or info.get("error_description") or info.get("error")
+        except ValueError:
+            message = None
+        raise BadRequest(f"{urlsplit(url).hostname} said {exc.code}: {message or exc.reason}") from None
+    except (OSError, ValueError):
+        raise BadRequest(f"Couldn't reach {urlsplit(url).hostname}") from None
+
+
+class Canva:
+    """OAuth with PKCE. The client secret and tokens never leave this computer."""
+
+    def __init__(self, cfg, port):
+        self.cfg = cfg
+        self.redirect = f"http://127.0.0.1:{port}/canva/callback"
+        self.pending = {}  # state -> (verifier, expiry)
+
+    def settings(self):
+        c = self.cfg.get("canva") or {}
+        return c if c.get("client_id") and c.get("client_secret") else None
+
+    def require(self):
+        c = self.settings()
+        if not c:
+            raise BadRequest(f'Add "canva": {{"client_id": "...", "client_secret": "..."}} to {CONFIG.name} and restart.')
+        return c
+
+    def status(self):
+        c = self.settings()
+        return {"configured": bool(c), "connected": bool(c and c.get("refresh_token"))}
+
+    def login_url(self):
+        c = self.require()
+        verifier, state = b64url(secrets.token_bytes(48)), secrets.token_urlsafe(24)
+        now = time.time()
+        self.pending = {k: v for k, v in self.pending.items() if v[1] > now}
+        self.pending[state] = (verifier, now + 600)
+        return CANVA_AUTHORIZE + "?" + urlencode({
+            "code_challenge": b64url(hashlib.sha256(verifier.encode()).digest()), "code_challenge_method": "s256",
+            "scope": CANVA_SCOPES, "response_type": "code", "client_id": c["client_id"], "state": state,
+            "redirect_uri": self.redirect})
+
+    def token(self, form):
+        c = self.require()
+        basic = base64.b64encode(f"{c['client_id']}:{c['client_secret']}".encode()).decode()
+        res = fetch_json(f"{CANVA_API}/oauth/token", urlencode(form).encode(),
+                         {"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"})
+        c["access_token"] = res["access_token"]
+        c["refresh_token"] = res.get("refresh_token", c.get("refresh_token"))  # single use: keep the new one
+        c["expires"] = time.time() + res.get("expires_in", 3600) - 60
+        save_config(self.cfg)
+
+    def finish(self, code, state):
+        verifier, expires = self.pending.pop(state, (None, 0))
+        if not verifier or expires < time.time():
+            raise BadRequest("That sign-in link has expired. Start again from JARVIS.")
+        with canva_lock:
+            self.token({"grant_type": "authorization_code", "code": code, "code_verifier": verifier, "redirect_uri": self.redirect})
+
+    def call(self, path, body=None):
+        c = self.require()
+        with canva_lock:
+            if not c.get("refresh_token"):
+                raise BadRequest("Sign in to Canva first (Connect tab).")
+            if c.get("expires", 0) < time.time():
+                self.token({"grant_type": "refresh_token", "refresh_token": c["refresh_token"]})
+        return fetch_json(f"{CANVA_API}{path}", None if body is None else json.dumps(body).encode(),
+                          {"Authorization": f"Bearer {c['access_token']}", "Content-Type": "application/json"})
+
+    def designs(self, query):
+        res = self.call("/designs?" + urlencode({"query": query[:200]}) if query else "/designs")
+        return [{"title": d.get("title") or "Untitled design", "urls": d.get("urls", {})} for d in res.get("items", [])[:12]]
+
+    def create(self, title, preset):
+        if preset not in ("doc", "email", "presentation", "whiteboard") or not isinstance(title, str):
+            raise BadRequest("Unknown design type")
+        return self.call("/designs", {"type": "type_and_asset", "design_type": {"type": "preset", "name": preset},
+                                      "title": title[:255] or "Untitled"}).get("design", {})
+
+
+def save_config(cfg):
+    CONFIG.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+    try:
+        os.chmod(CONFIG, 0o600)
+    except OSError:
+        pass
+
 
 def load_config(reset=False):
     cfg = {}
@@ -88,11 +200,7 @@ def load_config(reset=False):
     if reset or len(cfg.get("token", "")) < 24:
         cfg["token"] = secrets.token_urlsafe(24)
         cfg.setdefault("apps", {})  # add your own: {"obs": ["C:/Program Files/obs/obs64.exe"]}
-        CONFIG.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        try:
-            os.chmod(CONFIG, 0o600)
-        except OSError:
-            pass
+        save_config(cfg)
     return cfg
 
 
@@ -299,8 +407,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(403)
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", self.headers.get("Origin", ""))
-        self.send_header("Access-Control-Allow-Methods", "GET, POST")
-        self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH")
+        self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Notion-Token")
         self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("Access-Control-Max-Age", "600")
         self.send_header("Vary", "Origin")
@@ -311,6 +419,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         self.route("POST")
+
+    def do_PATCH(self):
+        self.route("PATCH")
 
     def route(self, method):
         try:
@@ -323,6 +434,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not self.authed():
                     return self.json(401, {"error": "Wrong pairing token"})
                 return self.api(method, url)
+            if method == "GET" and url.path == "/canva/callback":
+                return self.canva_callback(url)  # no token here: guarded by the one-time state value
             if method == "GET":
                 return self.static(url.path)
             return self.json(404, {"error": "Not found"})
@@ -359,9 +472,45 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 do_action(data.get("name"), data.get("arg"), self.server.apps)
             return self.json(200, {"ok": True})
+        if path.startswith("/api/notion/"):
+            return self.notion(method, path.removeprefix("/api/notion"), url.query)
+        if path.startswith("/api/canva/"):
+            return self.canva_api(method, path, url.query)
         if (method, path) in (("GET", "/ollama/api/tags"), ("POST", "/ollama/api/chat")):
             return self.ollama(method, path.removeprefix("/ollama"))
         return self.json(404, {"error": "Not found"})
+
+    def notion(self, method, path, query):
+        token = self.headers.get("X-Notion-Token", "")
+        if not NOTION_PATH.fullmatch(path) or not token:
+            raise BadRequest("Unsupported Notion request")
+        data = None if method == "GET" else json.dumps(self.body_json()).encode()
+        headers = {"Authorization": f"Bearer {token}", "Notion-Version": NOTION_VERSION, "Content-Type": "application/json"}
+        return self.json(200, fetch_json(NOTION_API + path + (f"?{query}" if query else ""), data, headers, method))
+
+    def canva_api(self, method, path, query):
+        canva = self.server.canva
+        if (method, path) == ("GET", "/api/canva/status"):
+            return self.json(200, canva.status())
+        if (method, path) == ("POST", "/api/canva/login"):
+            self.body_json()
+            return self.json(200, {"url": canva.login_url()})
+        if (method, path) == ("GET", "/api/canva/designs"):
+            return self.json(200, {"designs": canva.designs(parse_qs(query).get("query", [""])[0])})
+        if (method, path) == ("POST", "/api/canva/designs"):
+            data = self.body_json()
+            return self.json(200, {"design": canva.create(data.get("title"), data.get("preset"))})
+        return self.json(404, {"error": "Not found"})
+
+    def canva_callback(self, url):
+        query = parse_qs(url.query)
+        try:
+            self.server.canva.finish(query.get("code", [""])[0], query.get("state", [""])[0])
+            message = "Canva is connected. You can close this tab."
+        except BadRequest as exc:
+            message = str(exc)
+        page = f"<!doctype html><meta charset=utf-8><title>JARVIS</title><p>{html.escape(message)}</p>"
+        return self.send(200, page.encode(), MIME[".html"])
 
     def ollama(self, method, path):
         data = self.body() if method == "POST" else None
@@ -403,6 +552,7 @@ def make_server(args, cfg):
     server.origins = {o.rstrip("/") for o in ["https://okmantz.github.io", *args.origin]}
     server.extra_hosts = {h.lower() for h in args.allow_host}
     server.ollama = args.ollama.rstrip("/")
+    server.canva = Canva(cfg, args.port or server.server_address[1])
     server.apps = {**DEFAULT_APPS.get(OS, {}), **{k.lower(): v for k, v in cfg.get("apps", {}).items() if isinstance(v, list) and v}}
     return server
 
