@@ -1,6 +1,8 @@
 # J.A.R.V.I.S
 
-A voice-driven personal assistant that runs as a static site. It works without AI; AI is an optional upgrade.
+A voice-driven personal assistant that runs as a static site. It works without AI; AI and app connections are optional upgrades.
+
+**Updating:** upload the changed files over the old ones, keeping the folders, then reload the page twice (or close and reopen the installed app).
 
 ## Put it online (GitHub Pages)
 1. Upload everything in this zip to the **root** of `okmantz/JARVIS` (keep the folders). On github.com: *Add file → Upload files*, drag the contents in, commit.
@@ -14,7 +16,12 @@ Tap the core or the mic. Turn on **Wake word** to say "Jarvis, ..." hands-free (
 
 | Say | What happens |
 |---|---|
-| Do research on heat pumps | Opens Google, saves sources from Wikipedia, OpenAlex and Hacker News |
+| Research heat pumps | Key points and saved sources from Wikipedia, DuckDuckGo, OpenAlex, Hacker News, Stack Exchange and Open Library |
+| Summarize <web address> / News about AI | Reads the page or headlines |
+| Bitcoin price / 100 usd to eur / Translate hello to French | Live lookups |
+| Remind me every weekday at 9am to check email | Repeating reminder |
+| Plan my day / Undo | Time-blocks your tasks; reverses the last change |
+| Track habit reading / Spent 12 on lunch / Save contact Ana 555-0100 | Trackers |
 | Search YouTube for welding / Open Gmail / Directions to the airport | Opens it |
 | Remind me to call Sam tomorrow at 3pm | Reminder |
 | Schedule lunch with Ana Friday at noon | Event, with `.ics` and Google Calendar export |
@@ -34,8 +41,25 @@ Chain commands with "and then".
 
 **Speech:** works in Chrome, Edge and Safari (not Firefox). Chrome sends audio to Google to transcribe it. On iPhone, if the mic does nothing in the Home Screen app, open the site in Safari.
 
+## Floating widget
+- **In Chrome or Edge on a computer:** tap the window icon (top right) or say "float". A mini JARVIS stays on top of your other windows. It needs the JARVIS tab to stay open.
+- **Desktop orb, no tab needed:** download the repo and run `companion/start_widget.bat` (Windows) or `sh companion/start_widget.sh` (macOS/Linux). Drag the orb anywhere; click it to open a mini JARVIS window that starts listening. Right-click to close. To start it with Windows, put a shortcut to the `.bat` in the `shell:startup` folder. Linux needs `python3-tk`.
+- **Phones:** websites can't draw over other apps. Use the *Talk* shortcut (press and hold the app icon on Android), or on iPhone make an "Open URL" Shortcut to `https://okmantz.github.io/JARVIS/?talk=1` and assign it to Back Tap or the Action button.
+
+## Connect your apps
+Open **Connect**. Each card has its own setup steps.
+
+| App | What you need | Notes |
+|---|---|---|
+| Google (Calendar, Drive, Docs, Sheets, Gmail) | A free OAuth client ID from Google Cloud. Redirect URI: `https://okmantz.github.io/JARVIS/` | Sign-in lasts about an hour, then tap Reconnect |
+| Notion | An integration secret, plus a relay | Relay = your paired computer, or deploy `worker/notion-relay.js` to Cloudflare |
+| Canva | A Canva developer integration and the desktop companion | Redirect URL `http://127.0.0.1:8765/canva/callback`; add `"canva": {"client_id": "…", "client_secret": "…"}` to `~/.jarvis_companion.json`. Canva may require review before others can use an integration |
+| Todoist, GitHub, Telegram | A token | |
+| Slack, Discord | An incoming webhook address | Slack doesn't confirm delivery to a browser |
+| Everything else | A Zapier, Make, n8n or Home Assistant webhook | "trigger <name> with <details>" |
+
 ## Connect AI (optional)
-Settings → AI brain.
+Connect → AI brain.
 
 ### Ollama (default)
 1. Install from ollama.com, then `ollama pull <model>` (any chat model).
@@ -48,7 +72,7 @@ Settings → AI brain.
 ### Claude, ChatGPT, Gemini, OpenRouter, custom
 Paste an API key, press *Test connection*, pick a model. API usage is billed separately from a Claude or ChatGPT subscription.
 
-With AI on: free-form conversation, research briefs, drafted documents, and understanding of loosely worded commands. Anything risky the AI proposes (such as controlling your computer) asks you first.
+With AI on, JARVIS can use its own tools to carry out multi-step requests: search and read the web, manage your tasks and documents, and work with connected apps. It asks before it sends, posts or changes anything outside this device. Claude can also use Anthropic's web search (billed by Anthropic). Small local models may not support tools well.
 
 ## Remote control your desktop from your phone
 GitHub Pages can't control a computer, so a small helper runs on it. Needs Python 3.10+.
@@ -72,12 +96,13 @@ Notes:
 - Don't use `tailscale funnel` or port forwarding: that would put your desktop on the public internet.
 
 ## Security
-Keys, the pairing token and your data stay in this browser, unencrypted. All `okmantz.github.io` sites share that storage, so any script running on another of your Pages projects could read them. The `….ts.net` address has its own separate storage, which makes it the better place to keep the token.
+Keys, the pairing token and your data stay in this browser, unencrypted. All `okmantz.github.io` sites share that storage (including your Google session and app tokens), so any script running on another of your Pages projects could read them. The `….ts.net` address has its own separate storage, which makes it the better place to keep the token.
 
 ## Limits
 - Reminders and timers only alert while JARVIS is open. Use `.ics` for alerts from your phone's calendar.
 - Data doesn't sync between devices (and the Pages and `.ts.net` addresses count as separate ones). Use Export / Import.
-- Sending email or texts opens a draft; you press send.
+- Email goes out only after you confirm it (with Google connected); otherwise it opens a draft. Texts always open a draft.
+- Always read the confirmation box: web pages and emails can contain text that tries to steer the AI.
 
 ## Develop
 `python3 -m http.server` then `node --test tests/*.test.mjs` and `python3 -m unittest discover tests`.
