@@ -1,0 +1,13 @@
+// Network first, so a new commit shows up right away; cache is only the offline fallback.
+const CACHE = 'jarvis-v1';
+const FILES = ['./', 'index.html', 'css/styles.css', 'manifest.webmanifest', 'icons/icon-192.png',
+  ...['app', 'ai', 'nlu', 'orb', 'remote', 'remoteView', 'research', 'skills', 'store', 'util', 'views', 'voice'].map(n => `js/${n}.js`)];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin || /\/(api|ollama)\//.test(url.pathname)) return;
+  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })
+    .catch(() => caches.match(e.request, { ignoreSearch: true })));
+});
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(c => c[0] ? c[0].focus() : self.clients.openWindow('./'))); });
