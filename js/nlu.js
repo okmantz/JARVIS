@@ -131,6 +131,9 @@ export const SITES = {
   instagram:'https://www.instagram.com', netflix:'https://www.netflix.com', spotify:'https://open.spotify.com', amazon:'https://www.amazon.com',
   tradingview:'https://www.tradingview.com', outlook:'https://outlook.live.com', whatsapp:'https://web.whatsapp.com', slack:'https://app.slack.com',
   notion:'https://www.notion.so', discord:'https://discord.com/app', zoom:'https://zoom.us',
+  canva:'https://www.canva.com', todoist:'https://app.todoist.com', zapier:'https://zapier.com/app', trello:'https://trello.com', figma:'https://www.figma.com',
+  'google slides':'https://slides.google.com', 'google drive':'https://drive.google.com', meet:'https://meet.google.com', 'new doc':'https://docs.new', 'new sheet':'https://sheets.new', 'new slides':'https://slides.new', 'new meeting':'https://meet.new', 'new form':'https://forms.new',
+  calendly:'https://calendly.com', hubspot:'https://app.hubspot.com', gohighlevel:'https://app.gohighlevel.com', kalshi:'https://kalshi.com',
 };
 const q = encodeURIComponent;
 export const ENGINES = {
@@ -150,6 +153,110 @@ export const ENGINES = {
 const list = s => s.split(/\s*,\s*(?:and\s+)?|\s+and\s+/i).map(tidy).filter(Boolean);
 const cells = s => s.split(s.includes(',') ? /\s*,\s*/ : /\s+and\s+/i).map(tidy);
 
+/** "every monday at 9" -> {repeat:'week', text:'monday at 9'} */
+export function parseRepeat(input) {
+  let repeat = '', text = input;
+  const swap = (re, kind, to = ' ') => { if (!repeat && re.test(text)) { repeat = kind; text = text.replace(re, to); } };
+  swap(/\b(?:every|each) weekday\b|\bon weekdays\b/i, 'weekday');
+  swap(new RegExp(`\\b(?:every|each) (${DAYS.join('|')})s?\\b`, 'i'), 'week', ' $1 ');
+  swap(/\b(?:(?:every|each) (?:single )?(?:day|morning|evening|night)|daily|nightly)\b/i, 'day', /\b(?:morning|evening|night)\b/i.test(input) ? ` ${input.match(/\b(morning|evening|night)\b/i)[1].replace(/night/i, 'evening')} ` : ' ');
+  swap(/\b(?:(?:every|each) week|weekly)\b/i, 'week');
+  swap(/\b(?:(?:every|each) month|monthly)\b/i, 'month');
+  return { repeat, text: tidy(text) };
+}
+
+export const CURRENCIES = { usd:'USD', dollar:'USD', dollars:'USD', eur:'EUR', euro:'EUR', euros:'EUR', gbp:'GBP', pound:'GBP', pounds:'GBP', sterling:'GBP', jpy:'JPY', yen:'JPY', cad:'CAD', aud:'AUD', chf:'CHF', franc:'CHF', francs:'CHF', cny:'CNY', yuan:'CNY', inr:'INR', rupee:'INR', rupees:'INR', mxn:'MXN', peso:'MXN', pesos:'MXN', brl:'BRL', sek:'SEK', nok:'NOK', dkk:'DKK', pln:'PLN', nzd:'NZD', sgd:'SGD', hkd:'HKD', krw:'KRW' };
+const COINS = { bitcoin:'bitcoin', btc:'bitcoin', ethereum:'ethereum', eth:'ethereum', solana:'solana', sol:'solana', dogecoin:'dogecoin', doge:'dogecoin', xrp:'ripple', cardano:'cardano', ada:'cardano', litecoin:'litecoin', ltc:'litecoin' };
+export const LANGS = { spanish:'es', french:'fr', german:'de', italian:'it', portuguese:'pt', dutch:'nl', japanese:'ja', chinese:'zh-CN', mandarin:'zh-CN', korean:'ko', russian:'ru', arabic:'ar', hindi:'hi', polish:'pl', swedish:'sv', turkish:'tr', greek:'el' };
+const money = s => +String(s).replace(/[$,]/g, '');
+const AMT = '\\$?\\s?([\\d,]+(?:\\.\\d{1,2})?)';
+const rx = (src, flags = 'i') => new RegExp(src, flags);
+const grab = m => ({ query: tidy(m[1]) });
+
+// Checked before the general rules below, so each pattern is deliberately narrow.
+const PRO = [
+  ['undo', /^undo(?: (?:that|it|last(?: action)?))?$/i],
+  ['clear_chat', /^(?:clear|reset|wipe) (?:the |this |my )?(?:chat|conversation)$/i],
+  ['clear_done', /^(?:clear|delete|remove) (?:all )?(?:my )?(?:completed|done|finished) tasks$/i],
+  ['widget', /^(?:(?:open|show|launch) (?:the |a )?(?:floating )?widget|pop (?:me )?out|float(?: mode)?)$/i],
+  ['plan_day', /^(?:plan (?:out )?my day|help me plan (?:my day|today))$/i],
+  ['find_all', /^(?:search|find in|look through) (?:my stuff|everything|my data) (?:for )?(.+)$/i, grab],
+  ['find_all', /^find (.+?) in (?:my stuff|everything|my data)$/i, grab],
+  ['habit_add', /^(?:(?:track|add|new|create|start) (?:a |the |my )?(?:new )?habit(?: of| called)?|start tracking) (.+)$/i, m => ({ name: tidy(m[1]) })],
+  ['habit_log', /^(?:log|check off|did|complete|mark) (?:my |the )?habit (.+)$/i, grab],
+  ['habit_log', /^(?:log|i did) (?:my )?(.+?) habit$/i, grab],
+  ['habits_show', /^(?:show|list|check|how are)(?: me)?(?: my)? habits(?: doing)?$/i],
+  ['expense_add', rx(`^(?:i )?(?:just )?(?:spent|paid) ${AMT}(?: dollars| bucks)? (?:on |for |at )(.+)$`), m => ({ amount: money(m[1]), what: tidy(m[2]) })],
+  ['expense_add', rx(`^(?:add|log|record) (?:an? )?expense (?:of )?${AMT}(?: dollars)?(?: (?:on |for |at )?(.+))?$`), m => ({ amount: money(m[1]), what: tidy(m[2] || 'Expense') })],
+  ['expense_total', /^(?:how much (?:have i spent|did i spend|money have i spent)|what(?: have|'ve) i spent|(?:show|list)(?: me)?(?: my)? (?:expenses|spending))(?: (?:on|for) (?!today|this)(.+?))?(?: (today|this week|this month|this year))?\??$/i, m => ({ on: m[1] ? tidy(m[1]) : '', span: (m[2] || 'this month').toLowerCase() })],
+  ['contact_add', /^(?:save|add|new|create) (?:a )?contact:? (.+)$/i, m => ({ text: m[1] })],
+  ['contact_add', /^(?!remember|note)(.+?)(?:'s|’s) (?:phone |cell )?(number|phone|email)(?: address)? is (\S.*)$/i, m => ({ text: `${m[1]} ${m[3]}` })],
+  ['contacts_show', /^(?:show|list|open)(?: me)?(?: my)? contacts$/i],
+  ['call_name', /^(?:call|phone|dial) (?!\+?[\d(])(.+)$/i, m => ({ name: tidy(m[1]) })],
+  ['text_name', /^(?:send (?:a )?)?(?:text|sms)(?: message)? (?:to )?(?!\+?[\d(])(.+?) (?:saying|that says) (.+)$/i, m => ({ name: tidy(m[1]), body: m[2] })],
+  ['world_time', /^(?:what(?:'s| is) the time|what time is it|time) in (.+?)\??$/i, m => ({ city: tidy(m[1]) })],
+  ['days_until', /^how (?:many days|long) (?:until|till|til|to) (.+?)\??$/i, (m, now) => {
+    let text = m[1];
+    if (/^christmas$/i.test(text)) text = 'December 25';
+    else if (/^(?:new year'?s?(?: day| eve)?)$/i.test(text)) text = /eve/i.test(text) ? 'December 31' : 'January 1';
+    else if (/^halloween$/i.test(text)) text = 'October 31';
+    const w = parseWhen(text, now); return w.date ? { label: tidy(m[1]), at: w.date.getTime() } : null; }],
+  ['currency', rx(`^(?:convert |what(?:'s| is) |how much is )?${AMT}\\s*([a-z]+) (?:to|in|into) ([a-z]+)\\??$`), m => {
+    const from = CURRENCIES[m[2].toLowerCase()], to = CURRENCIES[m[3].toLowerCase()];
+    return from && to ? { amount: money(m[1]), from, to } : null; }],
+  ['currency', rx(`^(?:convert |what(?:'s| is) |how much is )?\\$\\s?([\\d,]+(?:\\.\\d{1,2})?) (?:to|in|into) ([a-z]+)\\??$`), m => {
+    const to = CURRENCIES[m[2].toLowerCase()]; return to ? { amount: money(m[1]), from: 'USD', to } : null; }],
+  ['crypto', /^(?:(?:what(?:'s| is) )?(?:the )?(?:price of )?)([a-z]+)(?: price)?(?: right now| today)?\??$/i, m => {
+    const id = COINS[m[1].toLowerCase()]; return id && /price/i.test(m[0]) ? { id, name: m[1] } : null; }],
+  ['translate', /^translate (.+?) (?:in)?to ([a-z]+)$/i, m => LANGS[m[2].toLowerCase()] ? { text: tidy(m[1].replace(/^["“]|["”]$/g, '')), lang: m[2].toLowerCase() } : null],
+  ['translate', /^how (?:do you|do i|would you) say (.+?) in ([a-z]+)\??$/i, m => LANGS[m[2].toLowerCase()] ? { text: tidy(m[1].replace(/^["“]|["”]$/g, '')), lang: m[2].toLowerCase() } : null],
+  ['news', /^(?:(?:show|get|read|what(?:'s| is| are))(?: me)? )?(?:the )?(?:latest )?(?:tech )?(?:news|headlines)(?: (?:about|on|for) (.+?))?(?: today)?\??$/i, m => ({ topic: m[1] ? tidy(m[1]) : '' })],
+  ['summarize_url', /^(?:summari[sz]e|read|tl;?dr)(?: (?:this |the )?(?:page|article|site|link))?:? ((?:https?:\/\/)?[\w-]+(?:\.[\w-]+)+(?:\/\S*)?)$/i, m => ({ url: m[1] })],
+  ['tip', rx(`^(?:what(?:'s| is) )?(?:(\\d{1,2})\\s?(?:%|percent) )?(?:a )?tip (?:on|for) ${AMT}(?: (?:at|with) (\\d{1,2})\\s?(?:%|percent))?\\??$`), m => ({ bill: money(m[2]), pct: +(m[1] || m[3] || 20) })],
+  ['split_bill', rx(`^split ${AMT}(?: dollars)? (?:between|among|by|with) (\\d+)(?: people| ways)?$`), m => +m[2] > 0 ? { total: money(m[1]), n: +m[2] } : null],
+  ['choose', /^(?:choose|pick|decide)(?: between| from)?:? (.+?(?:,| or | and ).+)$/i, m => ({ options: m[1].split(/\s*,\s*|\s+or\s+|\s+and\s+/i).map(tidy).filter(Boolean) })],
+  ['random', /^(?:give me a |pick a )?random number(?: (?:between|from) (-?\d+) (?:and|to) (-?\d+))?$/i, m => ({ lo: +(m[1] ?? 1), hi: +(m[2] ?? 100) })],
+  ['stopwatch', /^(start|stop|check|reset) (?:the |a )?stopwatch$/i, m => ({ op: m[1].toLowerCase() })],
+  ['joke', /^(?:tell me |give me )?(?:a )?joke$/i],
+  ['alarm', /^(?:wake me(?: up)?|set (?:an? )?alarm)(?: for| at)? (.+)$/i, (m, now) => {
+    const r = parseRepeat(m[1]), w = parseWhen(/^\d{1,2}(:\d{2})?\s*([ap]\.?m\.?)?\b/i.test(r.text) ? `at ${r.text}` : r.text, now);
+    return w.date ? { title: 'Wake up', at: w.date.getTime(), repeat: r.repeat } : null; }],
+
+  // Google
+  ['gmail_check', /^(?:check|read)(?: me)?(?: my| the)? (?:new |unread |latest )?(?:e-?mails?|gmail|inbox)$|^(?:show|get)(?: me)?(?: my| the)? (?:new |unread |latest )?e-?mails?$|^(?:do i have )?(?:any )?(?:new|unread) (?:e-?mails?|mail)\??$/i],
+  ['gmail_search', /^(?:search|look in) (?:my )?(?:gmail|e-?mails?|inbox) (?:for )?(.+)$/i, grab],
+  ['drive_search', /^(?:search|look in) (?:my )?(?:google )?drive (?:for )?(.+)$/i, grab],
+  ['drive_search', /^find (.+?) (?:in|on) (?:my )?(?:google )?drive$/i, grab],
+  ['drive_recent', /^(?:show|list|open)(?: me)?(?: my)? (?:recent )?(?:google )?drive(?: files)?$/i],
+  ['drive_summary', /^(?:read|summari[sz]e) (?:the )?(?:(?:file|doc|document) )?(.+?) (?:from|in|on) (?:my )?(?:google )?drive$/i, grab],
+  ['gdoc_create', /^(?:create|make|write|start|new) (?:me )?(?:a )?(?:new )?google (doc|document|sheet|spreadsheet)(?: (?:called|named|about|on|for))? ?(.*)$/i, m => ({ type: /sheet/i.test(m[1]) ? 'spreadsheet' : 'document', topic: tidy(m[2]) })],
+  ['drive_save', /^(?:save|upload|send|export) (?:the )?(?:(?:document|doc) )?(.*?) (?:to|into) (?:my )?(?:google )?(?:drive|docs)$/i, grab],
+  ['sheet_add', /^(?:add|append) (?:a )?(?:row )?to (?:the |my )?google sheet (.+?)\s*(?::|with )\s*(.+)$/i, m => ({ sheet: tidy(m[1]), values: cells(m[2]) })],
+  ['sheet_add', /^add (?:a )?row to (?:the |my )?(.+?) google sheet\s*(?::|with )\s*(.+)$/i, m => ({ sheet: tidy(m[1]), values: cells(m[2]) })],
+  ['sheet_read', /^(?:read|show|open) (?:the |my )?google sheet (.+)$/i, m => ({ sheet: tidy(m[1]) })],
+
+  // Other apps
+  ['notion_search', /^(?:search|look in) (?:my )?notion (?:for )?(.+)$/i, grab],
+  ['notion_save', /^(?:save|send|export|copy) (?:the )?(?:(?:document|doc) )?(.*?) (?:to|into) (?:my )?notion$/i, grab],
+  ['notion_create', /^(?:create|make|new) (?:a )?notion page(?: (?:called|named|about|for))? (.+?)(?:\s*:\s*(.+))?$/i, m => ({ title: tidy(m[1]), body: m[2] || '' })],
+  ['notion_add', /^add (.+?) to (?:my |the )?(?:notion page (.+)|(.+?) (?:page )?(?:in|on) notion)$/i, m => ({ text: tidy(m[1]), page: tidy(m[2] || m[3]) })],
+  ['canva_list', /^(?:show|list|search|open)(?: me)?(?: my)? canva(?: designs)?(?: for (.+))?$/i, m => ({ query: m[1] ? tidy(m[1]) : '' })],
+  ['canva_create', /^(?:create|make|design|start|new) (?:me )?(?:a |an )?canva (.+)$/i, m => ({ what: tidy(m[1]) })],
+  ['canva_create', /^(?:create|make|design|start) (?:me )?(?:a |an )?(.+?) (?:in|with|on) canva$/i, m => ({ what: tidy(m[1]) })],
+  ['todoist_add', /^add (.+?) to (?:my )?todoist$/i, m => ({ text: tidy(m[1]) })],
+  ['todoist_show', /^(?:show|list|check)(?: me)?(?: my)? todoist(?: tasks)?$/i],
+  ['github', /^(?:show|list|check)(?: me)?(?: my)? (?:github )?(repos|repositories|issues)(?: on github)?$/i, m => ({ what: /issue/i.test(m[1]) ? 'issues' : 'repos' })],
+  ['message', /^(?:(?:post|send)(?: a message)? (?:to|on|in) )?(slack|discord|telegram)\s*(?:me\s+)?(?::|saying |that says |message )\s*(.+)$/i, m => ({ app: m[1].toLowerCase(), text: m[2] })],
+  ['message', /^(?:post|send) (.+?) (?:to|on) (slack|discord|telegram)$/i, m => ({ app: m[2].toLowerCase(), text: m[1] })],
+  ['webhook', /^(?:trigger|fire) (?:the )?(?:(?:webhook|automation|zap) )?(.+?)(?: (?:with|saying) (.+))?$/i, m => ({ name: tidy(m[1]), data: m[2] || '' })],
+  ['webhook', /^run (?:the )?(?:webhook|automation|zap) (.+?)(?: (?:with|saying) (.+))?$/i, m => ({ name: tidy(m[1]), data: m[2] || '' })],
+];
+// Last resort: encyclopedia questions. An AI, when connected, takes these instead.
+const LAST = [
+  ['fact', /^(?:who|what)(?: is| are| was| were|'s) (?!(?:my|your|our|this|that|it|the (?:best|matter|plan|difference))\b)(.+?)\??$/i, m => ({ topic: tidy(m[1]).replace(/^(?:a|an|the) /i, '') })],
+  ['fact', /^tell me about (?!(?:my|your|our)\b)(.+?)\??$/i, m => ({ topic: tidy(m[1]) })],
+];
+
 // Ordered: first match wins. Each entry is [intent, regex, (match, now) => args | null].
 const R = [
   ['routine_add', /^(?:when|whenever) i say ["“']?(.+?)["”']?\s*(?:,|then\b|:)\s*(.+)$/i, m => ({ phrase: tidy(m[1]), commands: tidy(m[2]) })],
@@ -166,12 +273,12 @@ const R = [
   ['timer', /^(?:set |start |create )?(?:a |an )?(.*?)\s*timer\b\s*(?:for )?(.*)$/i, m => {
     const ms = parseDuration(`${m[1]} ${m[2]}`); return ms ? { ms, label: tidy(`${m[1]} ${m[2]}`) } : null; }],
   ['focus', /^(?:start |begin )?(?:a )?(?:focus|pomodoro)(?: mode| session| timer)?(?: for (.+))?$/i, m => ({ ms: (m[1] && parseDuration(m[1])) || 25 * 6e4 })],
-  ['remind', /^(?:remind me|set (?:a )?reminder)\b\s*(?:to |about |that |for )?(.+)$/i, (m, now) => {
-    const w = parseWhen(m[1], now); return { title: w.rest.replace(/^(?:to|about|that) /i, '') || 'Reminder', at: w.date?.getTime() ?? null }; }],
+  ['remind', /^(?:remind me|set (?:a )?reminder)\b\s*(?:to |about |that |for )?(.+)$/i, (m, now) => remindArgs(m[1], now)],
+  ['remind', /^((?:every|each) .+?|daily .+?),? remind me (?:to |about )?(.+)$/i, (m, now) => remindArgs(`${m[2]} ${m[1]}`, now)],
   ['event', /^(?:schedule|book|put|add|create|set up|plan)\s+(?:an? |the )?(?:new )?(?:(?:event|appointment)\s*(?:called |named |for |to )?)(.+?)(?: (?:on|to|in) (?:my )?calendar)?$/i, evt],
   ['event', /^(?:schedule|book)\s+(?:an? )?(.+)$/i, evt],
   ['event', /^(?:add|put)\s+(.+?)\s+(?:on|to|in) (?:my )?calendar(.*)$/i, (m, now) => evt([0, `${m[1]} ${m[2]}`], now)],
-  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|remote|settings|notes) (?:page|tab|view|panel)$/i, m => ({ view: m[1].toLowerCase() })],
+  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|trackers|connect|remote|settings|notes) (?:page|tab|view|panel)$/i, m => ({ view: m[1].toLowerCase() })],
   ['agenda', /^(?:show|open|what'?s on|check|list)(?: me)?(?: my)? (?:calendar|schedule|agenda|events|reminders)\b.*$/i],
   ['task_add', /^(?:add|put)\s+(.+?)\s+(?:to|on) (?:my |the )?(?:to[- ]?do|task|tasks|shopping|grocery|todo)(?: list)?$/i, m => ({ titles: list(m[1]) })],
   ['task_add', /^(?:add|create|new) (?:a )?(?:task|to[- ]?do)[:,]?\s+(?:to |called )?(.+)$/i, m => ({ titles: [tidy(m[1])] })],
@@ -202,7 +309,7 @@ const R = [
   ['play', /^(?:play|listen to)\s+(.+?)(?:\s+on (youtube|spotify))?$/i, m => ({ query: tidy(m[1]), engine: (m[2] || 'youtube').toLowerCase() })],
   ['search', /^(?:search|look up) (google|youtube|images|news|maps|amazon|reddit|github|wikipedia|scholar) (?:for )?(.+)$/i, m => ({ engine: m[1].toLowerCase(), query: tidy(m[2]) })],
   ['search', /^(?:search(?: for)?|google|look up)\s+(.+?)(?: on (google|youtube|amazon|reddit|github|wikipedia|maps))?$/i, m => ({ engine: (m[2] || 'google').toLowerCase(), query: tidy(m[1]) })],
-  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|remote|settings|notes)(?: (?:page|tab|view|panel))?$/i, m => ({ view: m[1].toLowerCase() })],
+  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|trackers|connect|remote|settings|notes)(?: (?:page|tab|view|panel))?$/i, m => ({ view: m[1].toLowerCase() })],
   ['open', /^(?:open|launch|go to|pull up|visit)\s+(?:up )?(.+)$/i, m => {
     const name = tidy(m[1]).toLowerCase().replace(/^(?:the|my) /, '');
     if (SITES[name]) return { name, url: SITES[name] };
@@ -212,10 +319,18 @@ const R = [
   ['password', /^(?:generate|create|make)(?: me)? (?:a )?(?:secure |strong )?password$/i],
 ];
 
+function remindArgs(input, now) {
+  const r = parseRepeat(input), w = parseWhen(r.text, now);
+  let at = w.date?.getTime() ?? null;
+  if (r.repeat && at == null) at = parseWhen('at 9am', now).date.getTime();
+  return { title: w.rest.replace(/^(?:to|about|that) /i, '') || 'Reminder', at, ...(r.repeat ? { repeat: r.repeat } : {}) };
+}
+
 function evt(m, now) {
-  const w = parseWhen(m[1], now);
+  const r = parseRepeat(m[1]);
+  const w = parseWhen(r.text, now);
   const title = w.rest.replace(/^(?:called|named|for) /i, '') || 'Event';
-  return { title: title[0].toUpperCase() + title.slice(1), at: w.date?.getTime() ?? null, duration: parseDuration(w.rest) || 36e5 };
+  return { title: title[0].toUpperCase() + title.slice(1), at: w.date?.getTime() ?? null, duration: parseDuration(w.rest) || 36e5, ...(r.repeat ? { repeat: r.repeat } : {}) };
 }
 
 export const clean = text => text.trim()
@@ -227,7 +342,8 @@ export const clean = text => text.trim()
 export function parse(text, now = new Date()) {
   const s = clean(text);
   if (!s) return null;
-  for (const [intent, re, fn] of R) {
+  // Routine definitions contain other commands, so they are matched first.
+  for (const [intent, re, fn] of [...R.filter(r => r[0] === 'routine_add'), ...PRO, ...R, ...LAST]) {
     const m = s.match(re);
     if (!m) continue;
     const args = fn ? fn(m, now) : {};
@@ -236,12 +352,12 @@ export function parse(text, now = new Date()) {
   return null;
 }
 
-const VERB = '(?:open|search|research|remind|create|make|set|start|schedule|add|play|lock|take a note|note|show|check|email|flip|roll|do research|look up|google)';
+const VERB = '(?:open|search|research|remind|create|make|set|start|schedule|add|play|lock|take a note|note|show|check|email|flip|roll|do research|look up|google|summari[sz]e|translate|log|track|plan|save|post|send|trigger|read)';
 /** "open gmail and then remind me..." -> two commands. Free-text commands are left whole. */
 export function split(text) {
   const s = clean(text);
   if (/^(?:when|whenever) i say|routine/i.test(s)) return [s];
-  const free = /^(?:note|take (?:a )?note|make (?:a )?note|remember|remind|email|text|draft)\b/i.test(s);
+  const free = /^(?:note|take (?:a )?note|make (?:a )?note|remember|remind|email|text|draft|send|post|slack|discord|telegram|translate)\b/i.test(s);
   const re = free ? new RegExp(`\\s*(?:\\band then\\b|;)\\s*(?=${VERB}\\b)`, 'i')
     : new RegExp(`\\s*(?:;|,? \\b(?:and then|and also|then|and)\\b)\\s+(?=${VERB}\\b)`, 'i');
   return s.split(re).map(x => x.trim()).filter(Boolean);

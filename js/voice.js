@@ -6,12 +6,15 @@ export const canListen = !!SR;
 export const canSpeak = 'speechSynthesis' in window;
 
 let rec = null, mode = 'off', speaking = false, awaitingUntil = 0, handlers = {}, restartTimer;
+let generation = 0, fakeTimers = [], pinned = false;
+const hidden = () => document.hidden && !pinned; // the floating widget keeps the wake word alive
 
 export function init(h) { handlers = h; if (canSpeak) speechSynthesis.onvoiceschanged = () => handlers.voices?.(); }
 // iPhones only allow speech after it has been started once from a tap.
 if (canSpeak) addEventListener('pointerdown', () => speechSynthesis.speak(new SpeechSynthesisUtterance('')), { once: true });
 
 export const voices = () => canSpeak ? speechSynthesis.getVoices() : [];
+export function setPinned(on) { pinned = on; }
 
 function pickVoice() {
   const all = voices();
@@ -30,6 +33,7 @@ function start(newMode) {
   rec.interimResults = true;
   rec.onresult = e => {
     let interim = '';
+    handlers.heard?.();
     for (let i = e.resultIndex; i < e.results.length; i++) {
       const r = e.results[i], t = r[0].transcript.trim();
       if (!r.isFinal) { interim += t; continue; }
@@ -51,7 +55,7 @@ function start(newMode) {
   };
   rec.onend = () => {
     handlers.interim?.('');
-    if (mode === 'wake') restartTimer = setTimeout(() => { if (mode === 'wake' && !document.hidden && !speaking) start('wake'); }, 400);
+    if (mode === 'wake') restartTimer = setTimeout(() => { if (mode === 'wake' && !hidden() && !speaking) start('wake'); }, 400);
     else { mode = 'off'; rec = null; if (state.settings.wake && !speaking) restartTimer = setTimeout(() => start('wake'), 400); }
     handlers.state?.();
   };
@@ -68,25 +72,51 @@ export function toggleTalk() {
   hush(); start('once');
 }
 export function setWake(on) { state.settings.wake = on; if (on) start('wake'); else { stopRec(); mode = 'off'; handlers.state?.(); } }
-export function resume() { if (state.settings.wake && !speaking && !document.hidden) start('wake'); }
-export function hush() { if (canSpeak) speechSynthesis.cancel(); speaking = false; handlers.state?.(); }
+export function resume() { if (state.settings.wake && !speaking && !hidden()) start('wake'); }
+function clearFake() { fakeTimers.forEach(clearTimeout); fakeTimers = []; }
+export function hush() {
+  generation++; clearFake();
+  if (canSpeak) speechSynthesis.cancel();
+  speaking = false; handlers.caption?.(null); handlers.state?.();
+}
 export const isSpeaking = () => speaking;
+
+const strength = w => Math.min(1, .42 + w.length * .075);
+// Some voices never report word boundaries, so estimate the rhythm from the text.
+function estimate(chunk, rate) {
+  let at = 0;
+  for (const m of chunk.matchAll(/\S+/g)) {
+    const word = m[0], index = m.index;
+    fakeTimers.push(setTimeout(() => { handlers.word?.(strength(word)); handlers.caption?.(chunk, index, word.length); }, at));
+    at += (90 + word.length * 58 + (/[,;:.!?]$/.test(word) ? 220 : 0)) / rate;
+  }
+}
 
 export function speak(text) {
   if (!canSpeak || !state.settings.speak || !text) return;
-  speechSynthesis.cancel();
-  const plain = text.replace(/https?:\/\/\S+/g, 'link').replace(/[*_#`>|]/g, '').slice(0, 900);
+  hush();
+  const plain = text.replace(/https?:\/\/\S+/g, 'link').replace(/\[(\d+)\]/g, '').replace(/[*_#`>|]/g, '').slice(0, 900);
   // Short chunks: some browsers cut long utterances off.
-  const chunks = plain.match(/[^.!?\n]+[.!?]*\s*/g) || [plain];
+  const chunks = (plain.match(/[^.!?\n]+[.!?]*\s*/g) || [plain]).filter(c => c.trim());
+  if (!chunks.length) return;
   const voice = pickVoice();
   if (rec) { stopRec(); mode = 'off'; } // never listen to ourselves
   speaking = true; handlers.state?.();
+  const mine = generation;
   let left = chunks.length;
-  const done = () => { if (--left <= 0) { speaking = false; handlers.state?.(); resume(); } };
+  const done = () => { if (mine !== generation) return; if (--left <= 0) { clearFake(); speaking = false; handlers.caption?.(null); handlers.state?.(); resume(); } };
   for (const c of chunks) {
     const u = new SpeechSynthesisUtterance(c);
     if (voice) u.voice = voice;
     u.rate = state.settings.rate; u.pitch = 0.95;
+    let bounded = false, wait;
+    u.onstart = () => { if (mine !== generation) return; clearFake(); handlers.caption?.(c, 0, 0); wait = setTimeout(() => { if (!bounded && mine === generation) estimate(c, u.rate); }, 350); fakeTimers.push(wait); };
+    u.onboundary = e => {
+      if (mine !== generation || (e.name && e.name !== 'word')) return;
+      if (!bounded) { bounded = true; clearTimeout(wait); }
+      const word = c.slice(e.charIndex).match(/^\S+/)?.[0] || '';
+      handlers.word?.(strength(word)); handlers.caption?.(c, e.charIndex, word.length);
+    };
     u.onend = done; u.onerror = done;
     speechSynthesis.speak(u);
   }

@@ -9,7 +9,7 @@ const ls = {
 };
 
 export const defaults = () => ({
-  tasks: [], events: [], notes: [], docs: [], tables: [], research: [], memory: [], routines: [
+  tasks: [], events: [], notes: [], docs: [], tables: [], research: [], memory: [], habits: [], expenses: [], contacts: [], routines: [
     { id: 'r1', phrase: 'work mode', commands: 'open gmail and then open calendar and then start a focus session' },
   ], chat: [],
   settings: {
@@ -18,7 +18,9 @@ export const defaults = () => ({
     provider: 'ollama',
     models: { ollama: '', anthropic: 'claude-sonnet-5-5', openai: '', gemini: '', openrouter: '', custom: '' },
     urls: { ollama: 'http://localhost:11434', custom: '' },
-    remoteUrl: '',
+    remoteUrl: '', relayUrl: '', webReader: true, webSearch: true,
+    googleClientId: '', googleServices: { calendar: true, drive: true, sheets: true, gmail: true }, syncCalendar: true,
+    notionParent: '', telegramChat: '', webhooks: [],
   },
 });
 
@@ -27,6 +29,7 @@ function load() {
   try {
     const s = JSON.parse(ls.get(KEY) || '{}');
     const set = s.settings || {};
+    for (const k of Object.keys(d)) if (Array.isArray(d[k]) && !Array.isArray(s[k])) delete s[k];
     return { ...d, ...s, settings: { ...d.settings, ...set, models: { ...d.settings.models, ...set.models }, urls: { ...d.settings.urls, ...set.urls } } };
   } catch { return d; }
 }
@@ -38,6 +41,12 @@ export function save(silent) {
   if (!ls.set(KEY, JSON.stringify(state))) console.warn('Could not persist data (storage full or blocked).');
   if (!silent) subs.forEach(f => f());
 }
+// The popped-out window shares this storage: pick up its changes instead of overwriting them.
+globalThis.addEventListener?.('storage', e => {
+  if (e.key === SECRET) { try { secrets = JSON.parse(e.newValue || '{}'); } catch { /* keep ours */ } return; }
+  if (e.key !== KEY || !e.newValue) return;
+  try { Object.assign(state, load()); subs.forEach(f => f()); } catch { /* keep ours */ }
+});
 export const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
 
 let secrets = (() => { try { return JSON.parse(ls.get(SECRET) || '{}'); } catch { return {}; } })();

@@ -42,11 +42,12 @@ export function toCSV(table) {
 }
 export function ics(events) {
   const d = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const rule = { day: 'FREQ=DAILY', week: 'FREQ=WEEKLY', weekday: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', month: 'FREQ=MONTHLY' };
   const t = s => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, '\\$&');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JARVIS//EN', ...events.flatMap(e => ['BEGIN:VEVENT', `UID:${e.id}@jarvis`, `DTSTAMP:${d(Date.now())}`,
-    `DTSTART:${d(e.at)}`, `DTEND:${d(e.at + (e.duration || 36e5))}`, `SUMMARY:${t(e.title)}`, 'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', `DESCRIPTION:${t(e.title)}`, 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
+    `DTSTART:${d(e.at)}`, `DTEND:${d(e.at + (e.duration || 36e5))}`, `SUMMARY:${t(e.title)}`, ...(rule[e.repeat] ? [`RRULE:${rule[e.repeat]}`] : []), 'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', `DESCRIPTION:${t(e.title)}`, 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
 }
 export function gcalLink(e) {
   const d = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, '');
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&dates=${d(e.at)}/${d(e.at + (e.duration || 36e5))}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&dates=${d(e.at)}/${d(e.at + (e.duration || 36e5))}${e.repeat ? `&recur=${encodeURIComponent(`RRULE:${{ day: 'FREQ=DAILY', week: 'FREQ=WEEKLY', weekday: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', month: 'FREQ=MONTHLY' }[e.repeat]}`)}` : ''}`;
 }

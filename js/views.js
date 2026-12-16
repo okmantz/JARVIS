@@ -5,14 +5,18 @@ import * as ai from './ai.js';
 import * as voice from './voice.js';
 import * as remote from './remote.js';
 import { upcoming } from './skills.js';
+import * as google from './google.js';
+import * as apps from './connectors.js';
+import { dayKey, money, habitStreak, spending } from './core.js';
+import { icon } from './icons.js';
 
 export const selected = { documents: null, tables: null, research: null };
 const page = (title, ...kids) => h('div', { class: 'page' }, h('h1', {}, title), ...kids);
 const card = (title, ...kids) => h('section', { class: 'card' }, title && h('h2', {}, title), ...kids);
 const empty = t => h('p', { class: 'muted' }, t);
-const del = (arr, item, what) => h('button', { class: 'small danger', 'aria-label': `Delete ${what}`, onclick: () => {
+const del = (arr, item, what) => h('button', { class: 'icon-btn danger', 'aria-label': `Delete ${what}`, onclick: () => {
   if (!confirm(`Delete ${what}?`)) return;
-  state[arr] = state[arr].filter(x => x !== item); save(); } }, '✕');
+  state[arr] = state[arr].filter(x => x !== item); save(); } }, icon('trash'));
 const adder = (placeholder, run, prefix) => h('form', { class: 'bar', onsubmit: e => {
   e.preventDefault(); const i = e.target.elements.q; if (i.value.trim()) run(prefix + i.value.trim()); i.value = ''; } },
   h('input', { name: 'q', class: 'grow', placeholder, 'aria-label': placeholder }), h('button', { class: 'primary' }, 'Add'));
@@ -20,19 +24,27 @@ const adder = (placeholder, run, prefix) => h('form', { class: 'bar', onsubmit: 
 export function tasks({ command }) {
   const rows = state.tasks.map(t => h('div', { class: `row${t.done ? ' done' : ''}` },
     h('input', { type: 'checkbox', checked: t.done, 'aria-label': t.title, onchange: e => { t.done = e.target.checked; save(); } }),
-    h('span', { class: 'grow' }, t.title), del('tasks', t, 'task')));
+    h('span', { class: 'grow' }, t.title, t.due ? h('div', { class: `muted${!t.done && t.due < Date.now() ? ' late' : ''}` }, `Due ${fmtWhen(t.due)}`) : null), del('tasks', t, 'task')));
   return page('Tasks', adder('New task…', command, 'add task '), card('', ...(rows.length ? rows : [empty('Nothing to do. Say “add eggs to my shopping list”.')])),
     card('Routines', ...state.routines.map(r => h('div', { class: 'row' }, h('span', { class: 'grow' }, h('strong', {}, r.phrase), h('div', { class: 'muted' }, r.commands)),
       h('button', { class: 'small', onclick: () => command(r.phrase) }, 'Run'), del('routines', r, 'routine'))), empty('Create one: “When I say work mode, open gmail and then open calendar”.')));
 }
 
+function googleEvents() {
+  if (!google.connected('calendar')) return null;
+  const box = h('div', {}, empty('Loading…'));
+  google.events(14).then(list => box.replaceChildren(...(list.length ? list.map(e => h('div', { class: 'row' }, h('span', { class: 'grow' }, h('strong', {}, e.title), h('div', { class: 'muted' }, fmtWhen(e.at))),
+    e.url ? h('a', { class: 'btn small', href: e.url, target: '_blank', rel: 'noopener noreferrer' }, 'Open') : null)) : [empty('Nothing in the next two weeks.')])))
+    .catch(x => box.replaceChildren(empty(x.message)));
+  return card('Google Calendar', box);
+}
 export function calendar({ command }) {
   const up = upcoming(), past = state.events.filter(e => !up.includes(e)).sort((a, b) => b.at - a.at).slice(0, 8);
-  const row = e => h('div', { class: 'row' }, h('span', { class: 'grow' }, h('strong', {}, e.title), h('div', { class: 'muted' }, `${fmtWhen(e.at)} · ${e.kind}`)),
-    h('a', { href: gcalLink(e), target: '_blank', rel: 'noopener noreferrer' }, 'Google'),
+  const row = e => h('div', { class: 'row' }, h('span', { class: 'grow' }, h('strong', {}, e.title), h('div', { class: 'muted' }, `${fmtWhen(e.at)} · ${e.kind}${e.repeat ? ` · every ${e.repeat}` : ''}`)),
+    h('a', { class: 'btn small', href: gcalLink(e), target: '_blank', rel: 'noopener noreferrer' }, 'Google'),
     h('button', { class: 'small', title: 'Add to phone calendar', onclick: () => download(`${slug(e.title)}.ics`, ics([e]), 'text/calendar') }, '.ics'),
     del('events', e, 'event'));
-  return page('Schedule', adder('Lunch with Ana Friday at noon', command, 'schedule '),
+  return page('Schedule', googleEvents(), adder('Lunch with Ana Friday at noon', command, 'schedule '),
     card('Upcoming', ...(up.length ? up.map(row) : [empty('Nothing scheduled.')])),
     past.length && card('Earlier', ...past.map(row)),
     h('div', { class: 'bar' }, h('button', { onclick: () => download('jarvis-calendar.ics', ics(up), 'text/calendar'), disabled: !up.length }, 'Export all (.ics)')),
@@ -53,6 +65,8 @@ export function documents({ refresh, command }) {
         h('button', { onclick: () => download(`${slug(d.title)}.doc`, `<html><meta charset="utf-8"><body>${markdown(d.body)}</body></html>`, 'application/msword') }, 'Word'),
         h('button', { onclick: () => print() }, 'Print / PDF'),
         h('button', { onclick: () => navigator.clipboard.writeText(d.body) }, 'Copy'),
+        google.connected('drive') ? h('button', { onclick: () => command(`save ${d.title} to drive`) }, 'To Google Docs') : null,
+        apps.notionReady() ? h('button', { onclick: () => command(`save ${d.title} to notion`) }, 'To Notion') : null,
         del('docs', d, 'document')),
       card('Preview', preview));
   }
@@ -98,11 +112,40 @@ export function research({ refresh, command }) {
       h('span', { class: 'grow' }, link(x.url, x.title), h('div', { class: 'muted' }, `${x.source} · ${x.snippet.slice(0, 220)}`)))) : [empty('No sources came back.')])));
 }
 
-export function settings({ refresh, toast, checkAI }) {
+export function trackers({ command }) {
+  const days = Array.from({ length: 7 }, (_, i) => Date.now() - (6 - i) * 864e5);
+  const habit = x => h('div', { class: 'row' }, h('span', { class: 'grow' }, h('strong', {}, x.name), h('div', { class: 'muted' }, `${habitStreak(x)} day streak`)),
+    h('div', { class: 'week' }, days.map(t => h('button', { class: `day${x.log.includes(dayKey(t)) ? ' on' : ''}`, 'aria-label': `${x.name}, ${new Date(t).toDateString()}`, 'aria-pressed': String(x.log.includes(dayKey(t))),
+      onclick: () => { const k = dayKey(t); x.log = x.log.includes(k) ? x.log.filter(d => d !== k) : [...x.log, k].sort(); save(); } }, 'SMTWTFS'[new Date(t).getDay()]))),
+    del('habits', x, 'habit'));
+  const { total } = spending();
+  const spend = h('form', { class: 'bar', onsubmit: e => { e.preventDefault(); const f = e.target.elements; if (+f.amount.value > 0) command(`spent ${(+f.amount.value).toFixed(2)} on ${f.what.value.trim() || 'other'}`); } },
+    h('input', { name: 'amount', type: 'number', step: '0.01', min: '0', inputmode: 'decimal', placeholder: 'Amount', class: 'short', 'aria-label': 'Amount' }), h('input', { name: 'what', class: 'grow', placeholder: 'What for?', 'aria-label': 'What for' }), h('button', { class: 'primary' }, 'Log'));
+  return page('Trackers',
+    card('Habits', adder('New habit…', command, 'track habit '), ...(state.habits.length ? state.habits.map(habit) : [empty('Say “track habit reading”.')])),
+    card('Spending', h('div', { class: 'big' }, money(total), h('small', {}, ' this month')), spend,
+      ...state.expenses.slice(0, 12).map(x => h('div', { class: 'row' }, h('span', { class: 'grow' }, x.what, h('div', { class: 'muted' }, fmtWhen(x.at))), h('b', {}, money(x.amount)), del('expenses', x, 'expense'))),
+      state.expenses.length ? h('button', { onclick: () => download('expenses.csv', toCSV({ columns: ['Date', 'What', 'Amount'], rows: state.expenses.map(x => [dayKey(x.at), x.what, x.amount.toFixed(2)]) }), 'text/csv') }, 'Export CSV') : null),
+    card('Contacts', adder('Ana 555-0100 ana@example.com', command, 'save contact '),
+      ...(state.contacts.length ? state.contacts.map(c => h('div', { class: 'row' }, h('span', { class: 'grow' }, h('strong', {}, c.name), h('div', { class: 'muted' }, [c.phone, c.email].filter(Boolean).join(' · '))),
+        c.phone ? h('a', { class: 'btn small', href: `tel:${c.phone.replace(/[^\d+]/g, '')}` }, 'Call') : null, c.email ? h('a', { class: 'btn small', href: `mailto:${c.email}` }, 'Email') : null, del('contacts', c, 'contact'))) : [empty('Then say “call Ana” or “text Ana saying on my way”.')])));
+}
+
+/* ---------- Forms ---------- */
+const field = (label, el) => h('label', { class: 'field' }, h('span', {}, label), el);
+const toggle = (label, obj, key, after) => h('label', { class: 'switch' }, h('span', {}, label), h('input', { type: 'checkbox', role: 'switch', checked: obj[key], onchange: e => { obj[key] = e.target.checked; save(true); after?.(); } }));
+const text = (label, value, set, attrs = {}) => field(label, h('input', { value, ...attrs, onchange: e => { set(e.target.value.trim()); save(true); } }));
+const secret = (label, key, attrs = {}) => field(label, h('input', { type: 'password', autocomplete: 'off', value: getSecret(key), ...attrs, onchange: e => setSecret(key, e.target.value) }));
+const steps = (...items) => h('details', { class: 'how' }, h('summary', {}, 'How to set this up'), h('ol', {}, items.map(i => h('li', {}, i))));
+const openCards = new Set();
+function service(id, name, on, blurb, ...kids) {
+  return h('details', { class: 'card service', open: openCards.has(id), ontoggle: e => { e.target.open ? openCards.add(id) : openCards.delete(id); } },
+    h('summary', {}, h('span', { class: 'grow' }, h('strong', {}, name), h('small', {}, blurb)), h('span', { class: `badge${on ? ' on' : ''}` }, on ? 'Connected' : 'Set up')),
+    h('div', { class: 'body' }, ...kids));
+}
+
+export function connect({ refresh, toast, checkAI, command }) {
   const s = state.settings, p = s.provider;
-  const field = (label, el) => h('label', { class: 'field' }, h('span', { class: 'muted' }, label), el);
-  const toggle = (label, key, after) => h('label', { class: 'field inline' }, h('input', { type: 'checkbox', checked: s[key], onchange: e => { s[key] = e.target.checked; save(true); after?.(); } }), label);
-  const text = (label, value, set, attrs = {}) => field(label, h('input', { value, ...attrs, onchange: e => { set(e.target.value.trim()); save(true); } }));
   const models = h('datalist', { id: 'models' });
   const result = h('p', { class: 'muted', role: 'status' });
   const test = async () => {
@@ -119,20 +162,81 @@ export function settings({ refresh, toast, checkAI }) {
         : `Failed: ${e.message}`;
     }
   };
+  const tryIt = (label, cmd) => h('button', { class: 'small', onclick: () => command(cmd) }, label);
+  const aiCard = service('ai', 'AI brain', ai.status.online, 'Claude, ChatGPT, Gemini or local Ollama. Unlocks open-ended, multi-step requests.',
+    field('Provider', h('select', { onchange: async e => { s.provider = e.target.value; save(true); await checkAI(); refresh(); } },
+      Object.entries(ai.PROVIDERS).map(([k, v]) => h('option', { value: k, selected: k === p }, v.label)))),
+    p !== 'none' && [
+      (p === 'ollama' || p === 'custom') && text(p === 'ollama' ? 'Ollama address' : 'Server address (ending in /v1)', s.urls[p], v => { s.urls[p] = v; }),
+      (ai.PROVIDERS[p].key || p === 'custom') && secret('API key', p),
+      field('Model', h('input', { value: s.models[p], list: 'models', placeholder: 'Press Test connection to list models', onchange: async e => { s.models[p] = e.target.value.trim(); save(true); await checkAI(); } })),
+      models, p === 'anthropic' && toggle('Let Claude search the web itself (billed by Anthropic)', s, 'webSearch'),
+      h('button', { class: 'primary', onclick: test }, 'Test connection'), result],
+    toggle('Let the AI see my memory, tasks and schedule', s, 'shareContext'));
+
+  const gOn = google.connected();
+  const gCard = service('google', 'Google', gOn, 'Calendar, Drive, Docs, Sheets and Gmail.',
+    steps('At console.cloud.google.com create a project.', 'APIs & Services → Library: enable Google Calendar, Drive, Sheets and Gmail APIs.',
+      'OAuth consent screen: choose External, and add your own address as a test user.', 'Credentials → Create credentials → OAuth client ID → Web application.',
+      `Authorized JavaScript origin: ${location.origin}`, `Authorized redirect URI: ${google.redirectUri()}`, 'Paste the client ID below and tap Connect Google.'),
+    text('OAuth client ID', s.googleClientId, v => { s.googleClientId = v; }, { placeholder: '…apps.googleusercontent.com' }),
+    h('div', { class: 'switches' }, [['calendar', 'Calendar'], ['drive', 'Drive and Docs'], ['sheets', 'Sheets'], ['gmail', 'Gmail']].map(([k, l]) => toggle(l, s.googleServices, k))),
+    toggle('Copy my new events to Google Calendar', s, 'syncCalendar'),
+    h('div', { class: 'bar' }, h('button', { class: 'primary', onclick: () => { try { google.connect(); } catch (e) { toast(e.message); } } }, gOn ? 'Reconnect' : 'Connect Google'),
+      gOn ? h('button', { onclick: () => { google.disconnect(); refresh(); } }, 'Disconnect') : null, gOn ? tryIt('Check my email', 'check my email') : null),
+    h('p', { class: 'muted' }, 'Google sign-ins from a browser app last about an hour; tap Reconnect when asked. Changes apply after reconnecting.'));
+
+  const nResult = h('p', { class: 'muted', role: 'status' });
+  const nCard = service('notion', 'Notion', apps.notionReady(), 'Search, read, create and append pages.',
+    steps('At notion.so/profile/integrations create an internal integration and copy its secret.', 'In Notion, open each page you want JARVIS to use → ••• → Connections → add your integration.',
+      'Notion blocks direct browser calls, so it needs a relay: a paired computer (Remote tab) works with no extra setup. Or deploy worker/notion-relay.js to Cloudflare and fill in the two relay fields.'),
+    secret('Integration secret', 'notion'),
+    text('Parent page for new pages (link or ID)', s.notionParent, v => { s.notionParent = v; }),
+    text('Relay address (leave empty to use your computer)', s.relayUrl, v => { s.relayUrl = v; }, { placeholder: 'https://jarvis-relay.you.workers.dev' }),
+    secret('Relay key', 'relay'),
+    h('button', { onclick: async () => { nResult.textContent = 'Connecting…'; try { const r = await apps.notionSearch(''); nResult.textContent = `Connected. I can see ${r.length}${r.length === 10 ? '+' : ''} pages.`; } catch (e) { nResult.textContent = e.message; } } }, 'Test'), nResult);
+
+  const cResult = h('p', { class: 'muted', role: 'status' });
+  const cCard = service('canva', 'Canva', false, 'Your designs, and new ones. Opens templates even without setup.',
+    steps('At canva.com/developers create an integration.', 'Scopes: design:meta:read and design:content:write. Redirect URL: http://127.0.0.1:8765/canva/callback',
+      'On your computer add to ~/.jarvis_companion.json:  "canva": {"client_id": "…", "client_secret": "…"}  then restart the companion.',
+      'Pair this device (Remote tab), tap Sign in to Canva, and finish the sign-in on the computer that runs the companion.'),
+    h('div', { class: 'bar' }, h('button', { class: 'primary', onclick: async () => {
+      try { const { url } = await apps.canvaLogin(); cResult.replaceChildren(h('a', { class: 'btn small', href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Open Canva sign-in (on the computer)')); } catch (e) { cResult.textContent = e.message; } } }, 'Sign in to Canva'),
+      h('button', { onclick: async () => { try { const st = await apps.canvaStatus(); cResult.textContent = st.connected ? 'Connected.' : st.configured ? 'Configured, not signed in yet.' : 'Add your Canva client ID and secret on the computer first.'; } catch (e) { cResult.textContent = e.message; } } }, 'Check status')),
+    cResult);
+
+  const simple = (id, name, blurb, how, cmd, ...fields) => service(id, name, !!getSecret(id), blurb, steps(...how), ...fields, cmd ? tryIt(cmd[0], cmd[1]) : null);
+  const others = [
+    simple('todoist', 'Todoist', 'List and add tasks.', ['Todoist → Settings → Integrations → Developer → copy the API token.'], ['Show tasks', 'show todoist'], secret('API token', 'todoist')),
+    simple('github', 'GitHub', 'Repos and issues.', ['github.com/settings/personal-access-tokens → new fine-grained token with read-only access.'], ['Show repos', 'show my github repos'], secret('Token', 'github')),
+    simple('slack', 'Slack', 'Post messages.', ['api.slack.com/apps → your app → Incoming Webhooks → add to a channel → copy the address.'], null, secret('Webhook address', 'slack')),
+    simple('discord', 'Discord', 'Post messages.', ['Channel settings → Integrations → Webhooks → copy the address.'], null, secret('Webhook address', 'discord')),
+    simple('telegram', 'Telegram', 'Message yourself or a group.', ['Message @BotFather, create a bot, copy its token.', 'Send your bot a message, then open api.telegram.org/bot<token>/getUpdates to find your chat ID.'], null,
+      secret('Bot token', 'telegram'), text('Chat ID', s.telegramChat, v => { s.telegramChat = v; })),
+  ];
+
+  const hookForm = h('form', { class: 'stack', onsubmit: e => { e.preventDefault(); const f = e.target.elements, name = f.name.value.trim(), url = f.url.value.trim();
+    if (!name || !/^https?:\/\//i.test(url)) return toast('Give it a name and a web address.');
+    s.webhooks = [...s.webhooks.filter(w => w.name.toLowerCase() !== name.toLowerCase()), { name, url }]; save(true); openCards.add('hooks'); refresh(); } },
+    h('input', { name: 'name', placeholder: 'Name, e.g. new lead', 'aria-label': 'Automation name' }), h('input', { name: 'url', placeholder: 'https://hooks.zapier.com/…', 'aria-label': 'Webhook address', inputmode: 'url' }), h('button', { class: 'primary' }, 'Add automation'));
+  const hooks = service('hooks', 'Any other app', s.webhooks.length > 0, 'Zapier, Make, n8n, Home Assistant: thousands of apps through a webhook.',
+    steps('In Zapier, Make or n8n, start a workflow with a “Catch webhook” trigger.', 'Paste its address here with a short name.', 'Say “trigger new lead with Ana, 555-0100”. JARVIS sends {"text": …}.'),
+    ...s.webhooks.map(w => h('div', { class: 'row' }, h('span', { class: 'grow' }, w.name, h('div', { class: 'muted' }, new URL(w.url).host)), h('button', { class: 'small', onclick: () => command(`trigger ${w.name}`) }, 'Run'),
+      h('button', { class: 'icon-btn danger', 'aria-label': `Remove ${w.name}`, onclick: () => { s.webhooks = s.webhooks.filter(x => x !== w); save(true); openCards.add('hooks'); refresh(); } }, icon('trash')))),
+    hookForm);
+
+  return page('Connect', h('p', { class: 'lead' }, 'Everything works without any of these. Each one you add gives JARVIS more reach.'),
+    aiCard, gCard, nCard, cCard, ...others, hooks,
+    card('', toggle('Remember keys on this device', s, 'rememberKeys', persistSecrets),
+      empty('Keys are stored unencrypted in this browser, and every GitHub Pages site under your username shares that storage. API use is billed separately from ChatGPT or Claude subscriptions.')));
+}
+
+export function settings({ toast, float }) {
+  const s = state.settings;
   return page('Settings',
-    card('AI brain (optional)',
-      field('Provider', h('select', { onchange: async e => { s.provider = e.target.value; save(true); await checkAI(); refresh(); } },
-        Object.entries(ai.PROVIDERS).map(([k, v]) => h('option', { value: k, selected: k === p }, v.label)))),
-      p !== 'none' && [
-        (p === 'ollama' || p === 'custom') && text(p === 'ollama' ? 'Ollama address' : 'Server address (ending in /v1)', s.urls[p], v => { s.urls[p] = v; }),
-        (ai.PROVIDERS[p].key || p === 'custom') && field('API key', h('input', { type: 'password', value: getSecret(p), autocomplete: 'off', onchange: e => setSecret(p, e.target.value) })),
-        field('Model', h('input', { value: s.models[p], list: 'models', placeholder: 'Press Test connection to list models', onchange: async e => { s.models[p] = e.target.value.trim(); save(true); await checkAI(); } })),
-        models, h('button', { class: 'primary', onclick: test }, 'Test connection'), result],
-      toggle('Remember keys on this device', 'rememberKeys', persistSecrets),
-      toggle('Let the AI see my memory, tasks and schedule', 'shareContext'),
-      empty('Keys are stored unencrypted in this browser. Every GitHub Pages site under your username shares that storage. API use is billed separately from ChatGPT or Claude subscriptions.')),
     card('Voice',
-      toggle('Speak replies', 'speak'),
+      toggle('Speak replies', s, 'speak'),
       field('Voice', h('select', { onchange: e => { s.voice = e.target.value; save(true); voice.speak('At your service.'); } },
         h('option', { value: '' }, 'Automatic (British if available)'), voice.voices().filter(v => v.lang.startsWith('en')).map(v => h('option', { value: v.name, selected: v.name === s.voice }, `${v.name} (${v.lang})`)))),
       field('Speed', h('input', { type: 'range', min: .7, max: 1.5, step: .05, value: s.rate, onchange: e => { s.rate = +e.target.value; save(true); voice.speak('At your service.'); } })),
@@ -140,12 +244,15 @@ export function settings({ refresh, toast, checkAI }) {
     card('You',
       text('Name', s.name, v => { s.name = v; }),
       text('City (for weather)', s.city, v => { s.city = v; }, { placeholder: 'Austin, Texas' }),
-      field('Units', h('select', { onchange: e => { s.units = e.target.value; save(true); } }, [['f', 'Fahrenheit / mph'], ['c', 'Celsius / km/h']].map(([v, l]) => h('option', { value: v, selected: s.units === v }, l)))),
-      toggle('Open a Google tab when I ask for research', 'autoOpen')),
+      field('Units', h('select', { onchange: e => { s.units = e.target.value; save(true); } }, [['f', 'Fahrenheit / mph'], ['c', 'Celsius / km/h']].map(([v, l]) => h('option', { value: v, selected: s.units === v }, l))))),
+    card('Web',
+      toggle('Open a Google tab when I ask for research', s, 'autoOpen'),
+      toggle('Read full web pages (sends the address to r.jina.ai)', s, 'webReader')),
+    card('Floating widget', empty('Keep a mini JARVIS on top of your other windows. For a desktop orb that doesn’t need a tab open, run companion/start_widget (see README).'), h('button', { class: 'primary', onclick: float }, 'Open floating widget')),
     card('Your data',
       h('div', { class: 'bar' },
         h('button', { onclick: () => download('jarvis-backup.json', exportData(), 'application/json') }, 'Export backup'),
-        h('label', {}, h('input', { type: 'file', accept: '.json', 'aria-label': 'Import backup', onchange: async e => {
+        h('label', { class: 'btn' }, 'Import backup', h('input', { type: 'file', accept: '.json', hidden: true, onchange: async e => {
           try { importData(await e.target.files[0].text()); toast('Backup restored.'); } catch (x) { toast(x.message); } } })),
         h('button', { class: 'danger', onclick: () => { if (confirm('Erase all JARVIS data and keys on this device? This cannot be undone.')) { wipe(); location.reload(); } } }, 'Erase everything'))));
 }
