@@ -77,3 +77,18 @@ test('maths is safe', () => {
 });
 
 test('unknown input is not guessed', () => assert.equal(parse('why is the sky blue', now), null));
+
+test('extended skills', () => {
+  is('remind me every weekday at 9am to check email', 'remind', { repeat: 'weekday' });
+  is('log habit reading', 'habit_log');
+  is('spent 12.50 on lunch', 'expense_add');
+  is('plan my day', 'plan_day');
+  is('100 usd to eur', 'currency');
+  is('check my email', 'gmail_check');
+  is('search my drive for budget', 'drive_search');
+  is('search notion for roadmap', 'notion_search');
+  is('create a canva presentation', 'canva_create');
+  is('trigger new lead with Ana', 'webhook');
+  is('float', 'widget');
+  is('undo', 'undo');
+});

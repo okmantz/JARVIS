@@ -61,6 +61,24 @@ class CompanionTests(unittest.TestCase):
         self.assertEqual(self.call("/api/action", {"name": "open", "arg": "bash"})[0], 400)
         self.assertEqual(self.call("/api/input", {"type": "click"}, headers={"Content-Type": "text/plain"})[0], 400)
 
+    def test_relays_are_guarded(self):
+        self.assertEqual(self.call("/api/notion/v1/search", {"query": ""}, token=None)[0], 401)
+        self.assertEqual(self.call("/api/notion/v1/search", {"query": ""})[0], 400)  # no Notion token
+        self.assertEqual(self.call("/api/notion/v1/oauth/token", {}, headers={"X-Notion-Token": "x"})[0], 400)
+        self.assertEqual(self.call("/api/notion/v1/pages/../../evil", {}, headers={"X-Notion-Token": "x"})[0], 400)
+        self.assertEqual(json.loads(self.call("/api/canva/status")[1]), {"configured": False, "connected": False})
+        self.assertEqual(self.call("/api/canva/login", {})[0], 400)
+        status, page = self.call("/canva/callback?code=x&state=forged", token=None)
+        self.assertEqual(status, 200)
+        self.assertIn(b"expired", page)
+
+    def test_canva_sign_in_link(self):
+        canva = jc.Canva({"canva": {"client_id": "abc", "client_secret": "s3cret"}}, 8765)
+        url = canva.login_url()
+        self.assertIn("code_challenge_method=s256", url)
+        self.assertIn("redirect_uri=http%3A%2F%2F127.0.0.1%3A8765%2Fcanva%2Fcallback", url)
+        self.assertNotIn("s3cret", url)
+
 
 if __name__ == "__main__":
     unittest.main()
