@@ -99,7 +99,7 @@ Notes:
 Keys, the pairing token and your data stay in this browser, unencrypted. All `okmantz.github.io` sites share that storage (including your Google session and app tokens), so any script running on another of your Pages projects could read them. The `….ts.net` address has its own separate storage, which makes it the better place to keep the token.
 
 ## Limits
-- Reminders and timers only alert while JARVIS is open. Use `.ics` for alerts from your phone's calendar.
+- Reminders, timers and alerts only fire while JARVIS is open. Use `.ics` for alerts from your phone's calendar.
 - Data doesn't sync between devices (and the Pages and `.ts.net` addresses count as separate ones). Use Export / Import.
 - Email goes out only after you confirm it (with Google connected); otherwise it opens a draft. Texts always open a draft.
 - Always read the confirmation box: web pages and emails can contain text that tries to steer the AI.
@@ -109,6 +109,51 @@ Keys, the pairing token and your data stay in this browser, unencrypted. All `ok
 
 ## Add a skill
 Add a pattern to `R` in `js/nlu.js` and a handler with the same name to `S` in `js/skills.js`.
+
+---
+
+## What's new in version 5
+
+**Start at Setup.** Open JARVIS, go to **Connect → Setup** (or say "set up"). Each step checks itself and says what is left.
+
+| Say | You get |
+|---|---|
+| What basketball teams are playing tonight · when do the Lakers play · NFL standings | ESPN scoreboards and standings |
+| What's the weather tomorrow · will it rain Friday · any weather warnings · air quality | Open-Meteo, plus US National Weather Service warnings |
+| Business news · news about freight · inflation rate · national debt · bitcoin price | Live figures, each with its source |
+| Why is the sky blue · who is the CEO of … | Wikidata, Wikipedia, DuckDuckGo, without AI |
+| Create a folder called Trading/Prop firms · move that research to Trading · organize my research | Research folders (Library → Research) |
+| Alert me when bitcoin goes above 100k · notify me when the Lakers game starts · watch news about tariffs · brief me every day at 7am | Alerts (Live → Alerts) |
+| Let's play chess · e4 · give me a hint · analyze this pgn · chess puzzle | Study → Chess, using CHESS-COACH |
+| Teach me Spanish · quiz me in German · practice conversation in Japanese · French grammar | Study → Languages, 11 languages |
+| Bible study on John 3 · what does the Bible say about anxiety · read Romans 8 | Study → Bible, using RSTL |
+| How do I connect Trello | Connections directory (90+ apps) |
+| Open Photoshop on my computer · turn on the kitchen lights · add call the carrier to Trello | Paired computer, Home Assistant, Trello, Linear |
+
+### Keep these published on GitHub Pages
+`CHESS-COACH`, `RSTL` (both from the repo root) and `LINGUA` (`main`, `/docs`), in the same account as JARVIS.
+
+### Live feed (recommended)
+`.github/workflows/feeds.yml` collects headlines (BBC, NPR, FreightWaves and others) and FRED figures about every half hour into a `live-data` branch.
+1. Make sure `.github/workflows/feeds.yml` exists in the repo. Drag and drop can skip hidden folders; if so use *Add file → Create new file*, type that path, and paste the file in.
+2. *Actions* tab → enable workflows → **Live feeds** → *Run workflow*.
+3. If publishing fails with a permission error: *Settings → Actions → General → Workflow permissions → Read and write*.
+
+GitHub may run it late, pauses it after 60 days without activity, and the repo must be public for JARVIS to read the file.
+
+### Desktop companion additions
+- **Tailscale:** pair the computer, then press *Turn on for my devices* in Setup. It shows your private address and a QR code for the phone.
+- **Open any installed app** by name.
+- **Start at login:** add `--autostart` once (`--no-autostart` undoes it).
+- Relays public data for sources a browser can't reach, and passes CHESS-COACH, RSTL and LINGUA through so they work on your `.ts.net` address.
+
+Update the computer's copy too (download the repo again) to get these.
+
+### What it can't do
+- Without AI it looks facts up; it can't reason through any question you throw at it, and will say when it can't find an answer.
+- Alerts are checked only while JARVIS is open on some device. ntfy delivers them to your phone, but something still has to be running.
+- A web page can't control other apps on a phone. It can open links, run iPhone Shortcuts and use webhooks.
+- ESPN, GDELT and similar are free public services that can change or rate-limit without notice.
 
 ---
 

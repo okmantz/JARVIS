@@ -8,6 +8,9 @@ export const APPS = {
   rhythm:  { name: 'RHYTHM', dir: 'RHYTHM/', glyph: 'music', blurb: 'Music, mixes, listening parties' },
   eden:    { name: 'EDEN Studio', dir: 'EDEN-VIDEO/docs/', glyph: 'scissors', blurb: 'One-tap video editing' },
   pilot:   { name: 'PILOT', dir: 'PILOT/', glyph: 'rocket', blurb: 'CRM, funnels, ads, websites', bridge: 'pilot.js' },
+  chess:   { name: 'CHESS-COACH', dir: 'CHESS-COACH/', glyph: 'crown', blurb: 'Lessons, puzzles, openings, review' },
+  lingua:  { name: 'LINGUA', dir: 'LINGUA/docs/', glyph: 'library', blurb: 'Language courses' },
+  rstl:    { name: 'RSTL', dir: 'RSTL/', glyph: 'library', blurb: 'Bible study' },
   sovereign: { name: 'SOVEREIGN', dir: '', glyph: 'crown', blurb: 'Agent station (runs on your computer)' },
 };
 const PUBLIC = 'https://okmantz.github.io/';

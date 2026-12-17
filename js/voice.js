@@ -95,6 +95,14 @@ function estimate(chunk, rate) {
   }
 }
 
+/** Reads a phrase in another language, after whatever is already being said. */
+export function say(text, lang) {
+  if (!canSpeak || !text) return;
+  const u = new SpeechSynthesisUtterance(text);
+  const voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-') === lang) || speechSynthesis.getVoices().find(v => v.lang.startsWith(lang.slice(0, 2)));
+  u.lang = lang; if (voice) u.voice = voice; u.rate = .85;
+  speechSynthesis.speak(u);
+}
 export function speak(text, { force = false } = {}) {
   if (!canSpeak || (!state.settings.speak && !force) || !text) return;
   hush();

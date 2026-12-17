@@ -5,9 +5,12 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "companion"))
 import jarvis_companion as jc  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build_feeds  # noqa: E402
 
 TOKEN = "test-token-abcdefghijklmnopqrstuvwxyz"
 
@@ -71,6 +74,39 @@ class CompanionTests(unittest.TestCase):
         status, page = self.call("/canva/callback?code=x&state=forged", token=None)
         self.assertEqual(status, 200)
         self.assertIn(b"expired", page)
+
+    def test_relay_only_reaches_listed_hosts(self):
+        for bad in ("http://api.open-meteo.com/v1/forecast", "https://example.com/", "https://api.open-meteo.com:8080/",
+                    "https://user@api.open-meteo.com/", "file:///etc/passwd"):
+            self.assertEqual(self.call("/api/relay?url=" + bad)[0], 400, bad)
+        self.assertEqual(self.call("/api/relay?url=https://api.open-meteo.com/", token=None)[0], 401)
+        self.assertEqual(self.call("/api/quote?symbol=../x")[0], 400)
+
+    def test_sibling_proxy_refuses_traversal(self):
+        for bad in ("/RSTL/../companion/jarvis_companion.py", "/RSTL//x", "/OTHER/index.html"):
+            self.assertEqual(self.call(bad, token=None)[0], 404, bad)
+
+    def test_language_data_is_served(self):
+        self.assertEqual(self.call("/data/lang/es.json", token=None)[0], 200)
+
+    def test_setup_reports_tailscale(self):
+        with mock.patch.object(jc, "tailscale_exe", return_value=None):
+            status, body = self.call("/api/setup")
+        self.assertEqual(status, 200)
+        self.assertFalse(json.loads(body)["tailscale"]["installed"])
+
+    def test_app_names_match_loosely(self):
+        apps = {"visual studio code": ["code"], "vlc media player": ["vlc"]}
+        self.assertEqual(jc.match_app("Visual Studio", apps), ["code"])
+        self.assertEqual(jc.match_app("vlc", apps), ["vlc"])
+        self.assertIsNone(jc.match_app("photoshop", apps))
+        self.assertIsNone(jc.match_app("", apps))
+
+    def test_feed_parsing(self):
+        xml = b"<rss><channel><item><title>A</title><link>https://a.example/x</link><pubDate>Wed, 16 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>"
+        self.assertEqual(jc.parse_rss(xml)[0]["title"], "A")
+        atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>B</title><link href="https://b.example/"/><updated>2026-12-16T10:00:00Z</updated></entry></feed>'
+        self.assertEqual(build_feeds.parse_rss(atom, "B")[0]["url"], "https://b.example/")
 
     def test_canva_sign_in_link(self):
         canva = jc.Canva({"canva": {"client_id": "abc", "client_secret": "s3cret"}}, 8765)

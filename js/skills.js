@@ -8,6 +8,9 @@ import * as remote from './remote.js';
 import * as google from './google.js';
 import { proSkills } from './pro.js';
 import { agent } from './agent.js';
+import { extraSkills, intercept } from './skills2.js';
+import * as folders from './folders.js';
+import * as knowledge from './knowledge.js';
 import * as learn from './learn.js';
 import { ui, setUI, reply, pick, find, openReply, addDoc, schedule, upcoming, human, money, cap } from './core.js';
 import { fmtWhen } from './util.js';
@@ -15,7 +18,7 @@ import { fmtWhen } from './util.js';
 export { setUI, addDoc, upcoming };
 const open = url => ui.openUrl(url);
 const needsAI = () => ai.status.online;
-const HISTORY = ['ventures', 'jobs', 'tasks', 'events', 'notes', 'docs', 'tables', 'memory', 'routines', 'habits', 'expenses', 'contacts'];
+const HISTORY = ['ventures', 'jobs', 'tasks', 'events', 'notes', 'docs', 'tables', 'memory', 'routines', 'habits', 'expenses', 'contacts', 'folders', 'alerts'];
 const past = [];
 const snapshot = () => JSON.stringify(Object.fromEntries(HISTORY.map(k => [k, state[k]])));
 function undo() {
@@ -34,6 +37,8 @@ const TEMPLATES = {
 
 const S = {
   help: () => reply('Here is what I can do. No AI needed for any of these.', { list: [
+    'What games are on tonight · What’s the weather tomorrow · News about freight', 'Create a folder called Trading · Alert me when bitcoin goes above 100k',
+    'Let’s play chess · Teach me Spanish · Bible study on John 3', 'How do I connect Trello · Set up Tailscale',
     'What should I watch tonight · A 90s comedy · Movies like Inception', 'What should I make for dinner · Make a meal plan · How do I make chicken tikka masala',
     'Play Bohemian Rhapsody by Queen · Pause the music', 'Create 3 businesses · Create a business for mobile car detailing · Edit a video',
     'Share my screen · What’s on my screen',
@@ -82,10 +87,14 @@ const S = {
     const blocked = state.settings.autoOpen && !open(ENGINES.google(topic));
     ui.progress(`Researching ${topic}…`);
     const r = await research(topic);
-    const item = { id: uid(), topic, created: Date.now(), results: r.results, links: r.links, summary: '' };
-    state.research.unshift(item); state.research = state.research.slice(0, 30); save();
+    const item = { id: uid(), topic, created: Date.now(), results: r.results, links: r.links, summary: r.points.join('\n') };
+    const folder = folders.suggest(topic);
+    if (folder) item.folder = folder.id;
+    state.research.unshift(item);
+    // Filed research is kept; only loose items age out.
+    let loose = 0; state.research = state.research.filter(x => x.folder || ++loose <= 60); save();
     let say = r.results.length
-      ? `I found ${r.results.length} sources on ${topic}. The brief is saved under Research.`
+      ? `I found ${r.results.length} source${r.results.length === 1 ? "" : "s"} on ${topic}. The brief is saved under Research${folder ? `, in ${folders.path(folder)}` : ''}.`
       : `I couldn't reach my sources${r.failed ? ' (are you offline?)' : ''}, but the search links are ready.`;
     let list;
     if (needsAI() && r.results.length) {
@@ -223,7 +232,12 @@ const S = {
 };
 
 
-Object.assign(S, proSkills(ai, undo), power(ai));
+Object.assign(S, proSkills(ai, undo), power(ai), extraSkills());
+const openSite = S.open;
+S.open = args => {
+  const mine = (state.settings.links || []).find(l => l.name.toLowerCase() === String(args.name || '').toLowerCase());
+  return mine ? openReply(`Opening ${mine.name}`, mine.url, mine.name) : openSite(args);
+};
 
 async function deepBrief(topic, results) {
   ui.progress('Planning the research…');
@@ -252,10 +266,6 @@ async function deepBrief(topic, results) {
 async function one(text) {
   const p = parse(text);
   if (!p || (p.intent === 'fact' && needsAI())) return null;
-  if (p.intent === 'fact') {
-    const hit = await lookup(p.args.topic).catch(() => null);
-    return hit ? reply(hit.brief, { links: [{ name: 'Read more', url: hit.url }] }) : openReply(`Looking up ${p.args.topic}`, ENGINES.google(p.args.topic), 'Search Google');
-  }
   return S[p.intent](p.args);
 }
 
@@ -274,6 +284,10 @@ const complex = s => !/^(?:create|start|build|launch|log |make a|i decided|every
 async function handle(text, depth) {
   const s = clean(text);
   if (!s) return [reply('Yes?')];
+  if (!depth) {
+    const answered = await intercept(s).catch(e => [reply(`That didn't work: ${e.message}`)]);
+    if (answered) return answered;
+  }
   const learned = depth < 2 && learn.meaning(s);
   if (learned) return handle(learned, depth + 1);
   const routine = state.routines.find(r => r.phrase === s.toLowerCase() || `run ${r.phrase}` === s.toLowerCase());
@@ -286,10 +300,14 @@ async function handle(text, depth) {
       const nested = depth < 2 && state.routines.find(r => r.phrase === part.toLowerCase());
       if (nested) { out.push(...await handle(nested.commands, depth + 1)); continue; }
       let r = await one(part);
-      if (r) { out.push(r); continue; }
+      if (r) { out.push(...[].concat(r)); continue; }
       if (needsAI()) { out.push(...await agent(part, runIntent)); continue; }
       if (SITES[part.toLowerCase()]) { out.push(await S.open({ name: part, url: SITES[part.toLowerCase()] })); continue; }
       if (calculate(part) != null) { out.push(reply(String(calculate(part)))); continue; }
+      if (knowledge.isQuestion(part)) {
+        const a = await knowledge.answer(part).catch(() => null);
+        if (a) { out.push(reply(a.say, { links: [{ name: a.source, url: a.url }] })); continue; }
+      }
       const near = learn.closest(part);
       out.push(reply(near.length ? 'I’m not sure what you meant. Tap the closest one and I’ll remember that wording.' : 'I don’t know that one yet. Teach me with “when I say …, do …”, search it, or connect an AI for open-ended requests.',
         { links: [...near.map(cmd => ({ name: cmd, cmd, learn: part })), { name: `Search Google for "${part.slice(0, 40)}"`, url: ENGINES.google(part) }, { name: 'Connect AI', view: 'connect' }] }));

@@ -41,6 +41,6 @@ export function cardEl(card, act) {
       c.facts?.length ? h('div', { class: 'card-facts' }, c.facts.map(f => h('b', {}, f))) : null,
       c.text && h('p', { class: 'card-text' }, c.text),
       c.chips?.length ? h('div', { class: 'card-chips' }, c.chips.map(x => h('span', {}, x))) : null,
-      sections.length ? h('details', {}, h('summary', {}, c.more || (c.type === 'recipe' ? 'Ingredients and steps' : 'All details')), sections) : null,
+      sections.length ? h('details', { open: c.type === 'games' }, h('summary', {}, c.more || (c.type === 'recipe' ? 'Ingredients and steps' : 'All details')), sections) : null,
       h('div', { class: 'actions' }, buttons)));
 }

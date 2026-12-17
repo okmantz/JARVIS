@@ -16,6 +16,7 @@ import os
 import platform
 import re
 import secrets
+import shlex
 import shutil
 import socket
 import subprocess
@@ -25,6 +26,8 @@ import time
 import urllib.error
 import urllib.request
 import webbrowser
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlencode, urlsplit
@@ -34,10 +37,23 @@ CONFIG = Path.home() / ".jarvis_companion.json"
 OS = platform.system()  # Windows, Darwin, Linux
 MAX_BODY = 2_000_000
 STATIC_FILES = {"index.html", "sw.js", "manifest.webmanifest"}
-STATIC_DIRS = {"css", "js", "icons", "js/bridges", "assets/avatars"}
+STATIC_DIRS = {"css", "js", "icons", "js/bridges", "assets/avatars", "data/lang"}
 SOVEREIGN_ROUTES = {("GET", "state"), ("POST", "goal")}  # nothing else is relayed
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-        ".png": "image/png", ".webp": "image/webp", ".webmanifest": "application/manifest+json"}
+        ".png": "image/png", ".webp": "image/webp", ".webmanifest": "application/manifest+json",
+        ".json": "application/json", ".woff2": "font/woff2"}
+# The relay only fetches public data from these hosts, for sources a browser can't call directly.
+RELAY_HOSTS = {"geocoding-api.open-meteo.com", "api.open-meteo.com", "air-quality-api.open-meteo.com", "api.weather.gov",
+               "site.api.espn.com", "api.gdeltproject.org", "hn.algolia.com", "api.coingecko.com", "api.frankfurter.app",
+               "api.worldbank.org", "api.fiscaldata.treasury.gov", "www.federalregister.gov", "earthquake.usgs.gov",
+               "date.nager.at", "en.wikipedia.org", "www.wikidata.org", "query.wikidata.org", "api.duckduckgo.com",
+               "api.openalex.org", "openlibrary.org", "api.stackexchange.com", "ll.thespacedevs.com"}
+# Your other apps, passed through so they also work when JARVIS is opened from this computer or over Tailscale.
+SIBLINGS = ("CHESS-COACH", "RSTL", "LINGUA")
+SIBLING_PATH = re.compile(r"/(%s)/[A-Za-z0-9_./-]*" % "|".join(SIBLINGS))
+SIBLING_BASE = "https://okmantz.github.io"
+MAX_FETCH = 30_000_000
+UA = {"User-Agent": "Mozilla/5.0 (compatible; JarvisCompanion/1.0)"}
 
 DEFAULT_APPS = {
     "Windows": {"notepad": ["notepad"], "calculator": ["calc"], "explorer": ["explorer"], "file explorer": ["explorer"],
@@ -275,7 +291,223 @@ def mac_volume(delta):
     run(["osascript", "-e", f"set volume output volume ((output volume of (get volume settings)) + {delta})"])
 
 
-def do_action(name, arg, apps):
+def fetch_bytes(url, hosts, limit=MAX_FETCH):
+    """GET from an allow-listed https host. Redirects must stay on the list. Returns (body, content type)."""
+    def check(target):
+        parts = urlsplit(target)
+        if parts.scheme != "https" or parts.hostname not in hosts or parts.username or parts.port not in (None, 443):
+            raise BadRequest("That address isn't on the relay list")
+
+    class Guard(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            check(newurl)
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    check(url)
+    try:
+        with urllib.request.build_opener(Guard).open(urllib.request.Request(url, headers=UA), timeout=20) as res:
+            return res.read(limit), res.headers.get("Content-Type", "application/octet-stream")
+    except urllib.error.HTTPError as exc:
+        raise BadRequest(f"{urlsplit(url).hostname} said {exc.code}") from None
+    except OSError:
+        raise BadRequest(f"Couldn't reach {urlsplit(url).hostname}") from None
+
+
+def parse_rss(xml):
+    items = []
+    for node in ET.fromstring(xml).iter("item"):
+        title, link = node.findtext("title", "").strip(), node.findtext("link", "").strip()
+        try:
+            published = int(parsedate_to_datetime(node.findtext("pubDate", "")).timestamp() * 1000)
+        except (TypeError, ValueError):
+            published = 0
+        if title and link.startswith("https://"):
+            items.append({"title": title, "url": link, "source": node.findtext("source", "Google News"), "published": published})
+    return items
+
+
+def headlines(category, query):
+    topics = {"world": "WORLD", "us": "NATION", "business": "BUSINESS", "tech": "TECHNOLOGY", "science": "SCIENCE",
+              "health": "HEALTH", "sports": "SPORTS"}
+    searches = {"politics": "politics", "freight": "trucking OR freight", "crypto": "bitcoin OR crypto", "markets": "stock market"}
+    tail = "hl=en-US&gl=US&ceid=US:en"
+    if category == "top":
+        url = f"https://news.google.com/rss?{tail}"
+    elif category in topics:
+        url = f"https://news.google.com/rss/headlines/section/topic/{topics[category]}?{tail}"
+    else:
+        text = searches.get(category) or query.strip()[:200]
+        if not text:
+            raise BadRequest("Nothing to search for")
+        url = f"https://news.google.com/rss/search?{urlencode({'q': text + ' when:3d'})}&{tail}"
+    body, _ = fetch_bytes(url, {"news.google.com"}, 3_000_000)
+    try:
+        return sorted(parse_rss(body), key=lambda i: -i["published"])[:20]
+    except ET.ParseError:
+        raise BadRequest("The news feed was unreadable") from None
+
+
+def stock_quote(symbol):
+    if not re.fullmatch(r"[A-Z0-9.^=-]{1,12}", symbol):
+        raise BadRequest("Unknown symbol")
+    body, _ = fetch_bytes(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1d&interval=1d",
+                          {"query1.finance.yahoo.com"}, 1_000_000)
+    try:
+        meta = json.loads(body)["chart"]["result"][0]["meta"]
+        price, before = meta["regularMarketPrice"], meta.get("chartPreviousClose") or meta.get("previousClose")
+        return {"symbol": symbol, "price": price, "change": round((price / before - 1) * 100, 2) if before else 0}
+    except (KeyError, IndexError, TypeError, ValueError):
+        raise BadRequest(f"No quote for {symbol}") from None
+
+
+# ---------- installed apps ----------
+def scan_apps():
+    """{lower-case name: how to launch it} for everything in the usual app menus."""
+    found = {}
+    if OS == "Windows":
+        for base in (os.environ.get("ProgramData"), os.environ.get("APPDATA")):
+            if base:
+                for link in Path(base, "Microsoft", "Windows", "Start Menu", "Programs").rglob("*.lnk"):
+                    found.setdefault(link.stem.lower(), ("startfile", str(link)))
+    elif OS == "Darwin":
+        for base in (Path("/Applications"), Path("/System/Applications"), Path.home() / "Applications"):
+            for bundle in list(base.glob("*.app")) + list(base.glob("*/*.app")):
+                found.setdefault(bundle.stem.lower(), ["open", str(bundle)])
+    else:
+        for base in (Path.home() / ".local/share/applications", Path("/usr/share/applications"),
+                     Path("/var/lib/flatpak/exports/share/applications"), Path("/var/lib/snapd/desktop/applications")):
+            for file in base.glob("*.desktop"):
+                entry = desktop_entry(file)
+                if entry:
+                    found.setdefault(entry[0].lower(), entry[1])
+    return {name: cmd for name, cmd in found.items() if "uninstall" not in name}
+
+
+def desktop_entry(file):
+    values, section = {}, ""
+    try:
+        for line in file.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if line.startswith("["):
+                section = line.strip()
+            elif section == "[Desktop Entry]" and "=" in line:
+                key, _, value = line.partition("=")
+                values.setdefault(key.strip(), value.strip())
+        cmd = [part for part in shlex.split(values.get("Exec", "")) if not part.startswith("%")]
+    except (OSError, ValueError):
+        return None
+    if values.get("NoDisplay") == "true" or values.get("Terminal") == "true" or not values.get("Name") or not cmd:
+        return None
+    return values["Name"], cmd
+
+
+def match_app(name, installed):
+    want = re.sub(r"\s+", " ", str(name or "").strip().lower())
+    if not want:
+        return None
+    if want in installed:
+        return installed[want]
+    names = sorted(installed, key=len)
+    hit = next((n for n in names if n.startswith(want)), None) or next((n for n in names if re.search(rf"\b{re.escape(want)}\b", n)), None)
+    return installed.get(hit)
+
+
+def launch(command):
+    if isinstance(command, tuple):
+        os.startfile(command[1])  # noqa: S606 - a Start Menu shortcut found on this computer
+    else:
+        run(command)
+
+
+# ---------- Tailscale ----------
+def tailscale_exe():
+    for path in (shutil.which("tailscale"), "C:/Program Files/Tailscale/tailscale.exe",
+                 "/Applications/Tailscale.app/Contents/MacOS/Tailscale"):
+        if path and Path(path).exists():
+            return path
+    return None
+
+
+def tailscale(args, timeout=12):
+    exe = tailscale_exe()
+    if not exe:
+        raise BadRequest("Tailscale isn't installed on this computer. Get it at tailscale.com/download.")
+    try:
+        done = subprocess.run([exe, *args], capture_output=True, text=True, timeout=timeout, check=False)
+        return done.returncode, done.stdout, done.stderr
+    except subprocess.TimeoutExpired as exc:
+        # "serve" waits for you to approve HTTPS in the browser and prints the link first.
+        text = lambda x: x.decode(errors="ignore") if isinstance(x, bytes) else x or ""
+        return 1, text(exc.stdout), text(exc.stderr)
+    except OSError:
+        raise BadRequest("Tailscale wouldn't start") from None
+
+
+def qr_svg(text):
+    try:
+        import qrcode
+        import qrcode.image.svg
+    except ImportError:
+        return None
+    out = io.BytesIO()
+    qrcode.make(text, image_factory=qrcode.image.svg.SvgPathImage, border=2).save(out)
+    return "data:image/svg+xml;base64," + base64.b64encode(out.getvalue()).decode()
+
+
+def tailscale_status(port, token):
+    info = {"installed": bool(tailscale_exe()), "loggedIn": False, "serving": False, "url": "", "pair": "", "qr": None}
+    if not info["installed"]:
+        return info
+    code, out, _ = tailscale(["status", "--json"])
+    try:
+        data = json.loads(out) if code == 0 else {}
+    except ValueError:
+        data = {}
+    name = str((data.get("Self") or {}).get("DNSName") or "").rstrip(".")
+    info["loggedIn"] = data.get("BackendState") == "Running"
+    if info["loggedIn"] and name:
+        _, served, _ = tailscale(["serve", "status", "--json"])
+        info["serving"] = f":{port}" in served
+        if info["serving"]:
+            info["url"] = f"https://{name}/"
+            info["pair"] = f"{info['url']}#pair={token}"
+            info["qr"] = qr_svg(info["pair"])
+    return info
+
+
+def tailscale_serve(port):
+    code, out, err = tailscale(["serve", "--bg", str(port)], timeout=15)
+    if code == 0:
+        return {"message": "Tailscale is now sharing JARVIS with your own devices.", "link": ""}
+    link = re.search(r"https://login\.tailscale\.com/\S+", out + err)
+    if link:
+        return {"message": "Tailscale needs one approval. Open the page, allow HTTPS, then press the button again.", "link": link.group(0)}
+    raise BadRequest((err or out).strip()[:300] or "Tailscale couldn't share the app")
+
+
+# ---------- start at login ----------
+def autostart(enable, extra):
+    script = str(Path(__file__).resolve())
+    command = [sys.executable, script, *extra]
+    if OS == "Windows":
+        target = Path(os.environ["APPDATA"], "Microsoft", "Windows", "Start Menu", "Programs", "Startup", "jarvis_companion.cmd")
+        text = "@echo off\nstart \"JARVIS\" /min " + subprocess.list2cmdline(command) + "\n"
+    elif OS == "Darwin":
+        target = Path.home() / "Library/LaunchAgents/com.jarvis.companion.plist"
+        args = "".join(f"<string>{html.escape(a)}</string>" for a in command)
+        text = ('<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict><key>Label</key><string>com.jarvis.companion</string>'
+                f"<key>ProgramArguments</key><array>{args}</array><key>RunAtLoad</key><true/></dict></plist>\n")
+    else:
+        target = Path.home() / ".config/autostart/jarvis-companion.desktop"
+        text = f"[Desktop Entry]\nType=Application\nName=JARVIS companion\nExec={shlex.join(command)}\nTerminal=false\n"
+    if enable:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+    else:
+        target.unlink(missing_ok=True)
+    return target
+
+
+def do_action(name, arg, apps, installed=None):
     if name == "lock":
         if OS == "Windows":
             ctypes.windll.user32.LockWorkStation()
@@ -302,10 +534,12 @@ def do_action(name, arg, apps):
         if not isinstance(arg, str) or urlsplit(arg).scheme not in ("http", "https"):
             raise BadRequest("Only web addresses can be opened")
         webbrowser.open(arg)
-    elif name == "open":
+    elif name in ("open", "app"):
         key = str(arg or "").strip().lower()
         if key in apps:
             run(apps[key])
+        elif found := match_app(key, scan_apps() if installed is None else installed):
+            launch(found)
         elif key in WEB_FALLBACK:
             webbrowser.open(WEB_FALLBACK[key])
         else:
@@ -362,7 +596,7 @@ class Handler(BaseHTTPRequestHandler):
         return False
 
     # ---- responses ----
-    def send(self, code, body=b"", ctype="application/json", cache="no-store"):
+    def send(self, code, body=b"", ctype="application/json", cache="no-store", frame="DENY"):
         self.send_response(code)
         origin = self.headers.get("Origin")
         if origin and self.origin_allowed():
@@ -372,7 +606,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("X-Frame-Options", frame)
         self.send_header("Referrer-Policy", "no-referrer")
         self.end_headers()
         if self.command != "HEAD":
@@ -437,6 +671,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.api(method, url)
             if method == "GET" and url.path == "/canva/callback":
                 return self.canva_callback(url)  # no token here: guarded by the one-time state value
+            if method == "GET" and (url.path.lstrip("/") in SIBLINGS or SIBLING_PATH.fullmatch(url.path)):
+                return self.sibling(url.path)
             if method == "GET":
                 return self.static(url.path)
             return self.json(404, {"error": "Not found"})
@@ -473,6 +709,22 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 do_action(data.get("name"), data.get("arg"), self.server.apps)
             return self.json(200, {"ok": True})
+        if method == "GET" and path in ("/api/relay", "/api/feed", "/api/quote"):
+            query = {k: v[0] for k, v in parse_qs(url.query).items()}
+            if path == "/api/relay":
+                body, _ = fetch_bytes(query.get("url", ""), RELAY_HOSTS, 5_000_000)
+                return self.json(200, {"body": body.decode("utf-8", "replace")})
+            if path == "/api/feed":
+                return self.json(200, {"items": headlines(query.get("category", ""), query.get("query", ""))})
+            return self.json(200, stock_quote(query.get("symbol", "").upper()))
+        port = self.server.server_address[1]
+        if method == "GET" and path == "/api/setup":
+            return self.json(200, {"tailscale": tailscale_status(port, self.server.token)})
+        if method == "POST" and path == "/api/setup/tailscale":
+            self.body_json()
+            if view_only:
+                return self.json(403, {"error": "The companion is in view-only mode"})
+            return self.json(200, tailscale_serve(port))
         if path.startswith("/api/notion/"):
             return self.notion(method, path.removeprefix("/api/notion"), url.query)
         if path.startswith("/api/canva/"):
@@ -554,6 +806,18 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(chunk)
                 self.wfile.flush()
 
+    def sibling(self, path):
+        parts = path.lstrip("/").split("/")
+        if ".." in parts or "." in parts or "" in parts[:-1]:
+            return self.json(404, {"error": "Not found"})
+        if len(parts) == 1:  # relative links need the trailing slash
+            self.send_response(301)
+            self.send_header("Location", f"/{parts[0]}/")
+            self.send_header("Content-Length", "0")
+            return self.end_headers()
+        body, ctype = fetch_bytes(SIBLING_BASE + path, {urlsplit(SIBLING_BASE).hostname})
+        return self.send(200, body, ctype, cache="no-cache", frame="SAMEORIGIN")
+
     def static(self, path):
         rel = unquote(path).lstrip("/") or "index.html"
         parts = rel.split("/")
@@ -588,6 +852,8 @@ def parser():
     ap.add_argument("--allow-host", action="append", default=[], help="extra host name this computer is reached by")
     ap.add_argument("--ollama", default="http://127.0.0.1:11434")
     ap.add_argument("--sovereign", default="http://127.0.0.1:8787")
+    ap.add_argument("--autostart", action="store_true", help="also start JARVIS every time you log in")
+    ap.add_argument("--no-autostart", action="store_true", help="stop starting at login")
     ap.add_argument("--new-token", action="store_true", help="replace the pairing token (unpairs every device)")
     return ap
 
@@ -596,7 +862,11 @@ def main():
     args = parser().parse_args()
     cfg = load_config(args.new_token)
     server = make_server(args, cfg)
-    ts = shutil.which("tailscale")
+    if args.autostart or args.no_autostart:
+        extra = [a for a in sys.argv[1:] if a not in ("--autostart", "--no-autostart", "--new-token")]
+        target = autostart(args.autostart, extra)
+        print(f"  Start at login: {'on' if args.autostart else 'off'}  ({target})")
+    ts = tailscale_exe()
     print("\n  J.A.R.V.I.S companion is running")
     print(f"  This computer:  http://localhost:{args.port}/#pair={cfg['token']}")
     if args.lan:

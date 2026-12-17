@@ -14,6 +14,9 @@ import * as google from './google.js';
 import * as apps from './connectors.js';
 import { dayKey, money, habitStreak, spending } from './core.js';
 import { icon } from './icons.js';
+import { APPS_DIRECTORY, categories, searchApps } from './directory.js';
+import * as more from './connectors2.js';
+import * as alerts from './alerts.js';
 
 export const selected = { documents: null, tables: null, research: null };
 const page = (title, ...kids) => h('div', { class: 'page' }, h('h1', {}, title), ...kids);
@@ -143,8 +146,34 @@ const text = (label, value, set, attrs = {}) => field(label, h('input', { value,
 const secret = (label, key, attrs = {}) => field(label, h('input', { type: 'password', autocomplete: 'off', value: getSecret(key), ...attrs, onchange: e => setSecret(key, e.target.value) }));
 const steps = (...items) => h('details', { class: 'how' }, h('summary', {}, 'How to set this up'), h('ol', {}, items.map(i => h('li', {}, i))));
 const openCards = new Set();
+let appQuery = '', appCat = '';
+/** Voice: "how do I connect trello" lands here with the search filled in. */
+export function openConnection(name) { appQuery = name || ''; appCat = ''; const hit = searchApps(appQuery)[0]; if (appQuery && hit?.card) openCards.add(hit.card); }
+function appFinder({ refresh, toast }) {
+  const s = state.settings;
+  const list = h('div', { class: 'app-list' });
+  const goTo = id => { openCards.add(id); refresh(); setTimeout(() => document.getElementById(`svc-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
+  const draw = () => {
+    const found = searchApps(appQuery).filter(a => !appCat || a.cat === appCat);
+    list.replaceChildren(...found.slice(0, appQuery || appCat ? 60 : 12).map(a => h('details', { class: 'app-entry', open: found.length === 1 },
+      h('summary', {}, h('span', { class: 'grow' }, h('strong', {}, a.name), h('small', {}, a.how)), h('span', { class: 'badge' }, a.kind)),
+      h('div', { class: 'body' }, h('ol', {}, a.steps.map(x => h('li', {}, x))),
+        h('div', { class: 'bar' },
+          h('a', { class: 'btn small', href: a.url, target: '_blank', rel: 'noopener noreferrer' }, `Open ${a.name.split(' (')[0]}`),
+          a.card ? h('button', { class: 'primary small', onclick: () => goTo(a.card) }, 'Set up here') : null,
+          a.kind === 'webhook' ? h('button', { class: 'small', onclick: () => goTo('hooks') }, 'Add the webhook') : null,
+          !a.card && a.kind !== 'phone' ? h('button', { class: 'small', onclick: () => { const name = a.name.split(' (')[0]; s.links = [...s.links.filter(l => l.name !== name), { name, url: a.url }]; save(true); toast(`Added. Say “open ${name.toLowerCase()}”.`); refresh(); } }, 'Add to my apps') : null)))),
+      ...(!found.length ? [h('p', { class: 'muted' }, 'Not listed. If it works with Zapier, Make or IFTTT, use a webhook. If it has an MCP address, add it under MCP servers.')] : []),
+      ...(!appQuery && !appCat && found.length > 12 ? [h('p', { class: 'muted' }, `${found.length - 12} more. Search or pick a category.`)] : []));
+  };
+  draw();
+  const chips = h('div', { class: 'filter-chips' }, ['', ...categories()].map(c => h('button', { class: 'small', 'aria-selected': String(c === appCat), onclick: e => { appCat = c; for (const b of chips.children) b.setAttribute('aria-selected', String(b === e.currentTarget)); draw(); } }, c || 'All')));
+  return card('Find an app', h('input', { type: 'search', value: appQuery, placeholder: `Search ${APPS_DIRECTORY.length} apps and services…`, 'aria-label': 'Search apps', oninput: e => { appQuery = e.target.value; draw(); } }), chips, list,
+    s.links.length ? h('div', {}, h('h3', {}, 'My apps'), h('div', { class: 'bar' }, s.links.map(l => h('span', { class: 'mine' }, h('a', { class: 'btn small', href: /^https?:/.test(l.url) ? l.url : '#', target: '_blank', rel: 'noopener noreferrer' }, l.name),
+      h('button', { class: 'icon-btn', 'aria-label': `Remove ${l.name}`, onclick: () => { s.links = s.links.filter(x => x !== l); save(true); refresh(); } }, icon('close')))))) : null);
+}
 function service(id, name, on, blurb, ...kids) {
-  return h('details', { class: 'card service', open: openCards.has(id), ontoggle: e => { e.target.open ? openCards.add(id) : openCards.delete(id); } },
+  return h('details', { class: 'card service', id: `svc-${id}`, open: openCards.has(id), ontoggle: e => { e.target.open ? openCards.add(id) : openCards.delete(id); } },
     h('summary', {}, h('span', { class: 'grow' }, h('strong', {}, name), h('small', {}, blurb)), h('span', { class: `badge${on ? ' on' : ''}` }, on ? 'Connected' : 'Set up')),
     h('div', { class: 'body' }, ...kids));
 }
@@ -271,8 +300,29 @@ export function connect({ refresh, toast, checkAI, command }) {
     text('SOVEREIGN address', s.sovereignUrl, v => { s.sovereignUrl = v; }, { placeholder: 'http://localhost:8787/' }),
     h('p', { class: 'muted' }, 'Missions go through the computer companion (pair it in the Remote tab).'));
 
+  const check = (label, fn) => { const out = h('p', { class: 'muted', role: 'status' }); return h('div', {}, h('button', { class: 'small', onclick: async () => { out.textContent = 'Checking…'; try { out.textContent = await fn(); } catch (e) { out.textContent = e.message; } } }, label), out); };
+  const ntfyCard = service('ntfy', 'ntfy (phone notifications)', !!s.ntfyTopic, 'Free push alerts to your phone. No account.',
+    steps('Install the ntfy app from your phone’s app store.', 'Press “Make a private topic” below.', 'In the ntfy app press +, and type exactly that topic.', 'Press “Send a test”.'),
+    text('Topic (keep it secret)', s.ntfyTopic, v => { s.ntfyTopic = v; }),
+    text('Server (leave empty for ntfy.sh)', s.ntfyServer, v => { s.ntfyServer = v.replace(/\/+$/, ''); }),
+    h('div', { class: 'bar' }, h('button', { class: 'small', onclick: () => { s.ntfyTopic = `jarvis-${crypto.randomUUID().replace(/-/g, '').slice(0, 20)}`; save(true); openCards.add('ntfy'); refresh(); } }, 'Make a private topic')),
+    check('Send a test', async () => (await alerts.push('JARVIS', 'Phone alerts are working.')) ? 'Sent. Check your phone.' : 'Not sent. Make a topic first.'));
+  const finnhubCard = simple('finnhub', 'Finnhub (stock quotes)', 'Live stock prices and stock price alerts.', ['Sign up free at finnhub.io and copy your API key.'], ['Quote AAPL', 'AAPL stock price'], secret('API key', 'finnhub'));
+  const haCard = service('homeassistant', 'Home Assistant', more.haReady(), 'Lights, plugs, fans and scenes by voice.',
+    steps('In Home Assistant open your profile, then Security, and create a long-lived access token.', `In configuration.yaml add under http: cors_allowed_origins: - ${location.origin}`, 'Restart Home Assistant. Its address must use https (Nabu Casa or Tailscale both work).'),
+    text('Address', s.haUrl || '', v => { s.haUrl = v; }, { placeholder: 'https://homeassistant.example.ts.net' }), secret('Access token', 'homeassistant'),
+    check('Test', async () => `Connected. ${await more.haTest()} entities.`));
+  const listPick = h('div', {});
+  const trelloCard = service('trello', 'Trello', more.trelloReady(), 'Add cards by voice.',
+    steps('Create a Power-Up at trello.com/power-ups/admin and copy its API key.', 'Click the Token link beside the key and approve it.', 'Paste both, then choose a list.'),
+    secret('API key', 'trelloKey'), secret('Token', 'trelloToken'),
+    check('Choose a list', async () => { const lists = await more.trelloLists(); listPick.replaceChildren(field('Add cards to', h('select', { onchange: e => { s.trelloList = e.target.value; save(true); } }, lists.map(l => h('option', { value: l.id, selected: l.id === s.trelloList }, l.name))))); if (!s.trelloList && lists[0]) { s.trelloList = lists[0].id; save(true); } return `${lists.length} lists found.`; }), listPick);
+  const linearCard = service('linear', 'Linear', !!getSecret('linear'), 'Create issues by voice.', steps('In Linear open Settings, then Security, and create a personal API key.'), secret('API key', 'linear'),
+    check('Test', async () => `Connected. Teams: ${(await more.linearTeams()).map(t => t.name).join(', ')}.`));
+
   return page('Connect', h('p', { class: 'lead' }, 'Everything works without any of these. Each one you add gives JARVIS more reach.'),
-    aiCard, bCard, handsCard, mcpCard, pubCard, gCard, nCard, cCard, ...others, hooks,
+    appFinder({ refresh, toast }), h('h3', {}, 'Built-in connections'),
+    aiCard, ntfyCard, finnhubCard, haCard, trelloCard, linearCard, bCard, handsCard, mcpCard, pubCard, gCard, nCard, cCard, ...others, hooks,
     card('', toggle('Remember keys on this device', s, 'rememberKeys', persistSecrets),
       empty('Keys are stored unencrypted in this browser, and every GitHub Pages site under your username shares that storage. API use is billed separately from ChatGPT or Claude subscriptions.')));
 }

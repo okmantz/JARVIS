@@ -1,5 +1,8 @@
 // Small inline icon set (stroke icons on a 24px grid).
 const P = {
+  live: '<path d="M3 12h4l2.500-6 4 12 2.500-6h5"/>',
+  study: '<path d="M12 4 2.500 8.500 12 13l9.500-4.500ZM6.500 11v5c3.500 2.500 7.500 2.500 11 0v-5M21.500 8.500V15"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4ZM10 21h4"/>',
   apps: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><circle cx="16.75" cy="16.75" r="3.4"/>',
   home: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9"/>',
   plan: '<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.2 2 4.8-4"/>',

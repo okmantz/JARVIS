@@ -26,6 +26,10 @@ import * as learn from './learn.js';
 import * as hands from './hands.js';
 import * as screen from './screen.js';
 import { chime } from './voices.js';
+import * as screens from './screens.js';
+import * as alerts from './alerts.js';
+import * as feeds from './feeds.js';
+import { readPage } from './research.js';
 
 // Nothing below runs until someone is signed in and has answered the short questionnaire.
 const account = await gate();
@@ -33,10 +37,11 @@ if (!state.settings.name) { state.settings.name = account.username; save(true); 
 applyTheme();
 
 const $ = s => document.querySelector(s);
-const VIEWS = ['home', 'apps', 'ventures', 'memory', 'autopilot', 'profile', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'settings'];
-const GROUPS = { plan: [['calendar', 'Schedule'], ['tasks', 'Tasks'], ['trackers', 'Trackers']], library: [['documents', 'Docs'], ['tables', 'Tables'], ['research', 'Research']] };
+const VIEWS = ['home', 'apps', 'ventures', 'memory', 'autopilot', 'profile', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'settings', 'live', 'alerts', 'chess', 'languages', 'bible', 'setup'];
+const GROUPS = { plan: [['calendar', 'Schedule'], ['tasks', 'Tasks'], ['trackers', 'Trackers']], library: [['documents', 'Docs'], ['tables', 'Tables'], ['research', 'Research']],
+  live: [['live', 'Live'], ['alerts', 'Alerts']], study: [['chess', 'Chess'], ['languages', 'Languages'], ['bible', 'Bible']], wire: [['connect', 'Connections'], ['setup', 'Setup']] };
 const groupOf = v => Object.keys(GROUPS).find(g => GROUPS[g].some(([id]) => id === v));
-let current = 'home', busy = 0, progressText = '', queue = Promise.resolve(), audio, lastGroup = { plan: 'calendar', library: 'documents' };
+let current = 'home', busy = 0, progressText = '', queue = Promise.resolve(), audio, lastGroup = { plan: 'calendar', library: 'documents', live: 'live', study: 'chess', wire: 'connect' };
 const params = new URLSearchParams(location.search);
 if (params.has('widget')) document.body.classList.add('mini');
 
@@ -199,9 +204,10 @@ function command(text, { auto = false } = {}) {
       if (current !== 'home') toast(r.say.slice(0, 240));
     }
     const said = replies.map(r => r.say).filter(Boolean).join(' ');
+    const phrases = replies.flatMap(r => r.speech || []);
     // Keep storage light: only recent replies keep their cards.
     state.chat.filter(m => m.cards).slice(0, -8).forEach(m => delete m.cards);
-    save(true); drawChat(); scrollToAnswer(); widget.update({ last: said }); voice.speak(said); statusLine();
+    save(true); drawChat(); scrollToAnswer(); widget.update({ last: said }); voice.speak(said); if (state.settings.speak) phrases.forEach(x => voice.say(x.text, x.lang)); statusLine();
     hands.emit({ type: 'reply', text: [said, ...replies.flatMap(r => r.cards?.length ? [] : (r.list || []).slice(0, 6).map(x => `• ${x}`))].join('\n'), cards: replies.flatMap(r => r.cards || []).slice(0, 4).map(c => ({ title: c.title, sub: c.sub, image: c.image })) });
   };
   // Run immediately when idle so the browser still counts it as a tap (needed to open tabs).
@@ -232,7 +238,7 @@ function home() {
     h('aside', { class: 'side left', 'aria-label': 'System status' },
       meter('Voice', speaking ? 'Listening for “Jarvis”' : 'Tap to talk', speaking ? 1 : .45, 'wake', 'mic'),
       meter('Memory', known ? `${known} ${known === 1 ? 'entry' : 'entries'}` : 'Learning as you go', Math.min(1, .3 + known / 200), 'memory', 'library'),
-      meter('Tools', links ? `${links} connected, 6 apps` : '6 apps ready', Math.min(1, .55 + links / 6), 'connect', 'apps'),
+      meter('Tools', links ? `${links} connected, 9 apps` : '9 apps ready', Math.min(1, .55 + links / 6), 'connect', 'apps'),
       suggest),
     h('div', { class: 'stage', 'data-state': orbState() },
       h('div', { class: 'hello' }, h('h1', {}, greeting()), h('p', {}, 'How can I help?')),
@@ -252,7 +258,7 @@ function home() {
 function prefill(text) { go('home'); const i = $('#input'); i.value = text; i.focus(); typed(); }
 const approve = a => { state.approvals = state.approvals.filter(x => x !== a); save(true); go('home'); command(a.command); };
 const env = { command, toast, refresh: () => render(), checkAI, float, go, sheet, confirmBox, approve, render: () => { chromeAvatar(); applyTheme(); render(); } };
-const extraViews = { apps: pages.appsView, ventures: pages.venturesView, memory: pages.memoryView, autopilot: pages.autopilotView, profile: pages.profile };
+const extraViews = { live: screens.live, alerts: screens.alertsView, research: screens.research, chess: screens.chessView, languages: screens.languages, bible: screens.bibleView, setup: screens.setup, apps: pages.appsView, ventures: pages.venturesView, memory: pages.memoryView, autopilot: pages.autopilotView, profile: pages.profile };
 function segmented(group) {
   return h('div', { class: 'segmented', role: 'tablist' }, GROUPS[group].map(([id, label]) => h('button', { role: 'tab', 'aria-selected': String(id === current), onclick: () => go(id) }, label)));
 }
@@ -266,20 +272,31 @@ function render() {
   document.body.dataset.view = current;
   drawChat(); statusLine();
   for (const b of $('#nav').children) {
-    const on = b.dataset.view === current || b.dataset.view === group || (b.dataset.view === 'more' && ['connect', 'remote', 'settings', 'ventures', 'memory', 'autopilot', 'profile', 'documents', 'tables', 'research'].includes(current));
+    const on = b.dataset.view === current || b.dataset.view === group || (b.dataset.view === 'connect' && group === 'wire') || (b.dataset.view === 'more' && ['connect', 'setup', 'remote', 'settings', 'ventures', 'memory', 'autopilot', 'profile', 'documents', 'tables', 'research', 'live', 'alerts', 'chess', 'languages', 'bible'].includes(current));
     on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   }
 }
 function go(view, id) {
   if (view.startsWith('apps:')) { const app = view.slice(5); if (!apps.show(app)) toast(`Open ${apps.APPS[app].name} from the Apps screen.`); return; }
   apps.hide();
-  if (GROUPS[view]) view = lastGroup[view];
+  if (GROUPS[view] && !VIEWS.includes(view)) view = lastGroup[view];
   if (!VIEWS.includes(view)) return;
   if (id && view in views.selected) views.selected[view] = id;
   const group = groupOf(view); if (group) lastGroup[group] = view;
   current = view; $('#view').scrollTop = 0; render();
   history.replaceState(null, '', `${location.pathname}${location.search}#${view}`);
 }
+
+/* ---------- Alerts ---------- */
+alerts.onNotify(n => {
+  chime(state.settings.chime); toast(`${n.title}${n.body ? `: ${n.body}` : ''}`, 20000); voice.speak(n.title);
+  if (globalThis.Notification?.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification(n.title, { body: n.body, icon: 'icons/icon-192.png', tag: n.id })).catch(() => {});
+});
+const alertEnv = {
+  readPage,
+  briefing: async () => (await skills.run('brief me'))[0]?.say || '',
+};
+const checkAlerts = () => { if (state.alerts.some(a => a.on)) alerts.tick(alertEnv).catch(() => {}); };
 
 /* ---------- Voice and chrome ---------- */
 function talk() {
@@ -331,7 +348,7 @@ function palette() {
 }
 function moreSheet() {
   const item = (name, label, run) => h('button', { onclick: () => { $('#dialog').close(); run(); } }, icon(name), h('span', {}, label));
-  sheet('More', h('div', { class: 'grid' }, item('library', 'Library', () => go('library')), item('plus', 'Businesses', () => go('ventures')), item('library', 'Memory', () => go('memory')), item('wake', 'Autopilot', () => go('autopilot')), item('home', 'Profile', () => go('profile')), item('connect', 'Connect apps', () => go('connect')), item('remote', 'Remote desktop', () => go('remote')), item('settings', 'Settings', () => go('settings')),
+  sheet('More', h('div', { class: 'grid' }, item('live', 'Live', () => go('live')), item('bell', 'Alerts', () => go('alerts')), item('study', 'Chess', () => go('chess')), item('study', 'Languages', () => go('languages')), item('study', 'Bible', () => go('bible')), item('library', 'Research', () => go('research')), item('connect', 'Connect', () => go('connect')), item('check', 'Setup', () => go('setup')), item('library', 'Library', () => go('library')), item('plus', 'Businesses', () => go('ventures')), item('library', 'Memory', () => go('memory')), item('wake', 'Autopilot', () => go('autopilot')), item('home', 'Profile', () => go('profile')), item('connect', 'Connect apps', () => go('connect')), item('remote', 'Remote desktop', () => go('remote')), item('settings', 'Settings', () => go('settings')),
     item('command', 'Commands', palette), item('float', 'Floating widget', float), item('wake', 'Wake word', toggleWake)));
 }
 function toggleWake() {
@@ -377,7 +394,7 @@ function parseCSV(src) {
   return out;
 }
 
-skills.setUI({ openUrl, go, progress, toast, addTimer, askNotify, confirm: confirmBox, stop: () => voice.hush(), widget: () => { if (!widget.canFloat() || !navigator.userActivation?.isActive || widget.isPhone()) return false; float(); return true; } });
+skills.setUI({ openFolder: screens.openFolder, openConnection: views.openConnection, openUrl, go, progress, toast, addTimer, askNotify, confirm: confirmBox, stop: () => voice.hush(), widget: () => { if (!widget.canFloat() || !navigator.userActivation?.isActive || widget.isPhone()) return false; float(); return true; } });
 voice.init({
   command, state: chrome, interim: statusLine, caption, word: pulse,
   heard: () => pulse(.55 + Math.random() * .3),
@@ -386,7 +403,7 @@ voice.init({
   voices: () => { if (current === 'settings') render(); },
 });
 
-const NAV = [['home', 'home', 'Home'], ['plan', 'plan', 'Plan'], ['mic', 'mic', 'Talk'], ['apps', 'apps', 'Apps'], ['library', 'library', 'Library'], ['connect', 'connect', 'Connect'], ['remote', 'remote', 'Remote'], ['settings', 'settings', 'Settings'], ['more', 'more', 'More']];
+const NAV = [['home', 'home', 'Home'], ['plan', 'plan', 'Plan'], ['mic', 'mic', 'Talk'], ['apps', 'apps', 'Apps'], ['library', 'library', 'Library'], ['live', 'live', 'Live'], ['study', 'study', 'Study'], ['connect', 'connect', 'Connect'], ['remote', 'remote', 'Remote'], ['settings', 'settings', 'Settings'], ['more', 'more', 'More']];
 $('#nav').append(...NAV.map(([id, ic, label]) => h('button', { 'data-view': id, class: `nav-${id}${id === 'mic' ? ' mic' : ''}`, 'aria-label': id === 'mic' ? 'Talk to Jarvis' : label,
   onclick: () => id === 'mic' ? talk() : id === 'more' ? moreSheet() : go(id) }, icon(ic), h('span', {}, label))));
 for (const [sel, name] of [['#attach', 'plus'], ['#composer .mic', 'mic'], ['#composer .send', 'send'], ['#wake-btn', 'wake'], ['#float-btn', 'float'], ['#palette-btn', 'command']]) $(sel).append(icon(name));
@@ -445,6 +462,7 @@ if (current === 'home') render();
 navigator.storage?.persist?.().catch(() => {});
 const runJobs = () => jobs.tick(cmd => command(cmd, { auto: true }));
 setInterval(runJobs, 30000); setTimeout(runJobs, 2500);
+setInterval(checkAlerts, 60000); setTimeout(checkAlerts, 6000);
 const seenMail = new Set();
 async function watchMail() {
   if (!state.settings.mailWatch || !google.connected('gmail')) return;

@@ -14,7 +14,7 @@ export const defaults = () => ({
   tasks: [], events: [], notes: [], docs: [], tables: [], research: [], memory: [], habits: [], expenses: [], contacts: [], routines: [
     { id: 'r1', phrase: 'work mode', commands: 'open gmail and then open calendar and then start a focus session' },
   ], chat: [],
-  approvals: [], jobs: [], ventures: [], learn: { used: {}, dismissed: {}, aliases: {} },
+  approvals: [], jobs: [], ventures: [], folders: [], alerts: [], notifications: [], learn: { used: {}, dismissed: {}, aliases: {} },
   settings: {
     theme: { bg: 'midnight', accent: 'arc', orb: 'auto', custom: '', pattern: 'none' }, hands: 'suggest',
     appsBase: '', sovereignUrl: '', bridgeUrl: '', mailWatch: true, mailDrafts: false, mcp: [], githubRepo: '',
@@ -26,6 +26,7 @@ export const defaults = () => ({
     remoteUrl: '', relayUrl: '', webReader: true, webSearch: true,
     googleClientId: '', googleServices: { calendar: true, drive: true, sheets: true, gmail: true }, syncCalendar: true,
     notionParent: '', telegramChat: '', webhooks: [],
+    ntfyTopic: '', ntfyServer: '', liveRepo: '', bibleVersion: 'bsb', lang: {}, chess: null, puzzles: 0, links: [],
   },
 });
 
@@ -53,6 +54,8 @@ globalThis.addEventListener?.('storage', e => {
   try { Object.assign(state, load()); subs.forEach(f => f()); } catch { /* keep ours */ }
 });
 export const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+export function add(key, item) { const x = { id: uid(), created: Date.now(), ...item }; state[key].unshift(x); save(); return x; }
+export function remove(key, id) { state[key] = state[key].filter(x => x.id !== id); save(); }
 
 let secrets = (() => { try { return JSON.parse(ls.get(SECRET) || '{}'); } catch { return {}; } })();
 export const getSecret = k => secrets[k] || '';
