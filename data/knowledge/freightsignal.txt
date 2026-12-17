@@ -1,0 +1,32 @@
+## Freight Signal | freight signal app what is load posting carrier outreach tql dat
+Freight Signal is your freight app: paste TQL loads, build the 3 by 3 DAT posting matrix from the ZIP Map, draft carrier e-mails, track inquiries and keep carriers. Jarvis works with it directly, and everything stays in this browser unless you turned on cloud accounts.
+
+## Posting a load by voice | freight signal post load voice jarvis command lane today
+Say "Jarvis, post Texas to California today". Jarvis looks for that lane on your load board, reads the load into Freight Signal, asks about weight and rate, then waits for "post it". You can give both up front: "post Dallas TX to Fresno CA at 2400 weight 42000".
+
+## Getting a load into Jarvis | freight signal grab this load paste load board details pickup delivery
+Open the load and say "grab this load", or paste the details into the Jarvis command box. The text needs "Pickup:" and "Delivery:" lines, the same as the Freight Signal paste box. Teach Jarvis the board once by opening it and saying "this is my load board".
+
+## Default posting weight | freight signal weight default always ask change
+Jarvis asks what weight to post. Say a number or "keep it". Say "always post weight 42000" to stop being asked, and "stop changing the weight" to be asked again.
+
+## Uploading to DAT | freight signal dat csv upload bulk posting download
+Say "upload the csv to DAT" or "download the csvs". With the JARVIS Hands extension, Jarvis attaches the file on your open DAT page; say "press upload" if DAT is waiting, and "it's up" once it is posted so Freight Signal marks it. Without the extension, Jarvis downloads the file for DAT's bulk posting tool.
+
+## Taking down postings | freight signal take down delete covered cancel posting dat
+Say "take down Texas to California". Jarvis asks whether it was covered or should be deleted. "Covered at 2200" logs it in the Cover Log. Then "take it off DAT" selects the postings on your DAT page, and "delete them" presses Delete there.
+
+## Changing a rate or weight | freight signal change rate weight reprice update
+Say "set the rate on Texas to California to 2600" or "change the weight on Texas to California to 40000". The DAT postings keep the old value until you upload the file again.
+
+## The 3 by 3 matrix | freight signal 3x3 matrix nine postings nearby cities three
+Each load becomes nine postings: the original plus eight nearby city pairs, labelled A-A to C-C. System, then 3 x 3 matrix, can switch to three postings (A-A, B-B, C-C). If the nearby cities look odd, Jarvis leaves one posting and you use Build 3x3 on the load card.
+
+## Target rate | freight signal target rate dat rate rateview suggested
+The target rate is one number per load. It is posted as the DAT rate (unless that switch is off) and judges carrier replies. A suggested target comes from your own covers and quotes until you confirm it. Freight Signal cannot read live DAT RateView numbers, so check the lane yourself.
+
+## Freight Signal and Outlook | freight signal outlook macro bridge inquiry reply auto send
+Freight Signal shares a folder with an Outlook macro, which matches carrier e-mails to postings and drafts replies. Sending is off until you switch it on in Freight Signal. If you use the macro, keep a Freight Signal tab open so new loads reach Outlook.
+
+## Freight voice commands | freight signal commands help list jarvis load board
+Post A to B today. Grab this load. This is my load board. This is my DAT page. What's on my freight board. Set the rate on A to B to 2500. Download the csvs. Upload the csv to DAT. Take down A to B. Take it off DAT. Cancel stops whatever Jarvis is asking.
