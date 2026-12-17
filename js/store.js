@@ -14,11 +14,11 @@ export const defaults = () => ({
   tasks: [], events: [], notes: [], docs: [], tables: [], research: [], memory: [], habits: [], expenses: [], contacts: [], routines: [
     { id: 'r1', phrase: 'work mode', commands: 'open gmail and then open calendar and then start a focus session' },
   ], chat: [],
-  approvals: [], jobs: [], ventures: [], learn: { used: {}, dismissed: {} },
+  approvals: [], jobs: [], ventures: [], learn: { used: {}, dismissed: {}, aliases: {} },
   settings: {
     theme: { bg: 'midnight', accent: 'arc', orb: 'auto', custom: '' }, hands: 'suggest',
     appsBase: '', sovereignUrl: '', bridgeUrl: '', mailWatch: true, mailDrafts: false, mcp: [], githubRepo: '',
-    name: '', city: '', units: 'f', speak: true, wake: false, voice: '', rate: 1.02,
+    name: '', city: '', units: 'f', speak: true, wake: false, voice: '', voicePreset: 'butler', pitch: .95, rate: 1.02, keepListening: true, chime: 'arc', core: 'neural',
     autoOpen: true, shareContext: true, rememberKeys: true,
     provider: 'ollama',
     models: { ollama: '', anthropic: 'claude-sonnet-5-5', openai: '', gemini: '', openrouter: '', custom: '' },

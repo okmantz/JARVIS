@@ -8,6 +8,10 @@ import * as google from './google.js';
 import * as web from './research.js';
 import { hands, available as handsReady, COMPOSERS } from './hands.js';
 import { suggestions } from './suggest.js';
+import * as media from './media.js';
+import * as screen from './screen.js';
+import { findSite, fill } from './webapps.js';
+import { pickIdeas } from './ideas.js';
 import { ui, reply, find, openReply, addDoc } from './core.js';
 
 const list = (say, items, extra = {}) => reply(say, { list: items, ...extra });
@@ -21,7 +25,7 @@ async function findTab(name) {
   return t;
 }
 export async function sovereign(path, body) {
-  const base = state.settings.remoteUrl || 'http://127.0.0.1:8765', token = getSecret('companion');
+  const base = state.settings.remoteUrl || 'http://127.0.0.1:8765', token = getSecret('remote');
   if (!token) throw new Error('Pair the computer companion first. It passes requests to SOVEREIGN for you.');
   const res = await fetch(`${base.replace(/\/$/, '')}/api/sovereign/${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) })
     .catch(() => { throw new Error('I couldn’t reach your computer.'); });
@@ -51,6 +55,20 @@ export async function draftReplies(ai, max = 5) {
   return made;
 }
 
+/** Open a site: an extension tab when we can (never pop-up blocked), else a normal new tab, else a button. */
+async function openSite(say, url, label) {
+  if (handsReady() && await hands('open', { url }).then(() => true, () => false)) return reply(say);
+  return openReply(say, url, label);
+}
+export function ventureCard(v) {
+  const bare = t => t.replace(/^# .*\n/, '');
+  return { type: 'business', icon: '🏢', title: v.name, sub: v.tagline, badge: `$${v.price}`,
+    facts: [`Offer: ${v.offer}`], text: v.solution, chips: [v.audience].filter(Boolean), more: 'Business plan, ad copy and website',
+    sections: [{ h: 'Business plan', md: true, text: bare(ventures.plan(v)) }, { h: 'Ad copy and funnel messages', md: true, text: bare(ventures.ads(v)) },
+      { h: 'Website', text: `Four pages with a lead magnet (“${v.leadMagnet}”), ready to preview and publish from the Businesses screen.` }],
+    actions: [{ name: 'Open business', view: 'ventures' }, { name: 'Build it in PILOT', cmd: `send ${v.name} to PILOT` }, { name: 'Hand to SOVEREIGN', cmd: `give sovereign a mission: grow ${v.name}, ${v.offer} for ${v.audience}` }] };
+}
+
 const venture = name => (name && find(state.ventures, name, 'name')) || state.ventures[0];
 export function ventureReply(v, say) {
   return reply(say || `${v.name} is ready: plan, four-page website with a funnel, ad copy and a five-step roadmap.`,
@@ -65,36 +83,100 @@ export function power(ai) {
     },
     async meal_plan({ days, budget, people, diets }) {
       ui.progress('Planning your meals in FOODIE…');
-      const p = await (await apps.bridge('foodie')).mealPlan({ days, budget, people, diets });
+      const food = await apps.bridge('foodie');
+      const p = await food.mealPlan({ days, budget, people, diets });
       ledger.record('meal', `Planned ${p.days.length} days of meals: ${p.days.map(d => d.meals.at(-1)?.title).filter(Boolean).join(', ')}`);
-      return list(`Your ${p.days.length}-day plan is saved in FOODIE${p.cost ? `, about $${p.cost} of food` : ''}.`,
-        p.days.map(d => `${new Date(d.date + 'T12:00').toLocaleDateString([], { weekday: 'short' })}: ${d.meals.map(m => m.title).join(' · ')}`), { copy: p.items.join('\n'), ...openLink('Open FOODIE', 'apps:foodie') });
+      return list(`Your ${p.days.length}-day plan is saved in FOODIE${p.cost ? `, about $${p.cost} of food` : ''}. Dinners are below.`,
+        p.days.map(d => `${new Date(d.date + 'T12:00').toLocaleDateString([], { weekday: 'short' })}: ${d.meals.map(m => m.title).join(' · ')}`), { cards: food.planCards(), copy: p.items.join('\n'), links: [{ name: 'Shopping list', cmd: 'show my shopping list' }, { name: 'Open FOODIE', view: 'apps:foodie' }] });
+    },
+    async dinner_ideas(a) {
+      ui.progress('Looking through FOODIE’s recipes…');
+      const t = media.taste('food');
+      const r = (await apps.bridge('foodie')).ideas({ ...a, avoid: t.disliked, liked: t.liked });
+      if (!r.cards.length) return reply('Nothing in FOODIE fits your diet settings for that. Loosen one and ask again.', openLink('Open FOODIE', 'apps:foodie'));
+      const names = r.cards.map(c => c.title);
+      return reply(`${r.exact ? '' : `Nothing uses all of “${a.query}”, so these are the closest. `}For ${a.slot} I’d make ${names[0]}${names.length > 1 ? `. Also good: ${names.slice(1).join(' and ')}` : ''}.`,
+        { cards: r.cards.map(c => ({ ...c, rate: { kind: 'food', id: c.id } })), links: [{ name: 'More ideas', cmd: `${a.slot} ideas${a.query ? ` with ${a.query}` : ''}` }, { name: 'Plan the whole week', cmd: 'make a meal plan' }] });
+    },
+    async recipe({ query }) {
+      ui.progress('Finding the recipe…');
+      const cards = (await apps.bridge('foodie')).recipe(query);
+      return cards.length ? reply(`Here’s ${cards[0].title}. Ingredients and steps are on the card.`, { cards })
+        : reply(`FOODIE has no recipe called “${query}” yet.`, { links: [{ name: 'Search the web', url: `https://www.google.com/search?q=${encodeURIComponent(`${query} recipe`)}` }] });
     },
     async shopping_list() {
       const p = await (await apps.bridge('foodie')).shoppingList();
       return p?.items.length ? list('Here is your shopping list.', p.items.slice(0, 80), { copy: p.items.join('\n'), ...openLink('Open FOODIE', 'apps:foodie') }) : reply('You have no shopping list yet. Say “make a meal plan” first.');
     },
-    async movie_pick({ query, shows }) {
+    async movie_pick({ query, shows, count }) {
       ui.progress('Going through Movie Night’s library…');
-      const picks = await apps.recommend({ query, shows });
-      if (!picks.length) return reply('Nothing matched that. Try fewer conditions.');
-      return list(`Tonight I’d put on ${picks[0].title}${picks[0].year ? ` (${picks[0].year})` : ''}. ${picks[0].why}`, picks.map(p => `${p.title}${p.year ? ` (${p.year})` : ''} — ${p.description.slice(0, 110)}`), openLink('Open Movie Night', 'apps:movies'));
+      const { cards, relaxed } = await media.recommend({ query, shows, count });
+      if (!cards.length) return reply('Nothing matched that. Try fewer conditions.');
+      return reply(`${relaxed ? 'Nothing matched every condition, so these are the closest. ' : ''}Tonight I’d put on ${cards[0].title}. ${cards.length > 1 ? `Also worth it: ${cards.slice(1).map(c => c.title).join(', ')}.` : ''}`,
+        { cards, links: [{ name: 'Show me others', cmd: query }, { name: 'Open Movie Night', view: 'apps:movies' }] });
+    },
+    async movie_like({ title, shows }) {
+      const r = await media.similar(title, shows);
+      return r ? reply(`If you liked ${r.title}, try these.`, { cards: r.cards }) : reply(`Movie Night doesn’t have “${title}”.`);
+    },
+    async movie_info({ title }) {
+      const c = await media.movieInfo(title);
+      return c ? reply(`${c.title}: ${c.sub}.`, { cards: [c] }) : openReply(`Looking up ${title}`, `https://www.google.com/search?q=${encodeURIComponent(`${title} movie`)}`, 'Search');
+    },
+    async movie_saved() {
+      const cards = await media.watchlist();
+      return cards.length ? reply('From your Movie Night watchlist.', { cards }) : reply('Your Movie Night watchlist is empty.', openLink('Open Movie Night', 'apps:movies'));
     },
     async music_play({ query }) {
       ui.progress('Finding it in RHYTHM…');
-      const t = await apps.playMusic(query);
-      return t ? reply(`Playing ${t.title || t.name}${t.artist ? ` by ${t.artist}` : ''}.`, openLink('Open RHYTHM', 'apps:rhythm')) : reply(`RHYTHM found nothing for “${query}”.`);
+      const r = await media.play(query);
+      return r ? reply(`Playing ${r.cards[0].title}${r.cards[0].sub ? `, ${r.cards[0].sub.split(' · ')[0]}` : ''}.`, { cards: r.cards, links: [{ name: 'Open RHYTHM', view: 'apps:rhythm' }] })
+        : reply(`I couldn’t get any tracks for “${query}”. The music services may be unreachable right now, or the spelling is off.`, { links: [{ name: 'Play it on YouTube', url: `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}` }, { name: 'Open RHYTHM', view: 'apps:rhythm' }] });
     },
+    async music_charts() { const cards = await media.charts(); return reply('Here’s what’s charting.', { cards, links: [{ name: 'Open RHYTHM', view: 'apps:rhythm' }] }); },
     async music_control({ op }) {
       return await apps.musicControl(op) ? reply({ pause: 'Paused.', resume: 'Playing.', next: 'Next track.', previous: 'Previous track.' }[op]) : reply('Nothing is playing yet. Say “play” and a song or artist.');
     },
-    async edit_video() { return reply('Pick the video and EDEN will take it from there.', openLink('Choose a video', 'apps')); },
+
+    async web_new({ id, what }) { const s = findSite(id); return openSite(`Starting a new ${what}`, s.create, `New ${what}`); },
+    async web_search({ id, query }) { const s = findSite(id); return openSite(`Searching ${s.name} for ${query}`, fill(s.search, query), `Search ${s.name}`); },
+    async web_type({ id, text }) {
+      const s = findSite(id);
+      if (s.compose) return openSite(`Opening ${s.name} with that filled in. You press send`, fill(s.compose, text), `Open ${s.name}`);
+      if (s.search) return openSite(`Searching ${s.name} for that`, fill(s.search, text), `Open ${s.name}`);
+      if (!handsReady()) { await navigator.clipboard?.writeText(text).catch(() => {}); return openReply(`Opening ${s.name}. I copied your text, so just paste it`, s.url, `Open ${s.name}`); }
+      if (!await ui.confirm(`Open ${s.name} and type this?\n\n${text}`)) return reply('Nothing typed.');
+      const tab = await hands('open', { url: s.url });
+      await new Promise(r => setTimeout(r, 3500));
+      await hands('type', { id: tab.id, text });
+      return reply(`Typed it into ${s.name}. I did not press send.`);
+    },
+
+    async screen_share() {
+      await screen.share().catch(e => { throw new Error(e.name === 'NotAllowedError' ? 'Screen sharing was cancelled. Press the button and pick a screen.' : e.message); });
+      return reply('I can see your screen until you stop sharing. Ask me anything about it.', { links: [{ name: 'Stop sharing', cmd: 'stop sharing my screen' }] });
+    },
+    async screen_stop() { screen.stop(); return reply('Screen sharing stopped.'); },
+    async screen_ask({ question }) {
+      ui.progress('Looking at your screen…');
+      const r = await screen.answer(question);
+      if (r.need) return reply(screen.canShare() ? 'I can’t see your screen yet. Share it once and ask again, or install JARVIS Hands so I can always read the page you’re on.' : 'Phones don’t let a website see the screen. Take a screenshot and attach it with the + button, then ask.', { links: screen.canShare() ? [{ name: 'Share my screen', cmd: 'share my screen' }, { name: 'Set up Hands', view: 'connect' }] : [] });
+      return reply(r.say, { list: r.list, image: r.image });
+    },
+
+    async edit_video() { return reply('Pick the video and EDEN Studio will take it from there. You can also attach one with the + button.', { links: [{ name: 'Choose a video', act: 'video' }, { name: 'Open EDEN', view: 'apps:eden' }] }); },
 
     async business_create({ idea }) {
       ui.progress('Building your business…');
       const v = await ventures.create(idea, ai);
       ledger.record('business', `Created ${v.name}: ${v.idea}`);
-      return ventureReply(v);
+      return { ...ventureReply(v), cards: [ventureCard(v)] };
+    },
+    async business_many({ count, theme }) {
+      const made = [];
+      for (const idea of pickIdeas(theme, count, state.ventures.map(v => v.idea))) { ui.progress(`Building business ${made.length + 1} of ${count}…`); made.push(await ventures.create(idea, ai)); }
+      made.forEach(v => ledger.record('business', `Created ${v.name}: ${v.idea}`));
+      return reply(`I built ${made.length} businesses, each with a plan, website, funnel and ads. Compare them and keep the one you’d actually sell.`, { cards: made.map(ventureCard) });
     },
     async business_list() {
       return state.ventures.length ? list(`You have ${state.ventures.length} business${state.ventures.length > 1 ? 'es' : ''}.`, state.ventures.map(v => `${v.name} — ${v.tagline}`), openLink('Open', 'ventures')) : reply('No businesses yet. Try “create a business for mobile car detailing”.');
@@ -138,6 +220,21 @@ export function power(ai) {
       ui.progress('Reading your unread mail…');
       const made = await draftReplies(ai);
       return made.length ? list(`I saved ${made.length} draft${made.length > 1 ? 's' : ''} in Gmail. Nothing was sent.`, made, { links: [{ name: 'Review drafts', url: 'https://mail.google.com/mail/u/0/#drafts' }] }) : reply('No new mail needs a reply.');
+    },
+    async reply_one({ id, who, say }) {
+      if (!google.connected('gmail')) return reply('Connect your email first, and I can read and draft replies.', openLink('Connect email', 'connect'));
+      let m = id && { id };
+      if (!m) m = (await google.mail(`from:${who} newer_than:60d`, 1))[0];
+      if (!m) return reply(`I don’t see a recent email from ${who}.`);
+      const full = await google.readMail(m.id);
+      const body = say ? `${say[0].toUpperCase()}${say.slice(1)}${/[.!?]$/.test(say) ? '' : '.'}\n\n${state.settings.name || ''}` : await replyText(full, ai);
+      if (!await ui.confirm(`Save this draft reply to ${full.from}?\n\n${body}`)) return reply('No draft saved.');
+      await google.draftReply({ ...m, from: full.from, subject: full.subject }, body);
+      return reply('Draft saved in Gmail. You press send.', { links: [{ name: 'Review drafts', url: 'https://mail.google.com/mail/u/0/#drafts' }] });
+    },
+    async mail_connect() {
+      if (google.connected('gmail')) return reply('Your email is connected. I check it every five minutes while I’m open, and the Google bridge can watch it around the clock.', openLink('Email settings', 'connect'));
+      return reply('Open Connect and set up the Google bridge. It takes about five minutes, once, and gives me lasting access to your Gmail.', openLink('Connect email', 'connect'));
     },
     async compose({ app, body }) { return openReply(`Opening ${app} with your text filled in. You press send.`, COMPOSERS[app]({ body }), `Open ${app}`); },
 

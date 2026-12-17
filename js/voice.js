@@ -1,5 +1,6 @@
 // Speech in and out using the browser's built-in engines.
 import { state } from './store.js';
+import { matchVoice, VOICES } from './voices.js';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canListen = !!SR;
@@ -7,9 +8,13 @@ export const canSpeak = 'speechSynthesis' in window;
 
 let rec = null, mode = 'off', speaking = false, awaitingUntil = 0, handlers = {}, restartTimer;
 let generation = 0, fakeTimers = [], pinned = false;
-const hidden = () => document.hidden && !pinned; // the floating widget keeps the wake word alive
+const hidden = () => document.hidden && !pinned && !state.settings.keepListening; // the floating widget keeps the wake word alive
 
-export function init(h) { handlers = h; if (canSpeak) speechSynthesis.onvoiceschanged = () => handlers.voices?.(); }
+export function init(h) {
+  handlers = h; if (canSpeak) speechSynthesis.onvoiceschanged = () => handlers.voices?.();
+  // Browsers end speech sessions on their own; if Jarvis should be listening and is not, start again.
+  setInterval(() => { if (SR && state.settings.wake && mode === 'off' && !speaking && !hidden()) start('wake'); }, 4000);
+}
 // iPhones only allow speech after it has been started once from a tap.
 if (canSpeak) addEventListener('pointerdown', () => speechSynthesis.speak(new SpeechSynthesisUtterance('')), { once: true });
 
@@ -18,9 +23,7 @@ export function setPinned(on) { pinned = on; }
 
 function pickVoice() {
   const all = voices();
-  return all.find(v => v.name === state.settings.voice)
-    || ['Google UK English Male', 'Microsoft Ryan', 'Daniel', 'Arthur'].map(n => all.find(v => v.name.includes(n))).find(Boolean)
-    || all.find(v => v.lang === 'en-GB') || all.find(v => v.lang.startsWith('en'));
+  return all.find(v => v.name === state.settings.voice) || matchVoice(all, state.settings.voicePreset);
 }
 
 function start(newMode) {
@@ -92,8 +95,8 @@ function estimate(chunk, rate) {
   }
 }
 
-export function speak(text) {
-  if (!canSpeak || !state.settings.speak || !text) return;
+export function speak(text, { force = false } = {}) {
+  if (!canSpeak || (!state.settings.speak && !force) || !text) return;
   hush();
   const plain = text.replace(/https?:\/\/\S+/g, 'link').replace(/\[(\d+)\]/g, '').replace(/[*_#`>|]/g, '').slice(0, 900);
   // Short chunks: some browsers cut long utterances off.
@@ -108,7 +111,7 @@ export function speak(text) {
   for (const c of chunks) {
     const u = new SpeechSynthesisUtterance(c);
     if (voice) u.voice = voice;
-    u.rate = state.settings.rate; u.pitch = 0.95;
+    u.rate = state.settings.rate; u.pitch = state.settings.pitch ?? VOICES[state.settings.voicePreset]?.pitch ?? .95;
     let bounded = false, wait;
     u.onstart = () => { if (mine !== generation) return; clearFake(); handlers.caption?.(c, 0, 0); wait = setTimeout(() => { if (!bounded && mine === generation) estimate(c, u.rate); }, 350); fakeTimers.push(wait); };
     u.onboundary = e => {

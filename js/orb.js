@@ -1,6 +1,14 @@
 // A true 3D core: drag or swipe to spin it, tap to talk. Canvas only, no libraries.
 import { orbColors } from './theme.js';
+import { state as app } from './store.js';
+import { drawNeural, drawHud, drawWave } from './core-art.js';
 const TAU = Math.PI * 2;
+export const CORES = {
+  neural: { label: 'Neural core', blurb: 'Processor and circuits' },
+  hud: { label: 'Reactor HUD', blurb: 'Segmented rings' },
+  wave: { label: 'Signal', blurb: 'Live waveform' },
+  atom: { label: 'Classic', blurb: 'The original orb' },
+};
 
 // Words and syllables push energy in; the orb lets it decay.
 let impulse = 0;
@@ -102,6 +110,16 @@ export function createOrb(canvas, getState, { persist = false, onTap } = {}) {
     level += (target - level) * Math.min(1, dt * (target > level ? 22 : 7));
     const palette = orbColors(), [pa, pb] = palette[st] || palette.idle;
     for (let i = 0; i < 3; i++) { colA[i] += (pa[i] - colA[i]) * dt * 4; colB[i] += (pb[i] - colB[i]) * dt * 4; }
+    const style = app.settings.core || 'neural';
+    if (style !== 'atom') {
+      // Flat interface art, drawn in a 400 x 400 space. Dragging still turns it.
+      if (!drag && (vx || vy)) { turn(vx * dt, vy * dt); vx *= .95; vy *= .95; }
+      if (!still) t += dt * (1 + level * 1.6);
+      ctx.setTransform(size / 400, 0, 0, size / 400, size / 2, size / 2);
+      ctx.clearRect(-200, -200, 400, 400);
+      ({ neural: drawNeural, hud: drawHud, wave: drawWave })[style]?.(ctx, { t, level, state: st, a: colA, b: colB, tiltX: Math.atan2(view[2], view[0]), tiltY: view[5] });
+      return;
+    }
     if (!still) { t += dt; spin += dt * (st === 'thinking' ? 2.6 : 1 + level * 1.4); }
     if (!drag && (vx || vy)) {
       turn(vx * dt, vy * dt);

@@ -143,7 +143,8 @@ export function proSkills(ai, undo) {
     async gmail_check() {
       const need = needGoogle('gmail'); if (need) return need;
       const m = await google.mail();
-      return m.length ? reply(`${m.length} unread. Latest from ${m[0].from}: ${m[0].subject}.`, { list: m.map(x => `${x.from}: ${x.subject}`), links: [{ name: 'Open Gmail', url: 'https://mail.google.com' }] }) : reply('Your inbox has nothing unread.');
+      if (!m.length) return reply('Your inbox has nothing unread.');
+      return reply(`${m.length} unread. Latest from ${m[0].from}: ${m[0].subject}.`, { cards: m.map(mailCard), links: [{ name: 'Draft replies to all', cmd: 'draft replies' }, { name: 'Open Gmail', url: 'https://mail.google.com' }] });
     },
     async gmail_search({ query }) {
       const need = needGoogle('gmail'); if (need) return openReply(`Searching Gmail for ${query}`, `https://mail.google.com/mail/u/0/#search/${encodeURIComponent(query)}`, 'Search Gmail');
@@ -250,3 +251,4 @@ export function proSkills(ai, undo) {
     },
   };
 }
+export const mailCard = x => ({ type: 'mail', icon: '✉️', title: x.subject, sub: x.from, text: x.snippet || '', actions: [{ name: 'Draft a reply', cmd: `draft a reply to message ${x.id}` }, { name: 'Open', url: `https://mail.google.com/mail/u/0/#inbox/${x.id}` }] });

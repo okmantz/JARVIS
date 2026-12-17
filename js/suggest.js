@@ -2,6 +2,7 @@
 import { state, save } from './store.js';
 import { me } from './auth.js';
 import { dayKey } from './core.js';
+import { nextAfter } from './learn.js';
 
 export const USES = {
   business: { label: 'Building a business or side income', ideas: [['Create a business plan', 'create a business for '], ['Draft ad copy', 'create ads for ']] },
@@ -31,6 +32,16 @@ export function suggestions(history = [], now = new Date(), limit = 4) {
   const out = [], add = (id, title, command, why, score) => out.push({ id, title, command, why, score });
   const uses = me()?.uses || [];
   for (const h of habitsFrom(history, now)) add(`habit:${h.text.toLowerCase()}`, h.text, h.text, `You often do this around now (${h.days.size} days)`, 80 + h.days.size);
+  const follow = nextAfter(history);
+  if (follow) add(`next:${follow.toLowerCase()}`, follow, follow, 'You usually do this next', 78);
+  // Something useful from the very first visit, before there is any history.
+  const hr = now.getHours();
+  if (hr >= 15 && hr < 20) add('starter:dinner', 'What should I make for dinner?', 'what should I make for dinner', 'Real recipes from FOODIE', 52);
+  if (hr >= 19 || hr < 2) add('starter:movie', 'Find something to watch', 'what should we watch', 'Picks from Movie Night', 51);
+  if (hr >= 9 && hr < 17) add('starter:day', 'Plan my day', 'plan my day', 'Tasks and calendar in order', 40);
+  add('starter:screen', 'Ask about what’s on your screen', 'what’s on my screen', 'Try it', 14);
+  add('starter:music', 'Put some music on', 'play chill', 'Plays in RHYTHM', 13);
+  add('starter:business', 'Draft a few business ideas', 'create 3 businesses', 'Plans, sites and ads', 12);
   if (state.approvals.length) add('approvals', `Review ${state.approvals.length} waiting approval${state.approvals.length > 1 ? 's' : ''}`, 'show approvals', 'Nothing goes out until you say so', 99);
   const overdue = state.tasks.filter(t => !t.done && t.due && t.due < now.getTime());
   if (overdue.length) add('overdue', `Finish “${overdue[0].title.slice(0, 40)}”`, 'show my tasks', `${overdue.length} overdue`, 90);

@@ -1,6 +1,8 @@
 import * as hands from './hands.js';
 import * as mcp from './mcp.js';
-import { applyTheme, BACKGROUNDS, ACCENTS, ORBS } from './theme.js';
+import { applyTheme, BACKGROUNDS, ACCENTS, ORBS, PATTERNS } from './theme.js';
+import { createOrb, pulse, CORES } from './orb.js';
+import { VOICES, CHIMES, chime } from './voices.js';
 // Screens. Each returns a DOM node; app.js re-renders on data changes.
 import { h, fmtWhen, download, slug, markdown, toCSV, ics, gcalLink } from './util.js';
 import { state, save, uid, getSecret, setSecret, persistSecrets, exportData, importData, wipe } from './store.js';
@@ -278,22 +280,48 @@ export function connect({ refresh, toast, checkAI, command }) {
 export function settings({ toast, float, refresh }) {
   const s = state.settings;
   const t = s.theme;
-  const pick = (key, value) => { t[key] = value; save(); applyTheme(); refresh(); };
-  const swatch = (key, id, label, background, round) => h('button', { class: `swatch${round ? ' round-chip' : ''}`, 'aria-pressed': String(t[key] === id), onclick: () => pick(key, id) }, h('i', { style: `background:${background}` }), label);
+  const pick = (key, value) => { t[key] = value; save(true); applyTheme(); refresh(); };
+  const set = (key, value) => { s[key] = value; save(true); refresh(); };
+  const swatch = (key, id, label, background, round) => h('button', { class: `swatch${round ? ' round-chip' : ''}`, 'aria-pressed': String((t[key] || 'none') === id), onclick: () => pick(key, id) }, h('i', { style: `background:${background}` }), label);
   const gradient = x => `linear-gradient(135deg,${x.a},${x.b})`;
+  const option = (label, on, onclick, blurb) => h('button', { class: 'swatch', 'aria-pressed': String(on), onclick }, h('b', {}, label), blurb && h('small', {}, blurb));
+
+  // A live sample that stays in view while you change things.
+  let talking = 0;
+  const sample = h('canvas', { class: 'orb preview-orb', role: 'img', 'aria-label': 'Preview of Jarvis' });
+  createOrb(sample, () => Date.now() < talking ? 'speaking' : 'idle');
+  const hear = (line = 'Good evening. All systems are ready.') => { talking = Date.now() + 2600; pulse(1); voice.speak(line, { force: true }); };
+  const preview = h('section', { class: 'card preview' }, sample,
+    h('div', { class: 'preview-side' }, h('b', {}, 'Live preview'), h('p', { class: 'msg jarvis' }, 'Good evening. All systems are ready.'),
+      h('div', { class: 'bar' }, h('button', { class: 'primary small', onclick: () => hear() }, 'Hear it'), h('button', { class: 'small', onclick: () => { chime(s.chime); pulse(1.3); } }, 'Play chime'))));
+  const slider = (label, key, min, max, fallback) => field(label, h('input', { type: 'range', min, max, step: .05, value: s[key] ?? fallback, onchange: e => { s[key] = +e.target.value; save(true); hear(); } }));
+  const useVoice = k => { Object.assign(s, { voicePreset: k, voice: '', pitch: VOICES[k].pitch, rate: VOICES[k].rate }); save(true); refresh(); voice.speak(`${VOICES[k].label} voice. At your service.`, { force: true }); };
+
   return page('Settings',
-    card('Background', h('div', { class: 'swatches' }, Object.entries(BACKGROUNDS).map(([id, x]) => swatch('bg', id, x.label, `radial-gradient(circle at 70% 0%,${x.glow},${x.bg} 75%)`)))),
+    preview,
+    card('Jarvis design', h('div', { class: 'swatches' }, Object.entries(CORES).map(([id, x]) => option(x.label, (s.core || 'neural') === id, () => set('core', id), x.blurb))),
+      h('h3', {}, 'Core colour'), h('div', { class: 'swatches' }, Object.entries(ORBS).map(([id, x]) => swatch('orb', id, x.label, x.a ? gradient(x) : 'linear-gradient(135deg,var(--accent),var(--accent-2))', true)))),
+    card('Background', h('div', { class: 'swatches' }, Object.entries(BACKGROUNDS).map(([id, x]) => swatch('bg', id, x.label, `radial-gradient(circle at 70% 0%,${x.glow},${x.bg} 75%)`))),
+      h('h3', {}, 'Pattern'), h('div', { class: 'swatches' }, Object.entries(PATTERNS).map(([id, x]) => option(x, (t.pattern || 'grid') === id, () => pick('pattern', id))))),
     card('Accent', h('div', { class: 'swatches' }, Object.entries(ACCENTS).map(([id, x]) => swatch('accent', id, x.label, gradient(x), true))),
-      field('Your own colour', h('input', { type: 'color', value: t.custom || '#6fd6ff', onchange: e => { t.custom = e.target.value; pick('accent', 'custom'); } }))),
-    card('Jarvis orb', h('div', { class: 'swatches' }, Object.entries(ORBS).map(([id, x]) => swatch('orb', id, x.label, x.a ? gradient(x) : 'linear-gradient(135deg,var(--accent),var(--accent-2))', true))),
-      empty('Drag or swipe the orb on the home screen to spin it.')),
-    card('Initiative', field('How hands-on', h('select', { onchange: e => { s.hands = e.target.value; save(true); } }, [['suggest', 'Suggest things'], ['prepare', 'Prepare drafts and plans'], ['quiet', 'Only when asked']].map(([v, l]) => h('option', { value: v, selected: s.hands === v }, l))))),
+      field('Your own colour', h('input', { type: 'color', value: t.custom || '#6fd6ff', oninput: e => { t.custom = e.target.value; t.accent = 'custom'; save(true); applyTheme(); } }))),
     card('Voice',
-      toggle('Speak replies', s, 'speak'),
-      field('Voice', h('select', { onchange: e => { s.voice = e.target.value; save(true); voice.speak('At your service.'); } },
-        h('option', { value: '' }, 'Automatic (British if available)'), voice.voices().filter(v => v.lang.startsWith('en')).map(v => h('option', { value: v.name, selected: v.name === s.voice }, `${v.name} (${v.lang})`)))),
-      field('Speed', h('input', { type: 'range', min: .7, max: 1.5, step: .05, value: s.rate, onchange: e => { s.rate = +e.target.value; save(true); voice.speak('At your service.'); } })),
+      h('div', { class: 'swatches' }, Object.entries(VOICES).map(([id, x]) => option(x.label, !s.voice && s.voicePreset === id, () => useVoice(id), x.blurb))),
+      empty('Voices come from your device, so some sound alike on some devices. Fine-tune below or choose an exact voice.'),
+      field('Exact device voice', h('select', { onchange: e => { s.voice = e.target.value; save(true); refresh(); hear(); } },
+        h('option', { value: '' }, 'Use the style above'), voice.voices().filter(v => v.lang.startsWith('en')).map(v => h('option', { value: v.name, selected: v.name === s.voice }, `${v.name} (${v.lang})`)))),
+      slider('Pitch', 'pitch', .3, 1.6, .95), slider('Speed', 'rate', .7, 1.5, 1),
+      toggle('Speak replies', s, 'speak')),
+    card('Sounds', h('div', { class: 'swatches' }, Object.entries(CHIMES).map(([id, x]) => option(x.label, s.chime === id, () => { set('chime', id); chime(id); })))),
+    card('Listening',
+      field('Wake word', h('select', { onchange: e => { voice.setWake(e.target.value === 'on'); save(true); } }, [['on', 'Always listen for “Jarvis”'], ['off', 'Only when I tap']].map(([v, l]) => h('option', { value: v, selected: s.wake === (v === 'on') }, l)))),
+      toggle('Keep listening when I’m in another tab', s, 'keepListening'),
       !voice.canListen && empty('This browser has no speech recognition. Try Chrome, Edge, or Safari.')),
+    card('Initiative', field('How hands-on', h('select', { onchange: e => { s.hands = e.target.value; save(true); } }, [['suggest', 'Suggest things'], ['prepare', 'Prepare drafts and plans'], ['quiet', 'Only when asked']].map(([v, l]) => h('option', { value: v, selected: s.hands === v }, l))))),
+    card('What Jarvis has learned',
+      Object.keys(state.learn.aliases || {}).length ? Object.entries(state.learn.aliases).map(([phrase, cmd]) => h('div', { class: 'row' }, h('span', { class: 'grow' }, `“${phrase}”`, h('div', { class: 'muted' }, `means: ${cmd}`)),
+        h('button', { class: 'icon-btn danger', 'aria-label': `Forget ${phrase}`, onclick: () => { delete state.learn.aliases[phrase]; save(true); refresh(); } }, icon('trash')))) : empty('Nothing yet. When I miss a request and you tap what you meant, I keep your wording here.'),
+      h('button', { onclick: () => { state.learn.taste = {}; state.learn.shownMovies = []; state.learn.used = {}; state.learn.dismissed = {}; save(true); toast('Taste and suggestion history cleared.'); } }, 'Reset likes and suggestions')),
     card('You',
       text('Name', s.name, v => { s.name = v; }),
       text('City (for weather)', s.city, v => { s.city = v; }, { placeholder: 'Austin, Texas' }),

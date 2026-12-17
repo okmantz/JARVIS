@@ -12,7 +12,7 @@ A voice-driven personal assistant that runs as a static site. It works without A
 Hidden files (`.nojekyll`, `.gitignore`) may not come across in a drag and drop. The app works without them.
 
 ## Talk to it
-Tap the core or the mic. Turn on **Wake word** to say "Jarvis, ..." hands-free (only while the app is open and on screen). Say **help** for examples.
+Tap the core or the mic. Turn on **Wake word** to say "Jarvis, ..." hands-free (while the app is open). Say **help** for examples.
 
 | Say | What happens |
 |---|---|
@@ -109,6 +109,41 @@ Keys, the pairing token and your data stay in this browser, unencrypted. All `ok
 
 ## Add a skill
 Add a pattern to `R` in `js/nlu.js` and a handler with the same name to `S` in `js/skills.js`.
+
+---
+
+## What's new in version 4
+
+### Your six apps answer inside Jarvis, without AI
+Jarvis uses the data and engines of FOODIE, Movie Night and RHYTHM and shows picture cards in the chat. **Keep those repos published on `okmantz.github.io`**; Jarvis loads them from there.
+
+| Say | You get |
+|---|---|
+| What should I watch tonight · a scary 90s movie · movies like Inception · movies with Tom Hanks | Posters, match score, cast, trailer and streaming links, like and dislike |
+| What should I make for dinner · make a meal plan for this week · how do I make chicken tikka masala | Photos, time, macros, cost, ingredients and steps; plans save to FOODIE |
+| Play <song or artist> · pause · next | Plays in RHYTHM (30-second previews unless RHYTHM has a full source) |
+| Create 3 businesses · create a business for <idea> | Plan, website, funnel and ad copy, with handoff to PILOT and SOVEREIGN. Without AI these are templated first drafts |
+| Edit a video, or attach one with + | Opens it in EDEN |
+
+### Screen
+- **With JARVIS Hands (computer, Chrome or Edge):** asks "what's on my screen" about the page you were last on. It reads that page's text.
+- **With Share my screen:** lasts until you stop sharing. Describing what is in the picture needs an AI model that can see.
+- **Phones:** browsers don't allow either. Attach a screenshot with + (needs AI).
+
+### Floating Jarvis on every website
+Reinstall JARVIS Hands: `chrome://extensions` → Developer mode → remove the old one → **Load unpacked** → the `extension` folder. A round button appears on web pages (drag it up or down, or press Alt+J). It talks to the Jarvis tab and opens one if needed. It can't appear on browser settings pages, the Web Store, other desktop programs or phones.
+
+### Always listening
+The first quiz asks. Change it under Settings → Listening. It works while a Jarvis page is open (another tab is usually fine); no website can listen after it is closed.
+
+### Email
+Gmail only, through Connect → Google, or `google/JarvisBridge.gs` for checks every 5 minutes. New mail appears as cards with draft buttons. Nothing is sent until you confirm.
+
+### Voices and looks
+Settings has a live preview, eight voice styles (built from the voices on your device), pitch and speed, chimes, four core designs, colours and background patterns.
+
+### Learning
+It remembers likes and dislikes, what you usually do next, and the wording you pick when it misunderstands. It does not rewrite its own code.
 
 ---
 

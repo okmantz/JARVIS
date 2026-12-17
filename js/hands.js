@@ -6,12 +6,17 @@ if (globalThis.window) {
   window.addEventListener('message', e => {
     if (e.source !== window || e.origin !== location.origin || e.data?.from !== 'jarvis-hands') return;
     if (e.data.hello) { present = true; return; }
+    if (e.data.event) { onEvent?.(e.data); return; }
     const w = waiting.get(e.data.id); if (!w) return;
     waiting.delete(e.data.id); e.data.error ? w.reject(new Error(e.data.error)) : w.resolve(e.data.result);
   });
   window.postMessage({ from: 'jarvis-page', ping: true }, location.origin);
 }
 export const available = () => present;
+let onEvent = null;
+export const listen = fn => { onEvent = fn; };
+/** Tell the overlay on other sites what Jarvis is doing. */
+export function emit(event) { if (present) window.postMessage({ from: 'jarvis-page', event }, location.origin); }
 export function hands(op, args = {}) {
   if (!present) return Promise.reject(new Error('Install the JARVIS Hands extension on a computer to let me work inside other tabs.'));
   return new Promise((resolve, reject) => {

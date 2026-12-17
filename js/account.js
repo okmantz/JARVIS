@@ -3,7 +3,9 @@ import * as auth from './auth.js';
 import { USES } from './suggest.js';
 import { state, save } from './store.js';
 import { h } from './util.js';
-import { applyTheme } from './theme.js';
+import { applyTheme, ACCENTS } from './theme.js';
+import { VOICES } from './voices.js';
+import * as voice from './voice.js';
 
 export const PIECES = ['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'];
 const piece = n => `assets/avatars/${n}.webp`;
@@ -34,19 +36,38 @@ export function avatarPicker(onChange) {
 
 const HANDS = [['suggest', 'Suggest things, I’ll decide'], ['prepare', 'Prepare drafts and plans for me'], ['quiet', 'Only do what I ask']];
 const APPS = ['Gmail', 'Google Calendar', 'Google Drive', 'Notion', 'Canva', 'Slack'];
+/** One question per screen, with Back and Next. */
 export function questionnaire(done) {
-  const account = auth.me(), uses = new Set(account.uses), tools = new Set(account.tools || []);
-  const boxes = (name, set, entries, type = 'checkbox') => entries.map(([value, label]) => h('label', { class: 'choice' },
-    h('input', { type, name, value, checked: set.has(value), onchange: e => { if (type === 'radio') set.clear(); e.target.checked ? set.add(value) : set.delete(value); } }), label));
-  const hands = new Set([state.settings.hands]);
-  return h('div', { class: 'card' }, h('h1', {}, 'Make it yours'), h('p', {}, 'Three quick questions. Change them any time in your profile.'),
-    h('h3', {}, 'What will you mostly use Jarvis for?'), boxes('uses', uses, Object.entries(USES).map(([k, v]) => [k, v.label])),
-    h('h3', { style: 'margin-top:14px' }, 'How hands-on should it be?'), boxes('hands', hands, HANDS, 'radio'),
-    h('h3', { style: 'margin-top:14px' }, 'Which of these do you use?'), boxes('tools', tools, APPS.map(a => [a, a])),
-    h('button', { class: 'primary', onclick: () => {
-      auth.update({ uses: [...uses], tools: [...tools], onboarded: true });
-      state.settings.hands = [...hands][0] || 'suggest'; save(); done();
-    } }, 'Start using Jarvis'));
+  const account = auth.me(), uses = new Set(account.uses), tools = new Set(account.tools || []), set = state.settings;
+  const boxes = (name, chosen, entries, type = 'checkbox', changed) => entries.map(([value, label]) => h('label', { class: 'choice' },
+    h('input', { type, name, value, checked: chosen.has(value), onchange: e => { if (type === 'radio') chosen.clear(); e.target.checked ? chosen.add(value) : chosen.delete(value); changed?.(value); } }), h('span', {}, label)));
+  const one = v => new Set([v]);
+  const hands = one(set.hands), voiceChoice = one(set.voicePreset), accent = one(set.theme.accent), listen = one(account.onboarded && !set.wake ? 'tap' : 'always');
+  const steps = [
+    ['What will you use Jarvis for?', 'Pick as many as you like.', () => boxes('uses', uses, Object.entries(USES).map(([k, v]) => [k, v.label]))],
+    ['How hands-on should it be?', 'It always asks before sending, buying or deleting.', () => boxes('hands', hands, HANDS, 'radio')],
+    ['Which of these do you use?', 'Jarvis will offer to connect them.', () => boxes('tools', tools, APPS.map(a => [a, a]))],
+    ['Choose my voice', 'Tap one to hear it.', () => boxes('voice', voiceChoice, Object.entries(VOICES).map(([k, v]) => [k, `${v.label} · ${v.blurb}`]), 'radio', k => { Object.assign(set, { voicePreset: k, voice: '', pitch: VOICES[k].pitch, rate: VOICES[k].rate }); voice.speak('At your service.', { force: true }); })],
+    ['Pick a colour', 'It changes as you tap.', () => boxes('accent', accent, Object.entries(ACCENTS).map(([k, v]) => [k, v.label]), 'radio', k => { set.theme.accent = k; applyTheme(); })],
+    ['Should I always listen?', 'Say “Jarvis” any time it’s open. Your browser will ask for the microphone. Speech is processed by your browser’s speech service.', () => boxes('listen', listen, [['always', 'Yes, always listen for “Jarvis”'], ['tap', 'No, only when I tap']], 'radio')],
+  ];
+  let at = 0;
+  const root = h('div', { class: 'card quiz' });
+  function finish() {
+    auth.update({ uses: [...uses], tools: [...tools], onboarded: true });
+    set.hands = [...hands][0] || 'suggest'; set.wake = listen.has('always') && voice.canListen; save(); done();
+  }
+  function show() {
+    const [title, sub, body] = steps[at], last = at === steps.length - 1;
+    root.replaceChildren(
+      h('div', { class: 'quiz-progress', role: 'progressbar', 'aria-valuemin': 1, 'aria-valuemax': steps.length, 'aria-valuenow': at + 1 }, steps.map((_, i) => h('i', { class: i <= at ? 'on' : '' }))),
+      h('p', { class: 'muted' }, `Question ${at + 1} of ${steps.length}`), h('h1', {}, title), h('p', {}, sub), h('div', { class: 'quiz-body' }, body()),
+      h('div', { class: 'quiz-nav' },
+        h('button', { type: 'button', disabled: at === 0, onclick: () => { at--; show(); } }, 'Back'),
+        h('button', { type: 'button', class: 'primary', onclick: () => { if (last) finish(); else { at++; show(); } } }, last ? 'Start using Jarvis' : 'Next')));
+  }
+  show();
+  return root;
 }
 
 /** Blocks the app until someone is signed in and has answered. Resolves only for them. */

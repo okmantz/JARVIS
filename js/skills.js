@@ -8,6 +8,7 @@ import * as remote from './remote.js';
 import * as google from './google.js';
 import { proSkills } from './pro.js';
 import { agent } from './agent.js';
+import * as learn from './learn.js';
 import { ui, setUI, reply, pick, find, openReply, addDoc, schedule, upcoming, human, money, cap } from './core.js';
 import { fmtWhen } from './util.js';
 
@@ -33,6 +34,9 @@ const TEMPLATES = {
 
 const S = {
   help: () => reply('Here is what I can do. No AI needed for any of these.', { list: [
+    'What should I watch tonight · A 90s comedy · Movies like Inception', 'What should I make for dinner · Make a meal plan · How do I make chicken tikka masala',
+    'Play Bohemian Rhapsody by Queen · Pause the music', 'Create 3 businesses · Create a business for mobile car detailing · Edit a video',
+    'Share my screen · What’s on my screen',
     'Research solar incentives in Texas', 'Summarize example.com/article', 'News about AI', 'Bitcoin price · 100 usd to eur',
     'Translate good morning to Spanish', 'Remind me every weekday at 9am to check email', 'Plan my day · Good morning',
     'Add milk and eggs to my shopping list', 'Track habit reading · Log habit reading', 'Spent 12.50 on lunch · Show expenses',
@@ -270,11 +274,13 @@ const complex = s => !/^(?:create|start|build|launch|log |make a|i decided|every
 async function handle(text, depth) {
   const s = clean(text);
   if (!s) return [reply('Yes?')];
+  const learned = depth < 2 && learn.meaning(s);
+  if (learned) return handle(learned, depth + 1);
   const routine = state.routines.find(r => r.phrase === s.toLowerCase() || `run ${r.phrase}` === s.toLowerCase());
   if (routine && depth < 2) return handle(routine.commands, depth + 1);
   if (needsAI() && complex(s)) return agent(s, runIntent);
 
-  const parts = /^(?:every|each|log |i(?:'ve)? decided|create|start|build|launch|give sovereign|make a meal|plan (?:my )?meals|type |deep research|tweet|linkedin|whatsapp)\b/i.test(s) ? [s] : split(s), out = [];
+  const parts = /^(?:every|each|log |i(?:'ve)? decided|create|start|build|launch|give sovereign|make a meal|plan (?:my )?meals|type |open .+ and (?:type|write|ask|search)|what|reply|how |deep research|tweet|linkedin|whatsapp)\b/i.test(s) ? [s] : split(s), out = [];
   for (const part of parts) {
     try {
       const nested = depth < 2 && state.routines.find(r => r.phrase === part.toLowerCase());
@@ -284,8 +290,9 @@ async function handle(text, depth) {
       if (needsAI()) { out.push(...await agent(part, runIntent)); continue; }
       if (SITES[part.toLowerCase()]) { out.push(await S.open({ name: part, url: SITES[part.toLowerCase()] })); continue; }
       if (calculate(part) != null) { out.push(reply(String(calculate(part)))); continue; }
-      out.push(reply(`I don't have a built-in skill for that yet. I can search it, or connect an AI for open-ended requests.`,
-        { links: [{ name: `Search Google for "${part.slice(0, 40)}"`, url: ENGINES.google(part) }, { name: 'Connect AI', view: 'connect' }] }));
+      const near = learn.closest(part);
+      out.push(reply(near.length ? 'I’m not sure what you meant. Tap the closest one and I’ll remember that wording.' : 'I don’t know that one yet. Teach me with “when I say …, do …”, search it, or connect an AI for open-ended requests.',
+        { links: [...near.map(cmd => ({ name: cmd, cmd, learn: part })), { name: `Search Google for "${part.slice(0, 40)}"`, url: ENGINES.google(part) }, { name: 'Connect AI', view: 'connect' }] }));
     } catch (e) {
       out.push(reply(`That didn't work: ${e.message}`));
     }

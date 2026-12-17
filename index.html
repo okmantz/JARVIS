@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src *; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:*; connect-src *; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>J.A.R.V.I.S</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -32,11 +32,11 @@
     <div id="timers" aria-live="polite"></div>
     <main id="view"></main>
     <form id="composer" class="composer" autocomplete="off">
-      <button type="button" id="attach" class="round ghost" aria-label="Import a file" title="Import a text, Markdown or CSV file"></button>
+      <button type="button" id="attach" class="round ghost" aria-label="Attach a file" title="Attach a document, table, picture or video"></button>
       <input id="input" type="text" placeholder="Ask or command…" aria-label="Command" enterkeyhint="send">
       <button type="button" class="round mic" aria-label="Talk to Jarvis"></button>
       <button type="submit" class="round send" aria-label="Send"></button>
-      <input id="file" type="file" accept=".txt,.md,.csv,.json,text/*" hidden>
+      <input id="file" type="file" accept=".txt,.md,.csv,.json,text/*,image/*,video/*" hidden>
     </form>
   </div>
 </div>

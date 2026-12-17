@@ -1,4 +1,5 @@
 import { parseJob } from './jobs.js';
+import { smart, fallback } from './intents.js';
 // Offline language understanding: dates, maths, and command matching. No DOM, no network.
 
 const NUM = { a:1, an:1, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10,
@@ -382,13 +383,21 @@ export function parse(text, now = new Date()) {
   const s = clean(text);
   if (!s) return null;
   // Routine definitions contain other commands, so they are matched first.
-  for (const [intent, re, fn] of [...R.filter(r => r[0] === 'routine_add'), ...POWER, ...PRO, ...R, ...LAST]) {
-    const m = s.match(re);
-    if (!m) continue;
-    const args = fn ? fn(m, now) : {};
-    if (args) return { intent, args, text: s };
-  }
-  return null;
+  const routine = R.filter(r => r[0] === 'routine_add');
+  if (!routine.some(r => r[1].test(s))) { const x = smart(s); if (x) return { ...x, text: s }; }
+  const match = rules => {
+    for (const [intent, re, fn] of rules) {
+      const m = s.match(re);
+      if (!m) continue;
+      const args = fn ? fn(m, now) : {};
+      if (args) return { intent, args, text: s };
+    }
+    return null;
+  };
+  const found = match([...routine, ...POWER, ...PRO, ...R]);
+  if (found) return found;
+  const other = fallback(s);
+  return other ? { ...other, text: s } : match(LAST);
 }
 
 const VERB = '(?:open|search|research|remind|create|make|set|start|schedule|add|play|lock|take a note|note|show|check|email|flip|roll|do research|look up|google|summari[sz]e|translate|log|track|plan|save|post|send|trigger|read)';

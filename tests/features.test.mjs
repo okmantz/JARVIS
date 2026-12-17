@@ -92,3 +92,15 @@ test('the extension only obeys the JARVIS page', async () => {
   const ok = await ask('https://okmantz.github.io/JARVIS/#home', 'tabs');
   assert.deepEqual(ok.result.map(t => t.id), [1]);
 });
+
+test('sibling apps, screen and overlay phrasings', () => {
+  is('what movie should I watch tonight', 'movie_pick', { shows: false });
+  is('jarvis what should I make for dinner?', 'dinner_ideas');
+  is('create a meal plan for this week', 'meal_plan');
+  is('how do I make chicken tikka masala', 'recipe');
+  is('movies like Inception', 'movie_like');
+  is('play Bohemian Rhapsody by Queen', 'music_play');
+  is('create 3 businesses', 'business_many', { count: 3 });
+  is("what's on my screen", 'screen_ask');
+  is('share my screen', 'screen_share');
+});

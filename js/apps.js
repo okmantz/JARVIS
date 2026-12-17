@@ -78,15 +78,6 @@ export async function bridge(id) {
 }
 
 /* ---------- music ---------- */
-export async function playMusic(query) {
-  const win = await load('rhythm');
-  const R = await until(() => win.R?.api?.search && win.R.player && win.R, 25000, 'RHYTHM');
-  const found = await R.api.search(query);
-  const tracks = [...(found.tracks || []), ...(found.indie || [])];
-  if (!tracks.length) return null;
-  R.player.play(tracks, 0, { type: 'search', name: query });
-  return tracks[0];
-}
 export async function musicControl(op) {
   if (!frames.rhythm) return false;
   const win = await frames.rhythm.ready, P = win.R?.player;
@@ -105,30 +96,4 @@ export async function editVideo(file) {
   const drop = await until(() => win.document.querySelector('.drop'), 20000, 'EDEN’s home screen');
   const data = new win.DataTransfer(); data.items.add(new win.File([file], file.name, { type: file.type }));
   drop.dispatchEvent(new win.DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data }));
-}
-
-/* ---------- movies ---------- */
-let movieLib = null;
-const script = src => new Promise((resolve, reject) => {
-  const s = h('script', { src }); s.onload = resolve; s.onerror = () => { s.remove(); reject(new Error('I couldn’t load the Movie Night library.')); }; document.head.append(s);
-});
-const MOODS = [['laugh', /funny|comedy|laugh/], ['scare', /scary|horror/], ['thrill', /thrill|action|suspense|exciting/], ['romance', /romantic|romance|date/], ['cozy', /cozy|comfort|feel.?good|family|light/], ['mind', /mind|smart|brain|twist|mystery/], ['heart', /sad|cry|emotional|drama/], ['epic', /epic|sci.?fi|fantasy|adventure/], ['dark', /dark|gritty|crime/]];
-export const moodsIn = text => MOODS.filter(([, re]) => re.test(String(text).toLowerCase())).map(([m]) => m).slice(0, 3);
-export async function recommend({ query = '', shows = false, limit = 5 } = {}) {
-  movieLib ||= (async () => {
-    const base = appUrl('movies');
-    for (const f of ['engine', 'movies', 'shows']) await script(`${base}js/${f}.js`);
-  })();
-  try { await movieLib; } catch (e) { movieLib = null; throw e; }
-  /* global MOVIES, SHOWS */
-  const E = globalThis.MovieEngine, list = shows ? (typeof SHOWS !== 'undefined' ? SHOWS : []) : (typeof MOVIES !== 'undefined' ? MOVIES : []);
-  const moods = moodsIn(query);
-  E.calibrate(list);
-  const pref = E.quizPreference([], moods.length ? moods : ['cozy', 'laugh']);
-  const text = query.toLowerCase();
-  const filter = E.contextFilter({ audience: /family|kids/.test(text) ? 'family' : /date/.test(text) ? 'date' : '', era: /classic|old/.test(text) ? 'classic' : /new|recent/.test(text) ? 'recent' : '', length: /short/.test(text) ? 'short' : '' });
-  // Draw a wider list, then sample it so asking twice gives something new.
-  const pool = E.buildRecommendations(list, pref, { limit: limit * 4, filter, popularity: 1.6 });
-  return pool.map(r => ({ r, k: Math.random() * .35 + (r.score || r.fit || 0) })).sort((a, b) => b.k - a.k).slice(0, limit)
-    .map(({ r }) => ({ title: r.movie.title, year: r.movie.year || r.movie.startYear || '', why: r.why, description: r.movie.description || '' }));
 }

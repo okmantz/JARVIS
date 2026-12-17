@@ -19,6 +19,13 @@ import { gate, avatar } from './account.js';
 import { applyTheme } from './theme.js';
 import { suggestions, took, dismiss } from './suggest.js';
 import { draftReplies } from './power.js';
+import { cardEl } from './cards.js';
+import { mailCard } from './pro.js';
+import * as media from './media.js';
+import * as learn from './learn.js';
+import * as hands from './hands.js';
+import * as screen from './screen.js';
+import { chime } from './voices.js';
 
 // Nothing below runs until someone is signed in and has answered the short questionnaire.
 const account = await gate();
@@ -37,7 +44,7 @@ if (params.has('widget')) document.body.classList.add('mini');
 function toast(msg, ms = 6000) { const el = h('div', { class: 'toast', onclick: () => el.remove() }, msg); $('#toasts').append(el); setTimeout(() => el.remove(), ms); }
 function openUrl(url) {
   const w = window.open('about:blank', '_blank'); // returns null when the pop-up blocker steps in
-  if (!w) return false;
+  if (!w) { if (!hands.available()) return false; hands.hands('open', { url }).catch(() => {}); return true; }
   w.opener = null; w.location.replace(url); return true;
 }
 let asking = Promise.resolve();
@@ -48,6 +55,7 @@ function confirmBox(message) {
     if (!state.approvals.some(a => a.title === message)) { state.approvals.push({ id: uid(), title: message, command: background, t: Date.now() }); state.approvals = state.approvals.slice(-20); save(true); }
     return Promise.resolve(false);
   }
+  if (document.hidden && hands.available()) hands.hands('focus').catch(() => {}); // bring the question to you
   const ask = () => new Promise(resolve => {
     const doc = widget.floatingDocument() || document; // ask wherever the user is looking
     const d = doc.createElement('dialog');
@@ -103,8 +111,11 @@ setInterval(() => {
 /* ---------- Conversation ---------- */
 const orbState = () => voice.isSpeaking() ? 'speaking' : busy ? 'thinking' : voice.listening() === 'once' ? 'listening' : 'idle';
 const statusText = () => voice.isSpeaking() ? 'Speaking · tap to stop' : busy ? 'Working' : voice.listening() === 'once' ? 'Listening' : voice.listening() === 'wake' ? 'Say “Jarvis…”' : 'Tap to talk';
+let sent = '';
 function statusLine(interim) {
   widget.update({ status: interim || statusText() });
+  const now = interim ? 'Listening' : statusText();
+  if (now !== sent) { sent = now; hands.emit({ type: 'status', text: now }); }
   const el = $('#orb-status'); if (!el) return;
   el.textContent = interim ? 'Listening' : statusText();
   $('.stage')?.setAttribute('data-state', orbState());
@@ -127,9 +138,13 @@ function bubble(m) {
   if (m.steps?.length) el.append(h('div', { class: 'steps' }, m.steps.map(s => h('span', {}, icon('check'), s))));
   el.append(h('div', { class: 'text' }, m.text));
   if (m.list) el.append(h('ul', {}, m.list.map(x => h('li', {}, x))));
+  if (m.image) el.append(h('img', { class: 'shot', src: m.image, alt: 'What Jarvis saw' }));
+  if (m.cards?.length) { el.classList.add('wide'); el.append(h('div', { class: 'results' }, m.cards.map(c => cardEl(c, cardActions)))); }
   const actions = [];
   for (const l of m.links || []) {
-    if (l.view) actions.push(h('button', { class: 'small', onclick: () => go(l.view, l.id) }, l.name));
+    if (l.cmd) actions.push(h('button', { class: 'small', onclick: () => { if (l.learn) learn.alias(l.learn, l.cmd); if (l.cmd === 'share my screen') shareScreen(); else command(l.cmd); } }, l.name));
+    else if (l.act === 'video') actions.push(h('button', { class: 'small primary', onclick: () => $('#file').click() }, l.name));
+    else if (l.view) actions.push(h('button', { class: 'small', onclick: () => go(l.view, l.id) }, l.name));
     else if (l.act === 'widget') actions.push(h('button', { class: 'small primary', onclick: float }, l.name));
     else if (/^(https?:|mailto:|tel:|sms:)/.test(l.url)) actions.push(h('a', { class: 'btn small', href: l.url, ...(l.same ? {} : { target: '_blank', rel: 'noopener noreferrer' }) }, l.name));
   }
@@ -137,6 +152,14 @@ function bubble(m) {
   if (actions.length) el.append(h('div', { class: 'actions' }, actions));
   return el;
 }
+const cardActions = {
+  command: t => command(t),
+  open: v => go(v),
+  rate: (kind, id, up) => { media.rate(kind, id, up); toast(up ? 'Noted. More like that.' : 'Noted. I won’t suggest it again.', 2500); },
+  track: (id, q) => media.playTrack(id, q).catch(e => toast(e.message)),
+};
+/** Screen sharing has to start straight from a tap, so it can't wait in the command queue. */
+function shareScreen() { screen.share().then(() => toast('I can see your screen until you stop sharing. Ask me about it.'), e => toast(e.name === 'NotAllowedError' ? 'Screen sharing cancelled.' : e.message)); }
 const ephemeral = []; // replies never written to storage (passwords)
 function drawChat() {
   const c = $('#chat'); if (!c) return;
@@ -145,6 +168,11 @@ function drawChat() {
   c.replaceChildren(...all.map(bubble));
   if (busy) c.append(h('div', { class: 'msg jarvis pending', id: 'pending' }, h('i', {}), h('i', {}), h('i', {}), h('span', {}, progressText || 'Working…')));
   c.scrollTop = c.scrollHeight;
+}
+// A long answer should be read from its top, not its bottom.
+function scrollToAnswer() {
+  const c = $('#chat'), last = c?.lastElementChild;
+  if (last?.classList.contains('wide')) c.scrollTop = last.offsetTop - c.offsetTop - 8;
 }
 function command(text, { auto = false } = {}) {
   text = text.trim(); if (!text) return Promise.resolve();
@@ -164,13 +192,17 @@ function command(text, { auto = false } = {}) {
     }
     for (const r of replies) {
       if (!r.say) continue;
-      const m = { who: 'jarvis', text: r.say, list: r.list, links: r.links, copy: r.copy, steps: r.steps };
+      const m = { who: 'jarvis', text: r.say, list: r.cards?.length ? undefined : r.list, links: r.links, copy: r.copy, steps: r.steps, cards: r.cards };
+      if (r.image) Object.defineProperty(m, 'image', { value: r.image }); // shown now, never written to storage
       (r.ephemeral ? ephemeral : state.chat).push(m);
       // Confirm out loud even when the user is on another screen.
       if (current !== 'home') toast(r.say.slice(0, 240));
     }
     const said = replies.map(r => r.say).filter(Boolean).join(' ');
-    save(true); drawChat(); widget.update({ last: said }); voice.speak(said); statusLine();
+    // Keep storage light: only recent replies keep their cards.
+    state.chat.filter(m => m.cards).slice(0, -8).forEach(m => delete m.cards);
+    save(true); drawChat(); scrollToAnswer(); widget.update({ last: said }); voice.speak(said); statusLine();
+    hands.emit({ type: 'reply', text: [said, ...replies.flatMap(r => r.cards?.length ? [] : (r.list || []).slice(0, 6).map(x => `• ${x}`))].join('\n'), cards: replies.flatMap(r => r.cards || []).slice(0, 4).map(c => ({ title: c.title, sub: c.sub, image: c.image })) });
   };
   // Run immediately when idle so the browser still counts it as a tap (needed to open tabs).
   queue = busy ? queue.then(exec) : exec();
@@ -183,8 +215,8 @@ const greeting = () => { const hr = new Date().getHours(); return `Good ${hr < 1
 
 function home() {
   const open = state.tasks.filter(t => !t.done), up = skills.upcoming();
-  const mine = { business: 'Create a business', work: 'Draft replies', trading: 'Show my trades', health: 'Make a meal plan', learning: 'Deep research', content: 'Edit a video', home: 'What should we watch' };
-  const chips = ['Good morning', 'Plan my day', ...(auth.me()?.uses || []).map(u => mine[u]).slice(0, 3), google.connected('gmail') ? 'Check my email' : 'News', 'Help'];
+  const mine = { business: 'Create a business', work: 'Draft replies', trading: 'Show my trades', health: 'What should I make for dinner', learning: 'Deep research', content: 'Edit a video', home: 'What should we watch' };
+  const chips = ['Good morning', 'What should I watch', 'What’s on my screen', 'Plan my day', ...(auth.me()?.uses || []).map(u => mine[u]).slice(0, 3), google.connected('gmail') ? 'Check my email' : 'News', 'Help'];
   const ideas = state.settings.hands === 'quiet' ? [] : suggestions(history_, new Date(), 3);
   const suggest = h('div', { class: 'suggest', 'aria-label': 'Suggested' }, ideas.map(s => h('div', { class: 'item' },
     h('button', { class: 'go', onclick: () => { took(s.id); if (/ $/.test(s.command)) { const i = $('#input'); i.value = s.command; i.focus(); typed(); } else command(s.command); } }, h('span', {}, s.title), h('small', {}, s.why)),
@@ -277,14 +309,15 @@ function palette() {
     'Every day': ['good morning', 'plan my day', 'remind me to ', 'schedule ', 'add task ', 'set a timer for 10 minutes', 'log habit ', 'spent $ on '],
     'Find out': ['research ', 'summarize ', 'who is ', 'what’s the weather', 'news', 'translate  to spanish', 'bitcoin price', 'search my stuff for '],
     Create: ['write a proposal for ', 'create a table called ', 'create a google doc about ', 'create a canva presentation'],
-    'Your apps': ['make a meal plan', 'show my shopping list', 'what should we watch', 'play ', 'create a business for ', 'edit a video'],
+    'Your apps': ['what should I make for dinner', 'make a meal plan', 'show my shopping list', 'what should we watch', 'play ', 'create 3 businesses', 'create a business for ', 'edit a video'],
+    Screen: ['share my screen', 'what’s on my screen', 'stop sharing my screen'],
     'Memory and autopilot': ['log decision:  because ', 'show my decisions', 'every weekday at 8am run good morning', 'draft replies', 'suggest something', 'list tabs'],
     'Connected apps': ['check my email', 'search my drive for ', 'search notion for ', 'show my github repos', 'slack: ', 'trigger '],
   };
   sheet('What should I do?', Object.entries(groups).map(([title, list]) => [h('h4', {}, title), h('div', { class: 'chips wrap' }, list.map(x => h('button', { onclick: () => {
     $('#dialog').close();
     if (/ $|\$|  /.test(x)) { go('home'); const i = $('#input'); i.value = x; i.focus(); const at = x.includes('  ') ? x.indexOf('  ') + 1 : x.includes('$') ? x.indexOf('$') + 1 : x.length; i.setSelectionRange(at, at); typed(); }
-    else { go('home'); command(x.replace('’', "'")); } } }, x.trim().replace(/\s+/g, ' ') + (/ $|\$|  /.test(x) ? ' …' : ''))))]));
+    else if (x === 'share my screen') { go('home'); shareScreen(); } else { go('home'); command(x.replace('’', "'")); } } }, x.trim().replace(/\s+/g, ' ') + (/ $|\$|  /.test(x) ? ' …' : ''))))]));
 }
 function moreSheet() {
   const item = (name, label, run) => h('button', { onclick: () => { $('#dialog').close(); run(); } }, icon(name), h('span', {}, label));
@@ -297,6 +330,8 @@ function toggleWake() {
 }
 async function attach(file) {
   if (!file) return;
+  if (file.type.startsWith('video/')) { toast('Opening EDEN Studio…'); return apps.editVideo(file); }
+  if (file.type.startsWith('image/')) return askPicture(file);
   if (file.size > 400000) return toast('That file is too big. Keep it under 400 KB.');
   const text = await file.text(), name = file.name.replace(/\.[^.]+$/, '');
   if (/\.csv$/i.test(file.name)) {
@@ -307,6 +342,16 @@ async function attach(file) {
   } else {
     const d = skills.addDoc(name || slug(file.name), text); go('documents', d.id); toast('Imported as a document.');
   }
+}
+async function askPicture(file) {
+  if (!ai.status.online) return toast('Describing a picture needs an AI model that can see. Connect one first.', 8000);
+  const url = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+  go('home');
+  const question = $('#input').value.trim() || 'What is in this picture?'; $('#input').value = ''; typed();
+  state.chat.push({ who: 'me', text: `📎 ${question}` }); busy++; drawChat(); statusLine();
+  let say; try { say = await ai.see(question, url); } catch (e) { say = `I couldn’t read that picture: ${e.message}`; }
+  busy--; const m = { who: 'jarvis', text: say }; Object.defineProperty(m, 'image', { value: url });
+  state.chat.push(m); save(true); drawChat(); statusLine(); voice.speak(say);
 }
 function parseCSV(src) {
   const out = []; let row = [], cell = '', quoted = false;
@@ -326,7 +371,7 @@ skills.setUI({ openUrl, go, progress, toast, addTimer, askNotify, confirm: confi
 voice.init({
   command, state: chrome, interim: statusLine, caption, word: pulse,
   heard: () => pulse(.55 + Math.random() * .3),
-  awake: () => { beep(); pulse(1.2); statusLine('Yes?'); },
+  awake: () => { chime(state.settings.chime); pulse(1.2); statusLine('Yes?'); hands.emit({ type: 'status', text: 'Yes?' }); },
   error: m => { toast(m); chrome(); },
   voices: () => { if (current === 'settings') render(); },
 });
@@ -378,6 +423,11 @@ await pairFromLink();
 go(location.hash.slice(1) || 'home'); if (!$('#view').firstChild) go('home');
 chrome(); drawTimers(); checkAI();
 if (state.settings.wake) voice.setWake(true);
+// The floating overlay (JARVIS Hands) talks to this page: commands typed on other sites run here.
+hands.listen(msg => {
+  if (msg.event === 'ask' && typeof msg.text === 'string') command(msg.text.slice(0, 2000));
+  else if (msg.event === 'talk') talk();
+});
 if (params.has('talk')) { go('home'); toast('Tap the orb and speak.', 4000); if (voice.canListen) voice.toggleTalk(); }
 /* ---------- Autopilot, mail watch and sharing ---------- */
 history_ = await ledger.all().catch(() => []);
@@ -391,6 +441,10 @@ async function watchMail() {
   try {
     const unread = await google.mail('is:unread in:inbox category:primary', 15);
     const fresh = unread.filter(m => !seenMail.has(m.id));
+    if (seenMail.size && fresh.length) {
+      state.chat.push({ who: 'jarvis', text: `New email from ${fresh[0].from}.`, cards: fresh.slice(0, 3).map(mailCard) }); save(true); drawChat();
+      hands.emit({ type: 'reply', text: `New email from ${fresh[0].from}: ${fresh[0].subject}` });
+    }
     if (seenMail.size && fresh.length) { toast(`✉️ ${fresh[0].from}: ${fresh[0].subject}`); if (globalThis.Notification?.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification('New mail', { body: `${fresh[0].from}: ${fresh[0].subject}` })).catch(() => {}); }
     unread.forEach(m => seenMail.add(m.id));
     if (state.learn.unread !== unread.length) { state.learn.unread = unread.length; save(); }

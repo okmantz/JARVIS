@@ -2,6 +2,25 @@
 const ALLOWED = [/^https:\/\/okmantz\.github\.io\/JARVIS\//, /^http:\/\/(localhost|127\.0\.0\.1):8765\//];
 const trusted = url => ALLOWED.some(re => re.test(url || ''));
 const web = url => /^https?:\/\//i.test(url || '');
+const APP = 'https://okmantz.github.io/JARVIS/';
+const panelPage = url => !!url && url.startsWith(`chrome-extension://${chrome.runtime.id}/panel.html`);
+
+/** The page you were last on, not counting Jarvis itself. */
+async function lastPage() {
+  const tabs = (await chrome.tabs.query({})).filter(t => web(t.url) && !trusted(t.url));
+  return tabs.sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0) || b.active - a.active)[0];
+}
+async function jarvisTab() {
+  const found = (await chrome.tabs.query({})).find(t => trusted(t.url));
+  if (found) return found;
+  const tab = await chrome.tabs.create({ url: APP, active: false, pinned: true });
+  await new Promise(resolve => {
+    const done = () => { chrome.tabs.onUpdated.removeListener(watch); setTimeout(resolve, 1500); };
+    const watch = (id, info) => { if (id === tab.id && info.status === 'complete') done(); };
+    chrome.tabs.onUpdated.addListener(watch); setTimeout(done, 15000);
+  });
+  return tab;
+}
 
 async function target(id) {
   const tab = await chrome.tabs.get(id);
@@ -62,10 +81,34 @@ const OPS = {
   read: ({ id }) => inPage(id, readPage),
   click: ({ id, text }) => inPage(id, clickText, [String(text)]),
   type: ({ id, text, field }) => inPage(id, typeText, [String(text), String(field || '')]),
+  // Only when you ask about your screen: the words on the page you were last on, and a picture if it is visible.
+  screen: async () => {
+    const tab = await lastPage(); if (!tab) throw new Error('No page open to look at.');
+    const page = await inPage(tab.id, readPage).catch(() => ({ title: tab.title, url: tab.url, text: '' }));
+    const image = tab.active ? await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 70 }).catch(() => '') : '';
+    return { title: page.title, url: page.url, text: page.text, image };
+  },
+  focus: async (_, sender) => { await chrome.tabs.update(sender.tab.id, { active: true }); await chrome.windows.update(sender.tab.windowId, { focused: true }); return true; },
 };
 
 chrome.runtime.onMessage.addListener((msg, sender, send) => {
-  if (sender.id !== chrome.runtime.id || !trusted(sender.url) || !Object.hasOwn(OPS, msg?.op)) { send({ error: 'Refused' }); return false; }
-  OPS[msg.op](msg.args || {}).then(result => send({ result }), e => send({ error: e.message }));
+  if (sender.id !== chrome.runtime.id) return false;
+  // From the floating panel (our own page): pass what you typed to Jarvis.
+  if (msg?.panel) {
+    if (!panelPage(sender.url)) return false;
+    const event = msg.panel === 'ask' ? { event: 'ask', text: String(msg.text || '').slice(0, 2000) } : msg.panel === 'talk' ? { event: 'talk' } : null;
+    jarvisTab().then(async tab => {
+      if (event) await chrome.tabs.sendMessage(tab.id, event);
+      else { await chrome.tabs.update(tab.id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true }); }
+      send({ ok: true });
+    }).catch(e => send({ error: e.message }));
+    return true;
+  }
+  if (msg?.toPanel) return false;
+  if (!trusted(sender.url)) { send({ error: 'Refused' }); return false; }
+  // From Jarvis: what it is doing and saying, mirrored to the floating panels.
+  if (msg?.event) { chrome.runtime.sendMessage({ toPanel: msg.event }).catch(() => {}); send({}); return false; }
+  if (!Object.hasOwn(OPS, msg?.op)) { send({ error: 'Refused' }); return false; }
+  OPS[msg.op](msg.args || {}, sender).then(result => send({ result }), e => send({ error: e.message }));
   return true;
 });
