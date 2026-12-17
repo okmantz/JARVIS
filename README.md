@@ -10,8 +10,8 @@ Jarvis works with [Freight Signal](https://github.com/okmantz/FREIGHT-SIGNAL) di
 
 **One-time setup** (desktop Chrome or Edge)
 
-1. Install or reload JARVIS Hands (version 3.1.0) from Settings or `chrome://extensions`.
-2. Open your load board and say "Jarvis, this is my load board". Open DAT and say "this is my DAT page".
+1. Install or reload JARVIS Hands (version 3.2.0) from Settings or `chrome://extensions`, and publish the updated FREIGHT-SIGNAL repo (voice commands need its JARVIS link), then reload its tab.
+2. Open your load board and say "Jarvis, this is my load board".
 3. Turn the wake word on and allow the microphone and notifications.
 
 **Commands**
@@ -21,9 +21,9 @@ Jarvis works with [Freight Signal](https://github.com/okmantz/FREIGHT-SIGNAL) di
 | post Texas to California today | Finds the load on the board, reads it into Freight Signal, asks weight and rate, waits for "post it" |
 | post Dallas TX to Fresno CA at 2400 weight 42000 | Same, without the questions |
 | grab this load | Reads the load open in your other tab (or paste the details into the command box) |
-| upload the csv to DAT, then press upload, then it's up | Attaches the file in DAT, presses Upload, marks the load posted |
+| upload the csv to DAT, then it's up | Downloads the file and opens DAT; you upload it; Freight Signal is marked posted |
 | download the csvs | Saves the DAT bulk-upload file |
-| take down Texas to California | Covered or delete, then "take it off DAT" and "delete them" |
+| take down Texas to California | Covered or delete, then "take it off DAT" lists what to delete there; say "it's off" |
 | set the rate on Texas to California to 2600 | Changes the rate; upload again to update DAT |
 | what's on my freight board | Lists your loads |
 | always post weight 42000 | Stops asking about weight |
@@ -33,12 +33,29 @@ Freight commands are handled by rules in this app. Load details are not sent to 
 
 **Listening from another tab:** with the wake word on, keep the Jarvis tab open (it can be in the background) on a computer. Phones stop the microphone when you leave the page. Chrome sends microphone audio to Google to transcribe it.
 
-**Limits:** the load board and DAT steps read whatever is on those pages and have only been tested against stand-in pages. Check each load before saying "post it". Ask your IT department before using the extension on company systems, and check DAT's terms about automated tools.
+**DAT stays in your hands.** DAT's [terms](https://www.dat.com/terms-and-conditions-2026) forbid automated tools, including extensions, without written approval. JARVIS makes the file and opens DAT, but never reads, clicks or signs in there.
+
+**Limits:** the load board steps read whatever is on those pages and have only been tested against stand-in pages. Check each load before saying "post it". Ask your IT department before using the extension on company systems.
+
+## The in-app browser
+
+A separate browser on your computer that a connected AI drives to finish web tasks, shown live on the **Browser** screen.
+
+1. Start the companion (`companion/start_windows.bat`, or `sh companion/start_mac_linux.sh`). The first run installs Playwright and its Chromium.
+2. In JARVIS, pair under Computer, and connect an AI that can use tools (Claude, ChatGPT, or a tool-capable Ollama model). The built-in on-device model can't drive it.
+3. Ask: "go to example.com and fill in the contact form". To sign in somewhere, JARVIS opens a form for the login, or add one on the Browser screen.
+
+- Passwords go to your computer's password store (Windows Credential Manager, macOS Keychain). They are typed only on the exact address saved, and are never sent to the AI or to GitHub.
+- It asks before anything that buys, sends, deletes, downloads or submits a form. It judges buttons by their wording, so watch it on anything that matters. **Stop JARVIS** halts it.
+- Text on pages it visits goes to your AI provider. Don't point it at work systems unless your employer allows that.
+- CAPTCHAs and texted codes are yours: tap and type on the Browser screen.
+- DAT is blocked. To block more sites, add `"browser_blocked": ["example.com"]` to `~/.jarvis_companion.json`.
+- `--show-browser` also shows its window on your desktop. Downloads land in `Downloads/JARVIS`.
 
 ## What's built in (no account, no key)
 - **Start instantly.** A new visitor goes straight in. A password can be added later in Profile.
 - **Library.** More than 8,800 facts in `data/knowledge/`, plus 500+ curated links in `data/links.json` (“where can I find …”).
-- **Reference tables.** About 18,300 linked look-ups in `data/reference/` (world cities, states and provinces, airports, public holidays, country and phone codes, currencies, time zones, elements, physical constants, HTTP codes, Python, music theory, S&P 500 companies, languages, emoji). Each is fetched only when a question needs it, so the app stays fast on a phone, and each answer shows its source link.
+- **Reference tables.** About 25,400 linked look-ups in `data/reference/` (world cities, states and provinces, airports, public holidays, country and phone codes, currencies, time zones, elements, physical constants, HTTP codes, Python, music theory, S&P 500 companies, languages, emoji, 3,100 terminal command how-tos for Linux, macOS and Windows, 2,600 free APIs, the 1,200 most used Python packages, IBA cocktails, and explainers on science, history, law, money, markets, business, freight, writing and languages that the notes did not cover). Each is fetched only when a question needs it, so the app stays fast on a phone, and each answer shows its source link.
 - **Playbooks.** 106 step-by-step plans in `data/agent/playbooks.txt` for everyday jobs (“help me dispute a charge”, “I need to renew my passport”). Steps that spend money, send something or can't be undone are marked and wait for your OK; one tap adds the steps as tasks. With an AI connected, the AI gets the playbook as guidance instead.
 - **Reasoning** (`js/reason.js`). Percentages, loans, savings, pay, margins, position size, travel and fuel, equations, logic, ordering, sequences, dates, comparisons and follow-ups, with the steps shown.
 - **On-device AI** (Connect, AI brain, “Built into this device”). Qwen3 running in the browser with WebGPU. One download from Hugging Face, then offline. Ollama stays the default and this takes over when it can't be reached.
@@ -286,4 +303,4 @@ Phones don't allow tab control. There, Jarvis opens your apps with the text fill
 
 ## Reference data credits
 
-The files in `data/reference/` are built from open data: OurAirports (public domain), [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [mledoze/countries](https://github.com/mledoze/countries) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)), the IANA time zone database, datasets/currency-codes, datasets/language-codes, datasets/s-and-p-500-companies, CODATA (via SciPy), python-holidays (MIT) and the emoji package (BSD). The data was reformatted into short text entries.
+The files in `data/reference/` are built from open data: OurAirports (public domain), [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [mledoze/countries](https://github.com/mledoze/countries) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)), the IANA time zone database, datasets/currency-codes, datasets/language-codes, datasets/s-and-p-500-companies, CODATA (via SciPy), python-holidays (MIT), the emoji package (BSD), [tldr-pages](https://github.com/tldr-pages/tldr) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [public-apis](https://github.com/public-apis/public-apis) (MIT), package summaries from [PyPI](https://pypi.org) with the download ranking from [hugovk/top-pypi-packages](https://github.com/hugovk/top-pypi-packages), and the IBA official cocktail list via [teijo/iba-cocktails](https://github.com/teijo/iba-cocktails). The data was reformatted into short text entries. The explainers in `explainers.txt` were written for Jarvis and link to a source for each topic.
