@@ -1,4 +1,5 @@
 // What JARVIS actually does. Every skill works without AI; AI only enriches the result.
+import { power } from './power.js';
 import { parse, split, clean, ENGINES, SITES, calculate, parseWhen } from './nlu.js';
 import { state, save, uid } from './store.js';
 import * as ai from './ai.js';
@@ -13,7 +14,7 @@ import { fmtWhen } from './util.js';
 export { setUI, addDoc, upcoming };
 const open = url => ui.openUrl(url);
 const needsAI = () => ai.status.online;
-const HISTORY = ['tasks', 'events', 'notes', 'docs', 'tables', 'memory', 'routines', 'habits', 'expenses', 'contacts'];
+const HISTORY = ['ventures', 'jobs', 'tasks', 'events', 'notes', 'docs', 'tables', 'memory', 'routines', 'habits', 'expenses', 'contacts'];
 const past = [];
 const snapshot = () => JSON.stringify(Object.fromEntries(HISTORY.map(k => [k, state[k]])));
 function undo() {
@@ -218,7 +219,7 @@ const S = {
 };
 
 
-Object.assign(S, proSkills(ai, undo));
+Object.assign(S, proSkills(ai, undo), power(ai));
 
 async function deepBrief(topic, results) {
   ui.progress('Planning the research…');
@@ -263,7 +264,8 @@ export async function runIntent(command, allowed) {
 }
 
 // Long, multi-step requests are better planned by the AI than matched by pattern.
-const complex = s => s.split(/\s+/).length > 14 && /\b(and|then|after that|also)\b/i.test(s) && !/^(?:note|take|remember|remind|when|whenever|send|post|email|text|slack|discord|telegram)\b/i.test(s);
+// Commands whose trailing text is free-form must not be cut at "and" / "then".
+const complex = s => !/^(?:create|start|build|launch|log |make a|i decided|every|each|type |play |deep research)\b/i.test(s) && s.split(/\s+/).length > 14 && /\b(and|then|after that|also)\b/i.test(s) && !/^(?:note|take|remember|remind|when|whenever|send|post|email|text|slack|discord|telegram)\b/i.test(s);
 
 async function handle(text, depth) {
   const s = clean(text);
@@ -272,7 +274,7 @@ async function handle(text, depth) {
   if (routine && depth < 2) return handle(routine.commands, depth + 1);
   if (needsAI() && complex(s)) return agent(s, runIntent);
 
-  const parts = split(s), out = [];
+  const parts = /^(?:every|each|log |i(?:'ve)? decided|create|start|build|launch|give sovereign|make a meal|plan (?:my )?meals|type |deep research|tweet|linkedin|whatsapp)\b/i.test(s) ? [s] : split(s), out = [];
   for (const part of parts) {
     try {
       const nested = depth < 2 && state.routines.find(r => r.phrase === part.toLowerCase());

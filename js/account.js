@@ -1,0 +1,91 @@
+// Sign-up, sign-in, the short questionnaire, and the avatar.
+import * as auth from './auth.js';
+import { USES } from './suggest.js';
+import { state, save } from './store.js';
+import { h } from './util.js';
+import { applyTheme } from './theme.js';
+
+export const PIECES = ['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'];
+const piece = n => `assets/avatars/${n}.webp`;
+export function avatar(account = auth.me(), extra = '') {
+  const a = account?.avatar || '';
+  const src = a.startsWith('piece:') && PIECES.includes(a.slice(6)) ? piece(a.slice(6)) : a.startsWith('data:image/') ? a : '';
+  return h('span', { class: `avatar ${extra}` }, src ? h('img', { src, alt: '' }) : (account?.username || '?').trim().charAt(0).toUpperCase());
+}
+/** Centre-crops and shrinks an uploaded picture so it fits in browser storage. */
+export async function shrink(file, size = 256) {
+  if (!/^image\//.test(file.type)) throw new Error('Choose an image file.');
+  const img = await createImageBitmap(file), side = Math.min(img.width, img.height);
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+  return c.toDataURL('image/jpeg', .87);
+}
+export function avatarPicker(onChange) {
+  const now = () => auth.me().avatar || '';
+  const choose = v => { try { auth.update({ avatar: v }); } catch { /* storage full */ } onChange(); };
+  const file = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => { const f = e.target.files[0]; if (f) choose(await shrink(f)); } });
+  const option = (value, label, child) => h('button', { type: 'button', 'aria-label': label, title: label, 'aria-pressed': String(now() === value), onclick: () => choose(value) }, child);
+  return h('div', {},
+    h('div', { class: 'picker' }, option('', 'First letter', avatar({ ...auth.me(), avatar: '' })),
+      PIECES.map(p => option(`piece:${p}`, p[0].toUpperCase() + p.slice(1), h('img', { src: piece(p), alt: '' }))),
+      now().startsWith('data:') && option(now(), 'Your picture', h('img', { src: now(), alt: '' }))),
+    h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { type: 'button', onclick: () => file.click() }, 'Upload your own'), file));
+}
+
+const HANDS = [['suggest', 'Suggest things, I’ll decide'], ['prepare', 'Prepare drafts and plans for me'], ['quiet', 'Only do what I ask']];
+const APPS = ['Gmail', 'Google Calendar', 'Google Drive', 'Notion', 'Canva', 'Slack'];
+export function questionnaire(done) {
+  const account = auth.me(), uses = new Set(account.uses), tools = new Set(account.tools || []);
+  const boxes = (name, set, entries, type = 'checkbox') => entries.map(([value, label]) => h('label', { class: 'choice' },
+    h('input', { type, name, value, checked: set.has(value), onchange: e => { if (type === 'radio') set.clear(); e.target.checked ? set.add(value) : set.delete(value); } }), label));
+  const hands = new Set([state.settings.hands]);
+  return h('div', { class: 'card' }, h('h1', {}, 'Make it yours'), h('p', {}, 'Three quick questions. Change them any time in your profile.'),
+    h('h3', {}, 'What will you mostly use Jarvis for?'), boxes('uses', uses, Object.entries(USES).map(([k, v]) => [k, v.label])),
+    h('h3', { style: 'margin-top:14px' }, 'How hands-on should it be?'), boxes('hands', hands, HANDS, 'radio'),
+    h('h3', { style: 'margin-top:14px' }, 'Which of these do you use?'), boxes('tools', tools, APPS.map(a => [a, a])),
+    h('button', { class: 'primary', onclick: () => {
+      auth.update({ uses: [...uses], tools: [...tools], onboarded: true });
+      state.settings.hands = [...hands][0] || 'suggest'; save(); done();
+    } }, 'Start using Jarvis'));
+}
+
+/** Blocks the app until someone is signed in and has answered. Resolves only for them. */
+export function gate() {
+  applyTheme();
+  const account = auth.me();
+  if (account?.onboarded) return Promise.resolve(account);
+  return new Promise(resolve => {
+    const root = h('div', { class: 'gate' });
+    document.body.append(root);
+    const finish = () => { root.remove(); resolve(auth.me()); };
+    const ask = () => root.replaceChildren(questionnaire(() => location.reload()));
+    let mode = auth.accounts().length ? 'login' : 'signup';
+
+    function form(title, sub, fields, button, submit, links) {
+      const error = h('p', { class: 'error', role: 'alert' });
+      const inputs = fields.map(([name, label, type, complete]) => h('label', { class: 'field' }, label, h('input', { name, type, autocomplete: complete, required: true, autocapitalize: 'none' })));
+      const btn = h('button', { class: 'primary' }, button);
+      root.replaceChildren(h('form', { class: 'card', onsubmit: async e => {
+        e.preventDefault(); error.textContent = ''; btn.disabled = true;
+        try { await submit(Object.fromEntries(new FormData(e.target))); } catch (x) { error.textContent = x.message; }
+        btn.disabled = false;
+      } }, h('h1', {}, title), h('p', {}, sub), inputs, error, btn,
+        links.map(([text, to]) => h('button', { type: 'button', class: 'link', onclick: () => { mode = to; show(); } }, text))));
+    }
+    function show() {
+      if (mode === 'signup') form('Welcome to JARVIS', 'Your account lives on this device. Nothing is sent to us, because there is no us.',
+        [['username', 'Username', 'text', 'username'], ['email', 'Email', 'email', 'email'], ['password', 'Password (6+ characters)', 'password', 'new-password']], 'Create account',
+        async v => {
+          const { recovery } = await auth.signup(v);
+          root.replaceChildren(h('div', { class: 'card' }, h('h1', {}, 'Save this code'), h('p', {}, 'It is the only way back in if you forget your password.'),
+            h('h2', { style: 'text-align:center;letter-spacing:.1em;margin:18px 0;user-select:all' }, recovery),
+            h('button', { class: 'primary', onclick: () => location.reload() }, 'I saved it')));
+        }, auth.accounts().length ? [['I already have an account', 'login']] : []);
+      else if (mode === 'login') form('Welcome back', 'Sign in to your Jarvis.', [['who', 'Username or email', 'text', 'username'], ['password', 'Password', 'password', 'current-password']], 'Sign in',
+        async v => { await auth.login(v.who, v.password); location.reload(); }, [['Forgot password', 'recover'], ['Create another account', 'signup']]);
+      else form('Reset password', 'Use the recovery code you saved.', [['who', 'Username or email', 'text', 'username'], ['code', 'Recovery code', 'text', 'off'], ['password', 'New password', 'password', 'new-password']], 'Reset and sign in',
+        async v => { await auth.recover(v.who, v.code, v.password); location.reload(); }, [['Back to sign in', 'login']]);
+    }
+    account ? ask() : show();
+  });
+}

@@ -1,6 +1,8 @@
 // All data lives on this device (localStorage). Export/import from Settings.
-const KEY = 'jarvis.v1';
-const SECRET = 'jarvis.v1.secrets';
+import { dataKey } from './auth.js';
+// Each signed-in account gets its own storage. Signing in or out reloads the page.
+const KEY = dataKey();
+const SECRET = `${KEY}.secrets`;
 const mem = {};
 const ls = {
   get(k) { try { return localStorage.getItem(k); } catch { return mem[k] ?? null; } },
@@ -12,7 +14,10 @@ export const defaults = () => ({
   tasks: [], events: [], notes: [], docs: [], tables: [], research: [], memory: [], habits: [], expenses: [], contacts: [], routines: [
     { id: 'r1', phrase: 'work mode', commands: 'open gmail and then open calendar and then start a focus session' },
   ], chat: [],
+  approvals: [], jobs: [], ventures: [], learn: { used: {}, dismissed: {} },
   settings: {
+    theme: { bg: 'midnight', accent: 'arc', orb: 'auto', custom: '' }, hands: 'suggest',
+    appsBase: '', sovereignUrl: '', bridgeUrl: '', mailWatch: true, mailDrafts: false, mcp: [], githubRepo: '',
     name: '', city: '', units: 'f', speak: true, wake: false, voice: '', rate: 1.02,
     autoOpen: true, shareContext: true, rememberKeys: true,
     provider: 'ollama',

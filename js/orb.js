@@ -1,61 +1,90 @@
-// The core: independently spinning 3D layers that react to every word.
+// A true 3D core: drag or swipe to spin it, tap to talk. Canvas only, no libraries.
+import { orbColors } from './theme.js';
 const TAU = Math.PI * 2;
-const PALETTE = {
-  idle:      [[96, 190, 255], [120, 120, 255]],
-  listening: [[72, 240, 208], [66, 170, 255]],
-  thinking:  [[255, 200, 112], [255, 128, 150]],
-  speaking:  [[112, 225, 255], [178, 128, 255]],
-};
 
 // Words and syllables push energy in; the orb lets it decay.
 let impulse = 0;
 export function pulse(strength = .7) { impulse = Math.min(1.4, Math.max(impulse, strength)); }
 
-export function createOrb(canvas, getState, { persist = false } = {}) {
+// 3x3 rotation matrices, row-major.
+const mul = (a, b) => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => { const r = (i / 3 | 0) * 3, c = i % 3; return a[r] * b[c] + a[r + 1] * b[c + 3] + a[r + 2] * b[c + 6]; });
+const rotX = t => [1, 0, 0, 0, Math.cos(t), -Math.sin(t), 0, Math.sin(t), Math.cos(t)];
+const rotY = t => [Math.cos(t), 0, Math.sin(t), 0, 1, 0, -Math.sin(t), 0, Math.cos(t)];
+const rotZ = t => [Math.cos(t), -Math.sin(t), 0, Math.sin(t), Math.cos(t), 0, 0, 0, 1];
+
+export function createOrb(canvas, getState, { persist = false, onTap } = {}) {
   const ctx = canvas.getContext('2d');
   const win = canvas.ownerDocument.defaultView || window; // the floating window has its own frame clock
   const still = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const colA = [...PALETTE.idle[0]], colB = [...PALETTE.idle[1]];
-  const bars = new Float32Array(120);
-  const particles = Array.from({ length: 150 }, (_, i) => {
-    const y = 1 - (i / 149) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
-    return { x: Math.cos(a) * r, y, z: Math.sin(a) * r, s: .6 + (i % 7) / 7 };
+  const colA = [...orbColors().idle[0]], colB = [...orbColors().idle[1]];
+  const bars = new Float32Array(96);
+  const particles = Array.from({ length: 260 }, (_, i) => {
+    const y = 1 - (i / 259) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+    return [Math.cos(a) * r, y, Math.sin(a) * r, .6 + (i % 7) / 7];
   });
   let level = 0, t = 0, spin = 0, last = 0, size = 0, attached = false, idleFrames = 0;
+  // The user's orientation, plus the momentum of the last flick.
+  let view = mul(rotX(-.32), rotY(.4)), vx = 0, vy = 0, drag = null;
+
+  const turn = (dx, dy) => { view = mul(mul(rotY(dx), rotX(-dy)), view); };
+  canvas.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, y: e.clientY, moved: 0, at: e.timeStamp }; vx = vy = 0;
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const k = Math.PI / (canvas.clientWidth || 320), dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k;
+    drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
+    drag.x = e.clientX; drag.y = e.clientY;
+    turn(dx, dy);
+    const dt = Math.max(8, e.timeStamp - drag.at) / 1000; drag.at = e.timeStamp;
+    vx = dx / dt; vy = dy / dt;
+    if (drag.moved > 8) canvas.classList.add('dragging');
+  });
+  const release = e => {
+    if (!drag) return;
+    const tap = drag.moved <= 8 && e.type === 'pointerup';
+    if (e.timeStamp - drag.at > 80) vx = vy = 0; // held still before letting go
+    drag = null; canvas.classList.remove('dragging');
+    if (tap) { vx = vy = 0; onTap?.(); }
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('keydown', e => {
+    const step = { ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, -.2], ArrowDown: [0, .2] }[e.key];
+    if (step) { e.preventDefault(); turn(...step); } else if (e.key === 'Enter') onTap?.();
+  });
 
   const rgb = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0, Math.min(1, a))})`;
-  const mix = (k) => colA.map((v, i) => v + (colB[i] - v) * k);
+  const mix = k => colA.map((v, i) => v + (colB[i] - v) * k);
+  const project = (m, x, y, z) => {
+    const X = m[0] * x + m[1] * y + m[2] * z, Y = m[3] * x + m[4] * y + m[5] * z, Z = m[6] * x + m[7] * y + m[8] * z;
+    const p = 620 / (620 - Z); return [X * p, Y * p, Z, p];
+  };
 
   function resize() {
-    const css = canvas.clientWidth || 320;
-    const dpr = Math.min(win.devicePixelRatio || 1, 2);
-    const px = Math.round(css * dpr);
+    const css = canvas.clientWidth || 320, dpr = Math.min(win.devicePixelRatio || 1, 2), px = Math.round(css * dpr);
     if (px && px !== size) { size = px; canvas.width = canvas.height = px; }
   }
-  function arc(r, from, len, width, color) {
-    ctx.strokeStyle = color; ctx.lineWidth = width;
-    ctx.beginPath(); ctx.arc(0, 0, r, from, from + len); ctx.stroke();
-  }
-  // A tilted ring seen in perspective, with a bright node travelling along it.
-  function orbit(r, tilt, rot, travel, color, width) {
-    ctx.save(); ctx.rotate(rot);
-    ctx.strokeStyle = rgb(color, .3 + level * .3); ctx.lineWidth = width;
-    ctx.beginPath(); ctx.ellipse(0, 0, r, r * tilt, 0, 0, TAU); ctx.stroke();
-    for (let k = 0; k < 14; k++) {
-      const a = travel - k * .055, f = 1 - k / 14;
-      ctx.fillStyle = rgb(k ? color : [255, 255, 255], f * f);
-      ctx.beginPath(); ctx.arc(Math.cos(a) * r, Math.sin(a) * r * tilt, width * (1 + f * 2), 0, TAU); ctx.fill();
-    }
-    ctx.restore();
-  }
-  function blob(r, amp, phase, fill) {
+  // A circle in 3D. The far half is drawn faint and the near half bright, which is what makes it read as depth.
+  function ring(m, r, color, width, alpha, from = 0, len = TAU, front = false) {
+    const n = Math.max(8, Math.ceil(len / TAU * 72));
+    ctx.strokeStyle = rgb(color, alpha * (front ? 1 : .34)); ctx.lineWidth = width * (front ? 1.15 : .8);
     ctx.beginPath();
-    for (let i = 0; i <= 90; i++) {
-      const a = i / 90 * TAU;
-      const k = 1 + amp * (Math.sin(a * 3 + phase * 1.7) * .5 + Math.sin(a * 5 - phase * 2.3) * .3 + Math.sin(a * 8 + phase * 3.1) * .2);
-      i ? ctx.lineTo(Math.cos(a) * r * k, Math.sin(a) * r * k) : ctx.moveTo(Math.cos(a) * r * k, Math.sin(a) * r * k);
+    let prev = null;
+    for (let i = 0; i <= n; i++) {
+      const a = from + len * i / n, p = project(m, Math.cos(a) * r, Math.sin(a) * r, 0);
+      if (prev && ((p[2] + prev[2] >= 0) === front)) { ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); }
+      prev = p;
     }
-    ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    ctx.stroke();
+  }
+  function node(m, r, a, color, radius) {
+    for (let k = 0; k < 12; k++) {
+      const p = project(m, Math.cos(a - k * .06) * r, Math.sin(a - k * .06) * r, 0), f = 1 - k / 12;
+      ctx.fillStyle = rgb(k ? color : [255, 255, 255], f * f * (p[2] >= 0 ? 1 : .35));
+      ctx.beginPath(); ctx.arc(p[0], p[1], radius * (.5 + f) * p[3], 0, TAU); ctx.fill();
+    }
   }
 
   function draw(now) {
@@ -71,84 +100,68 @@ export function createOrb(canvas, getState, { persist = false } = {}) {
     impulse *= Math.pow(.012, dt);
     const target = Math.min(1.2, base + impulse * .85);
     level += (target - level) * Math.min(1, dt * (target > level ? 22 : 7));
-    const [pa, pb] = PALETTE[st] || PALETTE.idle;
+    const palette = orbColors(), [pa, pb] = palette[st] || palette.idle;
     for (let i = 0; i < 3; i++) { colA[i] += (pa[i] - colA[i]) * dt * 4; colB[i] += (pb[i] - colB[i]) * dt * 4; }
     if (!still) { t += dt; spin += dt * (st === 'thinking' ? 2.6 : 1 + level * 1.4); }
+    if (!drag && (vx || vy)) {
+      turn(vx * dt, vy * dt);
+      const slow = Math.pow(.28, dt); vx *= slow; vy *= slow;
+      if (Math.hypot(vx, vy) < .03) vx = vy = 0;
+    }
 
-    const R = size / 2, u = R / 200; // drawing units: the orb is 400 wide
+    const R = size / 2, u = R / 200;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, size, size);
     ctx.setTransform(u, 0, 0, u, R, R);
     ctx.globalCompositeOperation = 'source-over';
     const halo = ctx.createRadialGradient(0, 0, 30, 0, 0, 200);
-    halo.addColorStop(0, rgb(colA, .34 + level * .3)); halo.addColorStop(.45, rgb(colB, .1 + level * .12)); halo.addColorStop(1, rgb(colB, 0));
+    halo.addColorStop(0, rgb(colA, .3 + level * .3)); halo.addColorStop(.45, rgb(colB, .09 + level * .12)); halo.addColorStop(1, rgb(colB, 0));
     ctx.fillStyle = halo; ctx.fillRect(-200, -200, 400, 400);
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
 
-    // 1. outer tick ring, clockwise
-    ctx.save(); ctx.rotate(spin * .09);
-    for (let k = 0; k < 96; k++) {
-      const a = k / 96 * TAU, long = k % 8 === 0, r0 = long ? 176 : 181;
-      ctx.strokeStyle = rgb(colA, long ? .75 : .24); ctx.lineWidth = long ? 1.6 : 1;
-      ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * 186, Math.sin(a) * 186); ctx.stroke();
+    const grow = 1 + level * .06;
+    const rings = [ // [orientation, radius, colour, width, alpha]
+      [mul(view, rotZ(spin * .09)), 172, colA, 1.6, .55],
+      [mul(view, mul(rotX(1.25), rotZ(spin * .2))), 150 * grow, colB, 1.3, .8],
+      [mul(view, mul(rotY(1.1 + spin * .16), rotX(.45))), 134 * grow, colA, 1.1, .75],
+      [mul(view, mul(rotX(-.8), rotY(.7 - spin * .24))), 116 * grow, mix(.5), 1, .75],
+    ];
+    const gimbal = mul(view, rotY(spin * .55));
+    const drawRings = front => {
+      rings.forEach(([m, r, c, w, a], i) => {
+        if (i === 0) { [0, 1.7, 3.4, 4.6].forEach((from, k) => ring(m, r, c, k % 2 ? 1.4 : 3.6, a + level * .3, from, k % 2 ? .5 : 1.2, front)); ring(m, r + 10, c, .8, .28, 0, TAU, front); }
+        else ring(m, r, c, w, a, 0, TAU, front);
+      });
+      for (let k = 0; k < 3; k++) ring(mul(gimbal, rotY(k * Math.PI / 3)), 70 * grow, colB, .7, .5, 0, TAU, front);
+      if (front) { node(rings[1][0], rings[1][1], spin * 1.5, colA, 2.2); node(rings[2][0], rings[2][1], -spin * 1.9, colB, 2); node(rings[3][0], rings[3][1], spin * 2.4, mix(.5), 1.8); }
+    };
+    drawRings(false);
+    // particle shell
+    const shell = mul(view, rotY(spin * .3));
+    for (const p of particles) {
+      const rad = 90 * (1 + level * .2 * p[3]), q = project(shell, p[0] * rad, p[1] * rad, p[2] * rad), depth = (q[2] / rad + 1) / 2;
+      ctx.fillStyle = rgb(mix(depth), .08 + depth * .72);
+      ctx.beginPath(); ctx.arc(q[0], q[1], (.45 + depth * 1.35) * q[3], 0, TAU); ctx.fill();
     }
-    ctx.restore();
-    // 2. heavy segments, counter-clockwise
-    ctx.save(); ctx.rotate(-spin * .22);
-    [[0, 1.5], [2.1, .5], [3.1, 1.15], [5, .75]].forEach(([from, len], i) => arc(166, from, len, i % 2 ? 2 : 5, rgb(i % 2 ? colB : colA, .5 + level * .35)));
-    ctx.restore();
-    arc(193, spin * .5, 1.1, 1.4, rgb(colB, .55));
-    arc(193, spin * .5 + Math.PI, 1.1, 1.4, rgb(colB, .55));
-    // 3. fine dashes, clockwise and faster
-    ctx.save(); ctx.rotate(spin * .48); ctx.setLineDash([2, 7]);
-    arc(153, 0, TAU, 2.2, rgb(colA, .42)); ctx.setLineDash([]); ctx.restore();
-    // 4. waveform: the voice made visible
-    ctx.save(); ctx.rotate(-spin * .12);
+    // core: a lit sphere
+    const breathe = still ? 1 : 1 + Math.sin(t * 1.6) * .025, core = (42 + level * 15) * breathe;
+    const glow = ctx.createRadialGradient(0, 0, core * .3, 0, 0, core * 1.9);
+    glow.addColorStop(0, rgb(colA, .55)); glow.addColorStop(1, rgb(colB, 0));
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, core * 1.9, 0, TAU); ctx.fill();
+    const ball = ctx.createRadialGradient(-core * .34, -core * .4, core * .05, 0, 0, core);
+    ball.addColorStop(0, 'rgba(255,255,255,.98)'); ball.addColorStop(.3, rgb(colA, .92)); ball.addColorStop(.75, rgb(mix(.8), .62)); ball.addColorStop(1, rgb(colB, .3));
+    ctx.fillStyle = ball; ctx.beginPath(); ctx.arc(0, 0, core, 0, TAU); ctx.fill();
+    const skin = mul(view, rotY(-spin * .8));
+    for (const tilt of [0, 1.05, 2.1]) ring(mul(skin, rotX(tilt)), core * 1.01, [255, 255, 255], .8, .4, 0, TAU, true);
+    drawRings(true);
+    // voice waveform, always facing you
     for (let k = 0; k < bars.length; k++) {
       const a = k / bars.length * TAU;
       const wave = Math.abs(Math.sin(k * .53 + t * 9) * Math.sin(k * .17 - t * 5.3) + Math.sin(k * 1.31 + t * 13) * .4);
-      bars[k] += ((st === 'idle' ? .06 : level) * wave - bars[k]) * Math.min(1, dt * 18);
-      const len = 2 + bars[k] * 30;
-      ctx.strokeStyle = rgb(mix((Math.sin(a * 2) + 1) / 2), .3 + bars[k]); ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 119, Math.sin(a) * 119); ctx.lineTo(Math.cos(a) * (119 + len), Math.sin(a) * (119 + len)); ctx.stroke();
+      bars[k] += ((st === 'idle' ? .03 : level) * wave - bars[k]) * Math.min(1, dt * 18);
+      if (bars[k] < .04) continue;
+      ctx.strokeStyle = rgb(mix((Math.sin(a * 2) + 1) / 2), .25 + bars[k]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 184, Math.sin(a) * 184); ctx.lineTo(Math.cos(a) * (184 + bars[k] * 15), Math.sin(a) * (184 + bars[k] * 15)); ctx.stroke();
     }
-    ctx.restore();
-    // 5. gyroscope orbits, each on its own axis and direction
-    const grow = 1 + level * .07;
-    orbit(146 * grow, .34, spin * .16 + .5, spin * 1.5, colA, 1.1);
-    orbit(134 * grow, .42, -spin * .23 + 2.4, -spin * 1.9, colB, 1);
-    orbit(108 * grow, .62, spin * .34 + 4.1, spin * 2.4, mix(.5), .9);
-    // 6. inner arcs with bright end caps
-    ctx.save(); ctx.rotate(-spin * .7);
-    for (let k = 0; k < 3; k++) {
-      const a = k * TAU / 3;
-      arc(98 * grow, a, 1.35, 3, rgb(colA, .8));
-      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(Math.cos(a + 1.35) * 98 * grow, Math.sin(a + 1.35) * 98 * grow, 2.6, 0, TAU); ctx.fill();
-    }
-    ctx.restore();
-    ctx.save(); ctx.rotate(spin * .95);
-    for (let k = 0; k < 6; k++) arc(87 * grow, k * TAU / 6, .55, 1.3, rgb(colB, .65));
-    ctx.restore();
-    // 7. particle sphere
-    const ry = spin * .35, rx = Math.sin(t * .23) * .5, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
-    for (const p of particles) {
-      const x = p.x * cy + p.z * sy, z0 = p.z * cy - p.x * sy, y = p.y * cx - z0 * sx, z = p.y * sx + z0 * cx;
-      const rad = 74 * (1 + level * .2 * p.s), depth = (z + 1) / 2;
-      ctx.fillStyle = rgb(mix(depth), .12 + depth * .75);
-      ctx.beginPath(); ctx.arc(x * rad, y * rad, .5 + depth * 1.5, 0, TAU); ctx.fill();
-    }
-    // 8. molten core
-    const breathe = still ? 1 : 1 + Math.sin(t * 1.6) * .025;
-    const coreR = (44 + level * 17) * breathe;
-    const g1 = ctx.createRadialGradient(0, 0, 0, 0, 0, coreR * 1.55);
-    g1.addColorStop(0, rgb(colA, .55)); g1.addColorStop(.55, rgb(colB, .34)); g1.addColorStop(1, rgb(colB, 0));
-    blob(coreR * 1.5, .05 + level * .13, t * 1.3 + 2, g1);
-    const g2 = ctx.createRadialGradient(-coreR * .2, -coreR * .25, 0, 0, 0, coreR);
-    g2.addColorStop(0, 'rgba(255,255,255,.98)'); g2.addColorStop(.28, rgb(mix(.1), .9)); g2.addColorStop(.72, rgb(mix(.8), .5)); g2.addColorStop(1, rgb(colA, .12));
-    blob(coreR, .035 + level * .11, -t * 2.1, g2);
-    ctx.save(); ctx.rotate(spin * 1.3);
-    arc(coreR * .72, 0, 1.6, 2, 'rgba(255,255,255,.55)'); arc(coreR * .52, 2.6, 1.3, 1.5, 'rgba(255,255,255,.45)');
-    ctx.restore();
     ctx.globalCompositeOperation = 'source-over';
   }
   win.requestAnimationFrame(draw);

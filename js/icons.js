@@ -1,5 +1,6 @@
 // Small inline icon set (stroke icons on a 24px grid).
 const P = {
+  apps: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><circle cx="16.75" cy="16.75" r="3.4"/>',
   home: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9"/>',
   plan: '<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.2 2 4.8-4"/>',
   library: '<path d="M4 5.5A2.5 2.5 0 0 1 6.500 3H19v15H6.500A2.500 2.500 0 0 0 4 20.500Zm0 15A2.500 2.500 0 0 0 6.500 23H19v-5M8 7.500h7"/>',

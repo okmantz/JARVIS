@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "JARVIS Hands",
+  "description": "Lets your JARVIS app open, read, click and type in your tabs.",
+  "version": "1.0.0",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["https://okmantz.github.io/JARVIS/*", "http://localhost/*", "http://127.0.0.1/*"], "js": ["bridge.js"], "run_at": "document_start" }],
+  "icons": { "128": "icon.png" }
+}

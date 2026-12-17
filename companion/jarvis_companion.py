@@ -34,9 +34,10 @@ CONFIG = Path.home() / ".jarvis_companion.json"
 OS = platform.system()  # Windows, Darwin, Linux
 MAX_BODY = 2_000_000
 STATIC_FILES = {"index.html", "sw.js", "manifest.webmanifest"}
-STATIC_DIRS = {"css", "js", "icons"}
+STATIC_DIRS = {"css", "js", "icons", "js/bridges", "assets/avatars"}
+SOVEREIGN_ROUTES = {("GET", "state"), ("POST", "goal")}  # nothing else is relayed
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-        ".png": "image/png", ".webmanifest": "application/manifest+json"}
+        ".png": "image/png", ".webp": "image/webp", ".webmanifest": "application/manifest+json"}
 
 DEFAULT_APPS = {
     "Windows": {"notepad": ["notepad"], "calculator": ["calc"], "explorer": ["explorer"], "file explorer": ["explorer"],
@@ -476,6 +477,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.notion(method, path.removeprefix("/api/notion"), url.query)
         if path.startswith("/api/canva/"):
             return self.canva_api(method, path, url.query)
+        if path.startswith("/api/sovereign/"):
+            return self.sovereign(method, path.removeprefix("/api/sovereign/"))
         if (method, path) in (("GET", "/ollama/api/tags"), ("POST", "/ollama/api/chat")):
             return self.ollama(method, path.removeprefix("/ollama"))
         return self.json(404, {"error": "Not found"})
@@ -487,6 +490,24 @@ class Handler(BaseHTTPRequestHandler):
         data = None if method == "GET" else json.dumps(self.body_json()).encode()
         headers = {"Authorization": f"Bearer {token}", "Notion-Version": NOTION_VERSION, "Content-Type": "application/json"}
         return self.json(200, fetch_json(NOTION_API + path + (f"?{query}" if query else ""), data, headers, method))
+
+    def sovereign(self, method, name):
+        """SOVEREIGN only answers localhost pages, so the companion passes paired requests along."""
+        if (method, name) not in SOVEREIGN_ROUTES:
+            return self.json(404, {"error": "Not found"})
+        data = None
+        if method == "POST":
+            if self.server.view_only:
+                return self.json(403, {"error": "The companion is in view-only mode"})
+            data = json.dumps(self.body_json()).encode()
+        req = urllib.request.Request(f"{self.server.sovereign}/api/{name}", data=data, method=method, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:  # noqa: S310 - fixed local address
+                return self.send(200, res.read(MAX_BODY))
+        except urllib.error.HTTPError as exc:
+            return self.send(exc.code, exc.read())
+        except OSError:
+            return self.json(502, {"error": "SOVEREIGN isn't running on the computer"})
 
     def canva_api(self, method, path, query):
         canva = self.server.canva
@@ -536,7 +557,7 @@ class Handler(BaseHTTPRequestHandler):
     def static(self, path):
         rel = unquote(path).lstrip("/") or "index.html"
         parts = rel.split("/")
-        allowed = rel in STATIC_FILES or (parts[0] in STATIC_DIRS and len(parts) == 2)
+        allowed = rel in STATIC_FILES or "/".join(parts[:-1]) in STATIC_DIRS
         file = (ROOT / rel).resolve()
         if not allowed or ".." in parts or "\\" in rel or ROOT not in file.parents or not file.is_file():
             return self.json(404, {"error": "Not found"})
@@ -552,6 +573,7 @@ def make_server(args, cfg):
     server.origins = {o.rstrip("/") for o in ["https://okmantz.github.io", *args.origin]}
     server.extra_hosts = {h.lower() for h in args.allow_host}
     server.ollama = args.ollama.rstrip("/")
+    server.sovereign = args.sovereign.rstrip("/")
     server.canva = Canva(cfg, args.port or server.server_address[1])
     server.apps = {**DEFAULT_APPS.get(OS, {}), **{k.lower(): v for k, v in cfg.get("apps", {}).items() if isinstance(v, list) and v}}
     return server
@@ -565,6 +587,7 @@ def parser():
     ap.add_argument("--origin", action="append", default=[], help="extra web page allowed to connect")
     ap.add_argument("--allow-host", action="append", default=[], help="extra host name this computer is reached by")
     ap.add_argument("--ollama", default="http://127.0.0.1:11434")
+    ap.add_argument("--sovereign", default="http://127.0.0.1:8787")
     ap.add_argument("--new-token", action="store_true", help="replace the pairing token (unpairs every device)")
     return ap
 

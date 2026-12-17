@@ -10,9 +10,23 @@ import * as widget from './widget.js';
 import { nextOccurrence } from './core.js';
 import { icon } from './icons.js';
 import { createOrb, pulse } from './orb.js';
+import * as auth from './auth.js';
+import * as pages from './pages.js';
+import * as apps from './apps.js';
+import * as ledger from './ledger.js';
+import * as jobs from './jobs.js';
+import { gate, avatar } from './account.js';
+import { applyTheme } from './theme.js';
+import { suggestions, took, dismiss } from './suggest.js';
+import { draftReplies } from './power.js';
+
+// Nothing below runs until someone is signed in and has answered the short questionnaire.
+const account = await gate();
+if (!state.settings.name) { state.settings.name = account.username; save(true); }
+applyTheme();
 
 const $ = s => document.querySelector(s);
-const VIEWS = ['home', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'settings'];
+const VIEWS = ['home', 'apps', 'ventures', 'memory', 'autopilot', 'profile', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'settings'];
 const GROUPS = { plan: [['calendar', 'Schedule'], ['tasks', 'Tasks'], ['trackers', 'Trackers']], library: [['documents', 'Docs'], ['tables', 'Tables'], ['research', 'Research']] };
 const groupOf = v => Object.keys(GROUPS).find(g => GROUPS[g].some(([id]) => id === v));
 let current = 'home', busy = 0, progressText = '', queue = Promise.resolve(), audio, lastGroup = { plan: 'calendar', library: 'documents' };
@@ -27,7 +41,13 @@ function openUrl(url) {
   w.opener = null; w.location.replace(url); return true;
 }
 let asking = Promise.resolve();
+// While an autopilot job runs there may be nobody watching: questions become approvals instead of dialogs.
+let background = null, history_ = [];
 function confirmBox(message) {
+  if (background) {
+    if (!state.approvals.some(a => a.title === message)) { state.approvals.push({ id: uid(), title: message, command: background, t: Date.now() }); state.approvals = state.approvals.slice(-20); save(true); }
+    return Promise.resolve(false);
+  }
   const ask = () => new Promise(resolve => {
     const doc = widget.floatingDocument() || document; // ask wherever the user is looking
     const d = doc.createElement('dialog');
@@ -126,14 +146,22 @@ function drawChat() {
   if (busy) c.append(h('div', { class: 'msg jarvis pending', id: 'pending' }, h('i', {}), h('i', {}), h('i', {}), h('span', {}, progressText || 'Working…')));
   c.scrollTop = c.scrollHeight;
 }
-function command(text) {
-  text = text.trim(); if (!text) return;
-  state.chat.push({ who: 'me', text }); save(true);
+function command(text, { auto = false } = {}) {
+  text = text.trim(); if (!text) return Promise.resolve();
+  state.chat.push({ who: 'me', text: auto ? `⏱ ${text}` : text }); save(true);
   const exec = async () => {
+    background = auto ? text : null;
+    const known = new Set(state.memory.map(m => m.id));
     busy++; progressText = ''; drawChat(); statusLine(); widget.update({ last: 'Working…' });
     let replies;
     try { replies = await skills.run(text); } catch (e) { replies = [{ say: `Something went wrong: ${e.message}` }]; }
-    busy--;
+    busy--; background = null;
+    // Permanent memory: what you asked and what you asked to be remembered. Never replies that hold secrets.
+    if (!replies.some(r => r.ephemeral)) {
+      if (!auto) await ledger.record('command', text).catch(() => {});
+      for (const m of state.memory) if (!known.has(m.id)) await ledger.record('memory', m.text).catch(() => {});
+      history_ = await ledger.all().catch(() => history_);
+    }
     for (const r of replies) {
       if (!r.say) continue;
       const m = { who: 'jarvis', text: r.say, list: r.list, links: r.links, copy: r.copy, steps: r.steps };
@@ -155,7 +183,12 @@ const greeting = () => { const hr = new Date().getHours(); return `Good ${hr < 1
 
 function home() {
   const open = state.tasks.filter(t => !t.done), up = skills.upcoming();
-  const chips = ['Good morning', 'Plan my day', google.connected('gmail') ? 'Check my email' : 'News', 'What’s the weather', 'Work mode', 'Help'];
+  const mine = { business: 'Create a business', work: 'Draft replies', trading: 'Show my trades', health: 'Make a meal plan', learning: 'Deep research', content: 'Edit a video', home: 'What should we watch' };
+  const chips = ['Good morning', 'Plan my day', ...(auth.me()?.uses || []).map(u => mine[u]).slice(0, 3), google.connected('gmail') ? 'Check my email' : 'News', 'Help'];
+  const ideas = state.settings.hands === 'quiet' ? [] : suggestions(history_, new Date(), 3);
+  const suggest = h('div', { class: 'suggest', 'aria-label': 'Suggested' }, ideas.map(s => h('div', { class: 'item' },
+    h('button', { class: 'go', onclick: () => { took(s.id); if (/ $/.test(s.command)) { const i = $('#input'); i.value = s.command; i.focus(); typed(); } else command(s.command); } }, h('span', {}, s.title), h('small', {}, s.why)),
+    h('button', { class: 'icon-btn', 'aria-label': `Dismiss ${s.title}`, onclick: () => { dismiss(s.id); render(); } }, '✕'))));
   const tile = (n, label, view) => h('button', { class: 'tile', onclick: () => go(view) }, h('b', {}, String(n)), h('small', {}, label));
   return h('div', { class: 'home' },
     h('div', { class: 'stage', 'data-state': orbState() },
@@ -163,9 +196,10 @@ function home() {
       h('div', { class: 'orb-wrap' }, orb),
       h('div', { class: 'orb-status', id: 'orb-status' }),
       h('div', { class: 'caption', id: 'caption', 'aria-hidden': 'true' }),
+      suggest,
       h('div', { class: 'glance' }, tile(open.length, 'Open tasks', 'tasks'), tile(up.length, 'Upcoming', 'calendar'), tile(state.docs.length, 'Documents', 'documents')),
       h('div', { id: 'chat', 'aria-live': 'polite' }),
-      h('div', { class: 'chips' }, chips.map(c => h('button', { onclick: () => command(c.replace('’', "'")) }, c)),
+      h('div', { class: 'chips' }, chips.map(c => h('button', { onclick: () => c === 'Create a business' || c === 'Deep research' ? prefill(c === 'Deep research' ? 'deep research ' : 'create a business for ') : command(c.replace('’', "'")) }, c)),
         state.chat.length ? h('button', { class: 'quiet', onclick: () => command('clear chat') }, 'Clear chat') : null)),
     h('aside', { class: 'side' },
       h('section', { class: 'card' }, h('div', { class: 'clock', id: 'clock' }, clockText()),
@@ -173,25 +207,30 @@ function home() {
       h('section', { class: 'card' }, h('h2', {}, 'Next up'), up.length ? up.slice(0, 4).map(e => h('div', { class: 'row' }, h('span', { class: 'grow' }, e.title, h('div', { class: 'muted' }, fmtWhen(e.at))))) : h('p', { class: 'muted' }, 'A clear horizon.')),
       h('section', { class: 'card' }, h('h2', {}, 'Priority tasks'), open.length ? open.slice(0, 5).map(t => h('label', { class: 'row' }, h('input', { type: 'checkbox', onchange: () => { t.done = true; save(); } }), h('span', { class: 'grow' }, t.title))) : h('p', { class: 'muted' }, 'Nothing pending.'))));
 }
-const env = { command, toast, refresh: () => render(), checkAI, float };
+function prefill(text) { go('home'); const i = $('#input'); i.value = text; i.focus(); typed(); }
+const approve = a => { state.approvals = state.approvals.filter(x => x !== a); save(true); go('home'); command(a.command); };
+const env = { command, toast, refresh: () => render(), checkAI, float, go, sheet, confirmBox, approve, render: () => { chromeAvatar(); applyTheme(); render(); } };
+const extraViews = { apps: pages.appsView, ventures: pages.venturesView, memory: pages.memoryView, autopilot: pages.autopilotView, profile: pages.profile };
 function segmented(group) {
   return h('div', { class: 'segmented', role: 'tablist' }, GROUPS[group].map(([id, label]) => h('button', { role: 'tab', 'aria-selected': String(id === current), onclick: () => go(id) }, label)));
 }
 function render() {
   if (current !== 'remote') remoteView.stopStream();
   const v = $('#view'), scroll = v.scrollTop, group = groupOf(current);
-  const body = current === 'home' ? home() : current === 'remote' ? remoteView.view(env) : views[current](env);
+  const body = current === 'home' ? home() : current === 'remote' ? remoteView.view(env) : (extraViews[current] || views[current])(env);
   if (group) body.prepend(segmented(group));
   v.replaceChildren(body);
   v.scrollTop = scroll;
   document.body.dataset.view = current;
   drawChat(); statusLine();
   for (const b of $('#nav').children) {
-    const on = b.dataset.view === current || b.dataset.view === group || (b.dataset.view === 'more' && ['connect', 'remote', 'settings'].includes(current));
+    const on = b.dataset.view === current || b.dataset.view === group || (b.dataset.view === 'more' && ['connect', 'remote', 'settings', 'ventures', 'memory', 'autopilot', 'profile', 'documents', 'tables', 'research'].includes(current));
     on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   }
 }
 function go(view, id) {
+  if (view.startsWith('apps:')) { const app = view.slice(5); if (!apps.show(app)) toast(`Open ${apps.APPS[app].name} from the Apps screen.`); return; }
+  apps.hide();
   if (GROUPS[view]) view = lastGroup[view];
   if (!VIEWS.includes(view)) return;
   if (id && view in views.selected) views.selected[view] = id;
@@ -221,7 +260,9 @@ function float() {
     last: () => [...state.chat].reverse().find(m => m.who === 'jarvis')?.text || 'Ready when you are.' });
   if (!ok) toast('Your browser blocked the window. Allow pop-ups for this site.');
 }
+function chromeAvatar() { $('#avatar-btn').replaceChildren(avatar()); }
 function chrome() {
+  chromeAvatar();
   const w = $('#wake-btn'); w.classList.toggle('on', state.settings.wake); w.setAttribute('aria-pressed', state.settings.wake); w.title = state.settings.wake ? 'Wake word on: say “Jarvis”' : 'Wake word off';
   const m = $('#mute-btn'); m.replaceChildren(icon(state.settings.speak ? 'sound' : 'mute')); m.setAttribute('aria-pressed', !state.settings.speak);
   for (const b of document.querySelectorAll('.mic')) b.classList.toggle('live', voice.listening() === 'once');
@@ -236,6 +277,8 @@ function palette() {
     'Every day': ['good morning', 'plan my day', 'remind me to ', 'schedule ', 'add task ', 'set a timer for 10 minutes', 'log habit ', 'spent $ on '],
     'Find out': ['research ', 'summarize ', 'who is ', 'what’s the weather', 'news', 'translate  to spanish', 'bitcoin price', 'search my stuff for '],
     Create: ['write a proposal for ', 'create a table called ', 'create a google doc about ', 'create a canva presentation'],
+    'Your apps': ['make a meal plan', 'show my shopping list', 'what should we watch', 'play ', 'create a business for ', 'edit a video'],
+    'Memory and autopilot': ['log decision:  because ', 'show my decisions', 'every weekday at 8am run good morning', 'draft replies', 'suggest something', 'list tabs'],
     'Connected apps': ['check my email', 'search my drive for ', 'search notion for ', 'show my github repos', 'slack: ', 'trigger '],
   };
   sheet('What should I do?', Object.entries(groups).map(([title, list]) => [h('h4', {}, title), h('div', { class: 'chips wrap' }, list.map(x => h('button', { onclick: () => {
@@ -245,7 +288,7 @@ function palette() {
 }
 function moreSheet() {
   const item = (name, label, run) => h('button', { onclick: () => { $('#dialog').close(); run(); } }, icon(name), h('span', {}, label));
-  sheet('More', h('div', { class: 'grid' }, item('connect', 'Connect apps', () => go('connect')), item('remote', 'Remote desktop', () => go('remote')), item('settings', 'Settings', () => go('settings')),
+  sheet('More', h('div', { class: 'grid' }, item('library', 'Library', () => go('library')), item('plus', 'Businesses', () => go('ventures')), item('library', 'Memory', () => go('memory')), item('wake', 'Autopilot', () => go('autopilot')), item('home', 'Profile', () => go('profile')), item('connect', 'Connect apps', () => go('connect')), item('remote', 'Remote desktop', () => go('remote')), item('settings', 'Settings', () => go('settings')),
     item('command', 'Commands', palette), item('float', 'Floating widget', float), item('wake', 'Wake word', toggleWake)));
 }
 function toggleWake() {
@@ -288,7 +331,7 @@ voice.init({
   voices: () => { if (current === 'settings') render(); },
 });
 
-const NAV = [['home', 'home', 'Home'], ['plan', 'plan', 'Plan'], ['mic', 'mic', 'Talk'], ['library', 'library', 'Library'], ['connect', 'connect', 'Connect'], ['remote', 'remote', 'Remote'], ['settings', 'settings', 'Settings'], ['more', 'more', 'More']];
+const NAV = [['home', 'home', 'Home'], ['plan', 'plan', 'Plan'], ['mic', 'mic', 'Talk'], ['apps', 'apps', 'Apps'], ['library', 'library', 'Library'], ['connect', 'connect', 'Connect'], ['remote', 'remote', 'Remote'], ['settings', 'settings', 'Settings'], ['more', 'more', 'More']];
 $('#nav').append(...NAV.map(([id, ic, label]) => h('button', { 'data-view': id, class: `nav-${id}${id === 'mic' ? ' mic' : ''}`, 'aria-label': id === 'mic' ? 'Talk to Jarvis' : label,
   onclick: () => id === 'mic' ? talk() : id === 'more' ? moreSheet() : go(id) }, icon(ic), h('span', {}, label))));
 for (const [sel, name] of [['#attach', 'plus'], ['#composer .mic', 'mic'], ['#composer .send', 'send'], ['#wake-btn', 'wake'], ['#float-btn', 'float'], ['#palette-btn', 'command']]) $(sel).append(icon(name));
@@ -336,4 +379,29 @@ go(location.hash.slice(1) || 'home'); if (!$('#view').firstChild) go('home');
 chrome(); drawTimers(); checkAI();
 if (state.settings.wake) voice.setWake(true);
 if (params.has('talk')) { go('home'); toast('Tap the orb and speak.', 4000); if (voice.canListen) voice.toggleTalk(); }
+/* ---------- Autopilot, mail watch and sharing ---------- */
+history_ = await ledger.all().catch(() => []);
+if (current === 'home') render();
+navigator.storage?.persist?.().catch(() => {});
+const runJobs = () => jobs.tick(cmd => command(cmd, { auto: true }));
+setInterval(runJobs, 30000); setTimeout(runJobs, 2500);
+const seenMail = new Set();
+async function watchMail() {
+  if (!state.settings.mailWatch || !google.connected('gmail')) return;
+  try {
+    const unread = await google.mail('is:unread in:inbox category:primary', 15);
+    const fresh = unread.filter(m => !seenMail.has(m.id));
+    if (seenMail.size && fresh.length) { toast(`✉️ ${fresh[0].from}: ${fresh[0].subject}`); if (globalThis.Notification?.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification('New mail', { body: `${fresh[0].from}: ${fresh[0].subject}` })).catch(() => {}); }
+    unread.forEach(m => seenMail.add(m.id));
+    if (state.learn.unread !== unread.length) { state.learn.unread = unread.length; save(); }
+    if (state.settings.mailDrafts && fresh.length) { const made = await draftReplies(ai); if (made.length) toast(`Saved ${made.length} reply draft${made.length > 1 ? 's' : ''}.`); }
+  } catch { /* try again next round */ }
+}
+setInterval(watchMail, 5 * 60000); setTimeout(watchMail, 4000);
+// Android "Share to Jarvis" and ?text= links land in the box, never run by themselves.
+const shared = ['title', 'text', 'url'].map(k => params.get(k)).filter(Boolean).join(' ');
+if (shared) { prefill(shared.slice(0, 2000)); history.replaceState(null, '', location.pathname); }
+addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && v !== current && !v.startsWith('pair=')) go(v); });
+$('#avatar-btn').addEventListener('click', () => go('profile'));
+
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,3 +1,4 @@
+import { parseJob } from './jobs.js';
 // Offline language understanding: dates, maths, and command matching. No DOM, no network.
 
 const NUM = { a:1, an:1, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10,
@@ -174,6 +175,44 @@ const rx = (src, flags = 'i') => new RegExp(src, flags);
 const grab = m => ({ query: tidy(m[1]) });
 
 // Checked before the general rules below, so each pattern is deliberately narrow.
+
+// Apps, businesses, memory, tabs and autopilot. Checked before the general patterns.
+const APP_IDS = { foodie: 'foodie', 'movie night': 'movies', rhythm: 'rhythm', eden: 'eden', 'eden video': 'eden', 'eden studio': 'eden', pilot: 'pilot', sovereign: 'sovereign' };
+const KIND = k => k.toLowerCase().replace(/s$/, '');
+const num = v => v ? +String(v).replace(/,/g, '') : null;
+const DIETS = ['vegetarian', 'vegan', 'pescatarian', 'keto', 'gluten-free', 'dairy-free'];
+const POWER = [
+  ['job_add', /^(?:every|each) .+?\b(?:run|do) .+$/i, m => parseJob(m[0])],
+  ['job_list', /^(?:show|list|open)(?: me)? (?:my )?(?:autopilot|scheduled (?:jobs|commands))$/i],
+  ['approvals', /^(?:show|review|open)(?: me)? (?:my |the )?approvals$/i],
+  ['launch_app', /^(?:open|launch|start) (foodie|movie night|rhythm|eden(?: video| studio)?|pilot|sovereign)(?: app)?$/i, m => ({ app: APP_IDS[m[1].toLowerCase()] })],
+  ['meal_plan', /^(?:(?:make|create|build|generate|plan|do)(?: me)?(?: a| an| my| the| this week'?s)?(?: (\d+)[- ]day)?(?: [a-z-]+)? meal ?plan|plan (?:my |our |this week'?s )?(?:meals|dinners))\b(.*)$/i, m => ({ days: Math.min(14, num(m[1]) || num(m[0].match(/(\d+) days?/i)?.[1]) || 7), budget: num(m[0].match(/\$\s?([\d,]+)/)?.[1]), people: num(m[0].match(/for (\d+)(?: people)?\b(?! days?)/i)?.[1]), diets: DIETS.filter(d => m[0].toLowerCase().includes(d)) })],
+  ['shopping_list', /^(?:(?:show|open|get|make|create|build|read)(?: me)?(?: my| the| a)? |what(?:'s| is) on (?:my |the )?)(?:shopping|grocery) list$/i],
+  ['movie_pick', /^(?:what (?:should|can|do) (?:i|we) watch\b(.*)|(?:recommend|suggest|find|pick)(?: me| us)?(?: a| an| some| the)?(.*?)\b(movies?|films?|shows?|series)\b(.*)|(?:pick|choose) (?:something|a movie) .*)$/i, m => ({ query: m[0], shows: /\b(shows?|series)\b/i.test(m[0]) })],
+  ['music_control', /^(pause|resume|skip|next|previous)(?: (?:the|this))?(?: (?:music|song|track))$/i, m => ({ op: m[1].toLowerCase() === 'skip' ? 'next' : m[1].toLowerCase() })],
+  ['music_play', /^play (?!.*\b(?:youtube|spotify|video|game|chess)\b)(?:me )?(?:some )?(.+?)(?: (?:on|in) rhythm)?$/i, m => ({ query: tidy(m[1]).replace(/^music by |^songs? by /i, '') })],
+  ['edit_video', /^(?:edit|cut|trim|clip)(?: a| my| this)? video\b.*$/i],
+  ['pilot_send', /^(?:send|push|launch|set ?up)(?: (.+?))? (?:to|in) pilot$/i, m => ({ name: /^(?:it|this|that)$/i.test(m[1] || '') ? '' : m[1] || '' })],
+  ['business_list', /^(?:show|list|open)(?: me)? (?:my )?(?:businesses|ventures)$/i],
+  ['business_next', /^work on (.+)$/i, m => ({ name: m[1] })],
+  ['business_create', /^(?:create|start|build|launch|make|write)(?: me)?(?: a| an| the)?(?: whole| full| complete| new)? (?:business plan|business|company|startup|side hustle|venture|website|sales funnel|funnel|ads?(?: copy)?|ad campaign)(?: (?:and|plus) [a-z ]+?)? (?:for|around|about|selling|called)[: ] ?(?:a |an |my )?(.+)$/i, m => ({ idea: m[1] })],
+  ['business_create', /^(?:create|start|build|launch)(?: me)? an? (.+?) (?:business|company|startup)$/i, m => ({ idea: `${m[1]} business` })],
+  ['sovereign_mission', /^(?:give|send|tell) sovereign (?:a |the |this )?(?:mission|goal|to)\s*:?\s*(.+)$/i, m => ({ goal: m[1] })],
+  ['sovereign_status', /^(?:sovereign status|how is sovereign doing|check (?:on )?sovereign)$/i],
+  ['log_memory', /^log (?:a |an |my |this )?(decision|trade|lead|meal|win|idea|goal)\s*:?\s+(.+?)(?:\s+because\s+(.+))?$/i, m => ({ kind: KIND(m[1]), text: m[2], why: m[3] || '' })],
+  ['log_memory', /^i(?:'ve)? decided (?:to |that )?(.+?)(?:\s+because\s+(.+))?$/i, m => ({ kind: 'decision', text: m[1], why: m[2] || '' })],
+  ['memory_search', /^(?:what did (?:i|we) (?:decide|say|log) (?:about|on)|why did (?:i|we)|search (?:my )?memory for) (.+?)\??$/i, m => ({ query: m[1] })],
+  ['memory_search', /^(?:show|list)(?: me)? (?:my |recent )*(decisions|trades|leads|meals|wins|ideas|goals|memory|history)$/i, m => ({ query: '', kind: /memory|history/i.test(m[1]) ? '' : KIND(m[1]) })],
+  ['draft_replies', /^(?:draft|write|prepare)(?: me)? (?:the |my |some )?(?:email )?(?:replies|responses)(?: (?:to|for) .*)?$/i],
+  ['compose', /^(tweet|linkedin(?: post)?|whatsapp(?: message)?|reddit(?: post)?)\s*:\s*(.+)$/i, m => ({ app: { tweet: 'x', linkedin: 'linkedin', whatsapp: 'whatsapp', reddit: 'reddit' }[m[1].split(' ')[0].toLowerCase()], body: m[2] })],
+  ['tabs_list', /^(?:list|show)(?: me)? (?:my |the )?(?:open )?tabs$/i],
+  ['tab_switch', /^(?:switch|go|jump) to (?:the |my )?(.+?) tab$/i, m => ({ name: m[1] })],
+  ['tab_close', /^close (?:the |my )?(.+?) tab$/i, m => ({ name: m[1] })],
+  ['tab_type', /^type (.+?) (?:in|into|on) (?:the |my )?(.+?) tab$/i, m => ({ text: m[1], name: m[2] })],
+  ['tab_click', /^(?:click|press|tap) (.+?) (?:in|on) (?:the |my )?(.+?) tab$/i, m => ({ target: m[1], name: m[2] })],
+  ['suggest', /^(?:suggest (?:something|tasks?|a task)(?: to do)?|what should i do (?:next|now))\??$/i],
+  ['deep_research', /^(?:deep research|research deeply|do (?:a )?deep (?:dive|research) (?:on|into))\s+(.+)$/i, m => ({ topic: m[1] })],
+];
 const PRO = [
   ['undo', /^undo(?: (?:that|it|last(?: action)?))?$/i],
   ['clear_chat', /^(?:clear|reset|wipe) (?:the |this |my )?(?:chat|conversation)$/i],
@@ -343,7 +382,7 @@ export function parse(text, now = new Date()) {
   const s = clean(text);
   if (!s) return null;
   // Routine definitions contain other commands, so they are matched first.
-  for (const [intent, re, fn] of [...R.filter(r => r[0] === 'routine_add'), ...PRO, ...R, ...LAST]) {
+  for (const [intent, re, fn] of [...R.filter(r => r[0] === 'routine_add'), ...POWER, ...PRO, ...R, ...LAST]) {
     const m = s.match(re);
     if (!m) continue;
     const args = fn ? fn(m, now) : {};

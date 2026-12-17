@@ -109,3 +109,29 @@ Keys, the pairing token and your data stay in this browser, unencrypted. All `ok
 
 ## Add a skill
 Add a pattern to `R` in `js/nlu.js` and a handler with the same name to `S` in `js/skills.js`.
+
+---
+
+## What's new in version 3
+
+### Accounts, profile and looks
+Sign up with a username, email and password, answer three questions, and Jarvis tailors its suggestions. Save the recovery code. Accounts are **local to each device**: there is no server and no sync, and the password locks the app without encrypting the stored data. The first account created on a device adopts the data already there. Change picture, colours and the orb under Profile and Settings. Drag or swipe the orb to spin it.
+
+### Your other apps
+FOODIE, Movie Night, RHYTHM, EDEN and PILOT open inside Jarvis. This works because they are published on the same site (`okmantz.github.io`), so **keep them published**. Say “make a meal plan”, “what should we watch”, “play Fleetwood Mac”, or “create a business for …” then “send it to PILOT”. PILOT asks you to sign in once. SOVEREIGN runs on your computer; missions go through the companion (`python3 companion/jarvis_companion.py`, then pair in the Remote tab).
+
+### Permanent memory
+Commands, decisions, trades, leads and meals are kept in an append-only log. More → Memory: search, export as JSON lines, or (desktop Chrome/Edge) choose a folder to mirror it to disk. Browsers can still clear site data, so choose a folder or export.
+
+Try `log trade: long NQ at open because trend day` and `what did I decide about NQ`.
+
+### Autopilot
+`every weekday at 8am run good morning`. Jobs run while Jarvis is open and catch up at next open. Anything that needs a yes waits under Autopilot.
+
+### Email, Calendar and Drive around the clock
+Follow the steps at the top of `google/JarvisBridge.gs` (about 3 minutes). The script runs in your Google account every 5 minutes. Without an API key in its script properties it labels mail that needs a reply; with one it also writes drafts. It never sends on its own.
+
+### JARVIS Hands (control other tabs)
+Desktop Chrome or Edge: `chrome://extensions` → Developer mode → Load unpacked → the `extension` folder. Then `list tabs`, `switch to the gmail tab`, `type Thanks, on my way in the whatsapp tab`. It asks before clicking or typing, never fills password or card fields, and only answers the Jarvis page. The extension can read the pages you ask it to, so only load it from your own copy. If you host Jarvis at another address, edit `ALLOWED` in `extension/background.js` and `matches` in `extension/manifest.json`.
+
+Phones don't allow tab control. There, Jarvis opens your apps with the text filled in (`tweet: …`, `whatsapp: …`).

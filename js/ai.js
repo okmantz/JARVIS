@@ -1,3 +1,4 @@
+import * as auth from './auth.js';
 // Optional AI connectors. JARVIS works without any of these.
 import { state, getSecret } from './store.js';
 
@@ -190,6 +191,8 @@ export function systemPrompt({ tools = false } = {}) {
     const tasks = state.tasks.filter(t => !t.done).slice(0, 15).map(t => `- ${t.title}`).join('\n');
     ctx = `\nWhat you know about the user:\n${facts || '- nothing yet'}\nUpcoming:\n${events || '- nothing'}\nOpen tasks:\n${tasks || '- none'}`;
   }
+  const uses = auth.me()?.uses || [];
+  if (uses.length) ctx = `\nThey mostly use you for: ${uses.join(', ')}.${ctx}`;
   const base = `You are JARVIS, a capable personal assistant with a dry British wit. ${s.name ? `The user is ${s.name}. ` : ''}Now: ${new Date().toString()}.
 Replies are read aloud, so keep them short unless asked for detail.`;
   if (tools) return `${base}
@@ -199,6 +202,6 @@ If a needed app is not connected, say so and point to the Connect screen.${ctx}`
   return `${base}
 If the user wants something DONE, reply with one line per action in exactly this form, then at most one short sentence:
 DO: <command>
-Valid commands: research <topic> | search <query> | open <site or url> | remind me to <x> <when> | schedule <title> <when> | add task <x> | note <x> | remember <x> | create document about <topic> | create table called <name> with columns <a, b, c> | add row to <table>: <v1, v2> | set a timer for <n> minutes | weather in <city>
+Valid commands: make a meal plan | what should we watch | play <song or artist> | create a business for <idea> | log decision: <what> because <why> | draft replies | research <topic> | search <query> | open <site or url> | remind me to <x> <when> | schedule <title> <when> | add task <x> | note <x> | remember <x> | create document about <topic> | create table called <name> with columns <a, b, c> | add row to <table>: <v1, v2> | set a timer for <n> minutes | weather in <city>
 Never invent other commands. For questions, just answer.${ctx}`;
 }

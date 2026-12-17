@@ -1,3 +1,8 @@
+import * as ledger from './ledger.js';
+import * as appsList from './apps.js';
+import * as ventures from './ventures.js';
+import * as hands from './hands.js';
+import * as mcp from './mcp.js';
 // Everything a connected AI is allowed to do. Reads are free; anything that leaves this device asks first.
 import { state, save, uid, getSecret as getKey } from './store.js';
 import { parseWhen } from './nlu.js';
@@ -28,6 +33,21 @@ const T = {
   get_weather: { ...S('Current weather and today’s forecast.', { city: str('City, empty for the user’s own') }, []), run: ({ city }) => web.weather(city || state.settings.city, state.settings.units) },
   exchange_rate: { ...S('Convert between currencies.', { amount: num(), from: str('ISO code'), to: str('ISO code') }), run: a => web.exchange(a.amount, a.from.toUpperCase(), a.to.toUpperCase()) },
 
+  search_memory: { ...S('Search the user’s permanent memory (goals, decisions, trades, leads, meals, past commands).', { query: str() }), private: true,
+    run: async ({ query }) => (await ledger.search(query, { limit: 25 })).map(ledger.line).join('\n') || 'Nothing found.' },
+  log_memory: { ...S('Record a goal, decision, trade, lead, meal, win or idea in permanent memory.', { kind: str('goal, decision, trade, lead, meal, win or idea'), text: str(), why: str('Reason, if given') }, ['kind', 'text']), guard: true,
+    run: async ({ kind, text, why }) => { await ledger.record(ledger.KINDS.includes(kind) ? kind : 'idea', text, why ? { why } : {}); return 'Logged.'; } },
+  plan_meals: { ...S('Create a meal plan and shopping list in the FOODIE app.', { days: num(), budget: num('USD'), people: num() }, []), guard: true,
+    run: async a => (await (await appsList.bridge('foodie')).mealPlan(a)) },
+  recommend_titles: { ...S('Recommend movies or TV shows from the Movie Night library.', { query: str('Mood or kind'), shows: { type: 'boolean' } }, ['query']), run: a => appsList.recommend(a) },
+  play_music: { ...S('Play music in the RHYTHM app.', { query: str() }), guard: true, run: async ({ query }) => { const t = await appsList.playMusic(query); return t ? `Playing ${t.title}` : 'Nothing found.'; } },
+  create_business: { ...S('Create a business plan, website, funnel, ads and roadmap.', { idea: str('What the business does and for whom') }), guard: true,
+    run: async ({ idea }) => { const v = await ventures.create(idea); return { name: v.name, tagline: v.tagline, offer: v.offer, price: v.price, where: 'Businesses screen' }; } },
+  list_tabs: { ...S('List open browser tabs (needs the JARVIS Hands extension).'), untrusted: true, private: true, when: hands.available, run: () => hands.hands('tabs') },
+  read_tab: { ...S('Read the text and controls of a tab.', { id: num('Tab id') }), untrusted: true, private: true, when: hands.available, run: ({ id }) => hands.hands('read', { id }) },
+  open_tab: { ...S('Open a web address in a new tab.', { url: str() }), when: hands.available, ask: ({ url }) => `Open this address?\n${url}`, run: ({ url }) => hands.hands('open', { url }) },
+  click_in_tab: { ...S('Click a button or link by its visible text.', { id: num(), text: str() }), when: hands.available, ask: a => `Let the AI click “${a.text}” in a tab?`, run: a => hands.hands('click', a) },
+  type_in_tab: { ...S('Type into a field in a tab. Does not send.', { id: num(), text: str(), field: str('Field label, optional') }, ['id', 'text']), when: hands.available, ask: a => `Let the AI type this into a tab?\n\n${a.text.slice(0, 500)}`, run: a => hands.hands('type', a) },
   list_my_data: { ...S('List the user’s tasks, schedule, documents, tables, habits, contacts, notes, memory and this month’s spending.'), private: true,
     run: () => ({ tasks: state.tasks.filter(t => !t.done).slice(0, 40).map(t => ({ title: t.title, due: t.due && when(t.due) })), schedule: upcoming().slice(0, 20).map(e => ({ title: e.title, at: when(e.at), repeat: e.repeat })),
       documents: state.docs.slice(0, 30).map(d => d.title), tables: state.tables.map(t => ({ name: t.name, columns: t.columns, rows: t.rows.length })), habits: state.habits.map(h => ({ name: h.name, doneToday: h.log.includes(dayKey()) })),
@@ -78,8 +98,15 @@ const T = {
   computer: { ...S('Control the user’s paired computer, e.g. "open spotify", "lock", "type hello", "press ctrl s", "volume up".', { command: str() }), ask: a => `On your computer: ${a.command}?`, when: () => remote.paired(),
     run: async ({ command }) => { const r = remote.fromPhrase(command); if (!r) return 'Not a supported computer command.'; await r.run(); return r.label; } },
 };
+// Tools from connected MCP servers. Their output is untrusted and every call is confirmed.
+const mcpTools = () => Object.fromEntries((state.settings.mcp || []).flatMap(server => server.tools.map(t => [
+  `mcp_${server.name}_${t.name}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64),
+  { description: `[${server.name}] ${t.description}`, parameters: t.schema || { type: 'object', properties: {} }, untrusted: true,
+    ask: a => `Use ${t.name} on ${server.name}?\n\n${JSON.stringify(a).slice(0, 600)}`,
+    run: a => mcp.call({ ...server, token: getKey(`mcp:${server.url}`) }, t.name, a) }])));
+
 export function available() {
-  return Object.entries(T).filter(([, t]) => !t.when || t.when()).map(([name, t]) => ({ name, description: t.description + (name === 'run_automation' ? ` Available: ${state.settings.webhooks.map(w => w.name).join(', ')}.` : ''), parameters: t.parameters }));
+  return Object.entries({ ...T, ...mcpTools() }).filter(([, t]) => !t.when || t.when()).map(([name, t]) => ({ name, description: t.description + (name === 'run_automation' ? ` Available: ${state.settings.webhooks.map(w => w.name).join(', ')}.` : ''), parameters: t.parameters }));
 }
 
 /** One executor per request, so it can track whether outside text has entered the conversation. */
@@ -88,7 +115,7 @@ export function executor() {
   return {
     seen,
     async run(name, args = {}) {
-      const t = T[name];
+      const t = T[name] || mcpTools()[name];
       if (!t || (t.when && !t.when())) return 'That tool is not available.';
       const missing = (t.parameters.required || []).filter(k => args[k] === undefined || args[k] === null);
       if (missing.length) return `Missing: ${missing.join(', ')}`;

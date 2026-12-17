@@ -1,3 +1,6 @@
+import * as hands from './hands.js';
+import * as mcp from './mcp.js';
+import { applyTheme, BACKGROUNDS, ACCENTS, ORBS } from './theme.js';
 // Screens. Each returns a DOM node; app.js re-renders on data changes.
 import { h, fmtWhen, download, slug, markdown, toCSV, ics, gcalLink } from './util.js';
 import { state, save, uid, getSecret, setSecret, persistSecrets, exportData, importData, wipe } from './store.js';
@@ -226,15 +229,65 @@ export function connect({ refresh, toast, checkAI, command }) {
       h('button', { class: 'icon-btn danger', 'aria-label': `Remove ${w.name}`, onclick: () => { s.webhooks = s.webhooks.filter(x => x !== w); save(true); openCards.add('hooks'); refresh(); } }, icon('trash')))),
     hookForm);
 
+  const bResult = h('p', { class: 'muted', role: 'status' });
+  const bCard = service('bridge', 'Google bridge (always on)', google.bridged(), 'Permanent Gmail, Calendar, Drive and Sheets access, plus a watcher that checks your inbox 24/7.',
+    steps('Go to script.google.com → New project and paste in google/JarvisBridge.gs from this repo.', 'Run the function “setup”, approve it, and copy the KEY from the log.',
+      'Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone. Copy the address ending in /exec.', 'Paste both here.'),
+    text('Web app address', s.bridgeUrl, v => { s.bridgeUrl = /^https:\/\/script\.google\.com\//.test(v) ? v : ''; }, { placeholder: 'https://script.google.com/macros/s/…/exec' }),
+    secret('Bridge key', 'bridge'),
+    toggle('Tell me about new mail while Jarvis is open', s, 'mailWatch'),
+    toggle('Draft replies automatically (saved as drafts, never sent)', s, 'mailDrafts'),
+    h('div', { class: 'bar' }, h('button', { class: 'primary', onclick: async () => { bResult.textContent = 'Connecting…'; try { bResult.textContent = `Connected as ${(await google.bridge('ping')).email}.`; } catch (e) { bResult.textContent = e.message; } } }, 'Test'), tryIt('Draft replies', 'draft replies')), bResult);
+
+  const hResult = h('p', { class: 'muted', role: 'status' });
+  const handsCard = service('hands', 'JARVIS Hands (control other tabs)', hands.available(), 'Open, switch, read, click and type in your tabs, using the sites you are already signed in to. Desktop Chrome or Edge.',
+    steps('Download this repo (Code → Download ZIP) and unzip it.', 'Open chrome://extensions (or edge://extensions) and turn on Developer mode.', 'Load unpacked → choose the “extension” folder.', 'Reload Jarvis. It asks before every click or typing.'),
+    h('p', { class: 'muted' }, 'Phones don’t allow this. There, Jarvis opens your apps with the text already filled in, or you control your computer from the Remote tab.'),
+    h('button', { onclick: () => hands.hands('tabs').then(t => { hResult.textContent = `Working. I can see ${t.length} tabs.`; }, e => { hResult.textContent = e.message; }) }, 'Test'), hResult);
+
+  const mcpResult = h('p', { class: 'muted', role: 'status' });
+  const mName = h('input', { placeholder: 'Name', 'aria-label': 'Server name' }), mUrl = h('input', { placeholder: 'https://…/mcp', 'aria-label': 'Server address', inputmode: 'url' }), mToken = h('input', { type: 'password', placeholder: 'Access token (optional)', 'aria-label': 'Access token', autocomplete: 'off' });
+  const mcpCard = service('mcp', 'Tool servers (MCP)', s.mcp.length > 0, 'Add any MCP server that allows browser apps. Your AI can then use its tools, asking you first.',
+    ...s.mcp.map(m => h('div', { class: 'row' }, h('span', { class: 'grow' }, m.name, h('div', { class: 'muted' }, `${m.tools.length} tools`)),
+      h('button', { class: 'small danger', onclick: () => { s.mcp = s.mcp.filter(x => x !== m); setSecret(`mcp:${m.url}`, ''); save(true); openCards.add('mcp'); refresh(); } }, 'Remove'))),
+    mName, mUrl, mToken,
+    h('button', { class: 'primary', onclick: async () => {
+      const server = { name: mName.value.trim(), url: mUrl.value.trim(), token: mToken.value.trim() };
+      if (!server.name || !/^https?:\/\//i.test(server.url)) return toast('Give it a name and an address.');
+      mcpResult.textContent = 'Connecting…';
+      try {
+        const tools = await mcp.connect(server);
+        setSecret(`mcp:${server.url}`, server.token);
+        s.mcp = [...s.mcp.filter(x => x.url !== server.url), { name: server.name, url: server.url, tools: tools.slice(0, 40).map(t => ({ name: t.name, description: (t.description || '').slice(0, 300), schema: t.inputSchema })) }];
+        save(true); openCards.add('mcp'); refresh();
+      } catch (e) { mcpResult.textContent = e.message; }
+    } }, 'Add server'), mcpResult);
+
+  const pubCard = service('publish', 'Website publishing and SOVEREIGN', !!getSecret('github') && !!s.githubRepo, 'Put business websites online, and hand missions to your agents.',
+    text('Publish websites to this GitHub repo (owner/name)', s.githubRepo, v => { s.githubRepo = v.trim(); }, { placeholder: 'okmantz/sites' }),
+    h('p', { class: 'muted' }, 'Publishing needs a GitHub token with Contents: read and write on that one repo (add it in the GitHub card).'),
+    text('SOVEREIGN address', s.sovereignUrl, v => { s.sovereignUrl = v; }, { placeholder: 'http://localhost:8787/' }),
+    h('p', { class: 'muted' }, 'Missions go through the computer companion (pair it in the Remote tab).'));
+
   return page('Connect', h('p', { class: 'lead' }, 'Everything works without any of these. Each one you add gives JARVIS more reach.'),
-    aiCard, gCard, nCard, cCard, ...others, hooks,
+    aiCard, bCard, handsCard, mcpCard, pubCard, gCard, nCard, cCard, ...others, hooks,
     card('', toggle('Remember keys on this device', s, 'rememberKeys', persistSecrets),
       empty('Keys are stored unencrypted in this browser, and every GitHub Pages site under your username shares that storage. API use is billed separately from ChatGPT or Claude subscriptions.')));
 }
 
-export function settings({ toast, float }) {
+export function settings({ toast, float, refresh }) {
   const s = state.settings;
+  const t = s.theme;
+  const pick = (key, value) => { t[key] = value; save(); applyTheme(); refresh(); };
+  const swatch = (key, id, label, background, round) => h('button', { class: `swatch${round ? ' round-chip' : ''}`, 'aria-pressed': String(t[key] === id), onclick: () => pick(key, id) }, h('i', { style: `background:${background}` }), label);
+  const gradient = x => `linear-gradient(135deg,${x.a},${x.b})`;
   return page('Settings',
+    card('Background', h('div', { class: 'swatches' }, Object.entries(BACKGROUNDS).map(([id, x]) => swatch('bg', id, x.label, `radial-gradient(circle at 70% 0%,${x.glow},${x.bg} 75%)`)))),
+    card('Accent', h('div', { class: 'swatches' }, Object.entries(ACCENTS).map(([id, x]) => swatch('accent', id, x.label, gradient(x), true))),
+      field('Your own colour', h('input', { type: 'color', value: t.custom || '#6fd6ff', onchange: e => { t.custom = e.target.value; pick('accent', 'custom'); } }))),
+    card('Jarvis orb', h('div', { class: 'swatches' }, Object.entries(ORBS).map(([id, x]) => swatch('orb', id, x.label, x.a ? gradient(x) : 'linear-gradient(135deg,var(--accent),var(--accent-2))', true))),
+      empty('Drag or swipe the orb on the home screen to spin it.')),
+    card('Initiative', field('How hands-on', h('select', { onchange: e => { s.hands = e.target.value; save(true); } }, [['suggest', 'Suggest things'], ['prepare', 'Prepare drafts and plans'], ['quiet', 'Only when asked']].map(([v, l]) => h('option', { value: v, selected: s.hands === v }, l))))),
     card('Voice',
       toggle('Speak replies', s, 'speak'),
       field('Voice', h('select', { onchange: e => { s.voice = e.target.value; save(true); voice.speak('At your service.'); } },
