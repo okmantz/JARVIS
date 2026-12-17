@@ -370,7 +370,7 @@ export function settings({ toast, float, refresh }) {
       toggle('Speak replies', s, 'speak')),
     card('Freight',
       text('Load board address (or say “this is my load board”)', s.freight?.boardUrl || '', v => { s.freight = { ...s.freight, boardUrl: /^https?:\/\//i.test(v.trim()) ? v.trim() : '' }; }),
-      text('DAT upload page address (or say “this is my DAT page”)', s.freight?.datUrl || '', v => { s.freight = { ...s.freight, datUrl: /^https?:\/\//i.test(v.trim()) ? v.trim() : '' }; }),
+      text('DAT page to open (JARVIS only opens it)', s.freight?.datUrl || '', v => { s.freight = { ...s.freight, datUrl: /^https?:\/\//i.test(v.trim()) ? v.trim() : '' }; }),
       text('Weight to post on every load (blank: ask me)', s.freight?.weight || '', v => { const n = Number(v.replace(/[^0-9]/g, '')); s.freight = { ...s.freight, weight: n >= 100 && n <= 80000 ? n : 0 }; }),
       empty('Try “post Texas to California today”. Searching your load board and working DAT need the JARVIS Hands extension.')),
     card('Sounds', h('div', { class: 'swatches' }, Object.entries(CHIMES).map(([id, x]) => option(x.label, s.chime === id, () => { set('chime', id); chime(id); })))),

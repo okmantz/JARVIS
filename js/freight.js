@@ -4,7 +4,7 @@
 import { parseLane, parsePlace, parseNumber, takeDate, extractLoads, looksLikeLoad, fmtDate } from './freighttext.js';
 
 const LIFETIME = 10 * 60000;
-const DAT_UPLOAD = 'https://one.dat.com/';
+const DAT_HOME = 'https://one.dat.com/';
 const money = n => `$${Math.round(n).toLocaleString('en-US')}`;
 const lbs = n => `${Math.round(n).toLocaleString('en-US')} pounds`;
 const CANCEL = /^(?:cancel|cancel (?:that|it|the load)|never ?mind|forget it|stop)$/i;
@@ -108,16 +108,22 @@ export function createFreight({ fs, hands, settings, download, now = () => new D
   }
 
   /* ---------- DAT ---------- */
+  // DAT forbids automated tools without its written approval, so Jarvis never reads or clicks a DAT page. It makes the
+  // file, opens DAT, and says exactly what to do there; the upload and the deletes are yours.
   async function exportFor(ids) {
     const file = await fs.call('export', { ids });
     if (!file.ok) throw new Error(file.error);
     return file;
   }
+  const datLink = () => ({ name: 'Open DAT', url: cfg().datUrl || DAT_HOME });
+  async function openDat() {
+    if (!hands.available()) return false;
+    try { await hands.call('open', { url: datLink().url }); return true; } catch { return false; }
+  }
   async function upload(file) {
-    if (!hands.available()) { download(file.filename, file.content); return ask('live', { file }, `I can’t put files into DAT without the JARVIS Hands extension, so I downloaded ${file.filename}. Upload it in DAT’s bulk posting tool, then say “it’s up”.`); }
-    progress('Attaching the file in DAT…');
-    const r = await hands.call('attach', { url: cfg().datUrl || DAT_UPLOAD, name: file.filename, content: file.content });
-    return ask('attached', { file, tab: r.id }, `I attached ${file.filename} (${file.count} postings, ${file.withRate} with a rate) in DAT. Check the screen. Say “press upload” if DAT is waiting for it, or “it’s up” once it’s posted.`);
+    download(file.filename, file.content);
+    const opened = await openDat();
+    return ask('live', { file }, `I downloaded ${file.filename} (${file.count} posting${file.count > 1 ? 's' : ''}, ${file.withRate} with a rate)${opened ? ' and opened DAT' : ''}. Drop it into DAT’s bulk upload, then say “it’s up”.`, { links: [datLink()] });
   }
   const saveFile = file => { download(file.filename, file.content); return done(`Downloaded ${file.filename}: ${file.count} posting${file.count > 1 ? 's' : ''}.`); };
 
@@ -140,16 +146,12 @@ export function createFreight({ fs, hands, settings, download, now = () => new D
     const lanes = file.ok ? lanesIn(file.content) : [[{ state: load.originState, city: load.originCity }, { state: load.destState, city: load.destCity }]];
     last = { title: load.title, lanes };
     const said = op === 'cover' ? `Marked ${r.title} covered${rate ? ` at ${money(rate)}` : ''}.` : `Deleted ${r.title}.`;
-    return ask('dat_down', { lanes, title: r.title }, `${said} The postings are still on DAT. Say “take it off DAT” if you want me to select them there.`);
+    return ask('dat_down', { lanes, title: r.title }, `${said} The postings are still on DAT. Say “take it off DAT” and I’ll open DAT and list them.`);
   }
-  async function datSelect(data) {
-    if (!hands.available()) return done('Removing postings on DAT needs the JARVIS Hands extension. Delete them in DAT’s posting list.');
-    progress('Looking for them on DAT…');
-    const found = await hands.call('rows', { url: cfg().datUrl || DAT_UPLOAD, lanes: data.lanes });
-    if (!found.rows.length) return done('I don’t see those postings on the DAT page. Open your DAT posting list and say “take it off DAT” again.', { keep: true });
-    const ticked = await hands.call('tick', { id: found.id, keys: found.rows.map(r => r.key) });
-    if (!ticked.count) return done(`I found ${found.rows.length} matching rows on DAT but no checkboxes to select. Remove them there.`, { list: found.rows.slice(0, 9).map(r => r.text.slice(0, 120)) });
-    return ask('dat_delete', { tab: found.id }, `I selected ${ticked.count} posting${ticked.count > 1 ? 's' : ''} on DAT. Check them, then say “delete them” or “cancel”.`, { list: found.rows.slice(0, 9).map(r => r.text.slice(0, 120)) });
+  async function datList(data) {
+    const opened = await openDat();
+    const pairs = data.lanes.map(([from, to]) => `${from.city}, ${from.state} → ${to.city}, ${to.state}`);
+    return ask('dat_down', data, `${opened ? 'I opened DAT. ' : ''}Delete ${pairs.length === 1 ? 'this posting' : `these ${pairs.length} postings`} there, then say “it’s off”.`, { list: pairs.slice(0, 12), links: [datLink()] });
   }
 
   /* ---------- answers to a waiting question ---------- */
@@ -187,11 +189,7 @@ export function createFreight({ fs, hands, settings, download, now = () => new D
       if (/^download(?: it| that| the csv| the file)?$/i.test(t)) return saveFile(data.file);
       return null;
     }
-    if (step === 'attached' || step === 'live') {
-      if (step === 'attached' && /^(?:press|click|hit) upload$/i.test(t)) {
-        const r = await hands.call('click', { id: data.tab, text: 'Upload' });
-        return ask('live', data, `I pressed “${r.label}”. Check that DAT accepted the file, then say “it’s up”.`);
-      }
+    if (step === 'live') {
       if (/^(?:it'?s (?:up|posted|live)|it is (?:up|posted|live)|posted|uploaded|done)$/i.test(t)) { await fs.call('posted', { ids: data.file.ids }); return done('Marked as posted in Freight Signal.'); }
       return null;
     }
@@ -201,12 +199,9 @@ export function createFreight({ fs, hands, settings, download, now = () => new D
       return /^delete(?: it)?$/i.test(t) ? askRemove(data.load, 'delete') : null;
     }
     if (step === 'delete') return /^(?:delete it|yes,? delete(?: it)?|confirm)$/i.test(t) || yes ? remove(data.load, 'delete') : null;
-    if (step === 'dat_down') return /^(?:(?:take|pull) (?:it|them) (?:off|down)(?: (?:of |from )?dat)?|remove (?:it |them )?from dat)$/i.test(t) || yes ? datSelect(data) : null;
-    if (step === 'dat_delete') {
-      if (/^(?:delete them|delete it|yes,? delete(?: them)?|confirm)$/i.test(t) || yes) {
-        const r = await hands.call('click', { id: data.tab, text: 'Delete' });
-        return done(`I pressed “${r.label}” on DAT. If DAT asks you to confirm, that one is yours.`);
-      }
+    if (step === 'dat_down') {
+      if (/^(?:(?:take|pull) (?:it|them) (?:off|down)(?: (?:of |from )?dat)?|remove (?:it |them )?from dat)$/i.test(t) || yes) return datList(data);
+      if (/^(?:it'?s (?:off|gone|down)|they'?re (?:off|gone|down)|done|deleted them)$/i.test(t)) return done('Good. That load is fully taken down.');
       return null;
     }
     return null;
@@ -224,12 +219,12 @@ export function createFreight({ fs, hands, settings, download, now = () => new D
       return fromPage(w, page.selection && looksLikeLoad(page.selection) ? page.selection : page.text)
         || done('I don’t see load details with “Pickup:” and “Delivery:” on that page. Open the load, or select its text, and ask again.');
     }
-    if ((m = t.match(/^this is (?:my |the )?(load ?board|dat(?: upload)?(?: page)?)$/i))) {
+    if (/^this is (?:my |the )?dat(?: upload)?(?: page)?$/i.test(t)) return done(`I never read DAT pages, so there is nothing to teach me. When it’s time, I open ${DAT_HOME} for you.`);
+    if (/^this is (?:my |the )?load ?board$/i.test(t)) {
       if (!hands.available()) return done('I need the JARVIS Hands extension to see which page you mean.');
       const page = await hands.call('page', {});
-      const isDat = /dat/i.test(m[1]) && !/load/i.test(m[1]);
-      settings.set({ [isDat ? 'datUrl' : 'boardUrl']: page.url.split(/[?#]/)[0] });
-      return done(`Saved ${origin(page.url)} as your ${isDat ? 'DAT page' : 'load board'}.`);
+      settings.set({ boardUrl: page.url.split(/[?#]/)[0] });
+      return done(`Saved ${origin(page.url)} as your load board.`);
     }
     if ((m = t.match(/^(?:always )?(?:post|set) (?:the )?weight (?:as |at |to )?([\w ,.]+?)(?: from now on| every time)?$/i)) && /always|from now on|every time/i.test(t)) {
       const v = parseNumber(m[1]); if (v) { settings.set({ weight: v }); return done(`I’ll post ${lbs(v)} from now on. Say “stop changing the weight” to undo that.`); }
@@ -247,7 +242,7 @@ export function createFreight({ fs, hands, settings, download, now = () => new D
     }
     if (/^(?:upload|put|send) (?:the |my |all (?:the )?)?(?:dat )?(?:csvs?|files?|loads|postings)(?: (?:to|on|onto) dat)?$/i.test(t) && /dat|csv/i.test(t)) return upload(await exportFor());
     if (/^(?:upload|put) (?:it|that)(?: (?:to|on|onto))? dat$/i.test(t) && last?.file) return upload(last.file);
-    if (/^(?:(?:take|pull) (?:it|them) (?:off|down)(?: (?:of |from )?dat)?|remove (?:it|them) from dat)$/i.test(t) && last?.lanes) return datSelect(last);
+    if (/^(?:(?:take|pull) (?:it|them) (?:off|down)(?: (?:of |from )?dat)?|remove (?:it|them) from dat)$/i.test(t) && last?.lanes) return datList(last);
 
     if ((m = t.match(/^(?:take down|pull down|remove|delete|cancel|cover|mark)\s+(.+)$/i))) {
       let rest = m[1], how = /^(?:delete|cancel)/i.test(t) ? 'delete' : /^cover/i.test(t) ? 'covered' : '', rate = 0;
@@ -303,11 +298,10 @@ export function createFreight({ fs, hands, settings, download, now = () => new D
       case 'details': return /^(?:grab (?:this|the) load|post (?:it )?as typed)$/i.test(t);
       case 'duplicate': return /^post it anyway$/i.test(t);
       case 'upload': return /^(?:upload|download|put it on dat|send it to dat)/i.test(t);
-      case 'attached': case 'live': return /^(?:(?:press|click|hit) upload|it'?s (?:up|posted|live)|posted|uploaded)$/i.test(t);
+      case 'live': return /^(?:it'?s (?:up|posted|live)|posted|uploaded)$/i.test(t);
       case 'how': return /^(?:(?:it'?s |it was )?covered\b|delete(?: it)?$)/i.test(t);
       case 'delete': return /^delete it$/i.test(t);
-      case 'dat_down': return /^(?:(?:take|pull) (?:it|them) (?:off|down)|remove (?:it |them )?from dat)/i.test(t);
-      case 'dat_delete': return /^delete (?:them|it)$/i.test(t);
+      case 'dat_down': return /^(?:(?:take|pull) (?:it|them) (?:off|down)|remove (?:it |them )?from dat|(?:it'?s|they'?re) (?:off|gone|down))/i.test(t);
       default: return false;
     }
   }

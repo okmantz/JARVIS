@@ -5,6 +5,7 @@ import * as voice from './voice.js';
 import * as skills from './skills.js';
 import * as views from './views.js';
 import * as remoteView from './remoteView.js';
+import * as browserView from './browserView.js';
 import * as google from './google.js';
 import * as widget from './widget.js';
 import { nextOccurrence } from './core.js';
@@ -46,7 +47,7 @@ await autoSetup();
 applyTheme();
 
 const $ = s => document.querySelector(s);
-const VIEWS = ['home', 'apps', 'ventures', 'memory', 'autopilot', 'profile', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'settings', 'live', 'alerts', 'chess', 'languages', 'bible', 'setup', 'outputs', 'knowledge'];
+const VIEWS = ['home', 'apps', 'ventures', 'memory', 'autopilot', 'profile', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'browser', 'settings', 'live', 'alerts', 'chess', 'languages', 'bible', 'setup', 'outputs', 'knowledge'];
 // Related screens share one page with tabs. The bar, the More menu and the tabs are all built from this.
 const GROUPS = {
   plan: [['calendar', 'Schedule'], ['tasks', 'Tasks'], ['trackers', 'Trackers']],
@@ -54,7 +55,7 @@ const GROUPS = {
   live: [['live', 'Live'], ['alerts', 'Alerts']],
   study: [['knowledge', 'Knowledge'], ['chess', 'Chess'], ['languages', 'Languages'], ['bible', 'Bible']],
   work: [['apps', 'Apps'], ['ventures', 'Businesses'], ['autopilot', 'Autopilot']],
-  wire: [['setup', 'Setup'], ['connect', 'Connections'], ['remote', 'Computer']],
+  wire: [['setup', 'Setup'], ['connect', 'Connections'], ['remote', 'Computer'], ['browser', 'Browser']],
   you: [['settings', 'Settings'], ['profile', 'Profile']],
 };
 const groupOf = v => Object.keys(GROUPS).find(g => GROUPS[g].some(([id]) => id === v));
@@ -210,7 +211,7 @@ function command(text, { auto = false, named = true } = {}) {
     let replies;
     let slow;
     // One stuck step must never leave everything typed or said after it waiting forever.
-    const limit = new Promise((_, no) => { slow = setTimeout(() => no(new Error('that took too long, so I stopped waiting. Try again.')), 180000); });
+    const limit = new Promise((_, no) => { slow = setTimeout(() => no(new Error('that took too long, so I stopped waiting. Try again.')), 600000); });
     try { replies = await Promise.race([skills.run(text, { named: named && !auto }), limit]); clearTimeout(slow); } catch (e) { replies = [{ say: `Something went wrong: ${e.message}` }]; }
     busy--; background = null;
     // Permanent memory: what you asked and what you asked to be remembered. Never replies that hold secrets.
@@ -294,8 +295,9 @@ function segmented(group) {
 }
 function render() {
   if (current !== 'remote') remoteView.stopStream();
+  if (current !== 'browser') browserView.stopStream();
   const v = $('#view'), scroll = v.scrollTop, group = groupOf(current);
-  const body = current === 'home' ? home() : current === 'remote' ? remoteView.view(env) : (extraViews[current] || views[current])(env);
+  const body = current === 'home' ? home() : current === 'remote' ? remoteView.view(env) : current === 'browser' ? browserView.view(env) : (extraViews[current] || views[current])(env);
   if (group) body.prepend(segmented(group));
   v.replaceChildren(body);
   v.scrollTop = scroll;

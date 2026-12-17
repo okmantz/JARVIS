@@ -367,7 +367,7 @@ async function handle(text, depth) {
 export async function run(text, { named = true } = {}) {
   // Freight comes first: pasted load details keep their line breaks, and a waiting question gets its answer.
   const load = await freight.handle(text, { named });
-  if (load) return [reply(load.say, { list: load.list })];
+  if (load) return [reply(load.say, { list: load.list, links: load.links })];
   const before = snapshot();
   const out = await handle(text, 0);
   if (parse(text)?.intent !== 'undo' && snapshot() !== before) { past.push(before); if (past.length > 15) past.shift(); }

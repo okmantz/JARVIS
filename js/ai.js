@@ -128,7 +128,7 @@ export async function chat(messages, { system = '', onText, signal } = {}) {
 }
 
 export class NoTools extends Error {}
-const MAX_STEPS = 10;
+const MAX_STEPS = 10, BROWSING_STEPS = 40; // working through a website takes many small steps
 const post = async (url, hdrs, body, signal) => (await check(await fetch(url, { method: 'POST', headers: hdrs, body: JSON.stringify(body), signal: signal || AbortSignal.timeout(180000) }))).json();
 
 /**
@@ -139,6 +139,7 @@ export async function converse({ system, messages, tools, execute, onStep, serve
   const p = active(), model = state.settings.models[p];
   if (p === 'local') throw new NoTools('The on-device model does not call tools.');
   if (p === 'none' || !model) throw new Error('No AI model connected.');
+  const steps = tools.some(t => t.name === 'browser_open') ? BROWSING_STEPS : MAX_STEPS;
   const fn = tools.map(t => ({ type: 'function', function: t }));
   const log = [...messages];
   let text = '';
@@ -148,7 +149,7 @@ export async function converse({ system, messages, tools, execute, onStep, serve
     const own = tools.map(t => ({ name: t.name, description: t.description, input_schema: t.parameters }));
     let search = serverSearch ? [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }] : [];
     const sources = new Map();
-    for (let i = 0; i < MAX_STEPS; i++) {
+    for (let i = 0; i < steps; i++) {
       let j;
       try { j = await post('https://api.anthropic.com/v1/messages', headers(p), { model, max_tokens: 8000, system, messages: log, tools: [...own, ...search] }); }
       catch (e) { if (search.length && /web.?search/i.test(e.message)) { search = []; continue; } throw e; }
@@ -172,7 +173,7 @@ export async function converse({ system, messages, tools, execute, onStep, serve
   const ollama = p === 'ollama' ? ollamaTarget() : null;
   const base = p === 'custom' ? trim(state.settings.urls.custom) : BASE[p];
   const all = [{ role: 'system', content: system }, ...log];
-  for (let i = 0; i < MAX_STEPS; i++) {
+  for (let i = 0; i < steps; i++) {
     let msg;
     try {
       msg = ollama

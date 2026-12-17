@@ -142,6 +142,8 @@ export function search(query, limit = 5, pool = null) {
 }
 // Big look-up tables (cities, airports, holidays...) live in data/reference/ and are only fetched
 // when a question needs them, so the app stays quick on a phone. name -> [label, when to look, when it beats the notes].
+// Words that point a question at the terminal commands table: shells, systems and the commands themselves.
+const CLI = new RegExp(`\\b(?:${'command commands terminal shell bash zsh linux unix macos powershell cmd cli ansible apt awk aws base64 brew cargo chmod chown clang cmake composer cp crontab curl deno diskutil dmesg dnf docker dpkg emacs exiftool fdisk ffmpeg ffprobe firebase flatpak fmt fsck ftp gcc gcloud gdb git gpg gradle grep gzip heroku hostname htop ifconfig iptables java javac journalctl kubectl ls lsof minikube mkdir mkfs mongosh mpv mv mvn mysql nano ncat netlify netstat nmap nohup npm npx nslookup openssl pacman pandoc parted pbcopy pdftotext perl php pip pip3 pipx pnpm podman poweroff printenv psql python3 rm rmdir rpm rsync ruby rustc rustup scp sed sftp shuf snap sqlite3 ssh sudo systemctl tar tcpdump telnet terraform tmux traceroute ufw umask umount unalias uname uniq unzip valgrind vercel vim vlc wget whereis whoami whois xargs yarn yum zip zypper'.split(' ').join('|')})\\b`);
 export const REFERENCE = {
   cities: ['World cities', /\b(?:population|how many people|where is|city|cities|time ?zone|coordinates|latitude|longitude)\b/, /\b(?:population|how many people|coordinates|latitude|longitude)\b/],
   regions: ['States and provinces', /\b(?:province|region|state of|county|prefecture|where is|which country|iso 3166)\b/],
@@ -160,6 +162,11 @@ export const REFERENCE = {
   stocks: ['S&P 500 companies', /\b(?:stocks?|ticker|shares?|s&p|sp500|cik|sector|publicly traded)\b/],
   languages: ['Languages', /\b(?:languages?|iso 639|language code)\b/],
   emoji: ['Emoji', /\b(?:emoji|emojis|emoticon|smiley)\b/],
+  commands: ['Terminal commands', CLI, /\b(?:command|terminal|in (?:bash|zsh|the shell|powershell|cmd))\b/],
+  apis: ['Free APIs', /\b(?:apis?|endpoints?|sdk)\b/, /\bapis? (?:for|to|that|with)\b|\bfree apis?\b/],
+  pypackages: ['Python packages', /\b(?:python|pip|pypi|library|module)\b/, /\bpip install\b|\bpypi\b|\bpython (?:package|library)\b/],
+  cocktails: ['Cocktails', /\b(?:cocktails?|drinks?|mixed drink|bartend\w*|recipe|how (?:do (?:i|you) |to )make)\b/, /\bcocktails?\b/],
+  explainers: ['Explainers', /^(?:how|what|why|who|when|where|which|explain|describe|tell me about|history of)\b|\?$/],
 };
 const refs = new Map(); // name -> Promise<{list, ix}>
 const refLoad = name => refs.get(name) || (refs.set(name, fetch(new URL(`../data/reference/${name}.txt`, import.meta.url)).then(r => r.ok ? r.text() : '')

@@ -320,7 +320,7 @@ const R = [
   ['event', /^(?:schedule|book|put|add|create|set up|plan)\s+(?:an? |the )?(?:new )?(?:(?:event|appointment)\s*(?:called |named |for |to )?)(.+?)(?: (?:on|to|in) (?:my )?calendar)?$/i, evt],
   ['event', /^(?:schedule|book)\s+(?:an? )?(.+)$/i, evt],
   ['event', /^(?:add|put)\s+(.+?)\s+(?:on|to|in) (?:my )?calendar(.*)$/i, (m, now) => evt([0, `${m[1]} ${m[2]}`], now)],
-  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|trackers|connect|remote|settings|notes) (?:page|tab|view|panel)$/i, m => ({ view: m[1].toLowerCase() })],
+  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|trackers|connect|remote|browser|settings|notes) (?:page|tab|view|panel)$/i, m => ({ view: m[1].toLowerCase() })],
   ['agenda', /^(?:show|open|what'?s on|check|list)(?: me)?(?: my)? (?:calendar|schedule|agenda|events|reminders)\b.*$/i],
   ['task_add', /^(?:add|put)\s+(.+?)\s+(?:to|on) (?:my |the )?(?:to[- ]?do|task|tasks|shopping|grocery|todo)(?: list)?$/i, m => ({ titles: list(m[1]) })],
   ['task_add', /^(?:add|create|new) (?:a )?(?:task|to[- ]?do)[:,]?\s+(?:to |called )?(.+)$/i, m => ({ titles: [tidy(m[1])] })],
@@ -351,7 +351,7 @@ const R = [
   ['play', /^(?:play|listen to)\s+(.+?)(?:\s+on (youtube|spotify))?$/i, m => ({ query: tidy(m[1]), engine: (m[2] || 'youtube').toLowerCase() })],
   ['search', /^(?:search|look up) (google|youtube|images|news|maps|amazon|reddit|github|wikipedia|scholar) (?:for )?(.+)$/i, m => ({ engine: m[1].toLowerCase(), query: tidy(m[2]) })],
   ['search', /^(?:search(?: for)?|google|look up)\s+(.+?)(?: on (google|youtube|amazon|reddit|github|wikipedia|maps))?$/i, m => ({ engine: (m[2] || 'google').toLowerCase(), query: tidy(m[1]) })],
-  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|trackers|connect|remote|settings|notes)(?: (?:page|tab|view|panel))?$/i, m => ({ view: m[1].toLowerCase() })],
+  ['navigate', /^(?:go to|show|open)(?: me)?(?: my| the)? (home|dashboard|tasks|calendar|documents|docs|tables|research|trackers|connect|remote|browser|settings|notes)(?: (?:page|tab|view|panel))?$/i, m => ({ view: m[1].toLowerCase() })],
   ['open', /^(?:open|launch|go to|pull up|visit)\s+(?:up )?(.+)$/i, m => {
     const name = tidy(m[1]).toLowerCase().replace(/^(?:the|my) /, '');
     if (SITES[name]) return { name, url: SITES[name] };

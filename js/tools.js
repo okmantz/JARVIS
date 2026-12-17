@@ -2,6 +2,7 @@ import * as ledger from './ledger.js';
 import * as appsList from './apps.js';
 import * as ventures from './ventures.js';
 import * as hands from './hands.js';
+import { BROWSER_TOOLS } from './agentBrowser.js';
 import * as mcp from './mcp.js';
 // Everything a connected AI is allowed to do. Reads are free; anything that leaves this device asks first.
 import { state, save, uid, getSecret as getKey } from './store.js';
@@ -100,6 +101,7 @@ const T = {
   computer: { ...S('Control the user’s paired computer, e.g. "open spotify", "lock", "type hello", "press ctrl s", "volume up".', { command: str() }), ask: a => `On your computer: ${a.command}?`, when: () => remote.paired(),
     run: async ({ command }) => { const r = remote.fromPhrase(command); if (!r) return 'Not a supported computer command.'; await r.run(); return r.label; } },
 };
+Object.assign(T, BROWSER_TOOLS);
 // Tools from connected MCP servers. Their output is untrusted and every call is confirmed.
 const mcpTools = () => Object.fromEntries((state.settings.mcp || []).flatMap(server => server.tools.map(t => [
   `mcp_${server.name}_${t.name}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64),
@@ -121,11 +123,11 @@ export function executor() {
       if (!t || (t.when && !t.when())) return 'That tool is not available.';
       const missing = (t.parameters.required || []).filter(k => args[k] === undefined || args[k] === null);
       if (missing.length) return `Missing: ${missing.join(', ')}`;
-      let question = t.ask?.(args);
+      let question = t.ask?.(args, seen);
       if (!question && ((t.guard && seen.untrusted) || (t.egress && seen.private))) question = `This request has read outside content or your private data. Allow ${name.replace(/_/g, ' ')}?\n\n${JSON.stringify(args).slice(0, 500)}`;
       if (question && !(await ui.confirm(question))) return 'The user declined. Do not retry.';
       try {
-        const out = await t.run(args);
+        const out = await t.run(args, seen);
         if (t.untrusted) seen.untrusted = true;
         if (t.private) seen.private = true;
         return (typeof out === 'string' ? out : JSON.stringify(out)).slice(0, 12000) || 'Done.';

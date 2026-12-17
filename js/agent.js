@@ -4,6 +4,7 @@ import * as ai from './ai.js';
 import * as brain from './brain.js';
 import * as think from './think.js';
 import { available, executor } from './tools.js';
+import * as remote from './remote.js';
 import { ui, reply } from './core.js';
 
 // Actions a tool-less model may trigger on its own. Anything else it proposes needs your OK.
@@ -25,6 +26,7 @@ export async function agent(text, runIntent) {
   const pb = await think.plan(text).catch(() => null), playbook = pb ? think.brief(pb) : '';
   if (!ai.isLocal() && !noTools.has(key)) {
     const exec = executor(), steps = [];
+    if (remote.paired()) await remote.api('/api/browser/resume', {}).catch(() => {}); // a new request lifts an earlier Stop
     try {
       const { text: said, sources } = await ai.converse({
         system: ai.systemPrompt({ tools: true, notes, playbook }), messages: history(text), tools: available(),
