@@ -2,12 +2,14 @@
 const ALLOWED = [/^https:\/\/okmantz\.github\.io\/JARVIS\//, /^http:\/\/(localhost|127\.0\.0\.1):8765\//];
 const trusted = url => ALLOWED.some(re => re.test(url || ''));
 const web = url => /^https?:\/\//i.test(url || '');
+// DAT forbids automated tools without its written approval: JARVIS may open a DAT tab for you, but never reads or clicks in one.
+const offLimits = url => { try { return /(^|\.)dat\.com$/i.test(new URL(url).hostname); } catch { return false; } };
 const APP = 'https://okmantz.github.io/JARVIS/';
 const panelPage = url => !!url && url.startsWith(`chrome-extension://${chrome.runtime.id}/panel.html`);
 
 /** The page you were last on, not counting Jarvis itself. */
 async function lastPage() {
-  const tabs = (await chrome.tabs.query({})).filter(t => web(t.url) && !trusted(t.url));
+  const tabs = (await chrome.tabs.query({})).filter(t => web(t.url) && !trusted(t.url) && !offLimits(t.url));
   return tabs.sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0) || b.active - a.active)[0];
 }
 async function jarvisTab() {
@@ -26,6 +28,7 @@ async function target(id) {
   const tab = await chrome.tabs.get(id);
   if (!web(tab.url)) throw new Error('I can only work in ordinary web pages.');
   if (trusted(tab.url)) throw new Error('I won’t operate my own page.');
+  if (offLimits(tab.url)) throw new Error('DAT doesn’t allow automated tools, so I don’t read or click on it. That part is yours.');
   return tab;
 }
 const inPage = async (id, func, args = []) => {
@@ -101,7 +104,7 @@ function pressEnter() {
   return { pressed: true };
 }
 function scrollPage(dir) { window.scrollBy({ top: (dir === 'up' ? -1 : 1) * innerHeight * .85, behavior: 'smooth' }); return { scrolled: true }; }
-// ---- freight: load board and DAT pages. Self-contained, like everything that runs inside a page. ----
+// ---- freight: your load board. Self-contained, like everything that runs inside a page. ----
 const STATE_NAMES = { AL: 'alabama', AK: 'alaska', AZ: 'arizona', AR: 'arkansas', CA: 'california', CO: 'colorado', CT: 'connecticut', DE: 'delaware', DC: 'district of columbia', FL: 'florida', GA: 'georgia', HI: 'hawaii', ID: 'idaho', IL: 'illinois', IN: 'indiana', IA: 'iowa', KS: 'kansas', KY: 'kentucky', LA: 'louisiana', ME: 'maine', MD: 'maryland', MA: 'massachusetts', MI: 'michigan', MN: 'minnesota', MS: 'mississippi', MO: 'missouri', MT: 'montana', NE: 'nebraska', NV: 'nevada', NH: 'new hampshire', NJ: 'new jersey', NM: 'new mexico', NY: 'new york', NC: 'north carolina', ND: 'north dakota', OH: 'ohio', OK: 'oklahoma', OR: 'oregon', PA: 'pennsylvania', RI: 'rhode island', SC: 'south carolina', SD: 'south dakota', TN: 'tennessee', TX: 'texas', UT: 'utah', VT: 'vermont', VA: 'virginia', WA: 'washington', WV: 'west virginia', WI: 'wisconsin', WY: 'wyoming' };
 
 /** Rows on the page that run from one place to another. `lanes` is [[from, to], …]; a place is { state, city }. */
@@ -135,30 +138,8 @@ function openRow(key, find) {
   (link || row).click();
   return { opened: true };
 }
-function tickRows(keys) {
-  let count = 0;
-  for (const key of keys) {
-    const row = [...document.querySelectorAll('tr,[role=row],li,[class*=row i],[class*=load i],[class*=card i],[class*=posting i],[class*=shipment i]')].find(el => el.innerText === key);
-    const box = row?.querySelector('input[type=checkbox],[role=checkbox]');
-    if (!box) continue;
-    if (!(box.checked || box.getAttribute('aria-checked') === 'true')) box.click();
-    count++;
-  }
-  return { count };
-}
 function pageText() {
   return { url: location.href, title: document.title, selection: String(getSelection() || ''), text: (document.body?.innerText || '').slice(0, 60000) };
-}
-function attachFile(name, content) {
-  const inputs = [...document.querySelectorAll('input[type=file]')].filter(i => !i.disabled);
-  const input = inputs.find(i => /csv/i.test(i.accept)) || inputs.find(i => !i.accept);
-  if (!input) return { error: 'There is no place for a CSV on this page. Open DAT’s bulk upload window, then ask me again.' };
-  const data = new DataTransfer();
-  data.items.add(new File([content], name, { type: 'text/csv' }));
-  input.files = data.files;
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-  input.dispatchEvent(new Event('change', { bubbles: true }));
-  return { attached: true };
 }
 /** The tab for a saved address (same site), or the page you were last on. */
 async function tabFor(url) {
@@ -190,7 +171,7 @@ const OPS = {
   scroll: ({ id, dir }) => inPage(id, scrollPage, [String(dir)]),
   tabs: async () => (await chrome.tabs.query({})).filter(t => web(t.url) && !trusted(t.url)).map(t => ({ id: t.id, title: t.title, url: t.url, active: t.active })),
   open: async ({ url }) => { if (!web(url)) throw new Error('Only web addresses.'); const t = await chrome.tabs.create({ url }); return { id: t.id }; },
-  activate: async ({ id }) => { const t = await target(id); await chrome.tabs.update(id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); return true; },
+  activate: async ({ id }) => { const t = await chrome.tabs.get(id); if (!web(t.url) || trusted(t.url)) throw new Error('I can’t switch to that tab.'); await chrome.tabs.update(id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); return true; },
   close: async ({ id }) => { await target(id); await chrome.tabs.remove(id); return true; },
   read: ({ id }) => inPage(id, readPage),
   click: ({ id, text }) => act(id, clickText, [String(text), false]),
@@ -202,7 +183,7 @@ const OPS = {
     const image = tab.active ? await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 70 }).catch(() => '') : '';
     return { title: page.title, url: page.url, text: page.text, image };
   },
-  // Freight: search a board, open a load, read it, and hand DAT its bulk-upload file.
+  // Freight: search your load board, open a load and read it. (DAT is off limits, see offLimits above.)
   rows: async ({ url, lanes, date }) => { const t = await tabFor(url); return { id: t.id, ...(await inPage(t.id, findRows, [lanes, date || '', STATE_NAMES])) }; },
   open_row: async ({ id, key }) => {
     const before = new Set((await chrome.tabs.query({})).map(t => t.id));
@@ -212,13 +193,6 @@ const OPS = {
     return inPage(opened?.id || id, pageText);
   },
   page: async ({ url }) => { const t = await tabFor(url); return inPage(t.id, pageText); },
-  tick: ({ id, keys }) => inPage(id, tickRows, [keys.map(String)]),
-  attach: async ({ url, name, content }) => {
-    const t = await tabFor(url);
-    await chrome.tabs.update(t.id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); // so you see what happens
-    await act(t.id, attachFile, [String(name), String(content)]);
-    return { id: t.id };
-  },
   focus: async (_, sender) => { await chrome.tabs.update(sender.tab.id, { active: true }); await chrome.windows.update(sender.tab.windowId, { focused: true }); return true; },
 };
 
