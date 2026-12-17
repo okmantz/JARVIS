@@ -25,6 +25,8 @@ import { mailCard } from './pro.js';
 import * as media from './media.js';
 import * as learn from './learn.js';
 import * as hands from './hands.js';
+import { freight } from './freightapp.js';
+import { looksLikeLoad } from './freighttext.js';
 import * as screen from './screen.js';
 import { chime } from './voices.js';
 import * as screens from './screens.js';
@@ -198,7 +200,7 @@ function scrollToAnswer() {
   const c = $('#chat'), last = c?.lastElementChild;
   if (last?.classList.contains('wide')) c.scrollTop = last.offsetTop - c.offsetTop - 8;
 }
-function command(text, { auto = false } = {}) {
+function command(text, { auto = false, named = true } = {}) {
   text = text.trim(); if (!text) return Promise.resolve();
   state.chat.push({ who: 'me', text: auto ? `Autopilot: ${text}` : text }); save(true);
   const exec = async () => {
@@ -209,7 +211,7 @@ function command(text, { auto = false } = {}) {
     let slow;
     // One stuck step must never leave everything typed or said after it waiting forever.
     const limit = new Promise((_, no) => { slow = setTimeout(() => no(new Error('that took too long, so I stopped waiting. Try again.')), 180000); });
-    try { replies = await Promise.race([skills.run(text), limit]); clearTimeout(slow); } catch (e) { replies = [{ say: `Something went wrong: ${e.message}` }]; }
+    try { replies = await Promise.race([skills.run(text, { named: named && !auto }), limit]); clearTimeout(slow); } catch (e) { replies = [{ say: `Something went wrong: ${e.message}` }]; }
     busy--; background = null;
     // Permanent memory: what you asked and what you asked to be remembered. Never replies that hold secrets.
     if (!replies.some(r => r.ephemeral)) {
@@ -229,11 +231,17 @@ function command(text, { auto = false } = {}) {
     const phrases = replies.flatMap(r => r.speech || []);
     // Keep storage light: only recent replies keep their cards.
     state.chat.filter(m => m.cards).slice(0, -8).forEach(m => delete m.cards);
-    save(true); drawChat(); scrollToAnswer(); widget.update({ last: said }); voice.speak(said); if (state.settings.speak) phrases.forEach(x => voice.say(x.text, x.lang)); statusLine();
+    save(true); drawChat(); scrollToAnswer(); widget.update({ last: said }); if (document.hidden) notify(said); voice.speak(said); if (state.settings.speak) phrases.forEach(x => voice.say(x.text, x.lang)); statusLine();
     hands.emit({ type: 'reply', text: [said, ...replies.flatMap(r => r.cards?.length ? [] : (r.list || []).slice(0, 6).map(x => `• ${x}`))].join('\n'), cards: replies.flatMap(r => r.cards || []).slice(0, 4).map(c => ({ title: c.title, sub: c.sub, image: c.image })) });
   };
   // Run immediately when idle so the browser still counts it as a tap (needed to open tabs).
   queue = busy ? queue.then(exec) : exec();
+}
+
+// Working in another tab: show the answer (or the question) as a notification too.
+function notify(text) {
+  if (!text || globalThis.Notification?.permission !== 'granted') return;
+  navigator.serviceWorker?.ready.then(r => r.showNotification('JARVIS', { body: text.slice(0, 180), icon: 'icons/icon-192.png', tag: 'jarvis-reply' })).catch(() => {});
 }
 
 /* ---------- Views ---------- */
@@ -260,7 +268,7 @@ function home() {
     h('aside', { class: 'side left', 'aria-label': 'System status' },
       meter('Voice', speaking ? 'Listening for “Jarvis”' : 'Tap to talk', speaking ? 1 : .45, 'wake', 'mic'),
       meter('Memory', known ? `${known} ${known === 1 ? 'entry' : 'entries'}` : 'Learning as you go', Math.min(1, .3 + known / 200), 'memory', 'library'),
-      meter('Tools', links ? `${links} connected, 9 apps` : '9 apps ready', Math.min(1, .55 + links / 6), 'connect', 'apps'),
+      meter('Tools', links ? `${links} connected, 10 apps` : '10 apps ready', Math.min(1, .55 + links / 6), 'connect', 'apps'),
       suggest),
     h('div', { class: 'stage', 'data-state': orbState() },
       h('div', { class: 'hello' }, h('h1', {}, greeting()), h('p', {}, 'How can I help?')),
@@ -387,7 +395,7 @@ function moreSheet() {
 }
 function toggleWake() {
   if (!voice.canListen) return toast('This browser has no speech recognition. Try Chrome, Edge, or Safari.');
-  voice.setWake(!state.settings.wake); save(true); chrome(); toast(state.settings.wake ? 'Wake word on. Say “Jarvis…” while I’m open.' : 'Wake word off.', 3000);
+  voice.setWake(!state.settings.wake); save(true); chrome(); if (state.settings.wake) askNotify(); toast(state.settings.wake ? 'Wake word on. Say “Jarvis…”. On a computer I hear you from other tabs too.' : 'Wake word off.', 4000);
 }
 async function attach(file) {
   if (!file) return;
@@ -434,7 +442,7 @@ const NEEDS_NAME = new Set(['browse', 'browse_continue', 'tab_click', 'tab_type'
 voice.init({
   understands: t => { const p = parse(t); return !!p && !NEEDS_NAME.has(p.intent) && !/\b(?:delete|remove|erase|send|post|pay|buy|clear)\b/i.test(t); },
   hearing: () => { pulse(1.1); },
-  command, state: chrome, interim: statusLine, caption, word: pulse,
+  command, expects: t => freight.expects(t), state: chrome, interim: statusLine, caption, word: pulse,
   heard: () => pulse(.55 + Math.random() * .3),
   awake: () => { chime(state.settings.chime); pulse(1.2); statusLine('Yes?'); hands.emit({ type: 'status', text: 'Yes?' }); },
   error: m => { toast(m); chrome(); },
@@ -447,6 +455,12 @@ $('#nav').append(...NAV.map(([id, ic, label]) => h('button', { 'data-view': id, 
 for (const [sel, name] of [['#attach', 'plus'], ['#composer .mic', 'mic'], ['#composer .send', 'send'], ['#wake-btn', 'wake'], ['#float-btn', 'float'], ['#palette-btn', 'command']]) $(sel).append(icon(name));
 const typed = () => $('#composer').classList.toggle('typing', !!$('#input').value.trim());
 $('#input').addEventListener('input', typed);
+// The command box is one line, which would flatten pasted load details, so those go straight to the freight flow.
+$('#input').addEventListener('paste', e => {
+  const text = e.clipboardData?.getData('text') || '';
+  if (!looksLikeLoad(text)) return;
+  e.preventDefault(); voice.hush(); if (current !== 'home') go('home'); command(text);
+});
 $('#composer').addEventListener('submit', e => { e.preventDefault(); const i = $('#input'); if (i.value.trim()) { voice.hush(); if (current !== 'home') go('home'); command(i.value); i.value = ''; typed(); } });
 $('#composer .mic').addEventListener('click', talk);
 $('#attach').addEventListener('click', () => $('#file').click());

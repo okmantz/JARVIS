@@ -1,6 +1,7 @@
 // Speech in and out. Listening keeps a running transcript and waits for you to finish before acting.
 import { state } from './store.js';
 import { matchVoice, VOICES, speakable, chunk, cloudVoice } from './voices.js';
+import { later, cancel, every } from './timers.js';
 import { findWake, stripWake, joinSegments, pauseFor, correct, bestGuess, soundsLikeAsk, SEND_NOW, VOCABULARY } from './listen.js';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -16,8 +17,9 @@ const basePause = () => Math.max(.8, Number(state.settings.pause) || 1.8) * 1000
 export function init(h) {
   handlers = h; if (canSpeak) speechSynthesis.onvoiceschanged = () => handlers.voices?.();
   // Browsers end speech sessions on their own; if Jarvis should be listening and is not, start again.
-  setInterval(() => { if (SR && state.settings.wake && (mode === 'off' || !rec) && !speaking && !hidden()) begin('wake'); }, 2500);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
+  every(() => { if (SR && state.settings.wake && (mode === 'off' || !rec) && !speaking && !hidden() && !yielded) begin('wake'); }, 2500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) takeOver(); });
+  addEventListener('focus', takeOver);
 }
 // iPhones only allow speech after it has been started once from a tap.
 if (canSpeak) addEventListener('pointerdown', () => speechSynthesis.speak(new SpeechSynthesisUtterance('')), { once: true });
@@ -34,24 +36,27 @@ const words = () => [...(state.settings.myWords || []), ...state.contacts.map(c 
 const tune = text => correct(text, { fixes: state.settings.fixes || {}, words: words() });
 const heardSoFar = () => joinSegments([...carried, ...segments, interimText]);
 
-function reset() { clearTimeout(silenceTimer); carried = []; segments = []; interimText = ''; capturing = false; }
+function reset() { cancel(silenceTimer); carried = []; segments = []; interimText = ''; capturing = false; }
 
 /** Called after you have been quiet long enough: act on everything heard. */
 function finish() {
   const heard = heardSoFar(), wasTap = mode === 'once', invited = capturing;
   reset(); handlers.interim?.('');
-  if (wasTap) { stopRec(); mode = 'off'; if (state.settings.wake) restartTimer = setTimeout(() => begin('wake'), 600); handlers.state?.(); }
+  if (wasTap) { stopRec(); mode = 'off'; if (state.settings.wake) restartTimer = later(() => begin('wake'), 600); handlers.state?.(); }
   else restart(); // a fresh session, so this sentence can't be heard twice
   if (!heard) return;
   let text = tune(heard).replace(SEND_NOW, '').trim();
   const wake = findWake(text);
   if (wake) text = wake.rest;
   const style = state.settings.listenStyle || 'smart';
-  const allowed = wasTap || wake || invited || style === 'open' || (style === 'smart' && soundsLikeAsk(text) && handlers.understands?.(text));
+  // `named` means the words were plainly meant for Jarvis (a tap, or its name). Anything that posts or deletes can insist on that.
+  const named = wasTap || !!wake;
+  // An answer to a question Jarvis just asked ("2400", "post it") doesn't need its name again.
+  const allowed = named || invited || style === 'open' || handlers.expects?.(text) || (style === 'smart' && soundsLikeAsk(text) && handlers.understands?.(text));
   if (!allowed) return;
   if (!text) { followUntil = Date.now() + 9000; handlers.awake?.(); return; }
   followUntil = 0;
-  handlers.command(text);
+  handlers.command(text, { named });
 }
 
 function onResult(e) {
@@ -71,11 +76,11 @@ function onResult(e) {
   if (mode === 'wake' && Date.now() < followUntil) capturing = true;
   const shown = tune(heard);
   handlers.interim?.(capturing || mode === 'once' ? stripWake(shown) || 'Yes?' : shown);
-  clearTimeout(silenceTimer);
+  cancel(silenceTimer);
   if (SEND_NOW.test(heard)) return finish();
   const said = stripWake(shown);
   // "Jarvis" on its own: give time to say the rest.
-  silenceTimer = setTimeout(finish, woke && !said ? Math.max(3500, basePause()) : pauseFor(said, basePause()));
+  silenceTimer = later(finish, woke && !said ? Math.max(3500, basePause()) : pauseFor(said, basePause()));
 }
 
 function open() {
@@ -87,7 +92,7 @@ function open() {
   r.onresult = onResult;
   r.onerror = e => {
     if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) {
-      reset(); mode = 'off'; state.settings.wake = false;
+      reset(); mode = 'off'; state.settings.wake = false; releaseMic();
       handlers.error?.('I need microphone permission. Open Setup, then Microphone, to fix it.');
     } else if (e.error === 'network' && failures++ === 0) handlers.error?.('Speech recognition needs an internet connection.');
   };
@@ -97,9 +102,9 @@ function open() {
     // The browser closed the session mid-sentence: keep what was said and carry on.
     carried = [joinSegments([...carried, ...segments, interimText])].filter(Boolean); segments = []; interimText = '';
     const quickFail = Date.now() - startedAt < 800;
-    if (mode === 'wake' && !hidden() && !speaking) restartTimer = setTimeout(() => mode === 'wake' && open(), quickFail ? 1200 : 80);
+    if (mode === 'wake' && !hidden() && !speaking) restartTimer = later(() => mode === 'wake' && !rec && open(), quickFail ? 1200 : 80);
     else if (mode === 'once' && !speaking) {
-      if (carried.length || Date.now() - startedAt < 8000) restartTimer = setTimeout(() => mode === 'once' && open(), 80);
+      if (carried.length || Date.now() - startedAt < 8000) restartTimer = later(() => mode === 'once' && open(), 80);
       else { reset(); mode = 'off'; if (state.settings.wake) begin('wake'); }
     }
     handlers.state?.();
@@ -113,12 +118,12 @@ function begin(newMode) {
   if (!SR) return handlers.error?.('Voice input is not supported in this browser. Use Chrome, Edge, or Safari.');
   mode = newMode;
   open();
-  if (newMode === 'once') silenceTimer = setTimeout(finish, 9000); // nothing said at all
+  if (newMode === 'once') silenceTimer = later(finish, 9000); // nothing said at all
   handlers.state?.();
 }
-function restart() { if (mode !== 'wake') return; stopRec(); restartTimer = setTimeout(() => mode === 'wake' && !speaking && open(), 150); }
+function restart() { if (mode !== 'wake') return; stopRec(); restartTimer = later(() => mode === 'wake' && !speaking && !rec && open(), 150); }
 function stopRec() {
-  clearTimeout(restartTimer);
+  cancel(restartTimer);
   if (rec) { rec.onend = rec.onresult = rec.onerror = null; try { rec.abort(); } catch { /* ignore */ } rec = null; }
 }
 export const listening = () => mode;
@@ -127,11 +132,37 @@ export function toggleTalk() {
   if (mode === 'once') return finish();
   hush(); begin('once');
 }
-export function setWake(on) { state.settings.wake = on; if (on) begin('wake'); else { stopRec(); reset(); mode = 'off'; handlers.state?.(); } }
-export function resume() { if (state.settings.wake && !speaking && !hidden() && !rec) begin('wake'); }
+export function setWake(on) {
+  state.settings.wake = on;
+  if (on) { yielded = false; claim(); holdMic(); begin('wake'); }
+  else { releaseMic(); stopRec(); reset(); mode = 'off'; handlers.state?.(); }
+}
+export function resume() { if (state.settings.wake && !speaking && !hidden() && !rec && !yielded) begin('wake'); }
+
+// While the wake word is on, a computer keeps the microphone open. The tab shows the recording dot, and the browser
+// won't put it to sleep or unload it while you work elsewhere. Phones allow only one user of the mic, so not there.
+let micStream = null, micWanted = false;
+async function holdMic() {
+  if (micWanted || !state.settings.keepListening || !navigator.mediaDevices?.getUserMedia || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+  micWanted = true;
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (!micWanted) return s.getTracks().forEach(t => t.stop());
+    micStream = s;
+  } catch { micWanted = false; /* speech recognition reports the permission problem itself */ }
+}
+function releaseMic() { micWanted = false; micStream?.getTracks().forEach(t => t.stop()); micStream = null; }
+
+// Only one Jarvis tab listens at a time, so one sentence is never acted on twice. The tab you used last wins.
+let yielded = false;
+const others = globalThis.document && 'BroadcastChannel' in globalThis ? new BroadcastChannel('jarvis-mic') : null;
+const claim = () => others?.postMessage('mine');
+if (others) others.onmessage = () => { if (!state.settings.wake) return; yielded = true; releaseMic(); stopRec(); reset(); mode = 'off'; handlers.state?.(); };
+export function takeOver() { if (!state.settings.wake) return; if (yielded) { yielded = false; holdMic(); } claim(); resume(); }
+let speakGuard = null;
 function clearFake() { fakeTimers.forEach(clearTimeout); fakeTimers = []; }
 export function hush() {
-  generation++; clearFake();
+  generation++; cancel(speakGuard); clearFake();
   if (canSpeak) speechSynthesis.cancel();
   if (player) { player.pause(); player = null; }
   speaking = false; handlers.caption?.(null); handlers.state?.();
@@ -161,7 +192,7 @@ export function say(text, lang) {
 
 function after(mine) {
   if (mine !== generation) return;
-  clearFake(); speaking = false; player = null; handlers.caption?.(null);
+  cancel(speakGuard); clearFake(); speaking = false; player = null; handlers.caption?.(null);
   // A short window to reply without saying "Jarvis" again.
   if (state.settings.followUp !== false) followUntil = Date.now() + 10000;
   handlers.state?.(); resume();
@@ -175,6 +206,8 @@ export function speak(text, { force = false } = {}) {
   if (rec) { stopRec(); reset(); mode = 'off'; } // never listen to ourselves
   speaking = true; handlers.state?.();
   const mine = generation;
+  // Some browsers never report that speech ended, mostly in background tabs. Don't stay deaf because of it.
+  cancel(speakGuard); speakGuard = later(() => { if (mine === generation && speaking) { if (canSpeak) speechSynthesis.cancel(); after(mine); } }, 8000 + plain.length * 110 / (state.settings.rate || 1));
   if (state.settings.voiceEngine === 'openai') {
     cloudVoice(plain, state.settings.voicePreset, state.settings.rate).then(url => {
       if (mine !== generation) return URL.revokeObjectURL(url);

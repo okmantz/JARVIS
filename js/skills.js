@@ -7,6 +7,8 @@ import { research, weather, define, lookup, readPage } from './research.js';
 import { deepResearch } from './deep.js';
 import * as brain from './brain.js';
 import * as reason from './reason.js';
+import * as think from './think.js';
+import { freight } from './freightapp.js';
 import { lookUp, linksFor } from './sources.js';
 import * as builder from './builder.js';
 import { addOutput } from './library.js';
@@ -314,6 +316,23 @@ async function handle(text, depth) {
   if (worked) { if (worked.title) reason.remember({ title: worked.title, id: brain.entries().find(e => e.title === worked.title)?.id }); return [reply(worked.say, { list: worked.list })]; }
   const found = await lookUp(s).catch(() => null);
   if (found) { const { say, ...extra } = found; return [reply(say, extra)]; }
+  // "Add the playbook steps for <goal>": turns a plan Jarvis offered into tasks.
+  const adding = s.match(/^add (?:the )?playbook (?:steps|tasks) (?:for )?(.+)$/i);
+  if (adding) {
+    await think.load();
+    const pb = think.byGoal(adding[1]);
+    if (!pb) return [reply('I couldn’t find that plan any more. Ask me again and I’ll lay it out.')];
+    const titles = think.asTasks(pb).filter(t => !state.tasks.some(x => !x.done && x.title === t));
+    state.tasks.unshift(...titles.map(title => ({ id: uid(), title, done: false, created: Date.now() })));
+    save();
+    return [reply(titles.length ? `Added ${titles.length} task${titles.length > 1 ? 's' : ''} for ${pb.goal.toLowerCase()}. The ones marked “needs your OK” wait for you.` : 'Those steps are already on your list.')];
+  }
+  // Everyday jobs ("help me dispute a charge") get a step-by-step plan. With a cloud AI connected,
+  // the AI gets the same plan as guidance instead, so it can adapt it and use its tools.
+  if (!needsAI() || ai.isLocal()) {
+    const pb = await think.plan(s).catch(() => null);
+    if (pb) return [reply(think.describe(pb), { links: [{ name: 'Add these steps as tasks', cmd: `add playbook steps for ${pb.goal}` }, ...(pb.url ? [{ name: 'Official guide', url: pb.url }] : [])] })];
+  }
   if (needsAI() && !ai.isLocal() && complex(s)) return agent(s, runIntent);
 
   const whole = /^(?:browse|music_playlist)$/.test(parse(s)?.intent || '');
@@ -345,7 +364,10 @@ async function handle(text, depth) {
 }
 
 /** Entry point for typed or spoken input. Returns a list of replies. */
-export async function run(text) {
+export async function run(text, { named = true } = {}) {
+  // Freight comes first: pasted load details keep their line breaks, and a waiting question gets its answer.
+  const load = await freight.handle(text, { named });
+  if (load) return [reply(load.say, { list: load.list })];
   const before = snapshot();
   const out = await handle(text, 0);
   if (parse(text)?.intent !== 'undo' && snapshot() !== before) { past.push(before); if (past.length > 15) past.shift(); }

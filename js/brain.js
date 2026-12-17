@@ -13,9 +13,9 @@ const TOPIC_PACKS = {
   tech: ['Technology', ['tech', 'tech2', 'tech3']],
   business: ['Business', ['business', 'business2', 'business3']],
   trading: ['Trading', ['trading', 'trading2', 'trading3']],
-  freight: ['Freight', ['freight', 'freight2']],
-  reasoning: ['Reasoning', ['reasoning', 'reasoning2']],
-  world: ['World', ['world', 'world2', 'world3']],
+  freight: ['Freight', ['freight', 'freight2', 'freightsignal']],
+  reasoning: ['Reasoning', ['reasoning', 'reasoning2', 'judgment']],
+  world: ['World', ['world', 'world2', 'world3', 'civics']],
   science: ['Science', ['science', 'science2']],
   culture: ['Culture', ['culture', 'culture2']],
   spain: ['Spain', ['spain']],
@@ -28,8 +28,8 @@ export const topicOf = pack => Object.keys(TOPIC_PACKS).find(t => TOPIC_PACKS[t]
 export function parsePack(text, pack) {
   return text.split(/^## /m).slice(1).map((block, i) => {
     const [head, ...body] = block.split('\n');
-    const [title, keys = ''] = head.split('|').map(s => s.trim());
-    return { id: `${pack}-${i}`, pack, title, keys, text: body.join(' ').replace(/\s+/g, ' ').trim() };
+    const [title, keys = '', url = ''] = head.split('|').map(s => s.trim());
+    return { id: `${pack}-${i}`, pack, title, keys, text: body.join(' ').replace(/\s+/g, ' ').trim(), ...(url && { url }) };
   });
 }
 let builtin = [], loading, index = null;
@@ -140,6 +140,43 @@ export function search(query, limit = 5, pool = null) {
   if (!pool) { const mine = own(); if (mine.length) hits = hits.concat(rank(terms, buildIndex(mine))); }
   return hits.sort((a, b) => b.score - a.score).slice(0, limit);
 }
+// Big look-up tables (cities, airports, holidays...) live in data/reference/ and are only fetched
+// when a question needs them, so the app stays quick on a phone. name -> [label, when to look, when it beats the notes].
+export const REFERENCE = {
+  cities: ['World cities', /\b(?:population|how many people|where is|city|cities|time ?zone|coordinates|latitude|longitude)\b/, /\b(?:population|how many people|coordinates|latitude|longitude)\b/],
+  regions: ['States and provinces', /\b(?:province|region|state of|county|prefecture|where is|which country|iso 3166)\b/],
+  territories: ['US territories', /\b(?:puerto rico|guam|american samoa|virgin islands|mariana|district of columbia|washington dc|territor(?:y|ies))\b/],
+  countries: ['Country codes', /\b(?:country|countries|calling code|dialing code|dial code|borders?|iso code|alpha.?[23]|domain)\b/],
+  codes: ['Phone and web codes', /(?:\+\d{1,4}\b|\b(?:calling|dialing|dial|phone|country) code|\b(?:domain|tld)\b|\.[a-z]{2}\b)/],
+  airports: ['Airports', /\b(?:airports?|iata|icao|fly into|flights? (?:to|into))\b/, /\b(?:airport code|iata|icao|which airport)\b/],
+  currencies: ['Currencies', /\b(?:currenc(?:y|ies)|money (?:in|of|used)|iso 4217)\b/],
+  timezones: ['Time zones', /\b(?:time ?zones?|utc|gmt|offset|what time is it in|daylight saving)\b/],
+  holidays: ['Public holidays', /\b(?:holidays?|day off|days off|bank holiday|when is)\b/, /^(?:when (?:is|does|was)|what (?:date|day) is)\b|\bholidays in\b/],
+  elements: ['Chemical elements', /\b(?:elements?|atomic|periodic|melting point|boiling point|electron configuration|density of)\b/],
+  constants: ['Physical constants', /\b(?:constant|planck|avogadro|boltzmann|gravitational|rydberg|permittivity|permeability|mass of (?:an? |the )?(?:electron|proton|neutron))\b/],
+  http: ['HTTP status codes', /\b(?:http|status code|[1-5]\d\d (?:error|status|code))\b/],
+  python: ['Python reference', /\bpython\b/],
+  music: ['Music theory', /\b(?:scales?|chords?|key of|key signature|relative (?:major|minor)|sharps?|flats?|arpeggio)\b/],
+  stocks: ['S&P 500 companies', /\b(?:stocks?|ticker|shares?|s&p|sp500|cik|sector|publicly traded)\b/],
+  languages: ['Languages', /\b(?:languages?|iso 639|language code)\b/],
+  emoji: ['Emoji', /\b(?:emoji|emojis|emoticon|smiley)\b/],
+};
+const refs = new Map(); // name -> Promise<{list, ix}>
+const refLoad = name => refs.get(name) || (refs.set(name, fetch(new URL(`../data/reference/${name}.txt`, import.meta.url)).then(r => r.ok ? r.text() : '')
+  .then(t => { const list = parsePack(t, name); return { list, ix: buildIndex(list) }; }).catch(() => { refs.delete(name); return { list: [], ix: buildIndex([]) }; })), refs.get(name));
+/** For tests and the downloads screen: put a reference table in place without fetching it. */
+export const useReference = (name, list) => refs.set(name, Promise.resolve({ list, ix: buildIndex(list) }));
+export const referenceFor = question => Object.keys(REFERENCE).filter(n => REFERENCE[n][1].test(String(question).toLowerCase()));
+/** Searches only the reference tables a question points at. */
+export async function lookupReference(question, limit = 4) {
+  const names = referenceFor(question);
+  if (!names.length) return [];
+  const terms = [...new Set(tokens(question))];
+  if (!terms.length) return [];
+  const all = await Promise.all(names.map(refLoad));
+  return all.flatMap(({ ix }) => rank(terms, ix)).sort((a, b) => b.score - a.score).slice(0, limit);
+}
+
 /** Only answers when the match is convincing; a confident wrong answer is worse than none. */
 export function confident(hit) {
   if (!hit) return false;
@@ -152,12 +189,19 @@ export function confident(hit) {
 /** The best passages for a question, for a language model to work from. */
 export async function context(question, limit = 4) {
   await load();
-  return search(question, limit).filter(h => h.weight >= .4 || h.coverage >= .6);
+  const good = h => h.weight >= .4 || h.coverage >= .6;
+  const notes = search(question, limit).filter(good), extra = (await lookupReference(question, 2).catch(() => [])).filter(good);
+  return [...notes, ...extra].sort((a, b) => b.score - a.score).slice(0, limit);
 }
 export async function answer(question) {
   await load();
-  const hits = search(question, 6), hit = hits[0];
-  if (!confident(hit)) return null;
+  let hits = search(question, 6), hit = hits[0];
+  const q = String(question).toLowerCase(), first = referenceFor(q).some(n => REFERENCE[n][2]?.test(q));
+  if (first || !confident(hit)) {
+    const ref = await lookupReference(question, 6).catch(() => []);
+    // A table row stands alone; its neighbours in the table are rarely related, so none are offered.
+    if (confident(ref[0])) { hits = [ref[0]]; hit = ref[0]; } else if (!confident(hit)) return null;
+  }
   const related = hits.slice(1).filter(h => h.title !== hit.title && h.score > hit.score * .45 && h.coverage >= .5).slice(0, 2).map(h => h.title);
   return { say: hit.text.length > 900 ? `${hit.text.slice(0, 900).replace(/\s\S*$/, '')}…` : hit.text, title: hit.title, pack: hit.pack, url: hit.url, id: hit.id, related };
 }

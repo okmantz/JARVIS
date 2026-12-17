@@ -2,6 +2,7 @@
 import { state } from './store.js';
 import * as ai from './ai.js';
 import * as brain from './brain.js';
+import * as think from './think.js';
 import { available, executor } from './tools.js';
 import { ui, reply } from './core.js';
 
@@ -21,11 +22,12 @@ export async function agent(text, runIntent) {
   ui.progress('Thinking…');
   const key = `${ai.active()}/${state.settings.models[ai.active()]}`;
   const notes = await brain.context(text, ai.isLocal() ? 3 : 4).catch(() => []);
+  const pb = await think.plan(text).catch(() => null), playbook = pb ? think.brief(pb) : '';
   if (!ai.isLocal() && !noTools.has(key)) {
     const exec = executor(), steps = [];
     try {
       const { text: said, sources } = await ai.converse({
-        system: ai.systemPrompt({ tools: true, notes }), messages: history(text), tools: available(),
+        system: ai.systemPrompt({ tools: true, notes, playbook }), messages: history(text), tools: available(),
         serverSearch: state.settings.webSearch,
         onSearched: () => { exec.seen.untrusted = true; },
         onStep: (n, a) => ui.progress(`${label(n, a)}…`),
@@ -38,7 +40,7 @@ export async function agent(text, runIntent) {
       return [reply(said || 'Done.', { steps, links: sources })];
     } catch (e) { if (!(e instanceof ai.NoTools)) throw e; noTools.add(key); }
   }
-  const answer = await ai.chat(history(text), { system: ai.systemPrompt({ notes }), onText: t => ui.progress(t.replace(/^DO:.*$/gm, '')) });
+  const answer = await ai.chat(history(text), { system: ai.systemPrompt({ notes, playbook }), onText: t => ui.progress(t.replace(/^DO:.*$/gm, '')) });
   const cmds = [...answer.matchAll(/^\s*DO:\s*(.+)$/gm)].map(m => m[1].trim()).slice(0, 5);
   const out = [];
   for (const c of cmds) { const r = await runIntent(c, SAFE_FOR_AI); if (r) out.push(r); }

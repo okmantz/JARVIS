@@ -180,7 +180,7 @@ const grab = m => ({ query: tidy(m[1]) });
 // Checked before the general rules below, so each pattern is deliberately narrow.
 
 // Apps, businesses, memory, tabs and autopilot. Checked before the general patterns.
-const APP_IDS = { foodie: 'foodie', 'movie night': 'movies', rhythm: 'rhythm', eden: 'eden', 'eden video': 'eden', 'eden studio': 'eden', pilot: 'pilot', sovereign: 'sovereign', chess: 'chess', 'chess coach': 'chess', 'chess-coach': 'chess', lingua: 'lingua', rstl: 'rstl', 'beneath the deep': 'rstl' };
+const APP_IDS = { 'freight signal': 'freight', foodie: 'foodie', 'movie night': 'movies', rhythm: 'rhythm', eden: 'eden', 'eden video': 'eden', 'eden studio': 'eden', pilot: 'pilot', sovereign: 'sovereign', chess: 'chess', 'chess coach': 'chess', 'chess-coach': 'chess', lingua: 'lingua', rstl: 'rstl', 'beneath the deep': 'rstl' };
 const KIND = k => k.toLowerCase().replace(/s$/, '');
 const num = v => v ? +String(v).replace(/,/g, '') : null;
 const DIETS = ['vegetarian', 'vegan', 'pescatarian', 'keto', 'gluten-free', 'dairy-free'];
@@ -188,7 +188,7 @@ const POWER = [
   ['job_add', /^(?:every|each) .+?\b(?:run|do) .+$/i, m => parseJob(m[0])],
   ['job_list', /^(?:show|list|open)(?: me)? (?:my )?(?:autopilot|scheduled (?:jobs|commands))$/i],
   ['approvals', /^(?:show|review|open)(?: me)? (?:my |the )?approvals$/i],
-  ['launch_app', /^(?:open|launch|start) (foodie|movie night|rhythm|eden(?: video| studio)?|pilot|sovereign|chess(?:[ -]coach)?|lingua|rstl|beneath the deep)(?: app)?$/i, m => ({ app: APP_IDS[m[1].toLowerCase()] })],
+  ['launch_app', /^(?:open|launch|start) (freight signal|foodie|movie night|rhythm|eden(?: video| studio)?|pilot|sovereign|chess(?:[ -]coach)?|lingua|rstl|beneath the deep)(?: app)?$/i, m => ({ app: APP_IDS[m[1].toLowerCase()] })],
   ['meal_plan', /^(?:(?:make|create|build|generate|plan|do)(?: me)?(?: a| an| my| the| this week'?s)?(?: (\d+)[- ]day)?(?: [a-z-]+)? meal ?plan|plan (?:my |our |this week'?s )?(?:meals|dinners))\b(.*)$/i, m => ({ days: Math.min(14, num(m[1]) || num(m[0].match(/(\d+) days?/i)?.[1]) || 7), budget: num(m[0].match(/\$\s?([\d,]+)/)?.[1]), people: num(m[0].match(/for (\d+)(?: people)?\b(?! days?)/i)?.[1]), diets: DIETS.filter(d => m[0].toLowerCase().includes(d)) })],
   ['shopping_list', /^(?:(?:show|open|get|make|create|build|read)(?: me)?(?: my| the| a)? |what(?:'s| is) on (?:my |the )?)(?:shopping|grocery) list$/i],
   ['movie_pick', /^(?:what (?:should|can|do) (?:i|we) watch\b(.*)|(?:recommend|suggest|find|pick)(?: me| us)?(?: a| an| some| the)?(.*?)\b(movies?|films?|shows?|series)\b(.*)|(?:pick|choose) (?:something|a movie) .*)$/i, m => ({ query: m[0], shows: /\b(shows?|series)\b/i.test(m[0]) })],

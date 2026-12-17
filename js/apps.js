@@ -1,4 +1,5 @@
 // Your other apps, running inside JARVIS. They live next to it on the same site, so JARVIS can drive them.
+import { sleep } from './timers.js';
 import { state } from './store.js';
 import { h } from './util.js';
 
@@ -7,6 +8,7 @@ export const APPS = {
   movies:  { name: 'Movie Night', dir: 'MOVIE-NIGHT/', glyph: 'film', blurb: 'What to watch tonight' },
   rhythm:  { name: 'RHYTHM', dir: 'RHYTHM/', glyph: 'music', blurb: 'Music, mixes, listening parties' },
   eden:    { name: 'EDEN Studio', dir: 'EDEN-VIDEO/docs/', glyph: 'scissors', blurb: 'One-tap video editing' },
+  freight: { name: 'FREIGHT SIGNAL', dir: 'FREIGHT-SIGNAL/', glyph: 'rocket', blurb: 'Load posting, DAT files, carriers' },
   pilot:   { name: 'PILOT', dir: 'PILOT/', glyph: 'rocket', blurb: 'CRM, funnels, ads, websites', bridge: 'pilot.js' },
   chess:   { name: 'CHESS-COACH', dir: 'CHESS-COACH/', glyph: 'crown', blurb: 'Lessons, puzzles, openings, review' },
   lingua:  { name: 'LINGUA', dir: 'LINGUA/docs/', glyph: 'library', blurb: 'Language courses' },
@@ -63,7 +65,7 @@ export async function until(test, ms = 25000, what = 'the app') {
   for (;;) {
     const v = test(); if (v) return v;
     if (Date.now() > end) throw new Error(`Timed out waiting for ${what}.`);
-    await new Promise(r => setTimeout(r, 150));
+    await sleep(150); // worker timer: keeps pace in a background tab
   }
 }
 /** Loads our bridge module into an app's frame and returns its functions. */
