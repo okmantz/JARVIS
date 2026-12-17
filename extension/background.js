@@ -31,6 +31,7 @@ async function target(id) {
 const inPage = async (id, func, args = []) => {
   await target(id);
   const [r] = await chrome.scripting.executeScript({ target: { tabId: id }, func, args });
+  if (r?.error) throw new Error(r.error.message || String(r.error));
   if (r?.result?.error) throw new Error(r.result.error);
   return r?.result;
 };
@@ -100,6 +101,75 @@ function pressEnter() {
   return { pressed: true };
 }
 function scrollPage(dir) { window.scrollBy({ top: (dir === 'up' ? -1 : 1) * innerHeight * .85, behavior: 'smooth' }); return { scrolled: true }; }
+// ---- freight: load board and DAT pages. Self-contained, like everything that runs inside a page. ----
+const STATE_NAMES = { AL: 'alabama', AK: 'alaska', AZ: 'arizona', AR: 'arkansas', CA: 'california', CO: 'colorado', CT: 'connecticut', DE: 'delaware', DC: 'district of columbia', FL: 'florida', GA: 'georgia', HI: 'hawaii', ID: 'idaho', IL: 'illinois', IN: 'indiana', IA: 'iowa', KS: 'kansas', KY: 'kentucky', LA: 'louisiana', ME: 'maine', MD: 'maryland', MA: 'massachusetts', MI: 'michigan', MN: 'minnesota', MS: 'mississippi', MO: 'missouri', MT: 'montana', NE: 'nebraska', NV: 'nevada', NH: 'new hampshire', NJ: 'new jersey', NM: 'new mexico', NY: 'new york', NC: 'north carolina', ND: 'north dakota', OH: 'ohio', OK: 'oklahoma', OR: 'oregon', PA: 'pennsylvania', RI: 'rhode island', SC: 'south carolina', SD: 'south dakota', TN: 'tennessee', TX: 'texas', UT: 'utah', VT: 'vermont', VA: 'virginia', WA: 'washington', WV: 'west virginia', WI: 'wisconsin', WY: 'wyoming' };
+
+/** Rows on the page that run from one place to another. `lanes` is [[from, to], …]; a place is { state, city }. */
+function findRows(lanes, date, names) {
+  const at = (text, p, start) => {
+    const rest = text.slice(start);
+    const hit = [new RegExp(`\\b${p.state}\\b`), new RegExp(`\\b${names[p.state]}\\b`, 'i')].map(re => re.exec(rest)).filter(Boolean).sort((a, b) => a.index - b.index)[0];
+    if (!hit || (p.city && !text.toLowerCase().includes(p.city.toLowerCase()))) return -1;
+    return start + hit.index + hit[0].length;
+  };
+  const fitsDate = text => {
+    if (!date) return true;
+    const [m, d] = date.split('/').map(Number), seen = [...text.matchAll(/\b(\d{1,2})\/(\d{1,2})\b/g)];
+    return !seen.length || seen.some(x => +x[1] === m && +x[2] === d);
+  };
+  const fits = el => {
+    const text = el.innerText || '';
+    if (text.length < 8 || text.length > 700 || !el.getBoundingClientRect().width) return false;
+    return fitsDate(text) && lanes.some(([from, to]) => { const i = at(text, from, 0); return i >= 0 && at(text, to, i) >= 0; });
+  };
+  const all = [...document.querySelectorAll('tr,[role=row],li,[class*=row i],[class*=load i],[class*=card i],[class*=posting i],[class*=shipment i]')].filter(fits);
+  const inner = all.filter(el => !all.some(o => o !== el && el.contains(o)));
+  return { rows: inner.slice(0, 40).map(el => ({ key: el.innerText, text: el.innerText.replace(/\s+/g, ' ').trim() })) };
+}
+function openRow(key, find) {
+  const row = [...document.querySelectorAll('tr,[role=row],li,[class*=row i],[class*=load i],[class*=card i],[class*=posting i],[class*=shipment i]')].find(el => el.innerText === key);
+  if (!row) return { error: 'That load is no longer on the page.' };
+  row.scrollIntoView({ block: 'center' });
+  // A details link if there is one; otherwise the row itself. Never a button that books, deletes or sends.
+  const link = [...row.querySelectorAll('a[href],button,[role=button]')].find(e => /detail|view|open|\b\d{5,}\b/i.test(e.innerText || e.getAttribute('aria-label') || ''));
+  (link || row).click();
+  return { opened: true };
+}
+function tickRows(keys) {
+  let count = 0;
+  for (const key of keys) {
+    const row = [...document.querySelectorAll('tr,[role=row],li,[class*=row i],[class*=load i],[class*=card i],[class*=posting i],[class*=shipment i]')].find(el => el.innerText === key);
+    const box = row?.querySelector('input[type=checkbox],[role=checkbox]');
+    if (!box) continue;
+    if (!(box.checked || box.getAttribute('aria-checked') === 'true')) box.click();
+    count++;
+  }
+  return { count };
+}
+function pageText() {
+  return { url: location.href, title: document.title, selection: String(getSelection() || ''), text: (document.body?.innerText || '').slice(0, 60000) };
+}
+function attachFile(name, content) {
+  const inputs = [...document.querySelectorAll('input[type=file]')].filter(i => !i.disabled);
+  const input = inputs.find(i => /csv/i.test(i.accept)) || inputs.find(i => !i.accept);
+  if (!input) return { error: 'There is no place for a CSV on this page. Open DAT’s bulk upload window, then ask me again.' };
+  const data = new DataTransfer();
+  data.items.add(new File([content], name, { type: 'text/csv' }));
+  input.files = data.files;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+  return { attached: true };
+}
+/** The tab for a saved address (same site), or the page you were last on. */
+async function tabFor(url) {
+  if (!url) { const t = await lastPage(); if (!t) throw new Error('No page open to look at.'); return t; }
+  const origin = new URL(url).origin;
+  const same = (await chrome.tabs.query({})).filter(t => web(t.url) && !trusted(t.url) && new URL(t.url).origin === origin)
+    .sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0));
+  if (!same.length) throw new Error(`Open ${new URL(url).host} in a tab first (and sign in), then ask me again.`);
+  return same.find(t => t.url.startsWith(url)) || same[0];
+}
+
 /** Waits for a page that may be loading after a click or a new address. */
 async function settle(id) {
   await new Promise(r => setTimeout(r, 500));
@@ -131,6 +201,23 @@ const OPS = {
     const page = await inPage(tab.id, readPage).catch(() => ({ title: tab.title, url: tab.url, text: '' }));
     const image = tab.active ? await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 70 }).catch(() => '') : '';
     return { title: page.title, url: page.url, text: page.text, image };
+  },
+  // Freight: search a board, open a load, read it, and hand DAT its bulk-upload file.
+  rows: async ({ url, lanes, date }) => { const t = await tabFor(url); return { id: t.id, ...(await inPage(t.id, findRows, [lanes, date || '', STATE_NAMES])) }; },
+  open_row: async ({ id, key }) => {
+    const before = new Set((await chrome.tabs.query({})).map(t => t.id));
+    await act(id, openRow, [String(key)]);
+    const opened = (await chrome.tabs.query({})).find(t => !before.has(t.id) && web(t.url));
+    if (opened) await settle(opened.id);
+    return inPage(opened?.id || id, pageText);
+  },
+  page: async ({ url }) => { const t = await tabFor(url); return inPage(t.id, pageText); },
+  tick: ({ id, keys }) => inPage(id, tickRows, [keys.map(String)]),
+  attach: async ({ url, name, content }) => {
+    const t = await tabFor(url);
+    await chrome.tabs.update(t.id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); // so you see what happens
+    await act(t.id, attachFile, [String(name), String(content)]);
+    return { id: t.id };
   },
   focus: async (_, sender) => { await chrome.tabs.update(sender.tab.id, { active: true }); await chrome.windows.update(sender.tab.windowId, { focused: true }); return true; },
 };
