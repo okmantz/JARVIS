@@ -1,0 +1,888 @@
+# Dispute a credit card charge | dispute charge chargeback card fraud wrong double charged refund unauthorized
+need: which card, merchant, date and amount, what went wrong, any receipts or emails
+1. Find the charge on the statement and gather the receipt, order email and any messages with the merchant.
+2. If it is fraud (you never made it), lock the card in the bank app first, then call the number on the back of the card.
+3. If it is a merchant problem, contact the merchant once in writing and ask for a refund; keep the reply.
+4. ! Submit the dispute in the card app or website within 60 days of the statement date, with a short factual description and the evidence.
+5. Set a reminder to check the dispute in 10 business days and watch the next statement for a temporary credit.
+done: Dispute filed with a reference number, evidence saved, and a follow-up reminder set.
+
+# Cancel a subscription | cancel subscription stop membership unsubscribe recurring charge end trial
+need: service name, how you pay for it, renewal date
+1. Search email and bank or card statements to confirm the service, the amount and the next renewal date.
+2. Check where it was bought: the company website, the Apple or Google app store, Amazon, or a cable or phone bill; cancel in that same place.
+3. ! Cancel the subscription, decline retention offers unless one is genuinely wanted, and save the cancellation confirmation.
+4. Set a reminder for the day after the renewal date to confirm no new charge appeared.
+done: Confirmation saved and no charge on the next billing date.
+
+# Return an online order | return order refund send back item amazon online purchase return label
+need: store, order number, item, reason
+1. Open the order in the store account and check the return window and whether return shipping is free.
+2. Choose the reason honestly; defects and wrong items usually get free returns.
+3. ! Start the return and pick drop-off or pickup.
+4. Pack the item with all parts, print or show the QR code, and get a drop-off receipt.
+5. Set a reminder for 10 days later to confirm the refund posted.
+done: Item dropped off with a receipt and the refund confirmed.
+
+# Book a doctor appointment | book doctor appointment checkup physician schedule visit primary care
+need: reason for visit, preferred days and times, insurance plan, preferred doctor or clinic
+1. Check the calendar for open slots that avoid commute and work conflicts.
+2. Confirm the doctor is in network on the insurer's website or member card number.
+3. ! Book through the clinic portal or by phone, giving the reason and insurance details.
+4. Add the appointment to the calendar with address, a reminder the day before, and what to bring (insurance card, ID, medication list, questions).
+done: Appointment on the calendar with a reminder and a prepared question list.
+
+# Find and hire a contractor | hire contractor plumber electrician handyman roofer find tradesperson quotes
+need: job description, address, budget, timing, photos of the problem
+1. Write a short job description with measurements and photos.
+2. Find three licensed and insured local pros through referrals, reviews and the state license lookup.
+3. ! Request written quotes from each with the same job description.
+4. Compare scope, price, timeline, warranty and payment schedule in a table; be wary of large upfront deposits.
+5. ! Accept one quote in writing and schedule the work.
+done: Signed written quote, license and insurance checked, work date on the calendar.
+
+# Plan a weekly meal prep | meal prep weekly plan cook ahead batch cooking lunches dinners grocery
+need: number of people, meals to cover, budget, dietary limits, prep time available
+1. Pick 2 proteins, 2 grains or starches, 3 vegetables and 1 sauce that mix and match.
+2. Build the grocery list from the recipes and check the pantry first.
+3. Schedule a 2 hour prep block, starting with whatever takes longest in the oven.
+4. Portion into labeled containers; refrigerate what is eaten within 4 days and freeze the rest.
+done: Groceries bought, meals portioned and labeled, list saved for next week.
+
+# Prepare for a job interview | prepare job interview interview prep questions company research
+need: company, role, interview date and format, job description, resume
+1. Read the job description and list the top 5 skills it asks for.
+2. Write one STAR story for each skill from past work.
+3. Research the company: product, customers, recent news, and the interviewer on LinkedIn.
+4. Prepare 3 thoughtful questions and a 60 second answer to "tell me about yourself".
+5. Test video and audio or plan the route, outfit and arrival 10 minutes early.
+6. ! Send a short thank-you email within 24 hours afterwards.
+done: Stories, questions and logistics ready, and a thank-you reminder set.
+
+# Negotiate a bill down | negotiate bill lower internet phone cable insurance rate cut cost
+need: provider, current price, contract terms, competitor offers
+1. Look up current new-customer prices from the provider and two competitors.
+2. Note how long you have been a customer and your payment history.
+3. ! Call or chat, ask for the retention or loyalty department, state the competitor price and ask them to match.
+4. Get any new rate and its end date in writing and set a reminder a month before it expires.
+done: Lower rate confirmed in writing, or a decision made to switch.
+
+# Move to a new home | move house relocation moving plan new apartment moving day
+need: move date, old and new address, home size, budget, movers or DIY
+1. Eight weeks out: get three mover quotes or reserve a truck, and start decluttering.
+2. Four weeks out: book utilities and internet at the new place, and request time off.
+3. ! Two weeks out: submit the USPS change of address and update the bank, employer, insurance and subscriptions.
+4. Pack room by room, labeling each box with room and contents; keep a first-night box.
+5. Moving day: photograph the old place empty, do a final walk-through, and take meter readings.
+done: Belongings moved, address changed everywhere, deposits and final bills tracked.
+
+# Plan a trip | plan trip vacation itinerary travel plan holiday booking
+need: destination, dates, travelers, budget, must-dos, passport needs
+1. Fix the dates and budget, then compare flights or driving time and cost.
+2. Check passport validity, visa or entry rules, and travel advisories for the destination.
+3. ! Book transport and lodging, preferring refundable rates until plans are firm.
+4. Draft a loose daily plan with one anchor activity per day and nearby food options.
+5. Share the itinerary with someone at home and set reminders for check-in and departure.
+done: Bookings confirmed, documents valid, itinerary saved and shared.
+
+# Renew a US passport | renew passport us passport renewal ds-82 expired passport
+need: current passport, expiry date, travel date, photo
+1. Check eligibility for renewal by mail or online: your last passport was issued when you were 16 or older and within the last 15 years, and it is undamaged.
+2. Get a compliant 2x2 inch photo taken in the last 6 months.
+3. ! Fill in form DS-82 (or the online renewal) at travel.state.gov and pay the fee.
+4. If travel is within processing times, choose expedited service or book an agency appointment.
+5. Track the application status online and set a reminder to follow up.
+done: Application submitted with tracking, and the trip date covered by processing time.
+url: https://travel.state.gov/content/travel/en/passports.html
+
+# File taxes | file taxes tax return irs income tax filing season prepare taxes
+need: filing status, W-2s and 1099s, deductions, last year's return, bank details for refund
+1. Gather every income form (W-2, 1099s, 1098, 1095) and last year's return.
+2. Decide on the standard deduction or itemizing by adding up mortgage interest, state and local taxes and charity.
+3. Choose IRS Free File, tax software or a preparer.
+4. ! Review the return line by line, then e-file it with direct deposit.
+5. Save the PDF and confirmation, and set a reminder for estimated payments if self-employed.
+done: Return accepted by the IRS and saved, with the refund or payment scheduled.
+url: https://www.irs.gov/filing
+
+# Set up a budget | set up budget make budget monthly plan spending plan money plan
+need: take-home pay, fixed bills, debts, savings goals
+1. Add up monthly take-home pay, using the lowest typical month for irregular income.
+2. List fixed bills, then average three months of variable spending from statements.
+3. Assign every dollar: needs, savings and debt, then wants.
+4. Automate savings and bill payments the day after payday.
+5. Review weekly for 10 minutes and adjust categories monthly.
+done: A written budget with automatic transfers and a weekly review reminder.
+
+# Buy a used car | buy used car purchase vehicle dealer private seller inspection
+need: budget, needs (seats, mpg, cargo), financing, trade-in
+1. Get pre-approved for a loan from a bank or credit union to know your rate.
+2. Shortlist reliable models and check typical prices on pricing guides.
+3. Check the vehicle history report and recalls by VIN.
+4. Test drive in city and highway traffic, then get an independent mechanic inspection.
+5. ! Negotiate on the out-the-door price, read every fee, and sign only when the numbers match.
+done: Car inspected, fair price paid, title and registration done, insurance active.
+
+# Write and send a complaint | complaint letter company bad service refund escalate customer service
+need: company, what happened, dates, order or account number, outcome wanted
+1. Write the facts in order with dates and reference numbers, without insults.
+2. State one clear remedy and a reasonable deadline.
+3. Attach receipts and photos.
+4. ! Send it to customer service in writing; if there is no fix by the deadline, escalate to a supervisor or the corporate office, then to the state attorney general or CFPB for financial products.
+done: Complaint sent with a deadline reminder and a record of every contact.
+
+# Get organized for the week | weekly planning plan my week organize week ahead review
+need: calendar, task list, goals
+1. Clear inboxes into the task list and mark what is truly due this week.
+2. Block time on the calendar for the top 3 outcomes before meetings fill it.
+3. Group errands by location and calls into one block.
+4. Check the coming week for birthdays, bills and deadlines and set reminders.
+done: Top 3 outcomes blocked on the calendar and every deadline has a reminder.
+
+# Recover a hacked account | hacked account recover account compromised password stolen locked out
+need: which account, what changed, access to recovery email or phone
+1. Use the service's official account recovery page, typed directly, never a link from a message.
+2. Once in, change the password to a new unique one and turn on two-factor authentication.
+3. Sign out all other sessions and remove unknown devices, forwarding rules and recovery options.
+4. Change the password anywhere else it was reused.
+5. ! Warn contacts if messages were sent from the account, and check bank and card activity.
+done: Account secured with a unique password and 2FA, and reused passwords changed.
+
+# Freeze your credit | freeze credit credit freeze identity theft lock credit bureaus
+need: name, Social Security number, address history
+1. Freeze at all three bureaus: Equifax, Experian and TransUnion; it is free by law.
+2. Save each PIN or account login in a password manager.
+3. Plan to thaw temporarily before applying for credit.
+done: Freeze confirmed at all three bureaus with logins saved.
+url: https://www.consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts
+
+# Respond to identity theft | identity theft stolen identity someone opened account fraud ssn
+need: what accounts or bills appeared, dates
+1. Report it at IdentityTheft.gov to get a recovery plan and an FTC report.
+2. Call the fraud departments of the companies where accounts were opened and close them.
+3. Freeze credit at the three bureaus and check all three reports.
+4. Change passwords and add 2FA on email and financial accounts.
+5. Keep a log of every call, letter and reference number.
+done: FTC report filed, fraudulent accounts closed, credit frozen.
+url: https://www.identitytheft.gov
+
+# Plan a birthday party | plan birthday party celebration organize party guests
+need: whose birthday, date, budget, guest count, venue
+1. Fix the date, place and budget, then the guest list.
+2. ! Send invitations about 3 weeks ahead with an RSVP date.
+3. Plan food, cake, drinks and one or two activities; order the cake a week ahead.
+4. Make a day-of timeline: setup, arrival, food, cake, cleanup.
+done: Guests confirmed, supplies bought, and a timeline ready.
+
+# Start an exercise routine | start working out exercise routine get fit beginner plan
+need: goal, days available, equipment, limitations
+1. Pick 3 days a week and put them on the calendar as appointments.
+2. Do full-body strength on 2 days and walking or cycling on the others.
+3. Start lighter than you think and add a little weight or time each week.
+4. Track each session in a log.
+5. Check in with a doctor first if you have heart, joint or other health concerns.
+done: Three sessions a week scheduled and logged for a month.
+
+# Clean the whole house | clean whole house deep clean cleaning plan spring cleaning
+need: rooms, time available, supplies
+1. Declutter first: bags for trash, donate and elsewhere.
+2. Clean top to bottom and dry before wet: dust, then surfaces, then floors.
+3. Do kitchen and bathrooms first while energy is high.
+4. Finish with vacuuming and mopping, ending at the exit.
+done: Every room done and supplies restocked.
+
+# Get a refund for a cancelled flight | flight cancelled refund airline cancellation compensation
+need: airline, booking code, flight date, what happened
+1. Check the airline app for the cancellation and any rebooking offered.
+2. In the US, if the airline cancels or significantly changes a flight and you decline the alternative, you are entitled to a cash refund, not just a voucher.
+3. ! Request the refund in writing through the airline's refund form.
+4. If refused, file a complaint with the US Department of Transportation.
+done: Refund requested in writing, with a follow-up reminder.
+url: https://www.transportation.gov/airconsumer
+
+# Apply for a job | apply job application send resume job posting
+need: job posting, resume, cover letter needs
+1. Compare the posting with your resume and adjust the summary and top bullets to its keywords honestly.
+2. Write a short cover letter: why this company, the strongest matching result, and a call to action.
+3. Find a referral or the hiring manager on LinkedIn.
+4. ! Submit the application and save the posting text, since postings disappear.
+5. Set a reminder to follow up after a week.
+done: Application submitted, posting saved, follow-up set.
+
+# Organize important documents | organize documents important papers filing system records vault
+need: where papers are now, scanner or phone
+1. Gather IDs, birth certificates, Social Security cards, titles, deeds, insurance, wills, tax returns and medical records.
+2. Scan each one into a clearly named folder in encrypted cloud storage.
+3. Keep originals in a fire and water resistant safe or safe deposit box.
+4. Shred what you do not need after scanning, keeping tax records about 7 years.
+5. Tell a trusted person where the folder and safe are.
+done: Originals secured, scans backed up, someone trusted knows where.
+
+# Write a will | write will estate plan last will testament beneficiary guardian
+need: assets, beneficiaries, guardian for children, executor
+1. List assets and debts, and check beneficiary designations on retirement and insurance accounts, which override a will.
+2. Choose an executor and, for minor children, a guardian.
+3. Use an estate attorney or a reputable state-valid will service.
+4. ! Sign with the witnesses and notary your state requires.
+5. Store the original safely and tell the executor where it is.
+done: Signed valid will stored safely, beneficiaries updated.
+
+# Deal with a car accident | car accident crash fender bender collision what to do insurance
+need: location, injuries, other driver details
+1. Check for injuries and call 911 if anyone is hurt or the road is blocked.
+2. Move to safety if possible, hazard lights on.
+3. Photograph the cars, plates, scene and the other driver's license and insurance card.
+4. Exchange information and do not admit fault.
+5. ! Report the claim to your insurer the same day and get a police report number.
+done: Photos saved, information exchanged, claim and report numbers logged.
+
+# Lower a high electric bill | lower electric bill high energy bill save electricity power bill
+need: recent bills, home type, heating and cooling type
+1. Compare usage month by month to spot spikes and match them to weather or new devices.
+2. Adjust the thermostat schedule by 7 to 10 degrees for 8 hours a day when away or asleep.
+3. Seal drafts, change the HVAC filter, and switch remaining bulbs to LED.
+4. Check the water heater setting (120 F) and unplug idle electronics.
+5. Ask the utility for a free energy audit, time-of-use plans and rebates.
+done: Changes made and next month's usage compared.
+
+# Get out of debt | get out of debt pay off debt payoff plan credit cards loans
+need: each debt's balance, rate and minimum payment, monthly budget
+1. List all debts with balance, APR and minimum.
+2. Pay minimums on all, then put every extra dollar on the highest APR (avalanche) or smallest balance (snowball).
+3. Call card companies to ask for a lower rate; consider a 0% balance transfer only with a payoff plan.
+4. Automate payments and track the total each month.
+done: A written order of payoff with automatic payments and monthly tracking.
+
+# Make a big purchase decision | big purchase decide buy expensive item compare products should i buy
+need: item, budget, must-have features, deadline
+1. Write the 3 must-haves and the price limit before looking at options.
+2. Compare 3 options in a table on total cost of ownership, reviews, warranty and return policy.
+3. Wait 48 hours for purchases over your set limit.
+4. ! Buy from a reputable seller with a card that offers purchase protection.
+done: Purchase made within budget with receipt and warranty saved.
+
+# Host a dinner party | host dinner party guests menu cooking entertaining
+need: date, guest count, dietary needs, budget
+1. Ask guests about allergies and dietary needs when inviting.
+2. Plan a menu with one dish cooked ahead, one that needs little attention and a simple dessert.
+3. Shop two days before; prep vegetables and sauces the day before.
+4. Set the table and drinks an hour early, and start the timeline from the serving time backwards.
+done: Menu cooked to a timeline with every guest's needs covered.
+
+# Handle a medical bill | medical bill hospital bill too high charges billing error insurance claim eob
+need: the bill, the insurer's explanation of benefits, dates of service
+1. Ask the provider for an itemized bill.
+2. Compare it with the explanation of benefits for duplicates, services not received and out-of-network surprises.
+3. Call the insurer about denials and file an appeal if one is wrong.
+4. ! Call the provider's billing office to dispute errors, ask about financial assistance, or set up an interest-free plan.
+done: Errors corrected, amount owed confirmed, and a payment plan or payment made.
+
+# Prepare for a storm | prepare storm hurricane winter storm prepare severe weather coming
+need: storm type, timing, home location, household needs
+1. Check the National Weather Service for watches and warnings.
+2. Charge phones and power banks, fill prescriptions and get cash.
+3. Stock 3 days of water (1 gallon per person per day), food, flashlights and batteries.
+4. Bring in loose outdoor items and know where to shut off utilities.
+5. Know your evacuation route and leave when told to.
+done: Supplies stocked, devices charged, and a plan known by everyone in the home.
+url: https://www.ready.gov
+
+# Child starts a new school | new school enroll child school registration start school
+need: child's grade, school, documents
+1. Gather the birth certificate, proof of address, immunization records and previous school records.
+2. ! Complete district enrollment online or in person.
+3. Arrange transport, lunch account, supplies list and after-school care.
+4. Visit the school beforehand and meet the teacher if possible.
+done: Enrolled, transport and care set, first-day plan ready.
+
+# Write a book proposal or query | query letter literary agent book pitch submit manuscript novel agent
+need: manuscript status, genre, word count, comparable titles, agent list
+1. Finish and revise the manuscript before querying fiction.
+2. Write a one-page query: hook, the main character's goal and stakes, genre, word count, 2 recent comparable titles, a short bio.
+3. Research agents who represent the genre and follow each one's submission guidelines exactly.
+4. ! Send queries in small batches of 5 to 10 and track each in a spreadsheet.
+5. Revise the query if the first batch gets no requests.
+done: Queries sent in a tracked batch with responses logged.
+
+# Sell something online | sell item online marketplace facebook ebay listing sell used
+need: item, condition, price expectations, shipping or local pickup
+1. Check sold (not asking) prices for the same item to set a price.
+2. Take clear photos in daylight, including flaws.
+3. Write an honest title with brand, model and size, and a short description.
+4. ! Post the listing; for local sales, meet in a public place and accept cash or an instant payment, never overpayment checks.
+done: Item sold safely and the listing removed.
+
+# Choose health insurance | choose health insurance plan open enrollment marketplace compare plans
+need: expected care, doctors and medications, budget, plan options
+1. List your doctors and prescriptions and check each plan's network and drug list.
+2. Compare total yearly cost: premiums plus the deductible and out-of-pocket maximum in a bad year.
+3. Consider an HSA-eligible plan if you are healthy and can fund the HSA.
+4. ! Enroll before the deadline and save the confirmation.
+done: Plan chosen on total cost and network, enrollment confirmed.
+url: https://www.healthcare.gov
+
+# Fix slow Wi-Fi | fix slow wifi internet slow speed troubleshoot router
+need: device, where in the home, internet plan speed
+1. Run a speed test near the router and far away to see whether it is the connection or coverage.
+2. Restart the modem and router: unplug 30 seconds, modem first.
+3. Move the router high and central; switch to the 5 GHz band for close devices.
+4. Update router firmware and change the Wi-Fi channel if neighbors are crowding it.
+5. If speeds at the router are below plan, contact the provider; if far rooms are weak, add a mesh node.
+done: Speed tested and the cause fixed or escalated.
+
+# Get a raise | ask for raise salary increase negotiate pay review
+need: role, results, market pay data, review timing
+1. Collect results with numbers from the last 6 to 12 months.
+2. Look up market pay for the role and location from several salary sources.
+3. Pick timing near a review or after a big win, and request a meeting.
+4. Make the case with results and a specific number, then stop talking.
+5. If the answer is no, ask what would need to be true and by when, and get it in writing.
+done: Meeting held with a clear answer or a written plan for the raise.
+
+# Start a small business | start small business new business launch company side business
+need: idea, customers, budget, location
+1. Describe the customer and problem in one sentence and talk to 10 potential customers.
+2. Test demand with a small paid offer before spending much.
+3. Choose a structure (sole proprietor or LLC), get an EIN, and open a business bank account.
+4. Check local licenses, permits and sales tax registration.
+5. Set up simple bookkeeping from day one.
+done: First paying customers, legal setup complete, books running.
+url: https://www.sba.gov
+
+# Plan a wedding | plan wedding wedding planning checklist engagement
+need: date range, budget, guest count, style
+1. Set the budget and guest count first; they decide the venue.
+2. Book the venue and date, then the officiant, photographer and caterer.
+3. ! Send save-the-dates 6 to 8 months ahead and invitations 8 weeks ahead.
+4. Get the marriage license within your state's valid window.
+5. Build a day-of timeline and give it to vendors and the wedding party.
+done: Vendors booked, license obtained, timeline shared.
+
+# Adopt a pet | adopt pet dog cat rescue shelter adoption
+need: home type, schedule, budget, allergies, other pets
+1. Pick a species, size and energy level that fit your space and time.
+2. Budget for food, vet care, insurance and supplies.
+3. Visit local shelters and rescues and ask about temperament and history.
+4. Pet-proof the home and buy supplies before pickup.
+5. Book a vet visit in the first week.
+done: Pet home with supplies, vet visit booked.
+
+# Prepare for a home inspection | home inspection buying house inspector hire inspection report
+need: property address, closing timeline
+1. Hire a licensed inspector who allows you to attend.
+2. Add radon, sewer camera, termite or roof inspections where relevant.
+3. Attend and take notes and photos.
+4. Rank findings into safety, expensive and cosmetic.
+5. ! Negotiate repairs or a credit before the contingency deadline.
+done: Report reviewed and repair requests submitted before the deadline.
+
+# Handle a lost phone | lost phone stolen phone find my phone missing phone
+need: phone type, carrier, accounts on it
+1. Use Find My (Apple) or Find My Device (Google) from another device to locate it and play a sound.
+2. Mark it as lost to lock it and show a contact number.
+3. If stolen, do not confront anyone; file a police report with the location.
+4. ! Ask the carrier to suspend service and change important passwords.
+5. Erase the phone remotely if it cannot be recovered.
+done: Phone found, or locked, erased and reported, with service suspended.
+
+# Plan a road trip | plan road trip drive long drive car trip route
+need: start, destination, dates, stops, car condition
+1. Map the route with stops every 2 hours and overnight stops limiting driving to about 8 hours.
+2. Check the car: tires, oil, wipers, lights and spare.
+3. Book lodging for each night, refundable where possible.
+4. Pack an emergency kit, chargers, snacks and water.
+done: Route, lodging and car checks done.
+
+# Write a resume | write resume cv update resume job
+need: work history, achievements, target role
+1. Choose a clean one-page format (two pages for long careers).
+2. Write a 2 line summary aimed at the target role.
+3. Under each job, list achievements with numbers, starting with action verbs.
+4. Add skills and certifications matching the target postings.
+5. Proofread and export to PDF with a clear file name.
+done: A targeted resume PDF saved.
+
+# Prepare for a hurricane evacuation | evacuate hurricane evacuation leave home storm
+need: evacuation zone, destination, pets, medications
+1. Know your zone and route from the county emergency site.
+2. Pack a go-bag with documents, medications, chargers and cash.
+3. Fill the gas tank early.
+4. Secure the home: shutters, unplug electronics, turn off utilities if told.
+5. Leave when officials order it and tell family where you are going.
+done: Household evacuated safely with essentials.
+
+# Set up a new phone | set up new phone transfer data switch phone
+need: old and new phone types, accounts
+1. Back up the old phone to iCloud or Google first.
+2. Use the built-in transfer tool when setting up the new phone.
+3. Move two-factor authenticator apps before wiping the old phone.
+4. Sign in to key apps and check photos and messages arrived.
+5. Factory reset the old phone before selling or recycling.
+done: Everything transferred, 2FA moved, old phone wiped.
+
+# Deal with a landlord repair | landlord repair request maintenance rental problem tenant
+need: problem, when it started, lease terms
+1. Photograph the problem with dates.
+2. ! Send a written repair request by email or portal, describing the issue and asking for a date.
+3. For urgent issues (no heat, no water, leaks, gas) call and follow up in writing.
+4. If ignored, check your state and city tenant rules on repair timelines and remedies before withholding rent.
+done: Written request on record and repair scheduled.
+
+# Back up your computer | backup computer files data loss protect photos
+need: computer type, data size
+1. Use the 3-2-1 rule: three copies, two kinds of storage, one off-site.
+2. Turn on Time Machine (Mac) or File History (Windows) to an external drive.
+3. Add a cloud backup for documents and photos.
+4. Test a restore of one file.
+done: Automatic local and cloud backups running and tested.
+
+# Create a password manager setup | password manager set up passwords secure accounts
+need: devices, browsers
+1. Choose a reputable password manager and create a long unique master passphrase.
+2. Install it on phone and computer and turn on 2FA for it.
+3. Import saved browser passwords, then turn off the browser's own saving.
+4. Change reused passwords, starting with email, bank and phone carrier.
+done: Manager installed everywhere, key accounts unique and protected.
+
+# Visit a new city | visit city sightseeing what to do city break weekend trip
+need: city, dates, interests
+1. Pick 2 or 3 must-see places per day grouped by neighborhood.
+2. Check opening days and book timed tickets for popular sights.
+3. Choose transit passes or walking routes.
+4. Save offline maps and the address of your lodging.
+done: A neighborhood-by-neighborhood plan with tickets booked.
+
+# Learn a new skill | learn new skill self study learning plan teach myself
+need: skill, goal, time per week
+1. Define what "good enough" looks like with a concrete project.
+2. Find one good beginner course or book; do not collect many.
+3. Practice on the project in short daily sessions.
+4. Get feedback from someone skilled or a community.
+5. Review weekly what improved and what to drill next.
+done: A finished small project that shows the skill.
+
+# Plan retirement savings | retirement savings plan retire 401k ira how much save
+need: age, income, current savings, target retirement age
+1. Capture any employer 401(k) match first.
+2. Aim to save 15% of gross income including the match, adjusting for late start.
+3. Use a Roth or traditional IRA for extra, choosing by tax bracket now versus later.
+4. Invest in low-cost diversified index funds that fit your timeline.
+5. Increase the rate by 1% each year or with each raise.
+done: Contributions automated with a yearly increase.
+
+# Respond to a scam message | scam text scam email phishing message suspicious link
+need: the message, what was clicked or shared
+1. Do not click links or call numbers in the message; contact the company through its official app or a number you look up.
+2. If you shared a password, change it now and turn on 2FA.
+3. If you shared card or bank details, call the bank to block the card.
+4. Report the text by forwarding to 7726 (SPAM) and report fraud at ReportFraud.ftc.gov.
+done: No further exposure, accounts secured, scam reported.
+url: https://reportfraud.ftc.gov
+
+# Plan a kids' week | kids schedule family week activities school week plan
+need: kids' activities, school calendar, parents' work hours
+1. Put school times, activities and pickups on a shared family calendar.
+2. Assign each pickup and drop-off to a person.
+3. Plan simple dinners for busy nights.
+4. Check backpacks and forms Sunday evening.
+done: Shared calendar with every pickup assigned.
+
+# Handle a jury summons | jury duty summons court juror respond
+need: summons date and court
+1. Respond by the deadline on the summons, online or by mail.
+2. If you cannot serve, request a postponement or excuse with the reason the court allows.
+3. Tell your employer and check pay policy.
+4. Check the night before whether you are still required to report.
+done: Response filed and the date handled.
+
+# Ship a package | ship package mail parcel send box shipping
+need: item size and weight, destination, speed needed
+1. Pack in a sturdy box with padding; weigh and measure it.
+2. Compare USPS, UPS and FedEx prices online for the speed needed.
+3. Buy and print the label online to save money.
+4. Drop off and keep the tracking number.
+done: Package shipped with tracking saved.
+
+# Change your name after marriage | change name after marriage new last name update records
+need: marriage certificate, current IDs
+1. Get certified copies of the marriage certificate.
+2. Update Social Security first.
+3. Then the driver license or state ID, then the passport.
+4. Then banks, employer and payroll, insurance, voter registration and accounts.
+done: Social Security, ID and passport updated, then everything else.
+
+# Prepare for a newborn | prepare newborn baby coming nursery new baby checklist
+need: due date, hospital, leave plans
+1. Pack the hospital bag and install the car seat by week 36.
+2. Choose a pediatrician and confirm insurance for the baby.
+3. Prepare the safe sleep space: firm flat mattress, nothing else in the crib.
+4. Freeze easy meals and line up help for the first weeks.
+done: Car seat installed, pediatrician chosen, sleep space ready.
+# Cover a hard freight load | cover load find carrier hard lane truck broker book carrier
+need: lane, equipment, pickup and delivery windows, weight, rate budget
+1. Post the load on the load board with full details and a realistic rate.
+2. Search carriers who ran the lane or nearby lanes before, and call the best history first.
+3. Check each carrier's authority, insurance and safety rating before quoting.
+4. ! Confirm the rate in writing with a rate confirmation that lists every stop and accessorial.
+5. Set check calls for dispatch, pickup and delivery.
+done: Carrier vetted, rate confirmation signed, check calls on the calendar.
+
+# Handle a late freight delivery | late load delayed truck delivery missed appointment freight
+need: load number, carrier contact, receiver appointment
+1. Call the driver or dispatcher for the current location and a real arrival time.
+2. Tell the customer early with the new time and the reason, not excuses.
+3. Ask the receiver to move the appointment if possible.
+4. Log every call with times for detention and claims.
+done: Customer informed, new appointment set, notes logged.
+
+# Prepare for a trading session | trading prep premarket plan trading day futures session
+need: instrument, account rules, economic calendar
+1. Check the economic calendar for high impact releases and avoid trading through them unless that is the plan.
+2. Mark key levels: prior day high, low and close, overnight range, and the opening range.
+3. Write the plan: setups allowed, risk per trade, daily loss limit, and stop time.
+4. Check prop firm rules: drawdown type, consistency rule, and news restrictions.
+5. After the session, journal each trade with a screenshot and a rule check.
+done: Written plan before the open and a journal entry after the close.
+
+# Review a losing trading week | trading review losing week drawdown journal review
+need: trade journal, account statements
+1. Export every trade and tag each as plan or off-plan.
+2. Compare results of plan trades against off-plan trades.
+3. Find the single most expensive mistake pattern.
+4. Write one rule change and test it for a week before adding more.
+done: One clear rule change written and tracked.
+
+# Revise a novel draft | revise novel edit manuscript second draft rewrite book
+need: draft, genre, target word count, beta reader notes
+1. Read the whole draft once without editing and note big problems.
+2. Fix structure first: stakes, goal, midpoint, climax and ending.
+3. Then scenes: each one should change something.
+4. Then line edits: cut filler words, tighten dialogue, check repetition.
+5. Get two or three beta readers and look for notes that repeat.
+done: Structure, scene and line passes done, beta notes applied.
+
+# Run a meeting | run meeting agenda facilitate team meeting
+need: purpose, attendees, decisions needed
+1. Write the purpose and the decisions needed in the invite with an agenda.
+2. Start on time and confirm the outcome you want.
+3. Keep a visible list of decisions and action items with owners and dates.
+4. ! Send the notes to attendees within a day.
+done: Decisions and owners recorded and shared.
+
+# Respond to a difficult email | reply hard email difficult message angry customer conflict
+need: the email, the relationship, the outcome wanted
+1. Wait before replying if you are upset.
+2. Acknowledge their point, state the facts, and propose a next step.
+3. Keep it short and remove anything sarcastic.
+4. ! Send it, or move to a call if it is going back and forth.
+done: A calm reply sent with a clear next step.
+
+# Clean up an overflowing inbox | inbox zero clean email declutter unsubscribe triage email
+need: email account
+1. Search for newsletters and promotions and unsubscribe from what you never read.
+2. Archive everything older than 30 days that you have not answered.
+3. Sort the rest: reply in 2 minutes, add to tasks, or archive.
+4. Create filters for receipts and notifications.
+done: Inbox under control with filters in place.
+
+# Build a simple web app | build web app make website app idea github pages pwa
+need: what it does, who uses it, data it stores
+1. Write the one main job of the app and the three screens it needs.
+2. Start with static HTML, CSS and JavaScript; add a framework only when needed.
+3. Store data in localStorage or IndexedDB before adding a server.
+4. Test on a phone early.
+5. ! Deploy to GitHub Pages and test the live link.
+done: A working live link doing the main job on phone and desktop.
+
+# Debug a broken app | debug bug fix error app not working broken code
+need: what happens, what should happen, error messages, recent changes
+1. Reproduce the bug reliably and write the steps.
+2. Read the full error and stack trace in the console.
+3. Check what changed recently.
+4. Narrow it down by commenting out or logging until the failing line is found.
+5. Fix it, add a test for it, and check nothing else broke.
+done: Bug reproduced, fixed, covered by a test.
+
+# Make a presentation | make presentation slides deck pitch talk
+need: audience, goal, time limit
+1. Write the one sentence the audience should remember.
+2. Outline 3 supporting points with evidence.
+3. One idea per slide, few words, big visuals.
+4. Rehearse out loud with a timer twice.
+done: Deck that fits the time and a rehearsed talk.
+
+# Launch a product | launch product release new offer go to market
+need: product, audience, price, channels
+1. Define the customer and the one promise.
+2. Build a landing page with a clear offer and one call to action.
+3. Line up early users from your network before launch day.
+4. ! Announce through email, social and direct outreach.
+5. Measure signups and sales daily and fix the biggest drop-off.
+done: Launch live with tracked results and the first fix chosen.
+
+# Write a sales email | cold email outreach sales message prospect
+need: prospect, their problem, your offer, proof
+1. Personalize the first line with something specific about them.
+2. Name their likely problem and your result in one sentence.
+3. Add one piece of proof.
+4. End with one easy question.
+5. ! Send and follow up twice, about 3 days apart.
+done: Email sent with follow-ups scheduled.
+
+# Prepare for a doctor visit | doctor visit prepare questions appointment symptoms list
+need: reason, symptoms, medications
+1. Write symptoms with when they started and what makes them better or worse.
+2. List medications and supplements with doses.
+3. Write the top 3 questions.
+4. Bring insurance card and ID, and take notes during the visit.
+done: Questions answered and next steps written down.
+
+# Deal with a stressful day | overwhelmed stressed too much to do busy day stress
+need: task list, deadlines
+1. Write every open task down to get it out of your head.
+2. Pick the one thing that matters most today and do it first.
+3. Move, delegate or drop what can wait, and tell anyone affected.
+4. Take a short walk or breathing break between blocks.
+done: The most important task done and the rest planned.
+
+# Plan a holiday season | holiday season plan christmas gifts budget family holidays
+need: budget, gift list, travel, events
+1. Set a total budget and split it by person.
+2. List gifts and buy early, tracking each purchase.
+3. Put events, travel and shipping deadlines on the calendar.
+4. Plan meals and assign dishes if hosting.
+done: Gifts bought within budget and events scheduled.
+
+# Learn a language | learn language spanish study fluency practice
+need: language, goal, time per day
+1. Learn the 1,000 most common words with spaced repetition.
+2. Listen daily to material slightly above your level.
+3. Speak from week one with a tutor or exchange partner.
+4. Review mistakes weekly.
+done: Daily practice running with weekly speaking.
+
+# Set up a new computer | new computer setup laptop pc mac configure
+need: computer type, old computer, apps used
+1. Run system updates first.
+2. Install a password manager and browser and sign in.
+3. Move files from backup or the old computer.
+4. Install apps and turn on backups and disk encryption.
+done: Updated, apps installed, backups and encryption on.
+
+# Write a eulogy or speech | speech toast eulogy wedding speech write talk
+need: occasion, person, time limit
+1. Collect 3 stories that show who the person is.
+2. Open with a warm line, tell the stories, close with a wish or thanks.
+3. Keep it to 3 to 5 minutes and read it out loud.
+done: A speech that fits the time and has been practiced.
+
+# Prepare a rental for move out | move out clean apartment security deposit return
+need: lease, move out date
+1. Read the lease for notice period and cleaning rules.
+2. ! Give written notice on time.
+3. Clean thoroughly, patch small holes, and replace bulbs.
+4. Photograph every room and give the forwarding address in writing.
+done: Notice given, unit photographed, deposit return tracked.
+
+# Get rid of clutter | declutter clutter downsizing donate sell organize
+need: area, time, donation options
+1. Start with one small area and finish it.
+2. Sort into keep, donate, sell and trash.
+3. Take donations out the same day.
+4. Give every kept item a home.
+done: Area cleared and donations gone.
+
+# Buy a house | buy house home purchase mortgage first home
+need: budget, down payment, area, must-haves
+1. Get mortgage pre-approval and decide your real monthly limit.
+2. Choose a buyer's agent and tour homes in the area.
+3. ! Make an offer with inspection and financing contingencies.
+4. Inspect, appraise, then review the closing disclosure carefully.
+5. Wire closing funds only after calling the title company on a known number.
+done: Closed on a home within budget with no surprises.
+
+# Refinance a mortgage | refinance mortgage lower rate refi
+need: current rate, balance, home value, time in home
+1. Compare new rates and total closing costs.
+2. Find the break-even month: closing costs divided by monthly savings.
+3. Get quotes from at least three lenders on the same day.
+4. ! Lock the rate only if you will stay past break-even.
+done: Decision made on break-even math.
+
+# Handle a car breakdown | car broke down breakdown stranded roadside
+need: location, car problem, roadside coverage
+1. Pull off the road, hazards on, stay safe.
+2. Call roadside assistance through insurance or the auto club.
+3. Note what happened for the mechanic.
+4. Get a written estimate before repairs.
+done: Safe, towed or fixed, with a written estimate.
+
+# Get a car repaired | car repair mechanic estimate fix car
+need: symptoms, car details
+1. Describe symptoms clearly: what, when, sounds, warning lights.
+2. Get a written estimate and ask what is urgent versus can wait.
+3. Compare with a second shop for big repairs.
+4. ! Approve the work in writing and keep old parts if desired.
+done: Repair done at the approved price with receipt saved.
+
+# Teach a kid a new habit | kids habit chores routine children behavior
+need: child's age, habit, current routine
+1. Make the habit small and specific.
+2. Attach it to an existing routine.
+3. Use a visible chart and praise effort.
+4. Stay consistent for a few weeks before changing anything.
+done: Habit charted and done most days.
+
+# Take care of a sick family member | caregiver sick family member care elderly parent
+need: condition, doctors, medications, schedule
+1. Keep a shared list of medications, doses and times.
+2. Keep a log of symptoms and questions for the doctor.
+3. Organize appointments and rides on a shared calendar.
+4. Schedule breaks and ask others for specific help.
+done: Care organized and shared with helpers.
+
+# Write a thank you note | thank you note card gratitude letter
+need: who, what for
+1. Name the gift or kindness specifically.
+2. Say how it helped or how you will use it.
+3. Close warmly.
+4. ! Send within two weeks.
+done: Note sent.
+
+# Recover from a missed deadline | missed deadline late project behind schedule
+need: what was due, who is waiting, new realistic date
+1. Tell the person waiting right away with a new realistic date.
+2. Offer what is ready now.
+3. Clear time to finish and protect it.
+4. Note what caused it to prevent it next time.
+done: New date agreed and met.
+
+# Choose between job offers | job offer compare offers which job decide
+need: each offer's pay, benefits, role, growth, commute
+1. Compare total compensation, not just salary.
+2. Score each on what matters most to you.
+3. Ask each company your open questions.
+4. ! Negotiate before accepting, then decline others politely.
+done: One accepted with terms in writing.
+
+# Start investing | start investing invest money index fund brokerage beginner
+need: emergency fund status, debts, goals, timeline
+1. Build an emergency fund and pay off high interest debt first.
+2. Use tax-advantaged accounts first.
+3. Buy broad low-cost index funds and automate monthly purchases.
+4. Rebalance yearly and avoid reacting to headlines.
+done: Automatic investing in diversified funds.
+
+# Handle a noisy neighbor | noisy neighbor noise complaint apartment
+need: type of noise, times, building rules
+1. Keep a log with dates and times.
+2. Talk to them politely first.
+3. If it continues, contact the landlord or building management in writing.
+4. Use local noise rules or mediation as a last step.
+done: Problem raised politely, then escalated with records if needed.
+
+# Pack for a trip | packing list pack suitcase luggage trip
+need: destination, weather, days, activities
+1. Check the forecast and plan outfits by day.
+2. Pack documents, chargers, medications and toiletries first.
+3. Use a carry-on for essentials and one change of clothes.
+done: Bag packed with essentials in the carry-on.
+
+# Get a new driver license or ID | driver license renew id card dmv real id
+need: state, current license, documents
+1. Check the state DMV site for documents needed, especially for REAL ID.
+2. Book an appointment online if available.
+3. Bring proof of identity, Social Security number and two proofs of address.
+done: New license or ID issued.
+
+# Write a cover letter | cover letter job application letter
+need: job posting, resume
+1. Open with the role and one sentence on why you are a fit.
+2. Give one or two stories with results.
+3. Say why this company.
+4. Close with a call to action.
+done: A one-page tailored letter.
+
+# Track a package | track package where is my order delivery shipping status
+need: tracking number, carrier
+1. Look up the tracking number on the carrier's site.
+2. If marked delivered but missing, check around the home and with neighbors.
+3. Wait one day, then contact the seller.
+done: Package found or replacement requested.
+
+# Plan a garden | plan garden vegetables planting grow food yard
+need: space, sun hours, zone, what to grow
+1. Find your USDA hardiness zone and last frost date.
+2. Pick a sunny spot with 6 to 8 hours of sun.
+3. Start with easy crops: tomatoes, herbs, lettuce, beans.
+4. Water deeply and mulch.
+done: Beds planted at the right time.
+url: https://planthardiness.ars.usda.gov
+
+# Prepare a car for winter | winter car prep cold weather tires antifreeze
+need: climate, car
+1. Check tires, battery, wipers and antifreeze.
+2. Pack a winter kit: scraper, blanket, flashlight, jumper cables.
+3. Keep the tank at least half full in cold snaps.
+done: Car checked and kit packed.
+
+# Speak to a customer service rep | customer service call support help line
+need: account number, issue, outcome wanted
+1. Have the account number and dates ready.
+2. State the problem and the outcome wanted in two sentences.
+3. Write the rep's name and a reference number.
+4. Ask for a supervisor politely if they cannot help.
+done: Issue resolved or escalated with a reference.
+
+# Get a passport for a child | child passport minor passport ds-11
+need: child's birth certificate, both parents
+1. Apply in person with form DS-11.
+2. Bring proof of citizenship, parental relationship and parent IDs.
+3. Both parents usually must appear or give consent.
+done: Application accepted.
+url: https://travel.state.gov/content/travel/en/passports/need-passport/under-16.html
+
+# Recover from a bad night's sleep | bad sleep tired sleep better insomnia
+need: sleep pattern, caffeine, screens
+1. Keep the same wake time every day.
+2. Get morning daylight.
+3. Stop caffeine 8 hours before bed.
+4. Keep the bedroom cool, dark and quiet.
+done: A steady routine followed for two weeks.
+
+# Plan a study schedule | study plan exam prep studying schedule test
+need: exam date, topics
+1. List topics and rate confidence.
+2. Schedule weak topics first with spaced review.
+3. Practice with past questions under time limits.
+done: Schedule set and practice tests done.
+
+# Write a business plan | business plan write plan startup plan
+need: idea, market, costs, revenue model
+1. Describe the problem, customer and solution.
+2. Size the market and name competitors.
+3. Explain how you will reach customers and the costs.
+4. Build a 12 month cash flow forecast.
+done: A short plan with a cash flow forecast.
+
+# Reset a forgotten password | forgot password reset password locked out
+need: account, recovery email or phone
+1. Use the "Forgot password" link on the official site.
+2. Follow the reset email or text.
+3. Set a new unique password and save it in the password manager.
+done: Password reset and saved.
+
+# Prepare for a power outage | power outage blackout electricity out
+need: household needs
+1. Keep flashlights, batteries and a power bank charged.
+2. Keep the fridge closed; food stays cold about 4 hours.
+3. Unplug electronics to prevent surge damage.
+4. Never run a generator indoors.
+done: Supplies ready and safety rules known.
+
+# Make a decision with a partner | decide together couple decision agree
+need: the decision, each person's priorities
+1. Each person writes priorities separately.
+2. Compare and find shared ones.
+3. List options and score them on shared priorities.
+done: A decision both agree on.
