@@ -27,6 +27,10 @@ import * as hands from './hands.js';
 import * as screen from './screen.js';
 import { chime } from './voices.js';
 import * as screens from './screens.js';
+import * as calendarView from './calendarView.js';
+import * as library from './library.js';
+import * as guide from './guide.js';
+import { parse } from './nlu.js';
 import * as alerts from './alerts.js';
 import * as feeds from './feeds.js';
 import { readPage } from './research.js';
@@ -37,11 +41,11 @@ if (!state.settings.name) { state.settings.name = account.username; save(true); 
 applyTheme();
 
 const $ = s => document.querySelector(s);
-const VIEWS = ['home', 'apps', 'ventures', 'memory', 'autopilot', 'profile', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'settings', 'live', 'alerts', 'chess', 'languages', 'bible', 'setup'];
-const GROUPS = { plan: [['calendar', 'Schedule'], ['tasks', 'Tasks'], ['trackers', 'Trackers']], library: [['documents', 'Docs'], ['tables', 'Tables'], ['research', 'Research']],
-  live: [['live', 'Live'], ['alerts', 'Alerts']], study: [['chess', 'Chess'], ['languages', 'Languages'], ['bible', 'Bible']], wire: [['connect', 'Connections'], ['setup', 'Setup']] };
+const VIEWS = ['home', 'apps', 'ventures', 'memory', 'autopilot', 'profile', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'settings', 'live', 'alerts', 'chess', 'languages', 'bible', 'setup', 'outputs', 'knowledge'];
+const GROUPS = { plan: [['calendar', 'Schedule'], ['tasks', 'Tasks'], ['trackers', 'Trackers']], library: [['outputs', 'Outputs'], ['documents', 'Docs'], ['tables', 'Tables'], ['research', 'Research']],
+  live: [['live', 'Live'], ['alerts', 'Alerts']], study: [['knowledge', 'Knowledge'], ['chess', 'Chess'], ['languages', 'Languages'], ['bible', 'Bible']], wire: [['connect', 'Connections'], ['setup', 'Setup']] };
 const groupOf = v => Object.keys(GROUPS).find(g => GROUPS[g].some(([id]) => id === v));
-let current = 'home', busy = 0, progressText = '', queue = Promise.resolve(), audio, lastGroup = { plan: 'calendar', library: 'documents', live: 'live', study: 'chess', wire: 'connect' };
+let current = 'home', busy = 0, progressText = '', queue = Promise.resolve(), audio, lastGroup = { plan: 'calendar', library: 'outputs', live: 'live', study: 'knowledge', wire: 'connect' };
 const params = new URLSearchParams(location.search);
 if (params.has('widget')) document.body.classList.add('mini');
 
@@ -105,9 +109,12 @@ setInterval(() => {
   if (due.length || state.timers?.length) drawTimers();
   let changed = false;
   for (const e of state.events) {
+    if (e.lead && !e.warned && !e.notified && e.at > now && e.at - e.lead * 6e4 <= now) {
+      e.warned = changed = true; alertUser(`${e.title}, ${e.lead >= 1440 ? 'tomorrow' : e.lead >= 60 ? `in ${Math.round(e.lead / 60)} hour${e.lead >= 120 ? 's' : ''}` : `in ${e.lead} minutes`}`);
+    }
     if (e.notified || e.at > now) continue;
     changed = true; if (now - e.at < 864e5) alertUser(e.title);
-    if (e.repeat) e.at = nextOccurrence(e.at, e.repeat, now); else e.notified = true;
+    if (e.repeat) { e.at = nextOccurrence(e.at, e.repeat, now); e.warned = false; } else e.notified = true;
   }
   if (changed) save();
   const clock = $('#clock'); if (clock) clock.textContent = clockText();
@@ -187,7 +194,10 @@ function command(text, { auto = false } = {}) {
     const known = new Set(state.memory.map(m => m.id));
     busy++; progressText = ''; drawChat(); statusLine(); widget.update({ last: 'Working…' });
     let replies;
-    try { replies = await skills.run(text); } catch (e) { replies = [{ say: `Something went wrong: ${e.message}` }]; }
+    let slow;
+    // One stuck step must never leave everything typed or said after it waiting forever.
+    const limit = new Promise((_, no) => { slow = setTimeout(() => no(new Error('that took too long, so I stopped waiting. Try again.')), 180000); });
+    try { replies = await Promise.race([skills.run(text), limit]); clearTimeout(slow); } catch (e) { replies = [{ say: `Something went wrong: ${e.message}` }]; }
     busy--; background = null;
     // Permanent memory: what you asked and what you asked to be remembered. Never replies that hold secrets.
     if (!replies.some(r => r.ephemeral)) {
@@ -252,13 +262,13 @@ function home() {
         h('section', { class: 'card' }, h('h2', {}, 'Next up'), up.length ? up.slice(0, 3).map(e => h('div', { class: 'row' }, h('span', { class: 'grow' }, e.title, h('div', { class: 'muted' }, fmtWhen(e.at))))) : h('p', { class: 'muted' }, 'A clear horizon.')),
         h('section', { class: 'card' }, h('h2', {}, 'Priority tasks'), open.length ? open.slice(0, 4).map(t => h('label', { class: 'row' }, h('input', { type: 'checkbox', onchange: () => { t.done = true; save(); } }), h('span', { class: 'grow' }, t.title))) : h('p', { class: 'muted' }, 'Nothing pending.'))),
       h('div', { id: 'chat', 'aria-live': 'polite' })),
-    h('div', { class: 'chips' }, chips.slice(0, 7).map(c => h('button', { onclick: () => c === 'Create a business' || c === 'Deep research' ? prefill(c === 'Deep research' ? 'deep research ' : 'create a business for ') : command(c.replace('’', "'")) }, c)),
+    h('div', { class: 'chips' }, chips.slice(0, 7).map(c => h('button', { onclick: () => c === 'Deep research' ? prefill('deep research ') : command(c.replace('’', "'")) }, c)),
       state.chat.length ? h('button', { class: 'quiet', onclick: () => command('clear chat') }, 'Clear chat') : null));
 }
 function prefill(text) { go('home'); const i = $('#input'); i.value = text; i.focus(); typed(); }
 const approve = a => { state.approvals = state.approvals.filter(x => x !== a); save(true); go('home'); command(a.command); };
-const env = { command, toast, refresh: () => render(), checkAI, float, go, sheet, confirmBox, approve, render: () => { chromeAvatar(); applyTheme(); render(); } };
-const extraViews = { live: screens.live, alerts: screens.alertsView, research: screens.research, chess: screens.chessView, languages: screens.languages, bible: screens.bibleView, setup: screens.setup, apps: pages.appsView, ventures: pages.venturesView, memory: pages.memoryView, autopilot: pages.autopilotView, profile: pages.profile };
+const env = { command, toast, askNotify, refresh: () => render(), checkAI, float, go, sheet, confirmBox, approve, render: () => { chromeAvatar(); applyTheme(); render(); } };
+const extraViews = { calendar: calendarView.calendar, outputs: library.outputs, knowledge: library.knowledge, live: screens.live, alerts: screens.alertsView, research: screens.research, chess: screens.chessView, languages: screens.languages, bible: screens.bibleView, setup: screens.setup, apps: pages.appsView, ventures: pages.venturesView, memory: pages.memoryView, autopilot: pages.autopilotView, profile: pages.profile };
 function segmented(group) {
   return h('div', { class: 'segmented', role: 'tablist' }, GROUPS[group].map(([id, label]) => h('button', { role: 'tab', 'aria-selected': String(id === current), onclick: () => go(id) }, label)));
 }
@@ -272,7 +282,7 @@ function render() {
   document.body.dataset.view = current;
   drawChat(); statusLine();
   for (const b of $('#nav').children) {
-    const on = b.dataset.view === current || b.dataset.view === group || (b.dataset.view === 'connect' && group === 'wire') || (b.dataset.view === 'more' && ['connect', 'setup', 'remote', 'settings', 'ventures', 'memory', 'autopilot', 'profile', 'documents', 'tables', 'research', 'live', 'alerts', 'chess', 'languages', 'bible'].includes(current));
+    const on = b.dataset.view === current || b.dataset.view === group || (b.dataset.view === 'connect' && group === 'wire') || (b.dataset.view === 'more' && ['connect', 'setup', 'remote', 'settings', 'ventures', 'memory', 'autopilot', 'profile', 'documents', 'tables', 'research', 'live', 'alerts', 'chess', 'languages', 'bible', 'outputs', 'knowledge'].includes(current));
     on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   }
 }
@@ -282,9 +292,11 @@ function go(view, id) {
   if (GROUPS[view] && !VIEWS.includes(view)) view = lastGroup[view];
   if (!VIEWS.includes(view)) return;
   if (id && view in views.selected) views.selected[view] = id;
+  if (id && view === 'outputs') library.showOutput(id);
   const group = groupOf(view); if (group) lastGroup[group] = view;
   current = view; $('#view').scrollTop = 0; render();
   history.replaceState(null, '', `${location.pathname}${location.search}#${view}`);
+  if (view === 'setup' && id) setTimeout(() => document.getElementById(`step-${id}`)?.scrollIntoView({ behavior: 'smooth' }), 80);
 }
 
 /* ---------- Alerts ---------- */
@@ -348,7 +360,7 @@ function palette() {
 }
 function moreSheet() {
   const item = (name, label, run) => h('button', { onclick: () => { $('#dialog').close(); run(); } }, icon(name), h('span', {}, label));
-  sheet('More', h('div', { class: 'grid' }, item('live', 'Live', () => go('live')), item('bell', 'Alerts', () => go('alerts')), item('study', 'Chess', () => go('chess')), item('study', 'Languages', () => go('languages')), item('study', 'Bible', () => go('bible')), item('library', 'Research', () => go('research')), item('connect', 'Connect', () => go('connect')), item('check', 'Setup', () => go('setup')), item('library', 'Library', () => go('library')), item('plus', 'Businesses', () => go('ventures')), item('library', 'Memory', () => go('memory')), item('wake', 'Autopilot', () => go('autopilot')), item('home', 'Profile', () => go('profile')), item('connect', 'Connect apps', () => go('connect')), item('remote', 'Remote desktop', () => go('remote')), item('settings', 'Settings', () => go('settings')),
+  sheet('More', h('div', { class: 'grid' }, item('live', 'Live', () => go('live')), item('bell', 'Alerts', () => go('alerts')), item('library', 'Outputs', () => go('outputs')), item('study', 'Knowledge', () => go('knowledge')), item('study', 'Chess', () => go('chess')), item('study', 'Languages', () => go('languages')), item('study', 'Bible', () => go('bible')), item('library', 'Research', () => go('research')), item('connect', 'Connect', () => go('connect')), item('check', 'Setup', () => go('setup')), item('library', 'Library', () => go('library')), item('plus', 'Businesses', () => go('ventures')), item('library', 'Memory', () => go('memory')), item('wake', 'Autopilot', () => go('autopilot')), item('home', 'Profile', () => go('profile')), item('connect', 'Connect apps', () => go('connect')), item('remote', 'Remote desktop', () => go('remote')), item('settings', 'Settings', () => go('settings')),
     item('command', 'Commands', palette), item('float', 'Floating widget', float), item('wake', 'Wake word', toggleWake)));
 }
 function toggleWake() {
@@ -395,7 +407,11 @@ function parseCSV(src) {
 }
 
 skills.setUI({ openFolder: screens.openFolder, openConnection: views.openConnection, openUrl, go, progress, toast, addTimer, askNotify, confirm: confirmBox, stop: () => voice.hush(), widget: () => { if (!widget.canFloat() || !navigator.userActivation?.isActive || widget.isPhone()) return false; float(); return true; } });
+// Speech that didn't start with "Jarvis" only runs harmless things.
+const NEEDS_NAME = new Set(['browse', 'browse_continue', 'tab_click', 'tab_type', 'tab_close', 'email', 'slack', 'discord', 'telegram', 'webhook', 'clear', 'lock', 'type', 'click', 'undo', 'fact', 'password']);
 voice.init({
+  understands: t => { const p = parse(t); return !!p && !NEEDS_NAME.has(p.intent) && !/\b(?:delete|remove|erase|send|post|pay|buy|clear)\b/i.test(t); },
+  hearing: () => { pulse(1.1); },
   command, state: chrome, interim: statusLine, caption, word: pulse,
   heard: () => pulse(.55 + Math.random() * .3),
   awake: () => { chime(state.settings.chime); pulse(1.2); statusLine('Yes?'); hands.emit({ type: 'status', text: 'Yes?' }); },
@@ -487,3 +503,7 @@ addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v &
 $('#avatar-btn').addEventListener('click', () => go('profile'));
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- Help and the first-run walkthrough ---------- */
+$('#help-btn').onclick = () => guide.help(env);
+if (!state.settings.guided && !params.has('widget')) guide.walkthrough(env);

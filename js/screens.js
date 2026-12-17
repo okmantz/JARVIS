@@ -2,6 +2,9 @@
 import { h, fmtWhen, download, slug, markdown } from './util.js';
 import { state, save, remove } from './store.js';
 import * as feeds from './feeds.js';
+import * as hands from './hands.js';
+import * as downloads from './downloads.js';
+import { heatmap } from './worldmap.js';
 import * as folders from './folders.js';
 import * as alerts from './alerts.js';
 import * as bible from './bible.js';
@@ -52,15 +55,23 @@ export function live({ command, go, refresh }) {
     ...e.markets.map(m => row(m.label, null, h('b', {}, m.value.toLocaleString('en-US')), h('span', { class: m.change >= 0 ? 'up' : 'down' }, ` ${m.change >= 0 ? '+' : ''}${m.change}%`))),
     ...e.rows.map(r => row(r.label, r.date, h('b', {}, r.unit === '$' ? `$${r.value}` : `${r.value}${r.unit}`))),
     muted(e.via)]);
-  return page('Live',
+  const jump = (id, label) => h('button', { class: 'small', onclick: () => document.getElementById(`live-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, label);
+  const panel = (id, title, ...kids) => { const c = card(title, ...kids); c.id = `live-${id}`; c.classList.add(`live-${id}`); return c; };
+  const node = page('Live',
+    h('div', { class: 'filter-chips jump' }, jump('map', 'World map'), jump('weather', 'Weather'), jump('news', 'News'), jump('markets', 'Markets'), jump('sports', 'Sports'), jump('crypto', 'Crypto'),
+      h('button', { class: 'small', onclick: () => go('alerts') }, 'Alerts')),
+    panel('map', 'Global events', heatmap()),
     h('div', { class: 'live-grid' },
-      card('Weather', weather),
-      card('Sports today', chipsRow(Object.entries(feeds.LEAGUES).map(([id, l]) => [id, l[1].replace('College basketball', 'NCAAM').replace('Women’s college basketball', 'NCAAW').replace('College football', 'NCAAF')]), liveLeague, id => { liveLeague = id; refresh(); }), games),
-      card('News', chipsRow(Object.entries(feeds.NEWS).map(([id, n]) => [id, n[0]]), liveNews, id => { liveNews = id; refresh(); }), news),
-      card('Crypto', money), card('Economy and markets', econ),
-      card('Where this comes from', ...feeds.SOURCES.map(([k, v]) => row(h('strong', {}, k), v)),
-        ...Object.entries(feeds.health).map(([name, s]) => row(name, s.ok ? `Working, ${feeds.stamp(s.at)}` : `Problem: ${s.error}`, h('span', { class: `badge${s.ok ? ' on' : ''}` }, s.ok ? 'OK' : 'Failed'))),
-        h('div', { class: 'bar' }, h('button', { class: 'small', onclick: () => go('setup') }, 'Turn on the live feed')))));
+      panel('weather', 'Weather', weather),
+      panel('markets', 'Economy and markets', econ),
+      panel('news', 'News', chipsRow(Object.entries(feeds.NEWS).map(([id, n]) => [id, n[0]]), liveNews, id => { liveNews = id; refresh(); }), h('div', { class: 'scroll' }, news)),
+      panel('sports', 'Sports today', chipsRow(Object.entries(feeds.LEAGUES).map(([id, l]) => [id, l[1].replace('College basketball', 'NCAAM').replace('Women’s college basketball', 'NCAAW').replace('College football', 'NCAAF')]), liveLeague, id => { liveLeague = id; refresh(); }), h('div', { class: 'scroll' }, games)),
+      panel('crypto', 'Crypto', money)),
+    h('details', { class: 'card' }, h('summary', {}, 'Where this comes from'), ...feeds.SOURCES.map(([k, v]) => row(h('strong', {}, k), v)),
+      ...Object.entries(feeds.health).map(([name, s]) => row(name, s.ok ? `Working, ${feeds.stamp(s.at)}` : `Problem: ${s.error}`, h('span', { class: `badge${s.ok ? ' on' : ''}` }, s.ok ? 'OK' : 'Failed'))),
+      h('div', { class: 'bar' }, h('button', { class: 'small', onclick: () => go('setup') }, 'Turn on the live feed'))));
+  node.classList.add('wide-page');
+  return node;
 }
 
 /* ================= Alerts ================= */
@@ -299,7 +310,7 @@ function step(id, title, check, ...body) {
     badge.textContent = ok ? 'Done' : 'To do'; badge.classList.toggle('on', ok); note.textContent = text;
     el.classList.toggle('done', ok);
   };
-  const el = h('details', { class: 'card service setup-step', open: openSteps.has(id), ontoggle: e => { e.target.open ? openSteps.add(id) : openSteps.delete(id); } },
+  const el = h('details', { id: `step-${id}`, class: 'card service setup-step', open: openSteps.has(id), ontoggle: e => { e.target.open ? openSteps.add(id) : openSteps.delete(id); } },
     h('summary', {}, h('span', { class: 'grow' }, h('strong', {}, title)), badge),
     h('div', { class: 'body' }, ...body, note, h('button', { class: 'small', onclick: run }, 'Check again')));
   run();
@@ -340,10 +351,14 @@ export function setup({ go, toast, refresh, command }) {
         h('li', {}, 'GitHub pauses scheduled workflows after 60 days without repo activity. Running it again turns it back on.')),
       h('label', { class: 'field' }, h('span', {}, 'Feed repo (owner/name)'), h('input', { value: s.liveRepo, placeholder: feeds.liveRepo(), onchange: e => { s.liveRepo = e.target.value.trim(); save(true); } })),
       ext(`https://github.com/${feeds.liveRepo()}/actions`, 'Open Actions', 'btn small')),
+    step('hands', 'JARVIS Hands (let me click and type in your browser)', () => ({ ok: hands.available(), note: hands.available() ? 'Connected.' : 'Not detected. Desktop Chrome, Edge or Brave only.' }),
+      h('button', { class: 'primary small', onclick: () => downloads.hands().then(() => toast('Downloaded. Unzip it, then follow the steps below.'), e => toast(e.message)) }, 'Download Hands (.zip)'),
+      h('ol', {}, h('li', {}, 'Unzip the download.'), h('li', {}, 'Type chrome://extensions (or edge://extensions) in the address bar and turn on Developer mode.'), h('li', {}, 'Choose Load unpacked and pick the jarvis-hands folder.'), h('li', {}, 'Reload JARVIS.'))),
     step('computer', '7. Connect your computer', async () => { if (!remote.paired()) return { ok: false, note: 'Not paired yet.' }; const st = await remote.api('/api/status'); return { ok: true, note: `Connected to ${st.host} (${st.os}).` }; },
-      h('ol', {}, h('li', {}, 'On your computer, install Python 3 from python.org. On Windows tick “Add Python to PATH”.'), h('li', {}, 'On GitHub press Code, then Download ZIP, and unzip it.'),
-        h('li', {}, 'Windows: double-click companion/start_windows.bat. Mac or Linux: run the line below inside the unzipped folder.'), h('li', {}, 'It prints a link ending in #pair=… . Open that link on the computer. You are paired.'),
+      h('ol', {}, h('li', {}, 'On your computer, install Python 3 from python.org. On Windows tick “Add Python to PATH”.'), h('li', {}, 'Tap Download JARVIS desktop below and unzip it. No GitHub account needed.'),
+        h('li', {}, 'Open the jarvis folder. Windows: double-click companion/start_windows.bat. Mac or Linux: run the line below inside the unzipped folder.'), h('li', {}, 'It prints a link ending in #pair=… . Open that link on the computer. You are paired.'),
         h('li', {}, 'Optional: run it at every login with the second line.')),
+      h('button', { class: 'primary small', onclick: () => downloads.desktop().then(() => toast('Downloaded. Unzip it and open the jarvis folder.'), e => toast(e.message)) }, 'Download JARVIS desktop (.zip)'),
       code('sh companion/start_mac_linux.sh'), code('sh companion/start_mac_linux.sh --autostart'),
       muted('Windows equivalent for starting at login: companion\\start_windows.bat --autostart'), h('button', { class: 'small', onclick: () => go('remote') }, 'Open the Remote tab')),
     step('tailscale', '8. Tailscale (reach your computer from anywhere)', async () => {

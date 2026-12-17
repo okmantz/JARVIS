@@ -149,6 +149,27 @@ export function trackCard(t, note = '') {
   return { type: 'track', image: t.artBig || t.art || '', title: t.title, sub: [t.artist, t.album].filter(Boolean).join(' · '), badge: note,
     actions: [{ name: 'Play', track: t.id, q: `${t.title} ${t.artist}` }, { name: 'Pause', cmd: 'pause the music' }, { name: 'Next', cmd: 'next song' }, ...(t.link ? [{ name: 'Full song', url: t.link }] : [])] };
 }
+/** Is this the complete recording, or only the 30 second clip the music catalogues hand out? */
+export async function fullness(R, t, ms = 20000) {
+  if (t.full || ['lo', 'au', 'jm'].includes(t.src) || !(t.dur > 40)) return t.dur > 40 || t.full ? 'full' : 'preview';
+  // RHYTHM gives up after a few seconds and plays the clip. Waiting here first means its own lookup is already answered.
+  const f = await Promise.race([R.api.fullFor(t).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
+  return f ? (f.kind === 'yt' ? 'youtube' : 'full') : 'preview';
+}
+async function start(R, tracks, context) {
+  if (R.S?.P?.settings) R.S.P.settings.fullFirst = true;
+  let at = 0, how = await fullness(R, tracks[0]);
+  // Another copy of the same song may be complete (a different catalogue, or an independent upload).
+  const same = t => (t.title || '').toLowerCase().replace(/\s*[([].*/, '') === (tracks[0].title || '').toLowerCase().replace(/\s*[([].*/, '') && t.artist?.toLowerCase() === tracks[0].artist?.toLowerCase();
+  for (let i = 1; how === 'preview' && i < tracks.length; i++) {
+    if (same(tracks[i]) && (tracks[i].full || ['au', 'jm', 'lo'].includes(tracks[i].src))) { at = i; how = 'full'; }
+  }
+  tracks.forEach((t, i) => playing.set(t.id, { list: tracks, at: i }));
+  R.player.play(tracks, at, context);
+  // YouTube's player has to be on screen to start reliably, and browsers block it when hidden.
+  if (how === 'youtube') apps.show('rhythm');
+  return { how, cards: [trackCard(tracks[at], 'Now playing'), ...tracks.filter((_, i) => i !== at).slice(0, 3).map(t => trackCard(t))] };
+}
 export async function play(query) {
   const R = await rhythm();
   const found = await R.api.search(query);
@@ -156,14 +177,24 @@ export async function play(query) {
   const score = t => words.filter(w => `${t.title} ${t.artist}`.toLowerCase().includes(w)).length;
   const tracks = [...(found.tracks || []), ...(found.indie || [])].map((t, i) => [t, score(t) * 100 - i]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
   if (!tracks.length) return null;
-  tracks.forEach((t, i) => playing.set(t.id, { list: tracks, at: i }));
-  R.player.play(tracks, 0, { type: 'search', name: query });
-  return { cards: [trackCard(tracks[0], 'Now playing'), ...tracks.slice(1, 4).map(t => trackCard(t))] };
+  return start(R, tracks, { type: 'search', name: query });
+}
+export async function playlists() {
+  const R = await rhythm();
+  return (R.S?.P?.playlists || []).map(p => ({ id: p.id, name: p.name, tracks: p.tracks.map(id => R.trk(id)).filter(Boolean) }));
+}
+export async function playPlaylist(name) {
+  const R = await rhythm(), all = await playlists();
+  const want = name.toLowerCase().trim();
+  const p = all.find(x => x.name.toLowerCase() === want) || all.find(x => x.name.toLowerCase().includes(want));
+  if (!p?.tracks.length) return { missing: true, names: all.map(x => x.name) };
+  return { name: p.name, ...await start(R, p.tracks, { type: 'playlist', id: p.id, name: p.name }) };
 }
 export async function playTrack(id, query) {
   const hit = playing.get(id);
   if (!hit) return play(query);
   const R = await rhythm();
+  if (await fullness(R, hit.list[hit.at]) === 'youtube') apps.show('rhythm');
   R.player.play(hit.list, hit.at, { type: 'search', name: query });
   return null;
 }

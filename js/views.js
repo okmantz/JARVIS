@@ -17,6 +17,7 @@ import { icon } from './icons.js';
 import { APPS_DIRECTORY, categories, searchApps } from './directory.js';
 import * as more from './connectors2.js';
 import * as alerts from './alerts.js';
+import * as downloads from './downloads.js';
 
 export const selected = { documents: null, tables: null, research: null };
 const page = (title, ...kids) => h('div', { class: 'page' }, h('h1', {}, title), ...kids);
@@ -272,7 +273,8 @@ export function connect({ refresh, toast, checkAI, command }) {
 
   const hResult = h('p', { class: 'muted', role: 'status' });
   const handsCard = service('hands', 'JARVIS Hands (control other tabs)', hands.available(), 'Open, switch, read, click and type in your tabs, using the sites you are already signed in to. Desktop Chrome or Edge.',
-    steps('Download this repo (Code → Download ZIP) and unzip it.', 'Open chrome://extensions (or edge://extensions) and turn on Developer mode.', 'Load unpacked → choose the “extension” folder.', 'Reload Jarvis. It asks before every click or typing.'),
+    h('button', { class: 'primary small', onclick: () => downloads.hands().then(() => toast('Downloaded. Unzip it, then follow the steps.'), e => toast(e.message)) }, 'Download Hands (.zip)'),
+    steps('Unzip the download.', 'Open chrome://extensions (or edge://extensions) and turn on Developer mode.', 'Load unpacked → choose the “jarvis-hands” folder.', 'Reload Jarvis. It asks before every click or typing.'),
     h('p', { class: 'muted' }, 'Phones don’t allow this. There, Jarvis opens your apps with the text already filled in, or you control your computer from the Remote tab.'),
     h('button', { onclick: () => hands.hands('tabs').then(t => { hResult.textContent = `Working. I can see ${t.length} tabs.`; }, e => { hResult.textContent = e.message; }) }, 'Test'), hResult);
 
@@ -360,11 +362,20 @@ export function settings({ toast, float, refresh }) {
       empty('Voices come from your device, so some sound alike on some devices. Fine-tune below or choose an exact voice.'),
       field('Exact device voice', h('select', { onchange: e => { s.voice = e.target.value; save(true); refresh(); hear(); } },
         h('option', { value: '' }, 'Use the style above'), voice.voices().filter(v => v.lang.startsWith('en')).map(v => h('option', { value: v.name, selected: v.name === s.voice }, `${v.name} (${v.lang})`)))),
-      slider('Pitch', 'pitch', .3, 1.6, .95), slider('Speed', 'rate', .7, 1.5, 1),
+      field('Voice engine', h('select', { onchange: e => { s.voiceEngine = e.target.value; save(true); refresh(); hear(); } }, [['device', 'Device voices (free, private)'], ['openai', 'Studio voices (most natural, needs an OpenAI key)']].map(([v, l]) => h('option', { value: v, selected: s.voiceEngine === v }, l)))),
+      s.voiceEngine === 'openai' && !getSecret('openai') ? empty('Add your OpenAI key under Connections, AI brain. Speech is billed to that key, and the text being read is sent to OpenAI.') : null,
+      slider('Pitch', 'pitch', .5, 1.5, 1), slider('Speed', 'rate', .7, 1.5, 1),
       toggle('Speak replies', s, 'speak')),
     card('Sounds', h('div', { class: 'swatches' }, Object.entries(CHIMES).map(([id, x]) => option(x.label, s.chime === id, () => { set('chime', id); chime(id); })))),
     card('Listening',
       field('Wake word', h('select', { onchange: e => { voice.setWake(e.target.value === 'on'); save(true); } }, [['on', 'Always listen for “Jarvis”'], ['off', 'Only when I tap']].map(([v, l]) => h('option', { value: v, selected: s.wake === (v === 'on') }, l)))),
+      field('Without saying “Jarvis”', h('select', { onchange: e => { s.listenStyle = e.target.value; save(true); } }, [['smart', 'Act on clear requests and questions'], ['name', 'Ignore everything'], ['open', 'Act on everything I say']].map(([v, l]) => h('option', { value: v, selected: s.listenStyle === v }, l)))),
+      field('Wait this long after I pause', h('select', { onchange: e => { s.pause = +e.target.value; save(true); } }, [[1.2, 'Quick'], [1.8, 'Normal'], [2.8, 'Patient'], [4, 'Very patient']].map(([v, l]) => h('option', { value: v, selected: s.pause === v }, `${l} (${v}s)`)))),
+      toggle('Let me reply without “Jarvis” right after it speaks', s, 'followUp'),
+      field('My accent', h('select', { onchange: e => { s.listenLang = e.target.value; save(true); if (s.wake) voice.setWake(true); } }, [['en-US', 'United States'], ['en-GB', 'United Kingdom'], ['en-AU', 'Australia'], ['en-CA', 'Canada'], ['en-IN', 'India'], ['en-IE', 'Ireland']].map(([v, l]) => h('option', { value: v, selected: s.listenLang === v }, l)))),
+      text('Names and words I should get right (comma separated)', (s.myWords || []).join(', '), v => { s.myWords = v.split(',').map(x => x.trim()).filter(Boolean); }),
+      ...Object.entries(s.fixes || {}).map(([wrong, right]) => h('div', { class: 'row' }, h('span', { class: 'grow' }, `“${wrong}” means “${right}”`), h('button', { class: 'icon-btn danger', 'aria-label': `Forget ${wrong}`, onclick: () => { delete s.fixes[wrong]; save(true); refresh(); } }, icon('trash')))),
+      empty('You can also say “when you hear chesapeake I mean ChatGPT”.'),
       toggle('Keep listening when I’m in another tab', s, 'keepListening'),
       !voice.canListen && empty('This browser has no speech recognition. Try Chrome, Edge, or Safari.')),
     card('Initiative', field('How hands-on', h('select', { onchange: e => { s.hands = e.target.value; save(true); } }, [['suggest', 'Suggest things'], ['prepare', 'Prepare drafts and plans'], ['quiet', 'Only when asked']].map(([v, l]) => h('option', { value: v, selected: s.hands === v }, l))))),

@@ -1,3 +1,4 @@
+import * as browse from './browse.js';
 // Natural phrasing for the things your apps do: movies, food, music, businesses, the screen, email, other sites.
 // Pure text matching (no DOM, no network, no AI), checked before the general rules.
 import { findSite, SITE_NAMES } from './webapps.js';
@@ -50,6 +51,8 @@ export function foodIntent(s) {
 
 export function musicIntent(s) {
   let m;
+  let pl;
+  if ((pl = s.match(/^(?:play|put on|start) (?:my |the )?(.+?) playlist(?: (?:on|in) rhythm)?$/i)) || (pl = s.match(/^(?:play|put on|start) (?:my |the )?playlist (?:called |named )?(.+?)(?: (?:on|in) rhythm)?$/i))) return { intent: 'music_playlist', args: { name: pl[1] } };
   if (/^(?:play|resume)(?: (?:the |some |my )?(?:music|song|it))?$/i.test(s)) return { intent: 'music_control', args: { op: 'resume' } };
   if (/^(?:pause|stop)(?: (?:the |my )?(?:music|song|track))$/i.test(s)) return { intent: 'music_control', args: { op: 'pause' } };
   if ((m = s.match(/^(?:play|put on|throw on|queue up|listen to|i (?:want|wanna|would like) (?:to )?(?:hear|listen to))(?: me)?(?: some| the song| the track| a song by| songs? by| music by)? (.+?)(?: (?:on|in|with) (?:rhythm|jarvis))?$/i))) {
@@ -63,6 +66,9 @@ export function musicIntent(s) {
 const BUSINESS_THEMES = /\b(?:about|around|in|for|based on|with)\s+(.+)$/i;
 export function businessIntent(s) {
   let m;
+  if (/^(?:continue|resume|finish)(?: (?:my|the))? business(?: builder| setup| plan)?$|^continue building(?: my business)?$/i.test(s)) return { intent: 'business_resume', args: {} };
+  // No idea given yet: walk through it together.
+  if (/^(?:(?:i (?:want|need|would like) to|help me|can we|let'?s|walk me through(?: how to)?|how (?:do|can) i) )?(?:create|start|build|launch|make|set ?up|starting|creating)(?: me)?(?: a| my)?(?: new| own| small| online)? (?:business|company|side hustle|startup)(?: (?:from scratch|with me|step by step|together))?$|^(?:business builder|new business|help me with (?:a|my) business)$/i.test(s)) return { intent: 'business_guide', args: {} };
   if ((m = s.match(/^(?:create|start|build|launch|make|give me|come up with|generate)(?: me)? (\d{1,2}|two|three|four|five|several|multiple|some|a few|a couple)(?: of)?(?: different| new)? (?:small |online |local |service )?(?:businesses|business ideas|ventures|companies|side hustles)\b(.*)$/i)))
     return { intent: 'business_many', args: { count: Math.min(5, number(m[1]) || 3), theme: tidy(m[2].match(BUSINESS_THEMES)?.[1]) } };
   if ((m = s.match(/^(?:i want to|i(?:'d| would) like to|help me) (?:start|build|launch|open) (?:a |an |my )?(.+?)(?: business| company)?$/i)) && /\b(business|company|agency|shop|store|service|brand|hustle)\b/i.test(s))
@@ -103,9 +109,34 @@ export function webIntent(s) {
 }
 
 /** Returns {intent, args} or null. */
+export function ownIntent(s) {
+  let m;
+  if (/^(?:show|open|where (?:is|are))(?: me)?(?: my| the)? (?:outputs?|drafts?|email drafts?|saved (?:emails|drafts|work|stuff))\??$/i.test(s)) return { intent: 'navigate', args: { view: 'outputs' } };
+  if (/^(?:show|open)(?: me)?(?: my| the| your)? (?:knowledge|brain)(?: map| base| page)?$|^(?:train|teach) (?:you|jarvis)$/i.test(s)) return { intent: 'navigate', args: { view: 'knowledge' } };
+  if (/^(?:(?:how (?:do|can) i |help me )?(?:set ?up|install|download|get|add)(?: the)? (?:jarvis )?hands(?: extension)?)\??$/i.test(s)) return { intent: 'hands_setup', args: {} };
+  if ((m = s.match(/^when (?:you hear|i say) ["“']?(.+?)["”']?,? i (?:mean|meant|am saying|'m saying) ["“']?(.+?)["”']?$/i))) return { intent: 'fix_word', args: { wrong: tidy(m[1]), right: tidy(m[2]) } };
+  if ((m = s.match(/^(?:study|learn(?: from)?|read and remember|train (?:yourself )?on) ((?:https?:\/\/)?[\w-]+(?:\.[\w-]+)+(?:\/\S*)?)$/i))) return { intent: 'teach_url', args: { url: m[1] } };
+  if ((m = s.match(/^(?:learn|study|teach yourself|add to your (?:knowledge|brain)|train on)(?: that| this)?[:,]? (.{12,})$/i)) && !/^(?:spanish|french|german|italian|chess|about|how to (?:speak|play))\b/i.test(m[1])) return { intent: 'teach', args: { text: tidy(m[1]) } };
+  if ((m = s.match(/^what do you know about (?!me\b|my )(.+?)\??$/i))) return { intent: 'know_about', args: { topic: tidy(m[1]) } };
+  return null;
+}
+
+/** Several steps on a website, a sign-in, or (once a window is open) a single "click" or "scroll". */
+export function browseIntent(s) {
+  if (/^(?:continue|carry on|keep going|i(?:'m| am) (?:logged|signed) in|done signing in)$/i.test(s)) return browse.waiting() ? { intent: 'browse_continue', args: {} } : null;
+  const multi = /^(?:go to|open|visit|browse(?: to)?|navigate to|pull up) .+?(?:,| and then| then| and) (?:then )?(?:search|look up|look for|find|click|type|fill|scroll|log ?in|sign ?in|read|summari[sz]e|press|select|add)\b/i.test(s);
+  const login = /^(?:log ?in|sign ?in)(?: ?to| into| on) /i.test(s);
+  const inWindow = browse.active() && /^(?:scroll (?:down|up)|go back|click |tap |press enter|type |fill |read (?:it|this|the page)|summari[sz]e (?:this|the) page|open the first)/i.test(s);
+  if (!multi && !login && !inWindow) return null;
+  const steps = browse.plan(s);
+  return steps ? { intent: 'browse', args: { steps } } : null;
+}
+
 export function smart(text) {
   const s = tidy(text).replace(/^(?:hey |ok |okay )/i, '');
   if (!s) return null;
+  const own = ownIntent(s); if (own) return own;
+  const drive = browseIntent(s); if (drive) return drive;
   const mail = mailIntent(s); if (mail) return mail;
   const web = webIntent(s); if (web && (web.intent === 'web_type' || (web.intent === 'web_new' && /^new /i.test(s)))) return web;
   const screen = screenIntent(s); if (screen) return screen;

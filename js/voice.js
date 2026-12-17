@@ -1,19 +1,23 @@
-// Speech in and out using the browser's built-in engines.
+// Speech in and out. Listening keeps a running transcript and waits for you to finish before acting.
 import { state } from './store.js';
-import { matchVoice, VOICES } from './voices.js';
+import { matchVoice, VOICES, speakable, chunk, cloudVoice } from './voices.js';
+import { findWake, stripWake, joinSegments, pauseFor, correct, bestGuess, soundsLikeAsk, SEND_NOW, VOCABULARY } from './listen.js';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canListen = !!SR;
 export const canSpeak = 'speechSynthesis' in window;
 
-let rec = null, mode = 'off', speaking = false, awaitingUntil = 0, handlers = {}, restartTimer;
-let generation = 0, fakeTimers = [], pinned = false;
+let rec = null, mode = 'off', speaking = false, handlers = {}, restartTimer, silenceTimer;
+let generation = 0, fakeTimers = [], pinned = false, player = null;
+let carried = [], segments = [], interimText = '', capturing = false, followUntil = 0, startedAt = 0, failures = 0;
 const hidden = () => document.hidden && !pinned && !state.settings.keepListening; // the floating widget keeps the wake word alive
+const basePause = () => Math.max(.8, Number(state.settings.pause) || 1.8) * 1000;
 
 export function init(h) {
   handlers = h; if (canSpeak) speechSynthesis.onvoiceschanged = () => handlers.voices?.();
   // Browsers end speech sessions on their own; if Jarvis should be listening and is not, start again.
-  setInterval(() => { if (SR && state.settings.wake && mode === 'off' && !speaking && !hidden()) start('wake'); }, 4000);
+  setInterval(() => { if (SR && state.settings.wake && (mode === 'off' || !rec) && !speaking && !hidden()) begin('wake'); }, 2500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
 }
 // iPhones only allow speech after it has been started once from a tap.
 if (canSpeak) addEventListener('pointerdown', () => speechSynthesis.speak(new SpeechSynthesisUtterance('')), { once: true });
@@ -26,71 +30,121 @@ function pickVoice() {
   return all.find(v => v.name === state.settings.voice) || matchVoice(all, state.settings.voicePreset);
 }
 
-function start(newMode) {
-  stopRec();
-  if (!SR) return handlers.error?.('Voice input is not supported in this browser. Use Chrome, Edge, or Safari.');
-  mode = newMode;
-  rec = new SR();
-  rec.lang = 'en-US';
-  rec.continuous = newMode === 'wake';
-  rec.interimResults = true;
-  rec.onresult = e => {
-    let interim = '';
-    handlers.heard?.();
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      const r = e.results[i], t = r[0].transcript.trim();
-      if (!r.isFinal) { interim += t; continue; }
-      if (speaking) continue;
-      if (mode === 'wake') {
-        const m = t.match(/\b(?:jarvis|jervis|travis)\b[ ,.!?]*(.*)$/i);
-        if (m && m[1]) handlers.command(m[1]);
-        else if (m) { awaitingUntil = Date.now() + 8000; handlers.awake(); }
-        else if (Date.now() < awaitingUntil) { awaitingUntil = 0; handlers.command(t); }
-      } else handlers.command(t);
-    }
-    handlers.interim?.(interim);
-  };
-  rec.onerror = e => {
+const words = () => [...(state.settings.myWords || []), ...state.contacts.map(c => c.name.split(' ')[0])];
+const tune = text => correct(text, { fixes: state.settings.fixes || {}, words: words() });
+const heardSoFar = () => joinSegments([...carried, ...segments, interimText]);
+
+function reset() { clearTimeout(silenceTimer); carried = []; segments = []; interimText = ''; capturing = false; }
+
+/** Called after you have been quiet long enough: act on everything heard. */
+function finish() {
+  const heard = heardSoFar(), wasTap = mode === 'once', invited = capturing;
+  reset(); handlers.interim?.('');
+  if (wasTap) { stopRec(); mode = 'off'; if (state.settings.wake) restartTimer = setTimeout(() => begin('wake'), 600); handlers.state?.(); }
+  else restart(); // a fresh session, so this sentence can't be heard twice
+  if (!heard) return;
+  let text = tune(heard).replace(SEND_NOW, '').trim();
+  const wake = findWake(text);
+  if (wake) text = wake.rest;
+  const style = state.settings.listenStyle || 'smart';
+  const allowed = wasTap || wake || invited || style === 'open' || (style === 'smart' && soundsLikeAsk(text) && handlers.understands?.(text));
+  if (!allowed) return;
+  if (!text) { followUntil = Date.now() + 9000; handlers.awake?.(); return; }
+  followUntil = 0;
+  handlers.command(text);
+}
+
+function onResult(e) {
+  if (speaking) return;
+  const vocab = [...VOCABULARY, ...words()];
+  let done = [], live = '';
+  for (let i = 0; i < e.results.length; i++) {
+    const r = e.results[i];
+    if (r.isFinal) done.push(bestGuess(Array.from(r), vocab)); else live += r[0].transcript;
+  }
+  segments = done; interimText = live.trim(); failures = 0;
+  const heard = heardSoFar();
+  if (!heard) return;
+  handlers.heard?.();
+  const woke = !!findWake(heard);
+  if (woke && !capturing && mode === 'wake') { capturing = true; handlers.hearing?.(); }
+  if (mode === 'wake' && Date.now() < followUntil) capturing = true;
+  const shown = tune(heard);
+  handlers.interim?.(capturing || mode === 'once' ? stripWake(shown) || 'Yes?' : shown);
+  clearTimeout(silenceTimer);
+  if (SEND_NOW.test(heard)) return finish();
+  const said = stripWake(shown);
+  // "Jarvis" on its own: give time to say the rest.
+  silenceTimer = setTimeout(finish, woke && !said ? Math.max(3500, basePause()) : pauseFor(said, basePause()));
+}
+
+function open() {
+  const r = new SR();
+  r.lang = state.settings.listenLang || 'en-US';
+  r.continuous = true;
+  r.interimResults = true;
+  r.maxAlternatives = 5;
+  r.onresult = onResult;
+  r.onerror = e => {
     if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) {
-      mode = 'off'; state.settings.wake = false;
-      handlers.error?.('I need microphone permission. Check your browser settings.');
-    } else if (e.error === 'network') handlers.error?.('Speech recognition needs an internet connection.');
+      reset(); mode = 'off'; state.settings.wake = false;
+      handlers.error?.('I need microphone permission. Open Setup, then Microphone, to fix it.');
+    } else if (e.error === 'network' && failures++ === 0) handlers.error?.('Speech recognition needs an internet connection.');
   };
-  rec.onend = () => {
-    handlers.interim?.('');
-    if (mode === 'wake') restartTimer = setTimeout(() => { if (mode === 'wake' && !hidden() && !speaking) start('wake'); }, 400);
-    else { mode = 'off'; rec = null; if (state.settings.wake && !speaking) restartTimer = setTimeout(() => start('wake'), 400); }
+  r.onend = () => {
+    if (rec !== r) return;
+    rec = null;
+    // The browser closed the session mid-sentence: keep what was said and carry on.
+    carried = [joinSegments([...carried, ...segments, interimText])].filter(Boolean); segments = []; interimText = '';
+    const quickFail = Date.now() - startedAt < 800;
+    if (mode === 'wake' && !hidden() && !speaking) restartTimer = setTimeout(() => mode === 'wake' && open(), quickFail ? 1200 : 80);
+    else if (mode === 'once' && !speaking) {
+      if (carried.length || Date.now() - startedAt < 8000) restartTimer = setTimeout(() => mode === 'once' && open(), 80);
+      else { reset(); mode = 'off'; if (state.settings.wake) begin('wake'); }
+    }
     handlers.state?.();
   };
-  try { rec.start(); } catch { /* already starting */ }
+  rec = r;
+  startedAt = Date.now();
+  try { r.start(); } catch { rec = null; /* the previous session is still closing; the watchdog retries */ }
+}
+function begin(newMode) {
+  stopRec(); reset();
+  if (!SR) return handlers.error?.('Voice input is not supported in this browser. Use Chrome, Edge, or Safari.');
+  mode = newMode;
+  open();
+  if (newMode === 'once') silenceTimer = setTimeout(finish, 9000); // nothing said at all
   handlers.state?.();
 }
+function restart() { if (mode !== 'wake') return; stopRec(); restartTimer = setTimeout(() => mode === 'wake' && !speaking && open(), 150); }
 function stopRec() {
   clearTimeout(restartTimer);
   if (rec) { rec.onend = rec.onresult = rec.onerror = null; try { rec.abort(); } catch { /* ignore */ } rec = null; }
 }
 export const listening = () => mode;
+/** Tap to talk. Tapping again sends what you've said straight away. */
 export function toggleTalk() {
-  if (mode === 'once') { stopRec(); mode = 'off'; if (state.settings.wake) start('wake'); handlers.state?.(); return; }
-  hush(); start('once');
+  if (mode === 'once') return finish();
+  hush(); begin('once');
 }
-export function setWake(on) { state.settings.wake = on; if (on) start('wake'); else { stopRec(); mode = 'off'; handlers.state?.(); } }
-export function resume() { if (state.settings.wake && !speaking && !hidden()) start('wake'); }
+export function setWake(on) { state.settings.wake = on; if (on) begin('wake'); else { stopRec(); reset(); mode = 'off'; handlers.state?.(); } }
+export function resume() { if (state.settings.wake && !speaking && !hidden() && !rec) begin('wake'); }
 function clearFake() { fakeTimers.forEach(clearTimeout); fakeTimers = []; }
 export function hush() {
   generation++; clearFake();
   if (canSpeak) speechSynthesis.cancel();
+  if (player) { player.pause(); player = null; }
   speaking = false; handlers.caption?.(null); handlers.state?.();
 }
 export const isSpeaking = () => speaking;
 
 const strength = w => Math.min(1, .42 + w.length * .075);
 // Some voices never report word boundaries, so estimate the rhythm from the text.
-function estimate(chunk, rate) {
+function estimate(text, rate) {
   let at = 0;
-  for (const m of chunk.matchAll(/\S+/g)) {
+  for (const m of text.matchAll(/\S+/g)) {
     const word = m[0], index = m.index;
-    fakeTimers.push(setTimeout(() => { handlers.word?.(strength(word)); handlers.caption?.(chunk, index, word.length); }, at));
+    fakeTimers.push(setTimeout(() => { handlers.word?.(strength(word)); handlers.caption?.(text, index, word.length); }, at));
     at += (90 + word.length * 58 + (/[,;:.!?]$/.test(word) ? 220 : 0)) / rate;
   }
 }
@@ -99,27 +153,51 @@ function estimate(chunk, rate) {
 export function say(text, lang) {
   if (!canSpeak || !text) return;
   const u = new SpeechSynthesisUtterance(text);
-  const voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-') === lang) || speechSynthesis.getVoices().find(v => v.lang.startsWith(lang.slice(0, 2)));
-  u.lang = lang; if (voice) u.voice = voice; u.rate = .85;
+  const all = speechSynthesis.getVoices();
+  const voice = matchVoice(all.filter(v => v.lang.replace('_', '-').startsWith(lang.slice(0, 2))), null, lang);
+  u.lang = lang; if (voice) u.voice = voice; u.rate = .88;
   speechSynthesis.speak(u);
 }
+
+function after(mine) {
+  if (mine !== generation) return;
+  clearFake(); speaking = false; player = null; handlers.caption?.(null);
+  // A short window to reply without saying "Jarvis" again.
+  if (state.settings.followUp !== false) followUntil = Date.now() + 10000;
+  handlers.state?.(); resume();
+}
+
 export function speak(text, { force = false } = {}) {
-  if (!canSpeak || (!state.settings.speak && !force) || !text) return;
+  if ((!state.settings.speak && !force) || !text) return;
   hush();
-  const plain = text.replace(/https?:\/\/\S+/g, 'link').replace(/\[(\d+)\]/g, '').replace(/[*_#`>|]/g, '').slice(0, 900);
-  // Short chunks: some browsers cut long utterances off.
-  const chunks = (plain.match(/[^.!?\n]+[.!?]*\s*/g) || [plain]).filter(c => c.trim());
-  if (!chunks.length) return;
-  const voice = pickVoice();
-  if (rec) { stopRec(); mode = 'off'; } // never listen to ourselves
+  const plain = speakable(text).slice(0, 1400);
+  if (!plain) return;
+  if (rec) { stopRec(); reset(); mode = 'off'; } // never listen to ourselves
   speaking = true; handlers.state?.();
   const mine = generation;
+  if (state.settings.voiceEngine === 'openai') {
+    cloudVoice(plain, state.settings.voicePreset, state.settings.rate).then(url => {
+      if (mine !== generation) return URL.revokeObjectURL(url);
+      player = new Audio(url);
+      player.onplay = () => estimate(plain, state.settings.rate || 1);
+      player.onended = player.onerror = () => { URL.revokeObjectURL(url); after(mine); };
+      return player.play();
+    }).catch(e => { if (mine !== generation) return; handlers.error?.(`Studio voice unavailable (${e.message}). Using your device voice.`); device(plain, mine); });
+    return;
+  }
+  device(plain, mine);
+}
+function device(plain, mine) {
+  if (!canSpeak) return after(mine);
+  const chunks = chunk(plain);
+  const voice = pickVoice();
   let left = chunks.length;
-  const done = () => { if (mine !== generation) return; if (--left <= 0) { clearFake(); speaking = false; handlers.caption?.(null); handlers.state?.(); resume(); } };
+  if (!left) return after(mine);
+  const done = () => { if (mine !== generation) return; if (--left <= 0) after(mine); };
   for (const c of chunks) {
     const u = new SpeechSynthesisUtterance(c);
-    if (voice) u.voice = voice;
-    u.rate = state.settings.rate; u.pitch = state.settings.pitch ?? VOICES[state.settings.voicePreset]?.pitch ?? .95;
+    if (voice) { u.voice = voice; u.lang = voice.lang; }
+    u.rate = state.settings.rate || 1; u.pitch = state.settings.pitch ?? VOICES[state.settings.voicePreset]?.pitch ?? 1;
     let bounded = false, wait;
     u.onstart = () => { if (mine !== generation) return; clearFake(); handlers.caption?.(c, 0, 0); wait = setTimeout(() => { if (!bounded && mine === generation) estimate(c, u.rate); }, 350); fakeTimers.push(wait); };
     u.onboundary = e => {

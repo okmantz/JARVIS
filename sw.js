@@ -1,9 +1,10 @@
 // Network first, so a new commit shows up right away; cache is only the offline fallback.
-const CACHE = 'jarvis-v6';
+const CACHE = 'jarvis-v7';
 const FILES = ['./', 'index.html', 'css/styles.css', 'manifest.webmanifest', 'icons/icon-192.png',
   ...['sora-latin-wght-normal', 'michroma-latin-400-normal'].map(n => `assets/fonts/${n}.woff2`),
   ...['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'].map(n => `assets/avatars/${n}.webp`),
-  ...['account', 'agent', 'ai', 'app', 'apps', 'auth', 'bridges/foodie', 'bridges/pilot', 'hands', 'jobs', 'ledger', 'mcp', 'pages', 'power', 'suggest', 'theme', 'ventures', 'connectors', 'core', 'google', 'icons', 'nlu', 'orb', 'pro', 'remote', 'remoteView', 'research', 'skills', 'store', 'tools', 'util', 'views', 'voice', 'widget', 'cards', 'core-art', 'ideas', 'intents', 'learn', 'media', 'screen', 'voices', 'webapps'].map(n => `js/${n}.js`)];
+  ...['account', 'agent', 'ai', 'alerts', 'app', 'apps', 'asks', 'auth', 'bible', 'bizkit', 'brain', 'bridges/foodie', 'bridges/pilot', 'builder', 'calendarView', 'cards', 'chessgame', 'connectors', 'connectors2', 'core', 'core-art', 'deep', 'directory', 'downloads', 'feeds', 'folders', 'google', 'guide', 'hands', 'icons', 'ideas', 'intents', 'jobs', 'knowledge', 'lang', 'learn', 'ledger', 'library', 'listen', 'mcp', 'media', 'nlu', 'orb', 'pages', 'power', 'pro', 'remote', 'remoteView', 'research', 'screen', 'screens', 'skills', 'skills2', 'store', 'suggest', 'theme', 'tools', 'understand', 'util', 'ventures', 'views', 'voice', 'voices', 'webapps', 'widget', 'worldmap', 'browse'].map(n => `js/${n}.js`),
+  'css/more.css', 'data/knowledge/business.txt', 'data/knowledge/car.txt', 'data/knowledge/cooking.txt', 'data/knowledge/freight.txt', 'data/knowledge/health.txt', 'data/knowledge/home.txt', 'data/knowledge/jarvis.txt', 'data/knowledge/life.txt', 'data/knowledge/money.txt', 'data/knowledge/tech.txt', 'data/knowledge/trading.txt', 'data/knowledge/work.txt', 'data/knowledge/world.txt', 'data/land.json', 'files.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

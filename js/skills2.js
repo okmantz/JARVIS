@@ -10,7 +10,10 @@ import * as chess from './chessgame.js';
 import * as lang from './lang.js';
 import * as remote from './remote.js';
 import * as more from './connectors2.js';
-import { research, translate } from './research.js';
+import { research, translate, readPage } from './research.js';
+import * as builder from './builder.js';
+import * as browse from './browse.js';
+import * as brain from './brain.js';
 import { coinId } from './asks.js';
 import { findApp } from './directory.js';
 import { ui, reply, openReply, pick } from './core.js';
@@ -362,6 +365,7 @@ async function fact({ topic }) {
 }
 
 export const extraSkills = () => ({
+  ...ownSkills,
   weather, games, team, standings, news, econ, quote, government, fact,
   warnings: async ({ city }) => { const list = await feeds.warnings(city); return list.length ? reply(`${list.length} active weather alert${list.length > 1 ? 's' : ''}.`, { list: list.map(w => w.headline), links: [cmd('turn on severe weather alerts')] }) : reply('No active weather warnings for your area.', { links: [cmd('turn on severe weather alerts')] }); },
   air: async ({ city }) => { const a = await feeds.airQuality(city); return reply(`Air quality in ${a.place} is ${a.level}, index ${a.aqi}.`); },
@@ -379,3 +383,43 @@ export const extraSkills = () => ({
   },
   ...folderSkills, ...alertSkills, ...bibleSkills, ...chessSkills, ...langSkills, ...deviceSkills,
 });
+
+/* ---------- the business builder, teaching and hearing ---------- */
+const driving = async go => {
+  ui.progress('Working in the browser…');
+  const r = await go({ confirm: ui.confirm, progress: ui.progress });
+  if (r.needHands) {
+    const links = [{ name: 'Set up Hands', view: 'setup', id: 'hands' }];
+    if (!r.url) return reply('To click and type on websites I need the JARVIS Hands extension (desktop Chrome, Edge or Brave).', { links });
+    const opened = openReply(`I opened it. To do ${r.rest.length ? `the rest (${r.rest.join(', ')})` : 'clicking and typing'} for you I need the JARVIS Hands extension`, r.url, 'Open the page');
+    return { ...opened, links: [...(opened.links || []), ...links] };
+  }
+  const did = r.done.length ? `Done: ${r.done.join(', ')}. ` : '';
+  if (r.page) return reply(`${did}${r.page.title}. ${r.page.text.replace(/\s+/g, ' ').slice(0, 600)}`);
+  return reply(`${did}${r.yourTurn || r.failed || r.stopped || ''}`.trim(), r.yourTurn || r.failed ? { links: [{ name: 'Continue', cmd: 'continue' }] } : {});
+};
+const ownSkills = {
+  browse: ({ steps }) => driving(io => browse.run(steps, io)),
+  browse_continue: () => driving(io => browse.resume(io)),
+  hands_setup: () => { ui.go?.('setup', 'hands'); return reply('Here is JARVIS Hands. Download it right there, then follow the three steps under the button.', { links: [{ name: 'Go to JARVIS Hands setup', view: 'setup', id: 'hands' }] }); },
+  business_guide: () => builder.start(),
+  business_resume: () => builder.resumeBuild(),
+  teach: ({ text }) => { const s = brain.addSource({ text, title: text.slice(0, 60) }); return reply(`Learned it: “${s.title}”. Ask me about it any time.`, { links: [view('See what I know', 'knowledge')] }); },
+  teach_url: async ({ url }) => {
+    ui.progress('Reading that page…');
+    const page = await readPage(url);
+    const s = brain.addSource({ title: page.title, text: page.text, url: page.url });
+    return reply(`I studied “${s.title}”. Ask me anything from it.`, { links: [view('See what I know', 'knowledge')] });
+  },
+  fix_word: ({ wrong, right }) => {
+    state.settings.fixes = { ...state.settings.fixes, [wrong.toLowerCase()]: right };
+    state.settings.myWords = [...new Set([...(state.settings.myWords || []), right])]; save();
+    return reply(`Got it. When I hear “${wrong}” I’ll take it as “${right}”.`);
+  },
+  know_about: async ({ topic }) => {
+    await brain.load();
+    const hits = brain.search(topic, 5).filter(h => h.coverage >= .5);
+    return hits.length ? reply(`Here is what I have on ${topic}.`, { list: [...new Set(hits.map(h => `${h.title}: ${h.text.slice(0, 180)}`))], links: [view('Open knowledge', 'knowledge')] })
+      : reply(`I don’t know about ${topic} yet. I can research it, or you can teach me.`, { links: [cmd(`research ${topic}`), view('Teach me', 'knowledge')] });
+  },
+};

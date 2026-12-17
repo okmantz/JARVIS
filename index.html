@@ -7,12 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:*; connect-src *; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:*; connect-src *; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>J.A.R.V.I.S</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/more.css">
 </head>
 <body>
 <div id="app">
@@ -23,6 +24,7 @@
       <button id="ai-pill" class="pill" title="AI connection"><i></i><span>AI…</span></button>
       <div class="header-right">
         <button id="palette-btn" class="icon-btn" title="Commands (Ctrl+K)" aria-label="Show commands"></button>
+        <button id="help-btn" class="icon-btn" aria-label="Help" title="Ask for help">?</button>
         <button id="wake-btn" class="icon-btn" aria-pressed="false" aria-label="Wake word"></button>
         <button id="mute-btn" class="icon-btn" title="Voice replies" aria-label="Mute voice replies"></button>
         <button id="float-btn" class="icon-btn" title="Floating widget" aria-label="Open floating widget"></button>

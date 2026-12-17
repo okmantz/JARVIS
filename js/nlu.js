@@ -1,6 +1,7 @@
 import { parseJob } from './jobs.js';
 import { smart, fallback } from './intents.js';
 import { parseAsk } from './asks.js';
+import { rephrase } from './understand.js';
 // Offline language understanding: dates, maths, and command matching. No DOM, no network.
 
 const NUM = { a:1, an:1, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10,
@@ -381,8 +382,9 @@ export const clean = text => text.trim()
   .replace(/[.!]+$/, '').trim();
 
 export function parse(text, now = new Date()) {
-  const s = clean(text);
-  if (!s) return null;
+  const cleaned = clean(text);
+  if (!cleaned) return null;
+  const s = rephrase(cleaned, now);
   // Routine definitions contain other commands, so they are matched first.
   const routine = R.filter(r => r[0] === 'routine_add');
   if (!routine.some(r => r[1].test(s))) { const x = parseAsk(s) || smart(s); if (x) return { ...x, text: s }; }

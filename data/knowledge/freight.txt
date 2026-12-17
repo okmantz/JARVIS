@@ -1,0 +1,10 @@
+## Freight broker role | freight broker shipper carrier logistics
+A broker arranges transport between shippers and motor carriers without hauling the freight. US brokers need FMCSA operating authority, a 75,000 dollar surety bond or trust, and process agents on file.
+## Vetting a carrier | carrier vetting mc number insurance fraud double brokering
+Verify MC and DOT numbers on FMCSA SAFER, confirm insurance with the agent directly, check safety data and authority age, call the number on file rather than the one in the email, and confirm equipment and driver details before release.
+## Rate confirmation and BOL | rate con bill of lading pod detention
+The rate confirmation is the broker and carrier agreement on price, lane, times and accessorials. The bill of lading is the receipt and contract of carriage. The signed proof of delivery releases payment. Record detention in and out times.
+## Lane pricing | rate per mile spot contract quote lane
+Price from recent comparable spot rates, fuel, deadhead, market tightness, equipment type and urgency. Quote the all-in rate, note accessorials separately and give the quote an expiry.
+## Prospecting shippers | shipper prospecting cold call freight sales
+Target manufacturers and distributors with regular lanes. Ask what moves, how often, from where, what goes wrong and who decides. Follow up consistently; most first loads come after several touches.

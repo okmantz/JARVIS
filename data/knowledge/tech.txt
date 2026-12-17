@@ -1,0 +1,16 @@
+## Slow computer | computer slow laptop speed up
+Restart, close heavy startup programs, keep at least 15 percent of the disk free, update the system, run the built-in security scan and check which process is using memory or CPU. More RAM or an SSD helps old machines most.
+## Wi-Fi problems | wifi internet not working slow router
+Restart the router and modem (unplug 30 seconds), move closer, forget and rejoin the network, try another device to find which side is broken, then update router firmware. Use a wired cable to test your line speed.
+## Phone battery | phone battery drains fast
+Check battery usage in settings, lower brightness, limit background refresh and location for heavy apps, update the phone, and replace the battery if health is well below 80 percent.
+## Password safety | password manager two factor security hacked
+Use a password manager, a unique password for every site and two-factor authentication, preferably an app or passkey. If an account is breached, change its password, sign out other sessions and check recovery email and phone.
+## GitHub Pages | github pages publish website host
+In the repository open Settings, then Pages, choose the branch and folder and save. The site appears at username.github.io/repository within a few minutes. Hard refresh if you see the old version.
+## Running local AI | ollama local model offline ai free
+Install Ollama from ollama.com, run a model such as “ollama pull llama3.2”, then pick Ollama under Connections. It runs on your computer and nothing leaves it.
+## APIs | what is an api key webhook
+An API lets one program ask another for data or actions. A key identifies you, so keep it private. A webhook is the reverse: a service calls your address when something happens.
+## What AI language models are | what is ai llm machine learning
+A language model predicts text from patterns learned in training. It can draft, summarise and reason usefully but can state wrong things confidently, so check facts that matter.

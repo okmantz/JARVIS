@@ -46,6 +46,8 @@ const T = {
   list_tabs: { ...S('List open browser tabs (needs the JARVIS Hands extension).'), untrusted: true, private: true, when: hands.available, run: () => hands.hands('tabs') },
   read_tab: { ...S('Read the text and controls of a tab.', { id: num('Tab id') }), untrusted: true, private: true, when: hands.available, run: ({ id }) => hands.hands('read', { id }) },
   open_tab: { ...S('Open a web address in a new tab.', { url: str() }), when: hands.available, ask: ({ url }) => `Open this address?\n${url}`, run: ({ url }) => hands.hands('open', { url }) },
+  go_to_in_tab: { ...S('Load a web address in an existing tab.', { id: num(), url: str() }), when: hands.available, ask: a => `Let the AI load this address?\n${a.url}`, run: a => hands.hands('goto', a) },
+  scroll_tab: { ...S('Scroll a tab up or down.', { id: num(), dir: str('up or down') }), when: hands.available, run: a => hands.hands('scroll', a) },
   click_in_tab: { ...S('Click a button or link by its visible text.', { id: num(), text: str() }), when: hands.available, ask: a => `Let the AI click “${a.text}” in a tab?`, run: a => hands.hands('click', a) },
   type_in_tab: { ...S('Type into a field in a tab. Does not send.', { id: num(), text: str(), field: str('Field label, optional') }, ['id', 'text']), when: hands.available, ask: a => `Let the AI type this into a tab?\n\n${a.text.slice(0, 500)}`, run: a => hands.hands('type', a) },
   list_my_data: { ...S('List the user’s tasks, schedule, documents, tables, habits, contacts, notes, memory and this month’s spending.'), private: true,

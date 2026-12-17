@@ -1,0 +1,20 @@
+## Unit conversions | convert miles kilometers pounds kilograms fahrenheit celsius
+1 mile is 1.609 km. 1 kg is 2.205 lb. 1 inch is 2.54 cm. Celsius is (Fahrenheit minus 32) times five ninths. 1 gallon is 3.785 litres.
+## Time zones | time zone utc eastern central pacific spain
+US Eastern is UTC minus 5 in winter and minus 4 in summer; Central is one hour behind Eastern, Pacific three. Mainland Spain is UTC plus 1 in winter and plus 2 in summer.
+## Percentages | percent percentage increase discount tip
+Percent of a number: multiply by the percent and divide by 100. Percent change: new minus old, divided by old. A 20 percent tip is one tenth doubled.
+## Area and volume | area volume formula circle rectangle triangle
+Rectangle: length times width. Triangle: half base times height. Circle: pi times radius squared, circumference two pi r. Box volume: length times width times height.
+## Photosynthesis | photosynthesis plants light energy
+Plants use light to turn carbon dioxide and water into glucose and oxygen, mainly in chloroplasts.
+## The water cycle | water cycle evaporation rain
+Water evaporates, condenses into clouds, falls as precipitation, then runs off or soaks into the ground and returns to seas and air.
+## Why the sky is blue | sky blue color sunset
+Air molecules scatter short blue wavelengths more than long red ones. At sunset light crosses more air, so the blue scatters away and reds remain.
+## The solar system | planets solar system order sun
+In order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.
+## Packing for a trip | packing list travel trip
+Documents, cards, phone and charger, medicines in your carry-on, clothes for about a week with layers, toiletries, and copies of your passport. Check the forecast and entry rules.
+## Flying tips | flight airport passport visa international
+Check passport validity (many countries want six months), visa or entry authorisation rules on the official government site, arrive two hours early for domestic and three for international, and keep essentials in your carry-on.

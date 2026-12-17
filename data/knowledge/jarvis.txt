@@ -1,0 +1,16 @@
+## What Jarvis can do | help what can you do features capabilities
+I handle schedules, reminders, tasks, research, a guided business builder, music, food, films, live news and markets, email drafts, documents, chess, languages and browser tasks. Say “help” for examples.
+## Wake word and listening | wake word not hearing listening microphone pause mishear
+Turn on the wake word with the ear button. Say “Jarvis” and your request, or just ask a clear question. I wait until you pause; change how long under Settings, then Listening. Teach me a word I get wrong with “when you hear chesapeake I mean ChatGPT”.
+## Natural voices | voice robotic sound natural better install
+Under Settings, then Voice, pick a style or an exact device voice. Edge and Safari have the most natural ones. On Windows add Natural voices under Narrator settings; on Mac or iPhone download Enhanced or Premium voices under Accessibility, Spoken Content. Studio voices use an OpenAI key.
+## JARVIS Hands | hands extension browser control install click type
+Hands is a browser extension that lets me open a window, click, type and read pages. Open Setup and tap Download Hands, unzip it, open your browser's extensions page, turn on Developer mode, choose Load unpacked and pick the folder. I never type passwords or card numbers.
+## Desktop companion | companion computer remote control download run
+The companion lets me control your computer and view it from your phone. Open Setup, download JARVIS desktop, unzip, and run the start file in the companion folder. Python 3 is required.
+## Teaching Jarvis | teach train learn source add knowledge study
+Open Study, then Knowledge. Paste text, upload a file or add a web address, or say “learn that our office closes at five”. I search what you add before anything else, without AI.
+## Where things are saved | saved where drafts outputs find documents
+Email drafts, documents, research reports and business files are under Library, then Outputs.
+## Privacy | data private stored where keys
+Your data stays in this browser. Export a backup under Settings, then Your data. API keys are never included in backups.

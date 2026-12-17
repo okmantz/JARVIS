@@ -36,8 +36,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path.home() / ".jarvis_companion.json"
 OS = platform.system()  # Windows, Darwin, Linux
 MAX_BODY = 2_000_000
-STATIC_FILES = {"index.html", "sw.js", "manifest.webmanifest"}
-STATIC_DIRS = {"css", "js", "icons", "js/bridges", "assets/avatars", "data/lang"}
+STATIC_FILES = {"index.html", "sw.js", "manifest.webmanifest", "files.json"}
+STATIC_DIRS = {"css", "js", "icons", "js/bridges", "assets/avatars", "data", "data/lang",
+               "data/knowledge", "extension"}
 SOVEREIGN_ROUTES = {("GET", "state"), ("POST", "goal")}  # nothing else is relayed
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
         ".png": "image/png", ".webp": "image/webp", ".webmanifest": "application/manifest+json",

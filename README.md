@@ -112,6 +112,27 @@ Add a pattern to `R` in `js/nlu.js` and a handler with the same name to `S` in `
 
 ---
 
+## What's new in version 6
+
+**Listening**
+- Hands-free mode acts on "Jarvis ..." and on clear requests without the name. It waits through your pauses (Settings, Hands-free, choose how long).
+- Common mishearings are fixed ("chesapeake" to ChatGPT). Teach your own: "when you hear X I mean Y", or list names under Settings.
+- Different wordings reach the same skill ("what can I have for food?").
+
+**Voices**: natural device voices are picked first. For the most lifelike, choose Studio voices in Settings (needs your OpenAI key and is billed to it).
+
+**Knows more without AI**: built-in knowledge in `data/knowledge`, plus anything you teach it under Study, Knowledge (paste, upload, web page, or "learn that ..."). That page also maps what it knows.
+
+**Research** reads several sources from several angles and saves a report. **"Create a business"** walks you through 11 steps and writes the plan, procedures, funnel, website and launch dates.
+
+**New screens**: Calendar (month and week, alerts ahead of time), Library, Outputs (drafts, documents, research, websites), global events heatmap on Live, setup walkthrough and a ? help button.
+
+**Browser control** (desktop, needs JARVIS Hands): "go to amazon and search for socks then click the first result". It asks before buying, sending or deleting, and never types passwords or card numbers. Download the extension inside the app under Setup. If you already installed it, download it again and reload it (version 3).
+
+**Music** looks for the full recording before playing. Some songs only have a 30 second preview; a YouTube key in RHYTHM's settings helps.
+
+After adding or removing files, update the list in `files.json` (the in-app downloads use it).
+
 ## What's new in version 5
 
 **Start at Setup.** Open JARVIS, go to **Connect → Setup** (or say "set up"). Each step checks itself and says what is left.

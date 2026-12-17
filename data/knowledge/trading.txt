@@ -1,0 +1,12 @@
+## Position sizing | position size risk per trade contracts
+Decide the dollar risk first, often a small fraction of the account or of the drawdown allowance, then divide by the loss per contract at your stop. Size comes from the stop, not from confidence.
+## Prop firm evaluations | prop firm evaluation drawdown funded account
+An evaluation pays out only if you hit the target without breaking the daily loss or trailing drawdown rules. Read how drawdown trails (intraday or end of day), consistency rules and payout terms before buying. Most attempts fail, so count the fees.
+## Backtesting pitfalls | backtest overfitting lookahead slippage walk forward
+Watch for lookahead bias, survivorship bias, missing commissions and slippage, and tuning until it fits. Keep untouched out-of-sample data, use walk-forward testing and prefer few parameters.
+## Expectancy | expectancy win rate reward risk r multiple
+Expectancy per trade is win rate times average win minus loss rate times average loss. A 40 percent win rate with 2R winners and 1R losers is 0.2R before costs.
+## Futures contract values | es nq mes mnq tick value futures
+ES is 50 dollars per point (12.50 a tick), MES 5 dollars. NQ is 20 dollars per point (5 a tick), MNQ 2 dollars. CL is 1,000 barrels (10 dollars a cent). GC is 100 ounces.
+## Trading discipline | revenge trading tilt journal discipline
+Write the daily loss limit and number of trades before the session, stop when either is hit, and journal the setup, emotion and whether you followed the plan.

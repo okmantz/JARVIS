@@ -4,6 +4,10 @@ import { parse, split, clean, ENGINES, SITES, calculate, parseWhen } from './nlu
 import { state, save, uid } from './store.js';
 import * as ai from './ai.js';
 import { research, weather, define, lookup, readPage } from './research.js';
+import { deepResearch } from './deep.js';
+import * as brain from './brain.js';
+import * as builder from './builder.js';
+import { addOutput } from './library.js';
 import * as remote from './remote.js';
 import * as google from './google.js';
 import { proSkills } from './pro.js';
@@ -72,12 +76,13 @@ const S = {
   async email(a) {
     const known = state.contacts.find(c => c.name.toLowerCase() === a.to.toLowerCase());
     const to = a.to.includes('@') ? a.to : known?.email || '';
+    const draft = addOutput({ kind: 'email', title: a.subject || `Email to ${a.to}`, to, subject: a.subject || '', body: a.body || `Hi ${a.to.split('@')[0]},\n\n\n\n${state.settings.name || ''}` });
     if (to && a.body && google.connected('gmail')) {
       if (await ui.confirm(`Send this email?\n\nTo: ${to}\nSubject: ${a.subject || '(no subject)'}\n\n${a.body}`)) { await google.sendMail(to, a.subject, a.body); return reply(`Sent to ${to}.`); }
       await google.draftMail(to, a.subject, a.body); return reply('Not sent. I saved it in your Gmail drafts.');
     }
     const url = `mailto:${encodeURIComponent(to).replace('%40', '@')}?subject=${encodeURIComponent(a.subject)}&body=${encodeURIComponent(a.body || (to ? '' : `Hi ${a.to},\n\n`))}`;
-    return reply('Your draft is ready. You press send.', { links: [{ name: 'Open email draft', url, same: true }] });
+    return reply('Your draft is ready and saved under Outputs. You press send.', { links: [{ name: 'Open email draft', url, same: true }, { name: 'See saved draft', view: 'outputs', id: draft.id }] });
   },
   text: a => reply('Message ready. You press send.', { links: [{ name: `Text ${a.to}`, url: `sms:${a.to}?&body=${encodeURIComponent(a.body)}`, same: true }] }),
   call: a => reply('Tap to call.', { links: [{ name: `Call ${a.to}`, url: `tel:${a.to}`, same: true }] }),
@@ -86,22 +91,21 @@ const S = {
     // Open first, while the browser still treats this as a user action.
     const blocked = state.settings.autoOpen && !open(ENGINES.google(topic));
     ui.progress(`Researching ${topic}…`);
-    const r = await research(topic);
-    const item = { id: uid(), topic, created: Date.now(), results: r.results, links: r.links, summary: r.points.join('\n') };
+    const r = await deepResearch(topic, ui.progress);
+    const item = { id: uid(), topic, created: Date.now(), results: r.results, links: r.links, summary: r.summary };
     const folder = folders.suggest(topic);
     if (folder) item.folder = folder.id;
     state.research.unshift(item);
     // Filed research is kept; only loose items age out.
     let loose = 0; state.research = state.research.filter(x => x.folder || ++loose <= 60); save();
     let say = r.results.length
-      ? `I found ${r.results.length} source${r.results.length === 1 ? "" : "s"} on ${topic}. The brief is saved under Research${folder ? `, in ${folders.path(folder)}` : ''}.`
+      ? `I researched ${topic}: ${r.results.length} source${r.results.length === 1 ? '' : 's'}, ${r.read} read in full. The report is saved under Research${folder ? `, in ${folders.path(folder)}` : ''}.`
       : `I couldn't reach my sources${r.failed ? ' (are you offline?)' : ''}, but the search links are ready.`;
-    let list;
+    let list = r.points;
     if (needsAI() && r.results.length) {
-      try { item.summary = await deepBrief(topic, r.results); save(); say = `${say}\n\n${item.summary}`; }
+      try { const brief = await deepBrief(topic, r.results); item.summary = `${brief}\n\n${r.summary}`; save(); say = `${say}\n\n${brief}`; list = undefined; }
       catch (e) { say += ` (AI summary failed: ${e.message})`; }
     }
-    if (!item.summary && r.points.length) { item.summary = `## Key points\n${r.points.map(p => `- ${p}`).join('\n')}`; save(); list = r.points; }
     return reply(say, { list, links: [...(blocked ? [r.links[0]] : []), { name: 'Open research report', view: 'research', id: item.id }] });
   },
 
@@ -266,7 +270,13 @@ async function deepBrief(topic, results) {
 async function one(text) {
   const p = parse(text);
   if (!p || (p.intent === 'fact' && needsAI())) return null;
+  // What Jarvis was taught, or already knows, beats a web lookup.
+  if (p.intent === 'fact') { const known = await fromBrain(text); if (known) return known; }
   return S[p.intent](p.args);
+}
+async function fromBrain(text) {
+  const a = await brain.answer(text).catch(() => null);
+  return a && reply(a.say, { links: [...(a.url ? [{ name: 'Source', url: a.url }] : []), { name: 'Research this further', cmd: `research ${a.title.toLowerCase()}` }] });
 }
 
 /** Runs one built-in command for the AI's text-only fallback. */
@@ -285,6 +295,8 @@ async function handle(text, depth) {
   const s = clean(text);
   if (!s) return [reply('Yes?')];
   if (!depth) {
+    const building = await builder.intercept(s).catch(e => reply(`That didn't work: ${e.message}`));
+    if (building) return [building];
     const answered = await intercept(s).catch(e => [reply(`That didn't work: ${e.message}`)]);
     if (answered) return answered;
   }
@@ -294,7 +306,8 @@ async function handle(text, depth) {
   if (routine && depth < 2) return handle(routine.commands, depth + 1);
   if (needsAI() && complex(s)) return agent(s, runIntent);
 
-  const parts = /^(?:every|each|log |i(?:'ve)? decided|create|start|build|launch|give sovereign|make a meal|plan (?:my )?meals|type |open .+ and (?:type|write|ask|search)|what|reply|how |deep research|tweet|linkedin|whatsapp)\b/i.test(s) ? [s] : split(s), out = [];
+  const whole = /^(?:browse|music_playlist)$/.test(parse(s)?.intent || '');
+  const parts = whole || /^(?:every|each|log |i(?:'ve)? decided|create|start|build|launch|give sovereign|make a meal|plan (?:my )?meals|type |open .+ and (?:type|write|ask|search)|what|reply|how |deep research|tweet|linkedin|whatsapp)\b/i.test(s) ? [s] : split(s), out = [];
   for (const part of parts) {
     try {
       const nested = depth < 2 && state.routines.find(r => r.phrase === part.toLowerCase());
@@ -304,6 +317,8 @@ async function handle(text, depth) {
       if (needsAI()) { out.push(...await agent(part, runIntent)); continue; }
       if (SITES[part.toLowerCase()]) { out.push(await S.open({ name: part, url: SITES[part.toLowerCase()] })); continue; }
       if (calculate(part) != null) { out.push(reply(String(calculate(part)))); continue; }
+      const known = await fromBrain(part);
+      if (known) { out.push(known); continue; }
       if (knowledge.isQuestion(part)) {
         const a = await knowledge.answer(part).catch(() => null);
         if (a) { out.push(reply(a.say, { links: [{ name: a.source, url: a.url }] })); continue; }

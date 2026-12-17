@@ -14,11 +14,12 @@ export const defaults = () => ({
   tasks: [], events: [], notes: [], docs: [], tables: [], research: [], memory: [], habits: [], expenses: [], contacts: [], routines: [
     { id: 'r1', phrase: 'work mode', commands: 'open gmail and then open calendar and then start a focus session' },
   ], chat: [],
-  approvals: [], jobs: [], ventures: [], folders: [], alerts: [], notifications: [], learn: { used: {}, dismissed: {}, aliases: {} },
+  approvals: [], jobs: [], outputs: [], sources: [], builds: [], ventures: [], folders: [], alerts: [], notifications: [], learn: { used: {}, dismissed: {}, aliases: {} },
   settings: {
     theme: { bg: 'midnight', accent: 'arc', orb: 'auto', custom: '', pattern: 'none' }, hands: 'suggest',
     appsBase: '', sovereignUrl: '', bridgeUrl: '', mailWatch: true, mailDrafts: false, mcp: [], githubRepo: '',
-    name: '', city: '', units: 'f', speak: true, wake: false, voice: '', voicePreset: 'butler', pitch: .95, rate: 1.02, keepListening: true, chime: 'arc', design: 'stark',
+    name: '', city: '', units: 'f', speak: true, wake: false, voice: '', voicePreset: 'butler', pitch: .98, rate: 1, voiceEngine: 'device', voiceVersion: 0,
+    pause: 1.8, listenStyle: 'smart', followUp: true, listenLang: 'en-US', fixes: {}, myWords: [], guided: false, keepListening: true, chime: 'arc', design: 'stark',
     autoOpen: true, shareContext: true, rememberKeys: true,
     provider: 'ollama',
     models: { ollama: '', anthropic: 'claude-sonnet-5-5', openai: '', gemini: '', openrouter: '', custom: '' },
@@ -36,6 +37,8 @@ function load() {
     const s = JSON.parse(ls.get(KEY) || '{}');
     const set = s.settings || {};
     for (const k of Object.keys(d)) if (Array.isArray(d[k]) && !Array.isArray(s[k])) delete s[k];
+    // Version 2 voices dropped the extreme pitches that made some of them sound robotic.
+    if (set.voiceVersion !== 2) Object.assign(set, { pitch: 1, rate: 1, voiceVersion: 2 });
     return { ...d, ...s, settings: { ...d.settings, ...set, models: { ...d.settings.models, ...set.models }, urls: { ...d.settings.urls, ...set.urls } } };
   } catch { return d; }
 }

@@ -45,14 +45,15 @@ function readPage() {
       .map(el => ({ kind: el.tagName.toLowerCase(), label: label(el) })).filter(c => c.label),
   };
 }
-function clickText(text) {
+function clickText(text, dry) {
   const want = text.trim().toLowerCase();
   const name = el => (el.getAttribute('aria-label') || el.innerText || el.value || el.title || '').trim().toLowerCase();
   const all = [...document.querySelectorAll('a[href],button,[role=button],[role=link],[role=tab],[role=menuitem],input[type=submit],input[type=button],summary,label')]
     .filter(el => el.getBoundingClientRect().width > 0);
   const el = all.find(e => name(e) === want) || all.find(e => name(e).includes(want));
   if (!el) return { error: `I don't see “${text}” on that page.` };
-  el.click(); return { label: name(el).slice(0, 80) };
+  if (dry) return { label: name(el).slice(0, 80) || text, host: location.host, submits: el.type === 'submit' && !!el.form && !el.form.querySelector('input[type=search]') && el.form.getAttribute('role') !== 'search' };
+  el.scrollIntoView({ block: 'center' }); el.click(); return { label: name(el).slice(0, 80) };
 }
 function typeText(text, field) {
   const usable = el => el && !el.disabled && !el.readOnly && el.getBoundingClientRect().width > 0
@@ -73,13 +74,56 @@ function typeText(text, field) {
   return { typed: true };
 }
 
+// Open the first real result on a results page.
+function firstResult() {
+  const picks = ['a#video-title', '[data-component-type=s-search-result] h2 a', '[data-component-type=s-search-result] a.a-link-normal', '#search a h3', '.s-item__link', '.mw-search-result-heading a', 'main article a[href]', 'main h2 a[href]', 'main h3 a[href]', 'main a[href]'];
+  for (const sel of picks) {
+    const el = [...document.querySelectorAll(sel)].find(e => e.getBoundingClientRect().width > 0 && (e.innerText || e.title || '').trim().length > 3);
+    if (el) { (el.closest('a') || el).click(); return { label: (el.innerText || el.title).trim().slice(0, 80) }; }
+  }
+  return { error: 'I couldn’t find a first result here.' };
+}
+function searchPage(text) {
+  const el = [...document.querySelectorAll('input[type=search],[role=searchbox],input[name=q],input[name=s],input[name*=search i],input[placeholder*=search i],input[aria-label*=search i],textarea[name=q]')].find(e => e.getBoundingClientRect().width > 0 && !e.disabled);
+  if (!el) return { error: 'I can’t find a search box on this page.' };
+  el.focus();
+  Object.getOwnPropertyDescriptor(el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set.call(el, text);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  const go = new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true, cancelable: true });
+  if (el.dispatchEvent(go)) el.form?.requestSubmit();
+  return { searched: true };
+}
+function pressEnter() {
+  const el = document.activeElement || document.body;
+  if (el.matches?.('input[type=password]')) return { error: 'That is a password box. Press Enter yourself.' };
+  if (el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true, cancelable: true }))) el.form?.requestSubmit();
+  return { pressed: true };
+}
+function scrollPage(dir) { window.scrollBy({ top: (dir === 'up' ? -1 : 1) * innerHeight * .85, behavior: 'smooth' }); return { scrolled: true }; }
+/** Waits for a page that may be loading after a click or a new address. */
+async function settle(id) {
+  await new Promise(r => setTimeout(r, 500));
+  for (let i = 0; i < 60; i++) { if ((await chrome.tabs.get(id)).status === 'complete') break; await new Promise(r => setTimeout(r, 250)); }
+  await new Promise(r => setTimeout(r, 600));
+}
+const act = async (id, func, args) => { const r = await inPage(id, func, args); await settle(id); return r; };
+
 const OPS = {
+  // A separate window for Jarvis to work in, so your own tabs are left alone.
+  window: async ({ url }) => { if (!web(url)) throw new Error('Only web addresses.'); const w = await chrome.windows.create({ url, focused: true, width: 1200, height: 860 }); const id = w.tabs[0].id; await settle(id); return { id }; },
+  goto: async ({ id, url }) => { if (!web(url)) throw new Error('Only web addresses.'); await target(id); await chrome.tabs.update(id, { url, active: true }); await settle(id); return true; },
+  back: async ({ id }) => { await target(id); await chrome.tabs.goBack(id); await settle(id); return true; },
+  probe: ({ id, text }) => inPage(id, clickText, [String(text), true]),
+  first: ({ id }) => act(id, firstResult, []),
+  search: ({ id, text }) => act(id, searchPage, [String(text)]),
+  enter: ({ id }) => act(id, pressEnter, []),
+  scroll: ({ id, dir }) => inPage(id, scrollPage, [String(dir)]),
   tabs: async () => (await chrome.tabs.query({})).filter(t => web(t.url) && !trusted(t.url)).map(t => ({ id: t.id, title: t.title, url: t.url, active: t.active })),
   open: async ({ url }) => { if (!web(url)) throw new Error('Only web addresses.'); const t = await chrome.tabs.create({ url }); return { id: t.id }; },
   activate: async ({ id }) => { const t = await target(id); await chrome.tabs.update(id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); return true; },
   close: async ({ id }) => { await target(id); await chrome.tabs.remove(id); return true; },
   read: ({ id }) => inPage(id, readPage),
-  click: ({ id, text }) => inPage(id, clickText, [String(text)]),
+  click: ({ id, text }) => act(id, clickText, [String(text), false]),
   type: ({ id, text, field }) => inPage(id, typeText, [String(text), String(field || '')]),
   // Only when you ask about your screen: the words on the page you were last on, and a picture if it is visible.
   screen: async () => {

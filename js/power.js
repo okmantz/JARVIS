@@ -1,4 +1,5 @@
 // The abilities that reach into your other apps, other tabs, permanent memory and autopilot. No AI needed.
+import { addOutput } from './library.js';
 import { state, save, uid, getSecret } from './store.js';
 import * as ledger from './ledger.js';
 import * as apps from './apps.js';
@@ -16,7 +17,14 @@ import { ui, reply, find, openReply, addDoc } from './core.js';
 
 const list = (say, items, extra = {}) => reply(say, { list: items, ...extra });
 const openLink = (name, view) => ({ links: [{ name, view }] });
-const noHands = () => reply('To work inside other tabs I need the JARVIS Hands extension (desktop Chrome or Edge). Setup takes a minute.', openLink('Set up Hands', 'connect'));
+const MUSIC_NOTE = { full: '', youtube: ' This is the full song from YouTube. If it doesn’t start on its own, tap play.', preview: ' I could only find a 30 second preview of this one. A free YouTube key in RHYTHM’s settings usually fixes that.' };
+const DINNERS = ['Chicken and vegetable stir fry over rice (25 minutes)', 'Spaghetti with garlic, olive oil and a big salad (20 minutes)', 'Sheet pan sausages with potatoes and broccoli (35 minutes)', 'Black bean tacos with slaw (20 minutes)', 'Salmon, rice and green beans (25 minutes)', 'Vegetable omelette and toast (15 minutes)', 'Tomato and white bean soup with grilled cheese (30 minutes)', 'Turkey chilli (45 minutes)', 'Fried rice with whatever is left over (15 minutes)'];
+function dinnerFallback(a) {
+  const day = Math.floor(Date.now() / 864e5), picks = [0, 1, 2].map(i => DINNERS[(day + i * 4) % DINNERS.length]);
+  return reply(`I couldn’t reach FOODIE, so here are three easy ideas: ${picks.join('; ')}. Tell me what’s in your fridge and I can search around it.`,
+    { list: picks, links: [{ name: 'Open FOODIE', view: 'apps:foodie' }, ...(a.query ? [{ name: `Search ${a.query} recipes`, cmd: `search google for ${a.query} dinner recipes` }] : [])] });
+}
+const noHands = () => reply('To work inside other tabs I need the JARVIS Hands extension (desktop Chrome or Edge). Setup takes a minute.', { links: [{ name: 'Set up Hands', view: 'setup', id: 'hands' }] });
 async function findTab(name) {
   const tabs = await hands('tabs');
   const n = name.toLowerCase();
@@ -48,7 +56,9 @@ export async function draftReplies(ai, max = 5) {
   const made = [];
   for (const m of found) {
     const full = await google.readMail(m.id);
-    await google.draftReply({ ...m, from: full.from }, await replyText(full, ai));
+    const text = await replyText(full, ai);
+    await google.draftReply({ ...m, from: full.from }, text);
+    addOutput({ kind: 'email', title: `Re: ${full.subject || m.subject}`, to: full.from, subject: `Re: ${full.subject || m.subject}`, body: text });
     (state.learn.drafted ||= []).push(m.id); made.push(`${m.from}: ${m.subject}`);
   }
   state.learn.drafted = (state.learn.drafted || []).slice(-200); save(true);
@@ -92,7 +102,8 @@ export function power(ai) {
     async dinner_ideas(a) {
       ui.progress('Looking through FOODIE’s recipes…');
       const t = media.taste('food');
-      const r = (await apps.bridge('foodie')).ideas({ ...a, avoid: t.disliked, liked: t.liked });
+      const r = await Promise.race([apps.bridge('foodie').then(b => b.ideas({ ...a, avoid: t.disliked, liked: t.liked })), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 12000))]).catch(() => null);
+      if (!r) return dinnerFallback(a);
       if (!r.cards.length) return reply('Nothing in FOODIE fits your diet settings for that. Loosen one and ask again.', openLink('Open FOODIE', 'apps:foodie'));
       const names = r.cards.map(c => c.title);
       return reply(`${r.exact ? '' : `Nothing uses all of “${a.query}”, so these are the closest. `}For ${a.slot} I’d make ${names[0]}${names.length > 1 ? `. Also good: ${names.slice(1).join(' and ')}` : ''}.`,
@@ -130,8 +141,14 @@ export function power(ai) {
     async music_play({ query }) {
       ui.progress('Finding it in RHYTHM…');
       const r = await media.play(query);
-      return r ? reply(`Playing ${r.cards[0].title}${r.cards[0].sub ? `, ${r.cards[0].sub.split(' · ')[0]}` : ''}.`, { cards: r.cards, links: [{ name: 'Open RHYTHM', view: 'apps:rhythm' }] })
+      return r ? reply(`Playing ${r.cards[0].title}${r.cards[0].sub ? `, ${r.cards[0].sub.split(' · ')[0]}` : ''}.${MUSIC_NOTE[r.how]}`, { cards: r.cards, links: [{ name: 'Open RHYTHM', view: 'apps:rhythm' }, ...(r.how === 'preview' ? [{ name: 'Full song on YouTube', url: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${r.cards[0].title} ${r.cards[0].sub || ''}`)}` }] : [])] })
         : reply(`I couldn’t get any tracks for “${query}”. The music services may be unreachable right now, or the spelling is off.`, { links: [{ name: 'Play it on YouTube', url: `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}` }, { name: 'Open RHYTHM', view: 'apps:rhythm' }] });
+    },
+    async music_playlist({ name }) {
+      ui.progress('Opening your playlist in RHYTHM…');
+      const r = await media.playPlaylist(name);
+      if (r.missing) return reply(r.names.length ? `I don’t see a playlist called “${name}”. You have: ${r.names.join(', ')}.` : 'You have no playlists in RHYTHM yet. Make one there and I can play it.', { links: [{ name: 'Open RHYTHM', view: 'apps:rhythm' }] });
+      return reply(`Playing your ${r.name} playlist.${MUSIC_NOTE[r.how]}`, { cards: r.cards, links: [{ name: 'Open RHYTHM', view: 'apps:rhythm' }] });
     },
     async music_charts() { const cards = await media.charts(); return reply('Here’s what’s charting.', { cards, links: [{ name: 'Open RHYTHM', view: 'apps:rhythm' }] }); },
     async music_control({ op }) {
@@ -160,7 +177,7 @@ export function power(ai) {
     async screen_ask({ question }) {
       ui.progress('Looking at your screen…');
       const r = await screen.answer(question);
-      if (r.need) return reply(screen.canShare() ? 'I can’t see your screen yet. Share it once and ask again, or install JARVIS Hands so I can always read the page you’re on.' : 'Phones don’t let a website see the screen. Take a screenshot and attach it with the + button, then ask.', { links: screen.canShare() ? [{ name: 'Share my screen', cmd: 'share my screen' }, { name: 'Set up Hands', view: 'connect' }] : [] });
+      if (r.need) return reply(screen.canShare() ? 'I can’t see your screen yet. Share it once and ask again, or install JARVIS Hands so I can always read the page you’re on.' : 'Phones don’t let a website see the screen. Take a screenshot and attach it with the + button, then ask.', { links: screen.canShare() ? [{ name: 'Share my screen', cmd: 'share my screen' }, { name: 'Set up Hands', view: 'setup', id: 'hands' }] : [] });
       return reply(r.say, { list: r.list, image: r.image });
     },
 
@@ -190,7 +207,7 @@ export function power(ai) {
       const v = venture(name); if (!v) return reply('Create a business first.');
       if (!await ui.confirm(`Create a PILOT workspace for ${v.name} with offers, funnel, website and email sequences?`)) return reply('Left PILOT unchanged.');
       ui.progress('Building it in PILOT…');
-      const r = await (await apps.bridge('pilot')).launch({ name: v.name, idea: v.idea, audience: v.audience, outcome: v.solution.slice(0, 120), price: v.price });
+      const r = await (await apps.bridge('pilot')).launch({ name: v.name, idea: v.idea, audience: v.audience, outcome: v.solution.slice(0, 120), price: v.price, tagline: v.tagline, structure: v.structure, deliverables: v.deliverables, sops: v.sops, stages: v.stages });
       if (r.needsLogin) { apps.show('pilot'); return reply('Sign in to PILOT once (it’s open now), then say “send it to PILOT” again.'); }
       return list(`PILOT has ${v.name} set up.`, r.made, openLink('Open PILOT', 'apps:pilot'));
     },
@@ -230,6 +247,7 @@ export function power(ai) {
       const body = say ? `${say[0].toUpperCase()}${say.slice(1)}${/[.!?]$/.test(say) ? '' : '.'}\n\n${state.settings.name || ''}` : await replyText(full, ai);
       if (!await ui.confirm(`Save this draft reply to ${full.from}?\n\n${body}`)) return reply('No draft saved.');
       await google.draftReply({ ...m, from: full.from, subject: full.subject }, body);
+      addOutput({ kind: 'email', title: `Re: ${full.subject}`, to: full.from, subject: `Re: ${full.subject}`, body });
       return reply('Draft saved in Gmail. You press send.', { links: [{ name: 'Review drafts', url: 'https://mail.google.com/mail/u/0/#drafts' }] });
     },
     async mail_connect() {

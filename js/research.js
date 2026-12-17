@@ -59,6 +59,38 @@ export async function research(topic) {
   };
 }
 
+/** Whole encyclopedia articles, not just their introductions. */
+export async function fullArticles(topic, limit = 3) {
+  const found = await get(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=search&srsearch=${q(topic)}&srlimit=${limit}`);
+  const titles = (found.query?.search || []).map(x => x.title);
+  const pages = await Promise.allSettled(titles.map(t => get(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=${q(t)}`)));
+  return pages.flatMap((p, i) => {
+    const page = p.status === 'fulfilled' && Object.values(p.value.query?.pages || {})[0];
+    return page?.extract ? [{ title: titles[i], url: `https://en.wikipedia.org/wiki/${q(titles[i].replace(/ /g, '_'))}`, text: page.extract.slice(0, 16000) }] : [];
+  });
+}
+/** Further libraries: scholarly records, medical literature, travel and textbook wikis, and code. */
+export async function extraSources(topic) {
+  const wiki = async (site, label) => {
+    const j = await get(`https://${site}/w/api.php?action=query&format=json&origin=*&list=search&srsearch=${q(topic)}&srlimit=3`);
+    return (j.query?.search || []).map(x => ({ source: label, title: x.title, url: `https://${site}/wiki/${q(x.title.replace(/ /g, '_'))}`, snippet: strip(x.snippet) }));
+  };
+  const crossref = async () => (await get(`https://api.crossref.org/works?query=${q(topic)}&rows=4&select=title,URL,published,abstract`)).message.items.filter(w => w.title?.[0])
+    .map(w => ({ source: 'Crossref', title: strip(w.title[0]), url: w.URL, snippet: strip(w.abstract || `${w.published?.['date-parts']?.[0]?.[0] || ''}`).slice(0, 600) }));
+  const pubmed = async () => {
+    const ids = (await get(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=4&sort=relevance&term=${q(topic)}`)).esearchresult.idlist;
+    if (!ids.length) return [];
+    const j = (await get(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=${ids.join(',')}`)).result;
+    return ids.map(id => ({ source: 'PubMed', title: j[id].title, url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`, snippet: `${j[id].fulljournalname} · ${j[id].pubdate}` }));
+  };
+  const github = async () => (await get(`https://api.github.com/search/repositories?q=${q(topic)}&per_page=3`)).items
+    .map(x => ({ source: 'GitHub', title: x.full_name, url: x.html_url, snippet: x.description || '' }));
+  const health = /health|disease|diet|sleep|medic|cancer|heart|brain|exercise|vitamin|drug|therapy|virus/i.test(topic);
+  const code = /software|code|app|api|library|framework|python|javascript|algorithm|bot|ai\b/i.test(topic);
+  const parts = await Promise.allSettled([crossref(), wiki('en.wikibooks.org', 'Wikibooks'), wiki('en.wikivoyage.org', 'Wikivoyage'), health ? pubmed() : [], code ? github() : []]);
+  return parts.flatMap(p => p.status === 'fulfilled' ? p.value : []);
+}
+
 export async function lookup(topic) {
   const hits = await wikipedia(topic, 3);
   if (!hits.length) return null;
