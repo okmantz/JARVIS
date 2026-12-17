@@ -4,9 +4,42 @@ A voice-driven personal assistant that runs as a static site. It works without A
 
 **Updating:** upload the changed files over the old ones, keeping the folders, then reload the page twice (or close and reopen the installed app).
 
+## Freight by voice
+
+Jarvis works with [Freight Signal](https://github.com/okmantz/FREIGHT-SIGNAL) directly: both sites must be published from the same GitHub account, and you sign in to Freight Signal once in this browser.
+
+**One-time setup** (desktop Chrome or Edge)
+
+1. Install or reload JARVIS Hands (version 3.1.0) from Settings or `chrome://extensions`.
+2. Open your load board and say "Jarvis, this is my load board". Open DAT and say "this is my DAT page".
+3. Turn the wake word on and allow the microphone and notifications.
+
+**Commands**
+
+| Say | What happens |
+|---|---|
+| post Texas to California today | Finds the load on the board, reads it into Freight Signal, asks weight and rate, waits for "post it" |
+| post Dallas TX to Fresno CA at 2400 weight 42000 | Same, without the questions |
+| grab this load | Reads the load open in your other tab (or paste the details into the command box) |
+| upload the csv to DAT, then press upload, then it's up | Attaches the file in DAT, presses Upload, marks the load posted |
+| download the csvs | Saves the DAT bulk-upload file |
+| take down Texas to California | Covered or delete, then "take it off DAT" and "delete them" |
+| set the rate on Texas to California to 2600 | Changes the rate; upload again to update DAT |
+| what's on my freight board | Lists your loads |
+| always post weight 42000 | Stops asking about weight |
+| cancel | Drops the current question |
+
+Freight commands are handled by rules in this app. Load details are not sent to an AI model.
+
+**Listening from another tab:** with the wake word on, keep the Jarvis tab open (it can be in the background) on a computer. Phones stop the microphone when you leave the page. Chrome sends microphone audio to Google to transcribe it.
+
+**Limits:** the load board and DAT steps read whatever is on those pages and have only been tested against stand-in pages. Check each load before saying "post it". Ask your IT department before using the extension on company systems, and check DAT's terms about automated tools.
+
 ## What's built in (no account, no key)
 - **Start instantly.** A new visitor goes straight in. A password can be added later in Profile.
-- **Library.** More than 8,700 facts in `data/knowledge/`, plus 500+ curated links in `data/links.json` (“where can I find …”).
+- **Library.** More than 8,800 facts in `data/knowledge/`, plus 500+ curated links in `data/links.json` (“where can I find …”).
+- **Reference tables.** About 18,300 linked look-ups in `data/reference/` (world cities, states and provinces, airports, public holidays, country and phone codes, currencies, time zones, elements, physical constants, HTTP codes, Python, music theory, S&P 500 companies, languages, emoji). Each is fetched only when a question needs it, so the app stays fast on a phone, and each answer shows its source link.
+- **Playbooks.** 106 step-by-step plans in `data/agent/playbooks.txt` for everyday jobs (“help me dispute a charge”, “I need to renew my passport”). Steps that spend money, send something or can't be undone are marked and wait for your OK; one tap adds the steps as tasks. With an AI connected, the AI gets the playbook as guidance instead.
 - **Reasoning** (`js/reason.js`). Percentages, loans, savings, pay, margins, position size, travel and fuel, equations, logic, ordering, sequences, dates, comparisons and follow-ups, with the steps shown.
 - **On-device AI** (Connect, AI brain, “Built into this device”). Qwen3 running in the browser with WebGPU. One download from Hugging Face, then offline. Ollama stays the default and this takes over when it can't be reached.
 - **More lookups** (`js/sources.js`). Synonyms, rhymes, travel guides, VIN and recalls, nutrition, ZIP codes, TV shows, trivia, free books.
@@ -145,6 +178,8 @@ Add a pattern to `R` in `js/nlu.js` and a handler with the same name to `S` in `
 
 After adding or removing files, update the list in `files.json` (the in-app downloads use it).
 
+Knowledge files use `## Title | keywords | optional source link` then the text. A new table in `data/reference/` also needs a line in `REFERENCE` in `js/brain.js` saying which questions should open it. Playbooks use `# Goal | trigger words`, then `need:`, numbered steps (`1. ! step` means ask first), `done:` and an optional `url:`.
+
 ## What's new in version 5
 
 **Start at Setup.** Open JARVIS, go to **Connect → Setup** (or say "set up"). Each step checks itself and says what is left.
@@ -248,3 +283,7 @@ Follow the steps at the top of `google/JarvisBridge.gs` (about 3 minutes). The s
 Desktop Chrome or Edge: `chrome://extensions` → Developer mode → Load unpacked → the `extension` folder. Then `list tabs`, `switch to the gmail tab`, `type Thanks, on my way in the whatsapp tab`. It asks before clicking or typing, never fills password or card fields, and only answers the Jarvis page. The extension can read the pages you ask it to, so only load it from your own copy. If you host Jarvis at another address, edit `ALLOWED` in `extension/background.js` and `matches` in `extension/manifest.json`.
 
 Phones don't allow tab control. There, Jarvis opens your apps with the text filled in (`tweet: …`, `whatsapp: …`).
+
+## Reference data credits
+
+The files in `data/reference/` are built from open data: OurAirports (public domain), [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [mledoze/countries](https://github.com/mledoze/countries) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)), the IANA time zone database, datasets/currency-codes, datasets/language-codes, datasets/s-and-p-500-companies, CODATA (via SciPy), python-holidays (MIT) and the emoji package (BSD). The data was reformatted into short text entries.
