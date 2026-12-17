@@ -76,7 +76,9 @@ test('post a lane: find it, ask weight and rate, confirm, upload, mark posted', 
   assert.match(await r.say('post it', false), /9 postings/);
   assert.deepEqual(r.log.find(x => x[0] === 'add')[1].rate, 2400);
   assert.equal(r.log.find(x => x[0] === 'add')[1].weight, 42000);
-  assert.match(await r.say('upload it to DAT'), /attached dat\.csv/);
+  assert.match(await r.say('upload it to DAT'), /downloaded dat\.csv.*opened DAT/);
+  assert.deepEqual(r.downloads, ['dat.csv']);
+  assert.ok(r.ops().every(o => !['hands.attach', 'hands.click'].includes(o)), 'nothing is done inside DAT');
   assert.match(await r.say('it’s up'.replace('’', "'")), /Marked as posted/);
   assert.equal(r.ops().at(-1), 'posted');
 });
@@ -97,14 +99,13 @@ test('without a saved board it asks for the details, and pasted details carry on
   assert.match(await r.say('cancel'), /Cancelled/);
 });
 
-test('taking down: covered, then off DAT by every city pair; delete needs an exact yes', async () => {
+test('taking down: covered, then a DAT checklist; delete needs an exact yes', async () => {
   const r = rig();
   assert.match(await r.say('take down Texas to California'), /covered, or should I delete/);
   assert.match(await r.say('covered at 2200'), /Marked .* covered at \$2,200/);
-  assert.match(await r.say('take it off DAT'), /I selected 1 posting/);
-  assert.equal(r.log.find(x => x[0] === 'hands.rows')[1].lanes.length, 2);
-  assert.ok(!r.ops().includes('hands.click'));
-  assert.match(await r.say('delete them', false), /pressed “Delete”/);
+  assert.match(await r.say('take it off DAT'), /Delete these 2 postings/);
+  assert.ok(r.ops().every(o => !['hands.rows', 'hands.tick', 'hands.click'].includes(o)), 'DAT is never read or clicked');
+  assert.match(await r.say('it\'s off'), /fully taken down/);
   assert.match(await r.say('delete Texas to California'), /can’t be undone/);
   assert.equal(await r.say('sure', false), null);
   assert.ok(!r.ops().includes('delete'));

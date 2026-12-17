@@ -11,8 +11,8 @@ const brain = await import('../js/brain.js');
 const think = await import('../js/think.js');
 const ai = await import('../js/ai.js');
 
-brain.useEntries(readdirSync(file('data/knowledge')).flatMap(n => brain.parsePack(read(`data/knowledge/${n}`), n.replace('.txt', ''))));
-const tables = readdirSync(file('data/reference')).map(n => n.replace('.txt', ''));
+brain.useEntries(readdirSync(file('data/knowledge')).filter(n => n.endsWith('.txt')).flatMap(n => brain.parsePack(read(`data/knowledge/${n}`), n.replace('.txt', ''))));
+const tables = readdirSync(file('data/reference')).filter(n => n.endsWith('.txt')).map(n => n.replace('.txt', ''));
 const ref = Object.fromEntries(tables.map(n => [n, brain.parsePack(read(`data/reference/${n}.txt`), n)]));
 for (const [n, list] of Object.entries(ref)) brain.useReference(n, list);
 think.usePlaybooks(think.parsePlaybooks(read('data/agent/playbooks.txt')));
@@ -34,7 +34,7 @@ test('every reference table is wired up, well formed and linked', () => {
   }
 });
 
-test('the update adds more than 10,000 new entries', () => {
+test('the updates add more than 10,000 new entries', () => {
   const added = Object.values(ref).reduce((a, l) => a + l.length, 0)
     + ['judgment', 'civics'].reduce((a, n) => a + brain.parsePack(read(`data/knowledge/${n}.txt`), n).length, 0)
     + think.playbooks().length;
@@ -52,7 +52,23 @@ test('reference tables answer only the questions that point at them', async () =
   await says('what is the shrug emoji', /🤷/);
   const hit = await brain.answer('what is the population of houston');
   assert.match(hit.url, /^https:\/\/www\.geonames\.org\//);
-  assert.deepEqual(brain.referenceFor('how do I boil an egg'), []);
+  // Only the general explainers look at an everyday question, and the cooking notes still answer it.
+  assert.deepEqual(brain.referenceFor('how do I boil an egg'), ['explainers']);
+  assert.match((await brain.answer('how do I boil an egg')).pack, /^cooking|^food/);
+});
+
+test('the wider update answers commands, APIs, packages, cocktails and big topics', async () => {
+  const says = async (q, pack, re) => { const a = await brain.answer(q); assert.equal(a?.pack, pack, q); assert.match(a.say, re, q); assert.match(a.url, /^https:\/\//, q); };
+  await says('how do I extract a tar.gz file', 'commands', /tar x/);
+  await says('list files sorted by size in terminal', 'commands', /ls -lS/);
+  await says('is there a free api for weather', 'apis', /weather/i);
+  await says('what is the pandas python package', 'pypackages', /pip install pandas/);
+  await says('how do you make a vesper', 'cocktails', /Gin/);
+  await says('what is the standard model', 'explainers', /quarks/);
+  await says('why is the sky blue', 'explainers', /scatter/);
+  await says('what is habeas corpus', 'explainers', /detention/);
+  await says('explain the spanish subjunctive', 'explainers', /que/);
+  assert.equal(await brain.answer('what is a flibbertigibbet zorp'), null);
 });
 
 test('the AI gets reference notes as context', async () => {
