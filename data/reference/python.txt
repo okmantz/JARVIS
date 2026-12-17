@@ -1,0 +1,1055 @@
+## Python abc Module | python abc module standard library import stdlib | https://docs.python.org/3/library/abc.html
+Python's built-in abc module: Abstract Base Classes (ABCs) according to PEP 3119. Import it with: import abc.
+
+## Python argparse Module | python argparse module standard library import stdlib | https://docs.python.org/3/library/argparse.html
+Python's built-in argparse module: Command-line parsing library Import it with: import argparse.
+
+## Python array Module | python array module standard library import stdlib | https://docs.python.org/3/library/array.html
+Python's built-in array module: This module defines an object type which can efficiently represent an array of basic values: characters, integers, floating-point numbers. Arrays are sequence types and behave very much like lists, except that the type of objects stored in them is constrained. Import it with: import array.
+
+## Python ast Module | python ast module standard library import stdlib | https://docs.python.org/3/library/ast.html
+Python's built-in ast module: The `ast` module helps Python applications to process trees of the Python abstract syntax grammar. The abstract syntax itself might change with each Python release; this module helps to find out programmatically what the current grammar looks like and allows modifications of it. Import it with: import ast.
+
+## Python asyncio Module | python asyncio module standard library import stdlib | https://docs.python.org/3/library/asyncio.html
+Python's built-in asyncio module: The asyncio package, tracking PEP 3156. Import it with: import asyncio.
+
+## Python atexit Module | python atexit module standard library import stdlib | https://docs.python.org/3/library/atexit.html
+Python's built-in atexit module: allow programmer to define multiple exit functions to be executed upon normal program termination. Import it with: import atexit.
+
+## Python base64 Module | python base64 module standard library import stdlib | https://docs.python.org/3/library/base64.html
+Python's built-in base64 module: Base16, Base32, Base64 (RFC 4648), Base85 and Ascii85 data encodings Import it with: import base64.
+
+## Python bdb Module | python bdb module standard library import stdlib | https://docs.python.org/3/library/bdb.html
+Python's built-in bdb module: Debugger basics Import it with: import bdb.
+
+## Python binascii Module | python binascii module standard library import stdlib | https://docs.python.org/3/library/binascii.html
+Python's built-in binascii module: Conversion between binary data and ASCII Import it with: import binascii.
+
+## Python bisect Module | python bisect module standard library import stdlib | https://docs.python.org/3/library/bisect.html
+Python's built-in bisect module: Bisection algorithms. Import it with: import bisect.
+
+## Python builtins Module | python builtins module standard library import stdlib | https://docs.python.org/3/library/builtins.html
+Python's built-in builtins module: Built-in functions, types, exceptions, and other objects. Import it with: import builtins.
+
+## Python bz2 Module | python bz2 module standard library import stdlib | https://docs.python.org/3/library/bz2.html
+Python's built-in bz2 module: Interface to the libbzip2 compression library. Import it with: import bz2.
+
+## Python cProfile Module | python cprofile module standard library import stdlib | https://docs.python.org/3/library/cProfile.html
+Python's built-in cProfile module: Python interface for the 'lsprof' profiler. Compatible with the 'profile' module. Import it with: import cProfile.
+
+## Python calendar Module | python calendar module standard library import stdlib | https://docs.python.org/3/library/calendar.html
+Python's built-in calendar module: Calendar printing functions Import it with: import calendar.
+
+## Python cmath Module | python cmath module standard library import stdlib | https://docs.python.org/3/library/cmath.html
+Python's built-in cmath module: This module provides access to mathematical functions for complex numbers. Import it with: import cmath.
+
+## Python cmd Module | python cmd module standard library import stdlib | https://docs.python.org/3/library/cmd.html
+Python's built-in cmd module: A generic class to build line-oriented command interpreters. Import it with: import cmd.
+
+## Python code Module | python code module standard library import stdlib | https://docs.python.org/3/library/code.html
+Python's built-in code module: Utilities needed to emulate Python's interactive interpreter. Import it with: import code.
+
+## Python codecs Module | python codecs module standard library import stdlib | https://docs.python.org/3/library/codecs.html
+Python's built-in codecs module: codecs -- Python Codec Registry, API and helpers. Import it with: import codecs.
+
+## Python codeop Module | python codeop module standard library import stdlib | https://docs.python.org/3/library/codeop.html
+Python's built-in codeop module: Utilities to compile possibly incomplete Python source code. Import it with: import codeop.
+
+## Python collections Module | python collections module standard library import stdlib | https://docs.python.org/3/library/collections.html
+Python's built-in collections module: This module implements specialized container datatypes providing alternatives to Python's general purpose built-in containers, dict, list, set, and tuple. Import it with: import collections.
+
+## Python colorsys Module | python colorsys module standard library import stdlib | https://docs.python.org/3/library/colorsys.html
+Python's built-in colorsys module: Conversion functions between RGB and other color systems. Import it with: import colorsys.
+
+## Python compileall Module | python compileall module standard library import stdlib | https://docs.python.org/3/library/compileall.html
+Python's built-in compileall module: Module/script to byte-compile all .py files to .pyc files. Import it with: import compileall.
+
+## Python configparser Module | python configparser module standard library import stdlib | https://docs.python.org/3/library/configparser.html
+Python's built-in configparser module: Configuration file parser. Import it with: import configparser.
+
+## Python contextlib Module | python contextlib module standard library import stdlib | https://docs.python.org/3/library/contextlib.html
+Python's built-in contextlib module: Utilities for with-statement contexts. See PEP 343. Import it with: import contextlib.
+
+## Python copy Module | python copy module standard library import stdlib | https://docs.python.org/3/library/copy.html
+Python's built-in copy module: Generic (shallow and deep) copying operations. Import it with: import copy.
+
+## Python copyreg Module | python copyreg module standard library import stdlib | https://docs.python.org/3/library/copyreg.html
+Python's built-in copyreg module: Helper to provide extensibility for pickle. Import it with: import copyreg.
+
+## Python csv Module | python csv module standard library import stdlib | https://docs.python.org/3/library/csv.html
+Python's built-in csv module: CSV parsing and writing. Import it with: import csv.
+
+## Python ctypes Module | python ctypes module standard library import stdlib | https://docs.python.org/3/library/ctypes.html
+Python's built-in ctypes module: create and manipulate C data types in Python Import it with: import ctypes.
+
+## Python datetime Module | python datetime module standard library import stdlib | https://docs.python.org/3/library/datetime.html
+Python's built-in datetime module: Fast implementation of the datetime type. Import it with: import datetime.
+
+## Python dbm Module | python dbm module standard library import stdlib | https://docs.python.org/3/library/dbm.html
+Python's built-in dbm module: Generic interface to all dbm clones. Import it with: import dbm.
+
+## Python decimal Module | python decimal module standard library import stdlib | https://docs.python.org/3/library/decimal.html
+Python's built-in decimal module: Decimal fixed-point and floating-point arithmetic. Import it with: import decimal.
+
+## Python difflib Module | python difflib module standard library import stdlib | https://docs.python.org/3/library/difflib.html
+Python's built-in difflib module: Module difflib -- helpers for computing deltas between objects. Import it with: import difflib.
+
+## Python dis Module | python dis module standard library import stdlib | https://docs.python.org/3/library/dis.html
+Python's built-in dis module: Disassembler of Python byte code into mnemonics. Import it with: import dis.
+
+## Python doctest Module | python doctest module standard library import stdlib | https://docs.python.org/3/library/doctest.html
+Python's built-in doctest module: Module doctest -- a framework for running examples in docstrings. Import it with: import doctest.
+
+## Python email Module | python email module standard library import stdlib | https://docs.python.org/3/library/email.html
+Python's built-in email module: A package for parsing, handling, and generating email messages. Import it with: import email.
+
+## Python errno Module | python errno module standard library import stdlib | https://docs.python.org/3/library/errno.html
+Python's built-in errno module: This module makes available standard errno system symbols. Import it with: import errno.
+
+## Python faulthandler Module | python faulthandler module standard library import stdlib | https://docs.python.org/3/library/faulthandler.html
+Python's built-in faulthandler module: faulthandler module. Import it with: import faulthandler.
+
+## Python fcntl Module | python fcntl module standard library import stdlib | https://docs.python.org/3/library/fcntl.html
+Python's built-in fcntl module: This module performs file control and I/O control on file descriptors. It is an interface to the fcntl() and ioctl() Unix routines. File descriptors can be obtained with the fileno() method of a file or socket object. Import it with: import fcntl.
+
+## Python filecmp Module | python filecmp module standard library import stdlib | https://docs.python.org/3/library/filecmp.html
+Python's built-in filecmp module: Utilities for comparing files and directories. Import it with: import filecmp.
+
+## Python fileinput Module | python fileinput module standard library import stdlib | https://docs.python.org/3/library/fileinput.html
+Python's built-in fileinput module: Helper class to quickly write a loop over all standard input files. Import it with: import fileinput.
+
+## Python fnmatch Module | python fnmatch module standard library import stdlib | https://docs.python.org/3/library/fnmatch.html
+Python's built-in fnmatch module: Filename matching with shell patterns. Import it with: import fnmatch.
+
+## Python fractions Module | python fractions module standard library import stdlib | https://docs.python.org/3/library/fractions.html
+Python's built-in fractions module: Fraction, infinite-precision, rational numbers. Import it with: import fractions.
+
+## Python ftplib Module | python ftplib module standard library import stdlib | https://docs.python.org/3/library/ftplib.html
+Python's built-in ftplib module: An FTP client class and some helper functions. Import it with: import ftplib.
+
+## Python functools Module | python functools module standard library import stdlib | https://docs.python.org/3/library/functools.html
+Python's built-in functools module: functools.py - Tools for working with functions and callable objects Import it with: import functools.
+
+## Python gc Module | python gc module standard library import stdlib | https://docs.python.org/3/library/gc.html
+Python's built-in gc module: This module provides access to the garbage collector for reference cycles. Import it with: import gc.
+
+## Python getopt Module | python getopt module standard library import stdlib | https://docs.python.org/3/library/getopt.html
+Python's built-in getopt module: Parser for command line options. Import it with: import getopt.
+
+## Python getpass Module | python getpass module standard library import stdlib | https://docs.python.org/3/library/getpass.html
+Python's built-in getpass module: Utilities to get a password and/or the current user name. Import it with: import getpass.
+
+## Python gettext Module | python gettext module standard library import stdlib | https://docs.python.org/3/library/gettext.html
+Python's built-in gettext module: Internationalization and localization support. Import it with: import gettext.
+
+## Python glob Module | python glob module standard library import stdlib | https://docs.python.org/3/library/glob.html
+Python's built-in glob module: Filename globbing utility. Import it with: import glob.
+
+## Python grp Module | python grp module standard library import stdlib | https://docs.python.org/3/library/grp.html
+Python's built-in grp module: Access to the Unix group database. Import it with: import grp.
+
+## Python gzip Module | python gzip module standard library import stdlib | https://docs.python.org/3/library/gzip.html
+Python's built-in gzip module: Functions that read and write gzipped files. Import it with: import gzip.
+
+## Python hashlib Module | python hashlib module standard library import stdlib | https://docs.python.org/3/library/hashlib.html
+Python's built-in hashlib module: hashlib module - A common interface to many hash functions. Import it with: import hashlib.
+
+## Python heapq Module | python heapq module standard library import stdlib | https://docs.python.org/3/library/heapq.html
+Python's built-in heapq module: Heap queue algorithm (a.k.a. priority queue). Import it with: import heapq.
+
+## Python hmac Module | python hmac module standard library import stdlib | https://docs.python.org/3/library/hmac.html
+Python's built-in hmac module: HMAC (Keyed-Hashing for Message Authentication) module. Import it with: import hmac.
+
+## Python html Module | python html module standard library import stdlib | https://docs.python.org/3/library/html.html
+Python's built-in html module: General functions for HTML manipulation. Import it with: import html.
+
+## Python importlib Module | python importlib module standard library import stdlib | https://docs.python.org/3/library/importlib.html
+Python's built-in importlib module: A pure Python implementation of import. Import it with: import importlib.
+
+## Python inspect Module | python inspect module standard library import stdlib | https://docs.python.org/3/library/inspect.html
+Python's built-in inspect module: Get useful information from live Python objects. Import it with: import inspect.
+
+## Python io Module | python io module standard library import stdlib | https://docs.python.org/3/library/io.html
+Python's built-in io module: The io module provides the Python interfaces to stream handling. The builtin open function is defined in this module. Import it with: import io.
+
+## Python ipaddress Module | python ipaddress module standard library import stdlib | https://docs.python.org/3/library/ipaddress.html
+Python's built-in ipaddress module: A fast, lightweight IPv4/IPv6 manipulation library in Python. Import it with: import ipaddress.
+
+## Python itertools Module | python itertools module standard library import stdlib | https://docs.python.org/3/library/itertools.html
+Python's built-in itertools module: Functional tools for creating and using iterators. Import it with: import itertools.
+
+## Python json Module | python json module standard library import stdlib | https://docs.python.org/3/library/json.html
+Python's built-in json module: JSON (JavaScript Object Notation) is a subset of JavaScript syntax (ECMA-262 3rd edition) used as a lightweight data interchange format. Import it with: import json.
+
+## Python linecache Module | python linecache module standard library import stdlib | https://docs.python.org/3/library/linecache.html
+Python's built-in linecache module: Cache lines from Python source files. Import it with: import linecache.
+
+## Python locale Module | python locale module standard library import stdlib | https://docs.python.org/3/library/locale.html
+Python's built-in locale module: Locale support module. Import it with: import locale.
+
+## Python logging Module | python logging module standard library import stdlib | https://docs.python.org/3/library/logging.html
+Python's built-in logging module: Logging package for Python. Based on PEP 282 and comments thereto in comp.lang.python. Import it with: import logging.
+
+## Python lzma Module | python lzma module standard library import stdlib | https://docs.python.org/3/library/lzma.html
+Python's built-in lzma module: Interface to the liblzma compression library. Import it with: import lzma.
+
+## Python mailbox Module | python mailbox module standard library import stdlib | https://docs.python.org/3/library/mailbox.html
+Python's built-in mailbox module: Read/write support for Maildir, mbox, MH, Babyl, and MMDF mailboxes. Import it with: import mailbox.
+
+## Python marshal Module | python marshal module standard library import stdlib | https://docs.python.org/3/library/marshal.html
+Python's built-in marshal module: This module contains functions that can read and write Python values in a binary format. The format is specific to Python, but independent of machine architecture issues. Import it with: import marshal.
+
+## Python math Module | python math module standard library import stdlib | https://docs.python.org/3/library/math.html
+Python's built-in math module: This module provides access to the mathematical functions defined by the C standard. Import it with: import math.
+
+## Python mimetypes Module | python mimetypes module standard library import stdlib | https://docs.python.org/3/library/mimetypes.html
+Python's built-in mimetypes module: Guess the MIME type of a file. Import it with: import mimetypes.
+
+## Python modulefinder Module | python modulefinder module standard library import stdlib | https://docs.python.org/3/library/modulefinder.html
+Python's built-in modulefinder module: Find modules used by a script, using introspection. Import it with: import modulefinder.
+
+## Python netrc Module | python netrc module standard library import stdlib | https://docs.python.org/3/library/netrc.html
+Python's built-in netrc module: An object-oriented interface to .netrc files. Import it with: import netrc.
+
+## Python numbers Module | python numbers module standard library import stdlib | https://docs.python.org/3/library/numbers.html
+Python's built-in numbers module: Abstract Base Classes (ABCs) for numbers, according to PEP 3141. Import it with: import numbers.
+
+## Python operator Module | python operator module standard library import stdlib | https://docs.python.org/3/library/operator.html
+Python's built-in operator module: Operator interface. Import it with: import operator.
+
+## Python optparse Module | python optparse module standard library import stdlib | https://docs.python.org/3/library/optparse.html
+Python's built-in optparse module: A powerful, extensible, and easy-to-use option parser. Import it with: import optparse.
+
+## Python os Module | python os module standard library import stdlib | https://docs.python.org/3/library/os.html
+Python's built-in os module: OS routines for NT or Posix depending on what system we're on. Import it with: import os.
+
+## Python pathlib Module | python pathlib module standard library import stdlib | https://docs.python.org/3/library/pathlib.html
+Python's built-in pathlib module: Object-oriented filesystem paths. Import it with: import pathlib.
+
+## Python pdb Module | python pdb module standard library import stdlib | https://docs.python.org/3/library/pdb.html
+Python's built-in pdb module: The Python Debugger Pdb ======================= Import it with: import pdb.
+
+## Python pickle Module | python pickle module standard library import stdlib | https://docs.python.org/3/library/pickle.html
+Python's built-in pickle module: Create portable serialized representations of Python objects. Import it with: import pickle.
+
+## Python pickletools Module | python pickletools module standard library import stdlib | https://docs.python.org/3/library/pickletools.html
+Python's built-in pickletools module: "Executable documentation" for the pickle module. Import it with: import pickletools.
+
+## Python pkgutil Module | python pkgutil module standard library import stdlib | https://docs.python.org/3/library/pkgutil.html
+Python's built-in pkgutil module: Utilities to support packages. Import it with: import pkgutil.
+
+## Python platform Module | python platform module standard library import stdlib | https://docs.python.org/3/library/platform.html
+Python's built-in platform module: This module tries to retrieve as much platform-identifying data as possible. It makes this information available via function APIs. Import it with: import platform.
+
+## Python plistlib Module | python plistlib module standard library import stdlib | https://docs.python.org/3/library/plistlib.html
+Python's built-in plistlib module: plistlib.py -- a tool to generate and parse MacOSX .plist files. Import it with: import plistlib.
+
+## Python poplib Module | python poplib module standard library import stdlib | https://docs.python.org/3/library/poplib.html
+Python's built-in poplib module: A POP3 client class. Import it with: import poplib.
+
+## Python posix Module | python posix module standard library import stdlib | https://docs.python.org/3/library/posix.html
+Python's built-in posix module: This module provides access to operating system functionality that is standardized by the C Standard and the POSIX standard (a thinly disguised Unix interface). Refer to the library manual and corresponding Unix manual entries for more information on calls. Import it with: import posix.
+
+## Python pprint Module | python pprint module standard library import stdlib | https://docs.python.org/3/library/pprint.html
+Python's built-in pprint module: Support to pretty-print lists, tuples, & dictionaries recursively. Import it with: import pprint.
+
+## Python profile Module | python profile module standard library import stdlib | https://docs.python.org/3/library/profile.html
+Python's built-in profile module: Class for profiling Python code. Import it with: import profile.
+
+## Python pstats Module | python pstats module standard library import stdlib | https://docs.python.org/3/library/pstats.html
+Python's built-in pstats module: Class for printing reports on profiled python code. Import it with: import pstats.
+
+## Python pty Module | python pty module standard library import stdlib | https://docs.python.org/3/library/pty.html
+Python's built-in pty module: Pseudo terminal utilities. Import it with: import pty.
+
+## Python pwd Module | python pwd module standard library import stdlib | https://docs.python.org/3/library/pwd.html
+Python's built-in pwd module: This module provides access to the Unix password database. It is available on all Unix versions. Import it with: import pwd.
+
+## Python py_compile Module | python py_compile module standard library import stdlib | https://docs.python.org/3/library/py_compile.html
+Python's built-in py_compile module: Routine to "compile" a .py file to a .pyc file. Import it with: import py_compile.
+
+## Python pyclbr Module | python pyclbr module standard library import stdlib | https://docs.python.org/3/library/pyclbr.html
+Python's built-in pyclbr module: Parse a Python module and describe its classes and functions. Import it with: import pyclbr.
+
+## Python pydoc Module | python pydoc module standard library import stdlib | https://docs.python.org/3/library/pydoc.html
+Python's built-in pydoc module: Generate Python documentation in HTML or text for interactive use. Import it with: import pydoc.
+
+## Python queue Module | python queue module standard library import stdlib | https://docs.python.org/3/library/queue.html
+Python's built-in queue module: A multi-producer, multi-consumer queue. Import it with: import queue.
+
+## Python quopri Module | python quopri module standard library import stdlib | https://docs.python.org/3/library/quopri.html
+Python's built-in quopri module: Conversions to/from quoted-printable transport encoding as per RFC 1521. Import it with: import quopri.
+
+## Python random Module | python random module standard library import stdlib | https://docs.python.org/3/library/random.html
+Python's built-in random module: Random variable generators. Import it with: import random.
+
+## Python re Module | python re module standard library import stdlib | https://docs.python.org/3/library/re.html
+Python's built-in re module: Support for regular expressions (RE). Import it with: import re.
+
+## Python readline Module | python readline module standard library import stdlib | https://docs.python.org/3/library/readline.html
+Python's built-in readline module: Importing this module enables command line editing using GNU readline. Import it with: import readline.
+
+## Python reprlib Module | python reprlib module standard library import stdlib | https://docs.python.org/3/library/reprlib.html
+Python's built-in reprlib module: Redo the builtin repr() (representation) but with limits on most sizes. Import it with: import reprlib.
+
+## Python rlcompleter Module | python rlcompleter module standard library import stdlib | https://docs.python.org/3/library/rlcompleter.html
+Python's built-in rlcompleter module: Word completion for GNU readline. Import it with: import rlcompleter.
+
+## Python runpy Module | python runpy module standard library import stdlib | https://docs.python.org/3/library/runpy.html
+Python's built-in runpy module: runpy.py - locating and running Python code using the module namespace Import it with: import runpy.
+
+## Python sched Module | python sched module standard library import stdlib | https://docs.python.org/3/library/sched.html
+Python's built-in sched module: A generally useful event scheduler class. Import it with: import sched.
+
+## Python secrets Module | python secrets module standard library import stdlib | https://docs.python.org/3/library/secrets.html
+Python's built-in secrets module: Generate cryptographically strong pseudo-random numbers suitable for managing secrets such as account authentication, tokens, and similar. Import it with: import secrets.
+
+## Python select Module | python select module standard library import stdlib | https://docs.python.org/3/library/select.html
+Python's built-in select module: This module supports asynchronous I/O on multiple file descriptors. Import it with: import select.
+
+## Python selectors Module | python selectors module standard library import stdlib | https://docs.python.org/3/library/selectors.html
+Python's built-in selectors module: Selectors module. Import it with: import selectors.
+
+## Python shelve Module | python shelve module standard library import stdlib | https://docs.python.org/3/library/shelve.html
+Python's built-in shelve module: Manage shelves of pickled objects. Import it with: import shelve.
+
+## Python shlex Module | python shlex module standard library import stdlib | https://docs.python.org/3/library/shlex.html
+Python's built-in shlex module: A lexical analyzer class for simple shell-like syntaxes. Import it with: import shlex.
+
+## Python shutil Module | python shutil module standard library import stdlib | https://docs.python.org/3/library/shutil.html
+Python's built-in shutil module: Utility functions for copying and archiving files and directory trees. Import it with: import shutil.
+
+## Python site Module | python site module standard library import stdlib | https://docs.python.org/3/library/site.html
+Python's built-in site module: Append module search paths for third-party packages to sys.path. Import it with: import site.
+
+## Python smtplib Module | python smtplib module standard library import stdlib | https://docs.python.org/3/library/smtplib.html
+Python's built-in smtplib module: SMTP/ESMTP client class. Import it with: import smtplib.
+
+## Python socket Module | python socket module standard library import stdlib | https://docs.python.org/3/library/socket.html
+Python's built-in socket module: This module provides socket operations and some related functions. On Unix, it supports IP (Internet Protocol) and Unix domain sockets. On other systems, it only supports IP. Functions specific for a socket are available as methods of the socket object. Import it with: import socket.
+
+## Python socketserver Module | python socketserver module standard library import stdlib | https://docs.python.org/3/library/socketserver.html
+Python's built-in socketserver module: Generic socket server classes. Import it with: import socketserver.
+
+## Python sqlite3 Module | python sqlite3 module standard library import stdlib | https://docs.python.org/3/library/sqlite3.html
+Python's built-in sqlite3 module: The sqlite3 extension module provides a DB-API 2.0 (PEP 249) compliant interface to the SQLite library, and requires SQLite 3.15.2 or newer. Import it with: import sqlite3.
+
+## Python ssl Module | python ssl module standard library import stdlib | https://docs.python.org/3/library/ssl.html
+Python's built-in ssl module: This module provides some more Pythonic support for SSL. Import it with: import ssl.
+
+## Python stat Module | python stat module standard library import stdlib | https://docs.python.org/3/library/stat.html
+Python's built-in stat module: Constants/functions for interpreting results of os.stat() and os.lstat(). Import it with: import stat.
+
+## Python statistics Module | python statistics module standard library import stdlib | https://docs.python.org/3/library/statistics.html
+Python's built-in statistics module: Basic statistics module. Import it with: import statistics.
+
+## Python string Module | python string module standard library import stdlib | https://docs.python.org/3/library/string.html
+Python's built-in string module: A collection of string constants. Import it with: import string.
+
+## Python stringprep Module | python stringprep module standard library import stdlib | https://docs.python.org/3/library/stringprep.html
+Python's built-in stringprep module: Library that exposes various tables found in the StringPrep RFC 3454. Import it with: import stringprep.
+
+## Python struct Module | python struct module standard library import stdlib | https://docs.python.org/3/library/struct.html
+Python's built-in struct module: Functions to convert between Python values and C structs. Python bytes objects are used to hold the data representing the C struct. The format string (explained below) describes the layout of data in the C struct. Import it with: import struct.
+
+## Python subprocess Module | python subprocess module standard library import stdlib | https://docs.python.org/3/library/subprocess.html
+Python's built-in subprocess module: Subprocesses with accessible I/O streams Import it with: import subprocess.
+
+## Python symtable Module | python symtable module standard library import stdlib | https://docs.python.org/3/library/symtable.html
+Python's built-in symtable module: Interface to the compiler's internal symbol tables Import it with: import symtable.
+
+## Python sys Module | python sys module standard library import stdlib | https://docs.python.org/3/library/sys.html
+Python's built-in sys module: This module provides access to some objects used or maintained by the interpreter and to functions that interact strongly with the interpreter. Import it with: import sys.
+
+## Python sysconfig Module | python sysconfig module standard library import stdlib | https://docs.python.org/3/library/sysconfig.html
+Python's built-in sysconfig module: Access to Python's configuration information. Import it with: import sysconfig.
+
+## Python tabnanny Module | python tabnanny module standard library import stdlib | https://docs.python.org/3/library/tabnanny.html
+Python's built-in tabnanny module: The Tab Nanny despises ambiguous indentation. She knows no mercy. Import it with: import tabnanny.
+
+## Python tarfile Module | python tarfile module standard library import stdlib | https://docs.python.org/3/library/tarfile.html
+Python's built-in tarfile module: Read from and write to tar format archives. Import it with: import tarfile.
+
+## Python tempfile Module | python tempfile module standard library import stdlib | https://docs.python.org/3/library/tempfile.html
+Python's built-in tempfile module: Temporary files. Import it with: import tempfile.
+
+## Python termios Module | python termios module standard library import stdlib | https://docs.python.org/3/library/termios.html
+Python's built-in termios module: This module provides an interface to the Posix calls for tty I/O control. For a complete description of these calls, see the Posix or Unix manual pages. It is only available for those Unix versions that support Posix termios style tty I/O control. Import it with: import termios.
+
+## Python textwrap Module | python textwrap module standard library import stdlib | https://docs.python.org/3/library/textwrap.html
+Python's built-in textwrap module: Text wrapping and filling. Import it with: import textwrap.
+
+## Python threading Module | python threading module standard library import stdlib | https://docs.python.org/3/library/threading.html
+Python's built-in threading module: Thread module emulating a subset of Java's threading model. Import it with: import threading.
+
+## Python time Module | python time module standard library import stdlib | https://docs.python.org/3/library/time.html
+Python's built-in time module: This module provides various functions to manipulate time values. Import it with: import time.
+
+## Python timeit Module | python timeit module standard library import stdlib | https://docs.python.org/3/library/timeit.html
+Python's built-in timeit module: Tool for measuring execution time of small code snippets. Import it with: import timeit.
+
+## Python tokenize Module | python tokenize module standard library import stdlib | https://docs.python.org/3/library/tokenize.html
+Python's built-in tokenize module: Tokenization help for Python programs. Import it with: import tokenize.
+
+## Python trace Module | python trace module standard library import stdlib | https://docs.python.org/3/library/trace.html
+Python's built-in trace module: program/module to trace Python program or function execution Import it with: import trace.
+
+## Python traceback Module | python traceback module standard library import stdlib | https://docs.python.org/3/library/traceback.html
+Python's built-in traceback module: Extract, format and print information about Python stack traces. Import it with: import traceback.
+
+## Python tty Module | python tty module standard library import stdlib | https://docs.python.org/3/library/tty.html
+Python's built-in tty module: Terminal utilities. Import it with: import tty.
+
+## Python types Module | python types module standard library import stdlib | https://docs.python.org/3/library/types.html
+Python's built-in types module: Define names for built-in types that aren't directly accessible as a builtin. Import it with: import types.
+
+## Python typing Module | python typing module standard library import stdlib | https://docs.python.org/3/library/typing.html
+Python's built-in typing module: The typing module: Support for gradual typing as defined by PEP 484 and subsequent PEPs. Import it with: import typing.
+
+## Python unicodedata Module | python unicodedata module standard library import stdlib | https://docs.python.org/3/library/unicodedata.html
+Python's built-in unicodedata module: This module provides access to the Unicode Character Database which defines character properties for all Unicode characters. The data in this database is based on the UnicodeData.txt file version 15.1.0 which is publicly available from ftp://ftp.unicode.org/. Import it with: import unicodedata.
+
+## Python unittest Module | python unittest module standard library import stdlib | https://docs.python.org/3/library/unittest.html
+Python's built-in unittest module: Python unit testing framework, based on Erich Gamma's JUnit and Kent Beck's Smalltalk testing framework (used with permission). Import it with: import unittest.
+
+## Python uuid Module | python uuid module standard library import stdlib | https://docs.python.org/3/library/uuid.html
+Python's built-in uuid module: UUID objects (universally unique identifiers) according to RFC 4122. Import it with: import uuid.
+
+## Python venv Module | python venv module standard library import stdlib | https://docs.python.org/3/library/venv.html
+Python's built-in venv module: Virtual environment (venv) package for Python. Based on PEP 405. Import it with: import venv.
+
+## Python warnings Module | python warnings module standard library import stdlib | https://docs.python.org/3/library/warnings.html
+Python's built-in warnings module: Python part of the warnings subsystem. Import it with: import warnings.
+
+## Python wave Module | python wave module standard library import stdlib | https://docs.python.org/3/library/wave.html
+Python's built-in wave module: Stuff to parse WAVE files. Import it with: import wave.
+
+## Python weakref Module | python weakref module standard library import stdlib | https://docs.python.org/3/library/weakref.html
+Python's built-in weakref module: Weak reference support for Python. Import it with: import weakref.
+
+## Python webbrowser Module | python webbrowser module standard library import stdlib | https://docs.python.org/3/library/webbrowser.html
+Python's built-in webbrowser module: Interfaces for launching and remotely controlling web browsers. Import it with: import webbrowser.
+
+## Python wsgiref Module | python wsgiref module standard library import stdlib | https://docs.python.org/3/library/wsgiref.html
+Python's built-in wsgiref module: wsgiref -- a WSGI (PEP 3333) Reference Library Import it with: import wsgiref.
+
+## Python xml Module | python xml module standard library import stdlib | https://docs.python.org/3/library/xml.html
+Python's built-in xml module: Core XML support for Python. Import it with: import xml.
+
+## Python zipfile Module | python zipfile module standard library import stdlib | https://docs.python.org/3/library/zipfile.html
+Python's built-in zipfile module: Read and write ZIP files. Import it with: import zipfile.
+
+## Python zipimport Module | python zipimport module standard library import stdlib | https://docs.python.org/3/library/zipimport.html
+Python's built-in zipimport module: zipimport provides support for importing Python modules from Zip archives. Import it with: import zipimport.
+
+## Python zlib Module | python zlib module standard library import stdlib | https://docs.python.org/3/library/zlib.html
+Python's built-in zlib module: The functions in this module allow compression and decompression using the zlib library, which is based on GNU zip. Import it with: import zlib.
+
+## Python abs() Built-in | python abs builtin function built-in | https://docs.python.org/3/library/functions.html#abs
+Python built-in abs(x, /): Return the absolute value of the argument.
+
+## Python aiter() Built-in | python aiter builtin function built-in | https://docs.python.org/3/library/functions.html#aiter
+Python built-in aiter(async_iterable, /): Return an AsyncIterator for an AsyncIterable object.
+
+## Python all() Built-in | python all builtin function built-in | https://docs.python.org/3/library/functions.html#all
+Python built-in all(iterable, /): Return True if bool(x) is True for all values x in the iterable.
+
+## Python anext() Built-in | python anext builtin function built-in | https://docs.python.org/3/library/functions.html#anext
+Python built-in anext(): Return the next item from the async iterator.
+
+## Python any() Built-in | python any builtin function built-in | https://docs.python.org/3/library/functions.html#any
+Python built-in any(iterable, /): Return True if bool(x) is True for any x in the iterable.
+
+## Python ascii() Built-in | python ascii builtin function built-in | https://docs.python.org/3/library/functions.html#ascii
+Python built-in ascii(obj, /): Return an ASCII-only representation of an object.
+
+## Python bin() Built-in | python bin builtin function built-in | https://docs.python.org/3/library/functions.html#bin
+Python built-in bin(number, /): Return the binary representation of an integer.
+
+## Python bool() Built-in | python bool builtin function built-in | https://docs.python.org/3/library/functions.html#bool
+Python built-in bool(object=False, /): Returns True when the argument is true, False otherwise. The builtins True and False are the only two instances of the class bool. The class bool is a subclass of the class int, and cannot be subclassed.
+
+## Python breakpoint() Built-in | python breakpoint builtin function built-in | https://docs.python.org/3/library/functions.html#breakpoint
+Python built-in breakpoint(*args, **kws): Call sys.breakpointhook(*args, **kws). sys.breakpointhook() must accept whatever arguments are passed.
+
+## Python bytearray() Built-in | python bytearray builtin function built-in | https://docs.python.org/3/library/functions.html#bytearray
+Python built-in bytearray(iterable_of_ints): -> bytearray bytearray(string, encoding[, errors]) -> bytearray bytearray(bytes_or_buffer) -> mutable copy of bytes_or_buffer bytearray(int) -> bytes array of size given by the parameter initialized with null bytes bytearray() -> empty bytes array
+
+## Python bytes() Built-in | python bytes builtin function built-in | https://docs.python.org/3/library/functions.html#bytes
+Python built-in bytes(iterable_of_ints): -> bytes bytes(string, encoding[, errors]) -> bytes bytes(bytes_or_buffer) -> immutable copy of bytes_or_buffer bytes(int) -> bytes object of size given by the parameter initialized with null bytes bytes() -> empty bytes object
+
+## Python callable() Built-in | python callable builtin function built-in | https://docs.python.org/3/library/functions.html#callable
+Python built-in callable(obj, /): Return whether the object is callable (i.e., some kind of function).
+
+## Python chr() Built-in | python chr builtin function built-in | https://docs.python.org/3/library/functions.html#chr
+Python built-in chr(i, /): Return a Unicode string of one character with ordinal i; 0 <= i <= 0x10ffff.
+
+## Python classmethod() Built-in | python classmethod builtin function built-in | https://docs.python.org/3/library/functions.html#classmethod
+Python built-in classmethod(function, /): Convert a function to be a class method.
+
+## Python compile() Built-in | python compile builtin function built-in | https://docs.python.org/3/library/functions.html#compile
+Python built-in compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, *, _feature_version=-1): Compile source into a code object that can be executed by exec() or eval().
+
+## Python complex() Built-in | python complex builtin function built-in | https://docs.python.org/3/library/functions.html#complex
+Python built-in complex(real=0, imag=0): Create a complex number from a string or numbers.
+
+## Python copyright() Built-in | python copyright builtin function built-in | https://docs.python.org/3/library/functions.html#copyright
+Python built-in copyright(): interactive prompt objects for printing the license text, a list of contributors and the copyright notice.
+
+## Python credits() Built-in | python credits builtin function built-in | https://docs.python.org/3/library/functions.html#credits
+Python built-in credits(): interactive prompt objects for printing the license text, a list of contributors and the copyright notice.
+
+## Python delattr() Built-in | python delattr builtin function built-in | https://docs.python.org/3/library/functions.html#delattr
+Python built-in delattr(obj, name, /): Deletes the named attribute from the given object.
+
+## Python dict() Built-in | python dict builtin function built-in | https://docs.python.org/3/library/functions.html#dict
+Python built-in dict(): -> new empty dictionary dict(mapping) -> new dictionary initialized from a mapping object's (key, value) pairs dict(iterable) -> new dictionary initialized as if via: d = {} for k, v in iterable: d[k] = v dict(**kwargs) -> new dictionary initialized with the name=value pairs in the keyword argument list. For example: dict(one=1, two=2)
+
+## Python dir() Built-in | python dir builtin function built-in | https://docs.python.org/3/library/functions.html#dir
+Python built-in dir([object]): -> list of strings
+
+## Python divmod() Built-in | python divmod builtin function built-in | https://docs.python.org/3/library/functions.html#divmod
+Python built-in divmod(x, y, /): Return the tuple (x//y, x%y). Invariant: div*y + mod == x.
+
+## Python enumerate() Built-in | python enumerate builtin function built-in | https://docs.python.org/3/library/functions.html#enumerate
+Python built-in enumerate(iterable, start=0): Return an enumerate object.
+
+## Python eval() Built-in | python eval builtin function built-in | https://docs.python.org/3/library/functions.html#eval
+Python built-in eval(source, /, globals=None, locals=None): Evaluate the given source in the context of globals and locals.
+
+## Python exec() Built-in | python exec builtin function built-in | https://docs.python.org/3/library/functions.html#exec
+Python built-in exec(source, /, globals=None, locals=None, *, closure=None): Execute the given source in the context of globals and locals.
+
+## Python exit() Built-in | python exit builtin function built-in | https://docs.python.org/3/library/functions.html#exit
+Python built-in exit(code=None):
+
+## Python filter() Built-in | python filter builtin function built-in | https://docs.python.org/3/library/functions.html#filter
+Python built-in filter(function, iterable, /): Return an iterator yielding those items of iterable for which function(item) is true. If function is None, return the items that are true.
+
+## Python float() Built-in | python float builtin function built-in | https://docs.python.org/3/library/functions.html#float
+Python built-in float(x=0, /): Convert a string or number to a floating-point number, if possible.
+
+## Python format() Built-in | python format builtin function built-in | https://docs.python.org/3/library/functions.html#format
+Python built-in format(value, format_spec='', /): Return type(value).__format__(value, format_spec)
+
+## Python frozenset() Built-in | python frozenset builtin function built-in | https://docs.python.org/3/library/functions.html#frozenset
+Python built-in frozenset(iterable=(), /): Build an immutable unordered collection of unique elements.
+
+## Python getattr() Built-in | python getattr builtin function built-in | https://docs.python.org/3/library/functions.html#getattr
+Python built-in getattr(object, name[, default]): -> value
+
+## Python globals() Built-in | python globals builtin function built-in | https://docs.python.org/3/library/functions.html#globals
+Python built-in globals(): Return the dictionary containing the current scope's global variables.
+
+## Python hasattr() Built-in | python hasattr builtin function built-in | https://docs.python.org/3/library/functions.html#hasattr
+Python built-in hasattr(obj, name, /): Return whether the object has an attribute with the given name.
+
+## Python hash() Built-in | python hash builtin function built-in | https://docs.python.org/3/library/functions.html#hash
+Python built-in hash(obj, /): Return the hash value for the given object.
+
+## Python help() Built-in | python help builtin function built-in | https://docs.python.org/3/library/functions.html#help
+Python built-in help(*args, **kwds): Define the builtin 'help'.
+
+## Python hex() Built-in | python hex builtin function built-in | https://docs.python.org/3/library/functions.html#hex
+Python built-in hex(number, /): Return the hexadecimal representation of an integer.
+
+## Python id() Built-in | python id builtin function built-in | https://docs.python.org/3/library/functions.html#id
+Python built-in id(obj, /): Return the identity of an object.
+
+## Python input() Built-in | python input builtin function built-in | https://docs.python.org/3/library/functions.html#input
+Python built-in input(prompt='', /): Read a string from standard input. The trailing newline is stripped.
+
+## Python int() Built-in | python int builtin function built-in | https://docs.python.org/3/library/functions.html#int
+Python built-in int([x]): -> integer int(x, base=10) -> integer
+
+## Python isinstance() Built-in | python isinstance builtin function built-in | https://docs.python.org/3/library/functions.html#isinstance
+Python built-in isinstance(obj, class_or_tuple, /): Return whether an object is an instance of a class or of a subclass thereof.
+
+## Python issubclass() Built-in | python issubclass builtin function built-in | https://docs.python.org/3/library/functions.html#issubclass
+Python built-in issubclass(cls, class_or_tuple, /): Return whether 'cls' is derived from another class or is the same class.
+
+## Python iter() Built-in | python iter builtin function built-in | https://docs.python.org/3/library/functions.html#iter
+Python built-in iter(iterable): -> iterator iter(callable, sentinel) -> iterator
+
+## Python len() Built-in | python len builtin function built-in | https://docs.python.org/3/library/functions.html#len
+Python built-in len(obj, /): Return the number of items in a container.
+
+## Python license() Built-in | python license builtin function built-in | https://docs.python.org/3/library/functions.html#license
+Python built-in license(): interactive prompt objects for printing the license text, a list of contributors and the copyright notice.
+
+## Python list() Built-in | python list builtin function built-in | https://docs.python.org/3/library/functions.html#list
+Python built-in list(iterable=(), /): Built-in mutable sequence.
+
+## Python locals() Built-in | python locals builtin function built-in | https://docs.python.org/3/library/functions.html#locals
+Python built-in locals(): Return a dictionary containing the current scope's local variables.
+
+## Python map() Built-in | python map builtin function built-in | https://docs.python.org/3/library/functions.html#map
+Python built-in map(function, iterable, /, *iterables): Make an iterator that computes the function using arguments from each of the iterables. Stops when the shortest iterable is exhausted.
+
+## Python max() Built-in | python max builtin function built-in | https://docs.python.org/3/library/functions.html#max
+Python built-in max(iterable, *[, default=obj, key=func]): -> value max(arg1, arg2, *args, *[, key=func]) -> value
+
+## Python memoryview() Built-in | python memoryview builtin function built-in | https://docs.python.org/3/library/functions.html#memoryview
+Python built-in memoryview(object): Create a new memoryview object which references the given object.
+
+## Python min() Built-in | python min builtin function built-in | https://docs.python.org/3/library/functions.html#min
+Python built-in min(iterable, *[, default=obj, key=func]): -> value min(arg1, arg2, *args, *[, key=func]) -> value
+
+## Python next() Built-in | python next builtin function built-in | https://docs.python.org/3/library/functions.html#next
+Python built-in next(iterator[, default]):
+
+## Python object() Built-in | python object builtin function built-in | https://docs.python.org/3/library/functions.html#object
+Python built-in object(): The base class of the class hierarchy.
+
+## Python oct() Built-in | python oct builtin function built-in | https://docs.python.org/3/library/functions.html#oct
+Python built-in oct(number, /): Return the octal representation of an integer.
+
+## Python open() Built-in | python open builtin function built-in | https://docs.python.org/3/library/functions.html#open
+Python built-in open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None): Open file and return a stream. Raise OSError upon failure.
+
+## Python ord() Built-in | python ord builtin function built-in | https://docs.python.org/3/library/functions.html#ord
+Python built-in ord(character, /): Return the ordinal value of a character.
+
+## Python pow() Built-in | python pow builtin function built-in | https://docs.python.org/3/library/functions.html#pow
+Python built-in pow(base, exp, mod=None): Equivalent to base**exp with 2 arguments or base**exp % mod with 3 arguments
+
+## Python print() Built-in | python print builtin function built-in | https://docs.python.org/3/library/functions.html#print
+Python built-in print(*args, sep=' ', end='\n', file=None, flush=False): Prints the values to a stream, or to sys.stdout by default.
+
+## Python property() Built-in | python property builtin function built-in | https://docs.python.org/3/library/functions.html#property
+Python built-in property(fget=None, fset=None, fdel=None, doc=None): Property attribute.
+
+## Python quit() Built-in | python quit builtin function built-in | https://docs.python.org/3/library/functions.html#quit
+Python built-in quit(code=None):
+
+## Python range() Built-in | python range builtin function built-in | https://docs.python.org/3/library/functions.html#range
+Python built-in range(stop): -> range object range(start, stop[, step]) -> range object
+
+## Python repr() Built-in | python repr builtin function built-in | https://docs.python.org/3/library/functions.html#repr
+Python built-in repr(obj, /): Return the canonical string representation of the object.
+
+## Python reversed() Built-in | python reversed builtin function built-in | https://docs.python.org/3/library/functions.html#reversed
+Python built-in reversed(sequence, /): Return a reverse iterator over the values of the given sequence.
+
+## Python round() Built-in | python round builtin function built-in | https://docs.python.org/3/library/functions.html#round
+Python built-in round(number, ndigits=None): Round a number to a given precision in decimal digits.
+
+## Python set() Built-in | python set builtin function built-in | https://docs.python.org/3/library/functions.html#set
+Python built-in set(iterable=(), /): Build an unordered collection of unique elements.
+
+## Python setattr() Built-in | python setattr builtin function built-in | https://docs.python.org/3/library/functions.html#setattr
+Python built-in setattr(obj, name, value, /): Sets the named attribute on the given object to the specified value.
+
+## Python slice() Built-in | python slice builtin function built-in | https://docs.python.org/3/library/functions.html#slice
+Python built-in slice(stop): slice(start, stop[, step])
+
+## Python sorted() Built-in | python sorted builtin function built-in | https://docs.python.org/3/library/functions.html#sorted
+Python built-in sorted(iterable, /, *, key=None, reverse=False): Return a new list containing all items from the iterable in ascending order.
+
+## Python staticmethod() Built-in | python staticmethod builtin function built-in | https://docs.python.org/3/library/functions.html#staticmethod
+Python built-in staticmethod(function, /): Convert a function to be a static method.
+
+## Python str() Built-in | python str builtin function built-in | https://docs.python.org/3/library/functions.html#str
+Python built-in str(object=''): -> str str(bytes_or_buffer[, encoding[, errors]]) -> str
+
+## Python sum() Built-in | python sum builtin function built-in | https://docs.python.org/3/library/functions.html#sum
+Python built-in sum(iterable, /, start=0): Return the sum of a 'start' value (default: 0) plus an iterable of numbers
+
+## Python super() Built-in | python super builtin function built-in | https://docs.python.org/3/library/functions.html#super
+Python built-in super(): -> same as super(__class__, <first argument>) super(type) -> unbound super object super(type, obj) -> bound super object; requires isinstance(obj, type) super(type, type2) -> bound super object; requires issubclass(type2, type) Typical use to call a cooperative superclass method: class C(B): def meth(self, arg): super().meth(arg) This works for class methods too: class C(B): @classmethod def cmeth(cls, arg): super().cmeth(arg)
+
+## Python tuple() Built-in | python tuple builtin function built-in | https://docs.python.org/3/library/functions.html#tuple
+Python built-in tuple(iterable=(), /): Built-in immutable sequence.
+
+## Python type() Built-in | python type builtin function built-in | https://docs.python.org/3/library/functions.html#type
+Python built-in type(object): -> the object's type type(name, bases, dict, **kwds) -> a new type
+
+## Python vars() Built-in | python vars builtin function built-in | https://docs.python.org/3/library/functions.html#vars
+Python built-in vars([object]): -> dictionary
+
+## Python zip() Built-in | python zip builtin function built-in | https://docs.python.org/3/library/functions.html#zip
+Python built-in zip(*iterables, strict=False): The zip object yields n-length tuples, where n is the number of iterables passed as positional arguments to zip(). The i-th element in every tuple comes from the i-th iterable argument to zip(). This continues until the shortest argument is exhausted.
+
+## Python str.capitalize() Method | python str capitalize method str.capitalize | https://docs.python.org/3/library/stdtypes.html#str.capitalize
+Python str.capitalize(): Return a capitalized version of the string.
+
+## Python str.casefold() Method | python str casefold method str.casefold | https://docs.python.org/3/library/stdtypes.html#str.casefold
+Python str.casefold(): Return a version of the string suitable for caseless comparisons.
+
+## Python str.center() Method | python str center method str.center | https://docs.python.org/3/library/stdtypes.html#str.center
+Python str.center(): Return a centered string of length width.
+
+## Python str.count() Method | python str count method str.count | https://docs.python.org/3/library/stdtypes.html#str.count
+Python str.count(): Return the number of non-overlapping occurrences of substring sub in string S[start:end].
+
+## Python str.encode() Method | python str encode method str.encode | https://docs.python.org/3/library/stdtypes.html#str.encode
+Python str.encode(): Encode the string using the codec registered for encoding.
+
+## Python str.endswith() Method | python str endswith method str.endswith | https://docs.python.org/3/library/stdtypes.html#str.endswith
+Python str.endswith(): Return True if the string ends with the specified suffix, False otherwise.
+
+## Python str.expandtabs() Method | python str expandtabs method str.expandtabs | https://docs.python.org/3/library/stdtypes.html#str.expandtabs
+Python str.expandtabs(): Return a copy where all tab characters are expanded using spaces.
+
+## Python str.find() Method | python str find method str.find | https://docs.python.org/3/library/stdtypes.html#str.find
+Python str.find(): Return the lowest index in S where substring sub is found, such that sub is contained within S[start:end].
+
+## Python str.format() Method | python str format method str.format | https://docs.python.org/3/library/stdtypes.html#str.format
+Python str.format(): Return a formatted version of the string, using substitutions from args and kwargs. The substitutions are identified by braces ('{' and '}').
+
+## Python str.format_map() Method | python str format_map method str.format_map | https://docs.python.org/3/library/stdtypes.html#str.format_map
+Python str.format_map(): Return a formatted version of the string, using substitutions from mapping. The substitutions are identified by braces ('{' and '}').
+
+## Python str.index() Method | python str index method str.index | https://docs.python.org/3/library/stdtypes.html#str.index
+Python str.index(): Return the lowest index in S where substring sub is found, such that sub is contained within S[start:end].
+
+## Python str.isalnum() Method | python str isalnum method str.isalnum | https://docs.python.org/3/library/stdtypes.html#str.isalnum
+Python str.isalnum(): Return True if the string is an alpha-numeric string, False otherwise.
+
+## Python str.isalpha() Method | python str isalpha method str.isalpha | https://docs.python.org/3/library/stdtypes.html#str.isalpha
+Python str.isalpha(): Return True if the string is an alphabetic string, False otherwise.
+
+## Python str.isascii() Method | python str isascii method str.isascii | https://docs.python.org/3/library/stdtypes.html#str.isascii
+Python str.isascii(): Return True if all characters in the string are ASCII, False otherwise.
+
+## Python str.isdecimal() Method | python str isdecimal method str.isdecimal | https://docs.python.org/3/library/stdtypes.html#str.isdecimal
+Python str.isdecimal(): Return True if the string is a decimal string, False otherwise.
+
+## Python str.isdigit() Method | python str isdigit method str.isdigit | https://docs.python.org/3/library/stdtypes.html#str.isdigit
+Python str.isdigit(): Return True if the string is a digit string, False otherwise.
+
+## Python str.isidentifier() Method | python str isidentifier method str.isidentifier | https://docs.python.org/3/library/stdtypes.html#str.isidentifier
+Python str.isidentifier(): Return True if the string is a valid Python identifier, False otherwise.
+
+## Python str.islower() Method | python str islower method str.islower | https://docs.python.org/3/library/stdtypes.html#str.islower
+Python str.islower(): Return True if the string is a lowercase string, False otherwise.
+
+## Python str.isnumeric() Method | python str isnumeric method str.isnumeric | https://docs.python.org/3/library/stdtypes.html#str.isnumeric
+Python str.isnumeric(): Return True if the string is a numeric string, False otherwise.
+
+## Python str.isprintable() Method | python str isprintable method str.isprintable | https://docs.python.org/3/library/stdtypes.html#str.isprintable
+Python str.isprintable(): Return True if all characters in the string are printable, False otherwise.
+
+## Python str.isspace() Method | python str isspace method str.isspace | https://docs.python.org/3/library/stdtypes.html#str.isspace
+Python str.isspace(): Return True if the string is a whitespace string, False otherwise.
+
+## Python str.istitle() Method | python str istitle method str.istitle | https://docs.python.org/3/library/stdtypes.html#str.istitle
+Python str.istitle(): Return True if the string is a title-cased string, False otherwise.
+
+## Python str.isupper() Method | python str isupper method str.isupper | https://docs.python.org/3/library/stdtypes.html#str.isupper
+Python str.isupper(): Return True if the string is an uppercase string, False otherwise.
+
+## Python str.join() Method | python str join method str.join | https://docs.python.org/3/library/stdtypes.html#str.join
+Python str.join(): Concatenate any number of strings.
+
+## Python str.ljust() Method | python str ljust method str.ljust | https://docs.python.org/3/library/stdtypes.html#str.ljust
+Python str.ljust(): Return a left-justified string of length width.
+
+## Python str.lower() Method | python str lower method str.lower | https://docs.python.org/3/library/stdtypes.html#str.lower
+Python str.lower(): Return a copy of the string converted to lowercase.
+
+## Python str.lstrip() Method | python str lstrip method str.lstrip | https://docs.python.org/3/library/stdtypes.html#str.lstrip
+Python str.lstrip(): Return a copy of the string with leading whitespace removed.
+
+## Python str.maketrans() Method | python str maketrans method str.maketrans | https://docs.python.org/3/library/stdtypes.html#str.maketrans
+Python str.maketrans(): Return a translation table usable for str.translate().
+
+## Python str.partition() Method | python str partition method str.partition | https://docs.python.org/3/library/stdtypes.html#str.partition
+Python str.partition(): Partition the string into three parts using the given separator.
+
+## Python str.removeprefix() Method | python str removeprefix method str.removeprefix | https://docs.python.org/3/library/stdtypes.html#str.removeprefix
+Python str.removeprefix(): Return a str with the given prefix string removed if present.
+
+## Python str.removesuffix() Method | python str removesuffix method str.removesuffix | https://docs.python.org/3/library/stdtypes.html#str.removesuffix
+Python str.removesuffix(): Return a str with the given suffix string removed if present.
+
+## Python str.replace() Method | python str replace method str.replace | https://docs.python.org/3/library/stdtypes.html#str.replace
+Python str.replace(): Return a copy with all occurrences of substring old replaced by new.
+
+## Python str.rfind() Method | python str rfind method str.rfind | https://docs.python.org/3/library/stdtypes.html#str.rfind
+Python str.rfind(): Return the highest index in S where substring sub is found, such that sub is contained within S[start:end].
+
+## Python str.rindex() Method | python str rindex method str.rindex | https://docs.python.org/3/library/stdtypes.html#str.rindex
+Python str.rindex(): Return the highest index in S where substring sub is found, such that sub is contained within S[start:end].
+
+## Python str.rjust() Method | python str rjust method str.rjust | https://docs.python.org/3/library/stdtypes.html#str.rjust
+Python str.rjust(): Return a right-justified string of length width.
+
+## Python str.rpartition() Method | python str rpartition method str.rpartition | https://docs.python.org/3/library/stdtypes.html#str.rpartition
+Python str.rpartition(): Partition the string into three parts using the given separator.
+
+## Python str.rsplit() Method | python str rsplit method str.rsplit | https://docs.python.org/3/library/stdtypes.html#str.rsplit
+Python str.rsplit(): Return a list of the substrings in the string, using sep as the separator string.
+
+## Python str.rstrip() Method | python str rstrip method str.rstrip | https://docs.python.org/3/library/stdtypes.html#str.rstrip
+Python str.rstrip(): Return a copy of the string with trailing whitespace removed.
+
+## Python str.split() Method | python str split method str.split | https://docs.python.org/3/library/stdtypes.html#str.split
+Python str.split(): Return a list of the substrings in the string, using sep as the separator string.
+
+## Python str.splitlines() Method | python str splitlines method str.splitlines | https://docs.python.org/3/library/stdtypes.html#str.splitlines
+Python str.splitlines(): Return a list of the lines in the string, breaking at line boundaries.
+
+## Python str.startswith() Method | python str startswith method str.startswith | https://docs.python.org/3/library/stdtypes.html#str.startswith
+Python str.startswith(): Return True if the string starts with the specified prefix, False otherwise.
+
+## Python str.strip() Method | python str strip method str.strip | https://docs.python.org/3/library/stdtypes.html#str.strip
+Python str.strip(): Return a copy of the string with leading and trailing whitespace removed.
+
+## Python str.swapcase() Method | python str swapcase method str.swapcase | https://docs.python.org/3/library/stdtypes.html#str.swapcase
+Python str.swapcase(): Convert uppercase characters to lowercase and lowercase characters to uppercase.
+
+## Python str.title() Method | python str title method str.title | https://docs.python.org/3/library/stdtypes.html#str.title
+Python str.title(): Return a version of the string where each word is titlecased.
+
+## Python str.translate() Method | python str translate method str.translate | https://docs.python.org/3/library/stdtypes.html#str.translate
+Python str.translate(): Replace each character in the string using the given translation table.
+
+## Python str.upper() Method | python str upper method str.upper | https://docs.python.org/3/library/stdtypes.html#str.upper
+Python str.upper(): Return a copy of the string converted to uppercase.
+
+## Python str.zfill() Method | python str zfill method str.zfill | https://docs.python.org/3/library/stdtypes.html#str.zfill
+Python str.zfill(): Pad a numeric string with zeros on the left, to fill a field of the given width.
+
+## Python dict.clear() Method | python dict clear method dict.clear | https://docs.python.org/3/library/stdtypes.html#dict.clear
+Python dict.clear(): Remove all items from the dict.
+
+## Python dict.copy() Method | python dict copy method dict.copy | https://docs.python.org/3/library/stdtypes.html#dict.copy
+Python dict.copy(): Return a shallow copy of the dict.
+
+## Python dict.fromkeys() Method | python dict fromkeys method dict.fromkeys | https://docs.python.org/3/library/stdtypes.html#dict.fromkeys
+Python dict.fromkeys(): Create a new dictionary with keys from iterable and values set to value.
+
+## Python dict.get() Method | python dict get method dict.get | https://docs.python.org/3/library/stdtypes.html#dict.get
+Python dict.get(): Return the value for key if key is in the dictionary, else default.
+
+## Python dict.items() Method | python dict items method dict.items | https://docs.python.org/3/library/stdtypes.html#dict.items
+Python dict.items(): Return a set-like object providing a view on the dict's items.
+
+## Python dict.keys() Method | python dict keys method dict.keys | https://docs.python.org/3/library/stdtypes.html#dict.keys
+Python dict.keys(): Return a set-like object providing a view on the dict's keys.
+
+## Python dict.pop() Method | python dict pop method dict.pop | https://docs.python.org/3/library/stdtypes.html#dict.pop
+Python dict.pop(): D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
+
+## Python dict.popitem() Method | python dict popitem method dict.popitem | https://docs.python.org/3/library/stdtypes.html#dict.popitem
+Python dict.popitem(): Remove and return a (key, value) pair as a 2-tuple.
+
+## Python dict.setdefault() Method | python dict setdefault method dict.setdefault | https://docs.python.org/3/library/stdtypes.html#dict.setdefault
+Python dict.setdefault(): Insert key with a value of default if key is not in the dictionary.
+
+## Python dict.update() Method | python dict update method dict.update | https://docs.python.org/3/library/stdtypes.html#dict.update
+Python dict.update(): D.update([E, ]**F) -> None. Update D from mapping/iterable E and F. If E is present and has a .keys() method, then does: for k in E.keys(): D[k] = E[k] If E is present and lacks a .keys() method, then does: for k, v in E: D[k] = v In either case, this is followed by: for k in F: D[k] = F[k]
+
+## Python dict.values() Method | python dict values method dict.values | https://docs.python.org/3/library/stdtypes.html#dict.values
+Python dict.values(): Return an object providing a view on the dict's values.
+
+## Python set.add() Method | python set add method set.add | https://docs.python.org/3/library/stdtypes.html#frozenset.add
+Python set.add(): Add an element to a set.
+
+## Python set.clear() Method | python set clear method set.clear | https://docs.python.org/3/library/stdtypes.html#frozenset.clear
+Python set.clear(): Remove all elements from this set.
+
+## Python set.copy() Method | python set copy method set.copy | https://docs.python.org/3/library/stdtypes.html#frozenset.copy
+Python set.copy(): Return a shallow copy of a set.
+
+## Python set.difference() Method | python set difference method set.difference | https://docs.python.org/3/library/stdtypes.html#frozenset.difference
+Python set.difference(): Return a new set with elements in the set that are not in the others.
+
+## Python set.difference_update() Method | python set difference_update method set.difference_update | https://docs.python.org/3/library/stdtypes.html#frozenset.difference_update
+Python set.difference_update(): Update the set, removing elements found in others.
+
+## Python set.discard() Method | python set discard method set.discard | https://docs.python.org/3/library/stdtypes.html#frozenset.discard
+Python set.discard(): Remove an element from a set if it is a member.
+
+## Python set.intersection() Method | python set intersection method set.intersection | https://docs.python.org/3/library/stdtypes.html#frozenset.intersection
+Python set.intersection(): Return a new set with elements common to the set and all others.
+
+## Python set.intersection_update() Method | python set intersection_update method set.intersection_update | https://docs.python.org/3/library/stdtypes.html#frozenset.intersection_update
+Python set.intersection_update(): Update the set, keeping only elements found in it and all others.
+
+## Python set.isdisjoint() Method | python set isdisjoint method set.isdisjoint | https://docs.python.org/3/library/stdtypes.html#frozenset.isdisjoint
+Python set.isdisjoint(): Return True if two sets have a null intersection.
+
+## Python set.issubset() Method | python set issubset method set.issubset | https://docs.python.org/3/library/stdtypes.html#frozenset.issubset
+Python set.issubset(): Report whether another set contains this set.
+
+## Python set.issuperset() Method | python set issuperset method set.issuperset | https://docs.python.org/3/library/stdtypes.html#frozenset.issuperset
+Python set.issuperset(): Report whether this set contains another set.
+
+## Python set.pop() Method | python set pop method set.pop | https://docs.python.org/3/library/stdtypes.html#frozenset.pop
+Python set.pop(): Remove and return an arbitrary set element.
+
+## Python set.remove() Method | python set remove method set.remove | https://docs.python.org/3/library/stdtypes.html#frozenset.remove
+Python set.remove(): Remove an element from a set; it must be a member.
+
+## Python set.symmetric_difference() Method | python set symmetric_difference method set.symmetric_difference | https://docs.python.org/3/library/stdtypes.html#frozenset.symmetric_difference
+Python set.symmetric_difference(): Return a new set with elements in either the set or other but not both.
+
+## Python set.symmetric_difference_update() Method | python set symmetric_difference_update method set.symmetric_difference_update | https://docs.python.org/3/library/stdtypes.html#frozenset.symmetric_difference_update
+Python set.symmetric_difference_update(): Update the set, keeping only elements found in either set, but not in both.
+
+## Python set.union() Method | python set union method set.union | https://docs.python.org/3/library/stdtypes.html#frozenset.union
+Python set.union(): Return a new set with elements from the set and all others.
+
+## Python set.update() Method | python set update method set.update | https://docs.python.org/3/library/stdtypes.html#frozenset.update
+Python set.update(): Update the set, adding elements from all others.
+
+## Python bytes.capitalize() Method | python bytes capitalize method bytes.capitalize | https://docs.python.org/3/library/stdtypes.html#bytes.capitalize
+Python bytes.capitalize(): B.capitalize() -> copy of B
+
+## Python bytes.center() Method | python bytes center method bytes.center | https://docs.python.org/3/library/stdtypes.html#bytes.center
+Python bytes.center(): Return a centered string of length width.
+
+## Python bytes.count() Method | python bytes count method bytes.count | https://docs.python.org/3/library/stdtypes.html#bytes.count
+Python bytes.count(): Return the number of non-overlapping occurrences of subsection 'sub' in bytes B[start:end].
+
+## Python bytes.decode() Method | python bytes decode method bytes.decode | https://docs.python.org/3/library/stdtypes.html#bytes.decode
+Python bytes.decode(): Decode the bytes using the codec registered for encoding.
+
+## Python bytes.endswith() Method | python bytes endswith method bytes.endswith | https://docs.python.org/3/library/stdtypes.html#bytes.endswith
+Python bytes.endswith(): Return True if the bytes ends with the specified suffix, False otherwise.
+
+## Python bytes.expandtabs() Method | python bytes expandtabs method bytes.expandtabs | https://docs.python.org/3/library/stdtypes.html#bytes.expandtabs
+Python bytes.expandtabs(): Return a copy where all tab characters are expanded using spaces.
+
+## Python bytes.find() Method | python bytes find method bytes.find | https://docs.python.org/3/library/stdtypes.html#bytes.find
+Python bytes.find(): Return the lowest index in B where subsection 'sub' is found, such that 'sub' is contained within B[start,end].
+
+## Python bytes.fromhex() Method | python bytes fromhex method bytes.fromhex | https://docs.python.org/3/library/stdtypes.html#bytes.fromhex
+Python bytes.fromhex(): Create a bytes object from a string of hexadecimal numbers.
+
+## Python bytes.hex() Method | python bytes hex method bytes.hex | https://docs.python.org/3/library/stdtypes.html#bytes.hex
+Python bytes.hex(): Create a string of hexadecimal numbers from a bytes object.
+
+## Python bytes.index() Method | python bytes index method bytes.index | https://docs.python.org/3/library/stdtypes.html#bytes.index
+Python bytes.index(): Return the lowest index in B where subsection 'sub' is found, such that 'sub' is contained within B[start,end].
+
+## Python bytes.isalnum() Method | python bytes isalnum method bytes.isalnum | https://docs.python.org/3/library/stdtypes.html#bytes.isalnum
+Python bytes.isalnum(): B.isalnum() -> bool
+
+## Python bytes.isalpha() Method | python bytes isalpha method bytes.isalpha | https://docs.python.org/3/library/stdtypes.html#bytes.isalpha
+Python bytes.isalpha(): B.isalpha() -> bool
+
+## Python bytes.isascii() Method | python bytes isascii method bytes.isascii | https://docs.python.org/3/library/stdtypes.html#bytes.isascii
+Python bytes.isascii(): B.isascii() -> bool
+
+## Python bytes.isdigit() Method | python bytes isdigit method bytes.isdigit | https://docs.python.org/3/library/stdtypes.html#bytes.isdigit
+Python bytes.isdigit(): B.isdigit() -> bool
+
+## Python bytes.islower() Method | python bytes islower method bytes.islower | https://docs.python.org/3/library/stdtypes.html#bytes.islower
+Python bytes.islower(): B.islower() -> bool
+
+## Python bytes.isspace() Method | python bytes isspace method bytes.isspace | https://docs.python.org/3/library/stdtypes.html#bytes.isspace
+Python bytes.isspace(): B.isspace() -> bool
+
+## Python bytes.istitle() Method | python bytes istitle method bytes.istitle | https://docs.python.org/3/library/stdtypes.html#bytes.istitle
+Python bytes.istitle(): B.istitle() -> bool
+
+## Python bytes.isupper() Method | python bytes isupper method bytes.isupper | https://docs.python.org/3/library/stdtypes.html#bytes.isupper
+Python bytes.isupper(): B.isupper() -> bool
+
+## Python bytes.join() Method | python bytes join method bytes.join | https://docs.python.org/3/library/stdtypes.html#bytes.join
+Python bytes.join(): Concatenate any number of bytes objects.
+
+## Python bytes.ljust() Method | python bytes ljust method bytes.ljust | https://docs.python.org/3/library/stdtypes.html#bytes.ljust
+Python bytes.ljust(): Return a left-justified string of length width.
+
+## Python bytes.lower() Method | python bytes lower method bytes.lower | https://docs.python.org/3/library/stdtypes.html#bytes.lower
+Python bytes.lower(): B.lower() -> copy of B
+
+## Python bytes.lstrip() Method | python bytes lstrip method bytes.lstrip | https://docs.python.org/3/library/stdtypes.html#bytes.lstrip
+Python bytes.lstrip(): Strip leading bytes contained in the argument.
+
+## Python bytes.maketrans() Method | python bytes maketrans method bytes.maketrans | https://docs.python.org/3/library/stdtypes.html#bytes.maketrans
+Python bytes.maketrans(): Return a translation table usable for the bytes or bytearray translate method.
+
+## Python bytes.partition() Method | python bytes partition method bytes.partition | https://docs.python.org/3/library/stdtypes.html#bytes.partition
+Python bytes.partition(): Partition the bytes into three parts using the given separator.
+
+## Python bytes.removeprefix() Method | python bytes removeprefix method bytes.removeprefix | https://docs.python.org/3/library/stdtypes.html#bytes.removeprefix
+Python bytes.removeprefix(): Return a bytes object with the given prefix string removed if present.
+
+## Python bytes.removesuffix() Method | python bytes removesuffix method bytes.removesuffix | https://docs.python.org/3/library/stdtypes.html#bytes.removesuffix
+Python bytes.removesuffix(): Return a bytes object with the given suffix string removed if present.
+
+## Python bytes.replace() Method | python bytes replace method bytes.replace | https://docs.python.org/3/library/stdtypes.html#bytes.replace
+Python bytes.replace(): Return a copy with all occurrences of substring old replaced by new.
+
+## Python bytes.rfind() Method | python bytes rfind method bytes.rfind | https://docs.python.org/3/library/stdtypes.html#bytes.rfind
+Python bytes.rfind(): Return the highest index in B where subsection 'sub' is found, such that 'sub' is contained within B[start,end].
+
+## Python bytes.rindex() Method | python bytes rindex method bytes.rindex | https://docs.python.org/3/library/stdtypes.html#bytes.rindex
+Python bytes.rindex(): Return the highest index in B where subsection 'sub' is found, such that 'sub' is contained within B[start,end].
+
+## Python bytes.rjust() Method | python bytes rjust method bytes.rjust | https://docs.python.org/3/library/stdtypes.html#bytes.rjust
+Python bytes.rjust(): Return a right-justified string of length width.
+
+## Python bytes.rpartition() Method | python bytes rpartition method bytes.rpartition | https://docs.python.org/3/library/stdtypes.html#bytes.rpartition
+Python bytes.rpartition(): Partition the bytes into three parts using the given separator.
+
+## Python bytes.rsplit() Method | python bytes rsplit method bytes.rsplit | https://docs.python.org/3/library/stdtypes.html#bytes.rsplit
+Python bytes.rsplit(): Return a list of the sections in the bytes, using sep as the delimiter.
+
+## Python bytes.rstrip() Method | python bytes rstrip method bytes.rstrip | https://docs.python.org/3/library/stdtypes.html#bytes.rstrip
+Python bytes.rstrip(): Strip trailing bytes contained in the argument.
+
+## Python bytes.split() Method | python bytes split method bytes.split | https://docs.python.org/3/library/stdtypes.html#bytes.split
+Python bytes.split(): Return a list of the sections in the bytes, using sep as the delimiter.
+
+## Python bytes.splitlines() Method | python bytes splitlines method bytes.splitlines | https://docs.python.org/3/library/stdtypes.html#bytes.splitlines
+Python bytes.splitlines(): Return a list of the lines in the bytes, breaking at line boundaries.
+
+## Python bytes.startswith() Method | python bytes startswith method bytes.startswith | https://docs.python.org/3/library/stdtypes.html#bytes.startswith
+Python bytes.startswith(): Return True if the bytes starts with the specified prefix, False otherwise.
+
+## Python bytes.strip() Method | python bytes strip method bytes.strip | https://docs.python.org/3/library/stdtypes.html#bytes.strip
+Python bytes.strip(): Strip leading and trailing bytes contained in the argument.
+
+## Python bytes.swapcase() Method | python bytes swapcase method bytes.swapcase | https://docs.python.org/3/library/stdtypes.html#bytes.swapcase
+Python bytes.swapcase(): B.swapcase() -> copy of B
+
+## Python bytes.title() Method | python bytes title method bytes.title | https://docs.python.org/3/library/stdtypes.html#bytes.title
+Python bytes.title(): B.title() -> copy of B
+
+## Python bytes.translate() Method | python bytes translate method bytes.translate | https://docs.python.org/3/library/stdtypes.html#bytes.translate
+Python bytes.translate(): Return a copy with each character mapped by the given translation table.
+
+## Python bytes.upper() Method | python bytes upper method bytes.upper | https://docs.python.org/3/library/stdtypes.html#bytes.upper
+Python bytes.upper(): B.upper() -> copy of B
+
+## Python bytes.zfill() Method | python bytes zfill method bytes.zfill | https://docs.python.org/3/library/stdtypes.html#bytes.zfill
+Python bytes.zfill(): Pad a numeric string with zeros on the left, to fill a field of the given width.
+
+## Python list.append() Method | python list append method list.append array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.append(): Append object to the end of the list.
+
+## Python list.extend() Method | python list extend method list.extend array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.extend(): Extend list by appending elements from the iterable.
+
+## Python list.insert() Method | python list insert method list.insert array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.insert(): Insert object before index.
+
+## Python list.remove() Method | python list remove method list.remove array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.remove(): Remove first occurrence of value.
+
+## Python list.pop() Method | python list pop method list.pop array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.pop(): Remove and return item at index (default last).
+
+## Python list.clear() Method | python list clear method list.clear array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.clear(): Remove all items from list.
+
+## Python list.index() Method | python list index method list.index array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.index(): Return first index of value.
+
+## Python list.count() Method | python list count method list.count array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.count(): Return number of occurrences of value.
+
+## Python list.sort() Method | python list sort method list.sort array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.sort(): Sort the list in ascending order and return None.
+
+## Python list.reverse() Method | python list reverse method list.reverse array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.reverse(): Reverse *IN PLACE*.
+
+## Python list.copy() Method | python list copy method list.copy array | https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+Python list.copy(): Return a shallow copy of the list.

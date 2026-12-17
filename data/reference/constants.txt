@@ -1,0 +1,148 @@
+## Newtonian constant of gravitation | newtonian constant of gravitation g physics value codata nist m 3 kg -1 s -2 | https://physics.nist.gov/cuu/Constants/index.html
+The Newtonian constant of gravitation (G) is 6.6743e-11 m^3 kg^-1 s^-2, with standard uncertainty 1.5e-15 (CODATA recommended value).
+
+## Planck constant | planck constant h physics value codata nist j hz -1 | https://physics.nist.gov/cuu/Constants/index.html
+The Planck constant (h) is 6.62607015e-34 J Hz^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Reduced Planck constant | reduced planck constant physics value codata nist j s | https://physics.nist.gov/cuu/Constants/index.html
+The reduced Planck constant (ħ) is 1.054571818e-34 J s exactly, by definition of the SI (CODATA recommended value).
+
+## Elementary charge Constant | elementary charge e physics constant value codata nist c | https://physics.nist.gov/cuu/Constants/index.html
+The elementary charge (e) is 1.602176634e-19 C exactly, by definition of the SI (CODATA recommended value).
+
+## Electron mass Constant | electron mass m physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The electron mass (mₑ) is 9.109383714e-31 kg, with standard uncertainty 2.8e-40 (CODATA recommended value).
+
+## Proton mass Constant | proton mass m physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The proton mass (mₚ) is 1.672621926e-27 kg, with standard uncertainty 5.2e-37 (CODATA recommended value).
+
+## Neutron mass Constant | neutron mass m physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The neutron mass (mₙ) is 1.674927501e-27 kg, with standard uncertainty 8.5e-37 (CODATA recommended value).
+
+## Atomic mass constant | atomic mass constant u physics value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The atomic mass constant (u) is 1.660539069e-27 kg, with standard uncertainty 5.2e-37 (CODATA recommended value).
+
+## Avogadro constant | avogadro constant n_a physics value codata nist mol -1 | https://physics.nist.gov/cuu/Constants/index.html
+The Avogadro constant (N_A) is 6.02214076e+23 mol^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Boltzmann constant | boltzmann constant k physics value codata nist j -1 | https://physics.nist.gov/cuu/Constants/index.html
+The Boltzmann constant (k) is 1.380649e-23 J K^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Molar gas constant | molar gas constant r physics value codata nist j mol -1 k | https://physics.nist.gov/cuu/Constants/index.html
+The molar gas constant (R) is 8.314462618 J mol^-1 K^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Faraday constant | faraday constant f physics value codata nist c mol -1 | https://physics.nist.gov/cuu/Constants/index.html
+The Faraday constant (F) is 96485.33212 C mol^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Stefan-Boltzmann constant | stefan-boltzmann constant physics value codata nist w m -2 k -4 | https://physics.nist.gov/cuu/Constants/index.html
+The Stefan-Boltzmann constant (σ) is 5.670374419e-08 W m^-2 K^-4 exactly, by definition of the SI (CODATA recommended value).
+
+## Vacuum electric permittivity Constant | vacuum electric permittivity physics constant value codata nist f m -1 | https://physics.nist.gov/cuu/Constants/index.html
+The vacuum electric permittivity (ε₀) is 8.854187819e-12 F m^-1, with standard uncertainty 1.4e-21 (CODATA recommended value).
+
+## Vacuum mag. permeability Constant | vacuum mag. permeability physics constant value codata nist n a -2 | https://physics.nist.gov/cuu/Constants/index.html
+The vacuum mag. permeability (μ₀) is 1.256637061e-06 N A^-2, with standard uncertainty 2e-16 (CODATA recommended value).
+
+## Fine-structure constant | fine-structure constant physics value codata nist | https://physics.nist.gov/cuu/Constants/index.html
+The fine-structure constant (α) is 0.007297352564 , with standard uncertainty 1.1e-12 (CODATA recommended value).
+
+## Rydberg constant | rydberg constant r physics value codata nist m -1 | https://physics.nist.gov/cuu/Constants/index.html
+The Rydberg constant (R∞) is 10973731.57 m^-1, with standard uncertainty 1.2e-05 (CODATA recommended value).
+
+## Bohr radius Constant | bohr radius a physics constant value codata nist m | https://physics.nist.gov/cuu/Constants/index.html
+The Bohr radius (a₀) is 5.291772105e-11 m, with standard uncertainty 8.2e-21 (CODATA recommended value).
+
+## Standard acceleration of gravity Constant | standard acceleration of gravity g physics constant value codata nist m s -2 | https://physics.nist.gov/cuu/Constants/index.html
+The standard acceleration of gravity (g) is 9.80665 m s^-2 exactly, by definition of the SI (CODATA recommended value).
+
+## Standard atmosphere Constant | standard atmosphere atm physics constant value codata nist pa | https://physics.nist.gov/cuu/Constants/index.html
+The standard atmosphere (atm) is 101325 Pa exactly, by definition of the SI (CODATA recommended value).
+
+## Electron volt Constant | electron volt ev physics constant value codata nist j | https://physics.nist.gov/cuu/Constants/index.html
+The electron volt (eV) is 1.602176634e-19 J exactly, by definition of the SI (CODATA recommended value).
+
+## Wien wavelength displacement law constant | wien wavelength displacement law constant b physics value codata nist m k | https://physics.nist.gov/cuu/Constants/index.html
+The Wien wavelength displacement law constant (b) is 0.002897771955 m K exactly, by definition of the SI (CODATA recommended value).
+
+## Josephson constant | josephson constant k_j physics value codata nist hz v -1 | https://physics.nist.gov/cuu/Constants/index.html
+The Josephson constant (K_J) is 4.835978484e+14 Hz V^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Von Klitzing constant | von klitzing constant r_k physics value codata nist ohm | https://physics.nist.gov/cuu/Constants/index.html
+The von Klitzing constant (R_K) is 25812.80746 ohm exactly, by definition of the SI (CODATA recommended value).
+
+## Bohr magneton Constant | bohr magneton _b physics constant value codata nist j t -1 | https://physics.nist.gov/cuu/Constants/index.html
+The Bohr magneton (μ_B) is 9.274010066e-24 J T^-1, with standard uncertainty 2.9e-33 (CODATA recommended value).
+
+## Nuclear magneton Constant | nuclear magneton _n physics constant value codata nist j t -1 | https://physics.nist.gov/cuu/Constants/index.html
+The nuclear magneton (μ_N) is 5.050783739e-27 J T^-1, with standard uncertainty 1.6e-36 (CODATA recommended value).
+
+## Classical electron radius Constant | classical electron radius r physics constant value codata nist m | https://physics.nist.gov/cuu/Constants/index.html
+The classical electron radius (rₑ) is 2.81794032e-15 m, with standard uncertainty 1.3e-24 (CODATA recommended value).
+
+## Compton wavelength Constant | compton wavelength _c physics constant value codata nist m | https://physics.nist.gov/cuu/Constants/index.html
+The Compton wavelength (λ_C) is 2.426310235e-12 m, with standard uncertainty 7.6e-22 (CODATA recommended value).
+
+## Electron g factor Constant | electron g factor physics constant value codata nist | https://physics.nist.gov/cuu/Constants/index.html
+The electron g factor (gₑ) is -2.002319304 , with standard uncertainty 3.6e-13 (CODATA recommended value).
+
+## Proton-electron mass ratio Constant | proton-electron mass ratio m physics constant value codata nist | https://physics.nist.gov/cuu/Constants/index.html
+The proton-electron mass ratio (mₚ/mₑ) is 1836.152673 , with standard uncertainty 3.2e-08 (CODATA recommended value).
+
+## Planck length Constant | planck length l_p physics constant value codata nist m | https://physics.nist.gov/cuu/Constants/index.html
+The Planck length (l_P) is 1.616255e-35 m, with standard uncertainty 1.8e-40 (CODATA recommended value).
+
+## Planck mass Constant | planck mass m_p physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The Planck mass (m_P) is 2.176434e-08 kg, with standard uncertainty 2.4e-13 (CODATA recommended value).
+
+## Planck time Constant | planck time t_p physics constant value codata nist s | https://physics.nist.gov/cuu/Constants/index.html
+The Planck time (t_P) is 5.391247e-44 s, with standard uncertainty 6e-49 (CODATA recommended value).
+
+## Planck temperature Constant | planck temperature t_p physics constant value codata nist k | https://physics.nist.gov/cuu/Constants/index.html
+The Planck temperature (T_P) is 1.416784e+32 K, with standard uncertainty 1.6e+27 (CODATA recommended value).
+
+## First radiation constant | first radiation constant c physics value codata nist w m 2 | https://physics.nist.gov/cuu/Constants/index.html
+The first radiation constant (c₁) is 3.741771852e-16 W m^2 exactly, by definition of the SI (CODATA recommended value).
+
+## Second radiation constant | second radiation constant c physics value codata nist m k | https://physics.nist.gov/cuu/Constants/index.html
+The second radiation constant (c₂) is 0.01438776878 m K exactly, by definition of the SI (CODATA recommended value).
+
+## Loschmidt constant (273.15 K, 101.325 kPa) | loschmidt constant 273.15 k 101.325 kpa n physics value codata nist m -3 | https://physics.nist.gov/cuu/Constants/index.html
+The Loschmidt constant (273.15 K, 101.325 kPa) (n₀) is 2.686780112e+25 m^-3 exactly, by definition of the SI (CODATA recommended value).
+
+## Molar volume of ideal gas (273.15 K, 101.325 kPa) Constant | molar volume of ideal gas 273.15 k 101.325 kpa v_m physics constant value codata nist m 3 mol -1 | https://physics.nist.gov/cuu/Constants/index.html
+The molar volume of ideal gas (273.15 K, 101.325 kPa) (V_m) is 0.02241396955 m^3 mol^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Characteristic impedance of vacuum Constant | characteristic impedance of vacuum z physics constant value codata nist ohm | https://physics.nist.gov/cuu/Constants/index.html
+The characteristic impedance of vacuum (Z₀) is 376.7303134 ohm, with standard uncertainty 5.9e-08 (CODATA recommended value).
+
+## Unified atomic mass unit Constant | unified atomic mass unit u physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The unified atomic mass unit (u) is 1.660539069e-27 kg, with standard uncertainty 5.2e-37 (CODATA recommended value).
+
+## Muon mass Constant | muon mass m_ physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The muon mass (m_μ) is 1.883531627e-28 kg, with standard uncertainty 4.2e-36 (CODATA recommended value).
+
+## Tau mass Constant | tau mass m_ physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The tau mass (m_τ) is 3.16754e-27 kg, with standard uncertainty 2.1e-31 (CODATA recommended value).
+
+## Alpha particle mass Constant | alpha particle mass m_ physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The alpha particle mass (m_α) is 6.644657345e-27 kg, with standard uncertainty 2.1e-36 (CODATA recommended value).
+
+## Deuteron mass Constant | deuteron mass m_d physics constant value codata nist kg | https://physics.nist.gov/cuu/Constants/index.html
+The deuteron mass (m_d) is 3.343583777e-27 kg, with standard uncertainty 1e-36 (CODATA recommended value).
+
+## Conductance quantum Constant | conductance quantum g physics constant value codata nist s | https://physics.nist.gov/cuu/Constants/index.html
+The conductance quantum (G₀) is 7.74809173e-05 S exactly, by definition of the SI (CODATA recommended value).
+
+## Wien frequency displacement law constant | wien frequency displacement law constant b physics value codata nist hz k -1 | https://physics.nist.gov/cuu/Constants/index.html
+The Wien frequency displacement law constant (b′) is 5.878925758e+10 Hz K^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Molar Planck constant | molar planck constant n_a h physics value codata nist j hz -1 mol | https://physics.nist.gov/cuu/Constants/index.html
+The molar Planck constant (N_A h) is 3.990312713e-10 J Hz^-1 mol^-1 exactly, by definition of the SI (CODATA recommended value).
+
+## Electron charge to mass quotient Constant | electron charge to mass quotient e m physics constant value codata nist c kg -1 | https://physics.nist.gov/cuu/Constants/index.html
+The electron charge to mass quotient (−e/mₑ) is -1.758820008e+11 C kg^-1, with standard uncertainty 55 (CODATA recommended value).
+
+## Standard-state pressure Constant | standard-state pressure p physics constant value codata nist pa | https://physics.nist.gov/cuu/Constants/index.html
+The standard-state pressure (p°) is 100000 Pa exactly, by definition of the SI (CODATA recommended value).
+
+

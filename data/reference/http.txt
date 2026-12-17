@@ -1,0 +1,140 @@
+## HTTP 100 Continue | http 100 continue status code error response informational website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/100
+HTTP 100 Continue (informational): The server got the request headers and the client should send the body.
+
+## HTTP 101 Switching Protocols | http 101 switching protocols status code error response informational website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/101
+HTTP 101 Switching Protocols (informational): The server agrees to change protocol, for example to WebSocket.
+
+## HTTP 103 Early Hints | http 103 early hints status code error response informational website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103
+HTTP 103 Early Hints (informational): The server sends hints such as preload links before the final response.
+
+## HTTP 200 OK | http 200 ok status code error response success website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200
+HTTP 200 OK (success): The request worked and the response holds the result.
+
+## HTTP 201 Created | http 201 created status code error response success website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201
+HTTP 201 Created (success): The request made a new resource; its address is usually in the Location header.
+
+## HTTP 202 Accepted | http 202 accepted status code error response success website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/202
+HTTP 202 Accepted (success): The request was accepted for processing but is not finished yet.
+
+## HTTP 204 No Content | http 204 no content status code error response success website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/204
+HTTP 204 No Content (success): The request worked and there is nothing to send back.
+
+## HTTP 206 Partial Content | http 206 partial content status code error response success website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/206
+HTTP 206 Partial Content (success): The server is sending only the byte range asked for, as with resumed downloads or video seeking.
+
+## HTTP 301 Moved Permanently | http 301 moved permanently status code error response redirection website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301
+HTTP 301 Moved Permanently (redirection): The resource has a new permanent address; browsers and search engines update to it.
+
+## HTTP 302 Found | http 302 found status code error response redirection website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302
+HTTP 302 Found (redirection): The resource is temporarily at another address; keep using the original.
+
+## HTTP 303 See Other | http 303 see other status code error response redirection website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/303
+HTTP 303 See Other (redirection): Fetch the result from another address with GET, common after a form post.
+
+## HTTP 304 Not Modified | http 304 not modified status code error response redirection website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/304
+HTTP 304 Not Modified (redirection): The cached copy is still current, so nothing is resent.
+
+## HTTP 307 Temporary Redirect | http 307 temporary redirect status code error response redirection website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307
+HTTP 307 Temporary Redirect (redirection): Temporarily moved; repeat the same method and body at the new address.
+
+## HTTP 308 Permanent Redirect | http 308 permanent redirect status code error response redirection website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/308
+HTTP 308 Permanent Redirect (redirection): Permanently moved; repeat the same method and body at the new address.
+
+## HTTP 400 Bad Request | http 400 bad request status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+HTTP 400 Bad Request (client error): The server could not understand the request, often malformed JSON, a bad parameter or a too-large header.
+
+## HTTP 401 Unauthorized | http 401 unauthorized status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+HTTP 401 Unauthorized (client error): Authentication is missing or invalid: sign in again or check the API key or token.
+
+## HTTP 402 Payment Required | http 402 payment required status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+HTTP 402 Payment Required (client error): Reserved; some APIs use it when a plan or credit has run out.
+
+## HTTP 403 Forbidden | http 403 forbidden status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+HTTP 403 Forbidden (client error): The server knows who you are but you are not allowed; signing in again will not help unless permissions change.
+
+## HTTP 404 Not Found | http 404 not found status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+HTTP 404 Not Found (client error): Nothing exists at that address: check the URL spelling, or the page was removed.
+
+## HTTP 405 Method Not Allowed | http 405 method not allowed status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405
+HTTP 405 Method Not Allowed (client error): The address exists but does not accept that method, such as POST where only GET works.
+
+## HTTP 406 Not Acceptable | http 406 not acceptable status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/406
+HTTP 406 Not Acceptable (client error): The server cannot produce a format matching the Accept headers.
+
+## HTTP 408 Request Timeout | http 408 request timeout status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408
+HTTP 408 Request Timeout (client error): The server gave up waiting for the request; retry.
+
+## HTTP 409 Conflict | http 409 conflict status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409
+HTTP 409 Conflict (client error): The request clashes with the current state, such as an edit conflict or a duplicate.
+
+## HTTP 410 Gone | http 410 gone status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/410
+HTTP 410 Gone (client error): The resource was deliberately removed and will not come back.
+
+## HTTP 411 Length Required | http 411 length required status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/411
+HTTP 411 Length Required (client error): The server needs a Content-Length header.
+
+## HTTP 412 Precondition Failed | http 412 precondition failed status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/412
+HTTP 412 Precondition Failed (client error): A condition in the headers, such as If-Match, was not met.
+
+## HTTP 413 Content Too Large | http 413 content too large status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413
+HTTP 413 Content Too Large (client error): The upload or body is bigger than the server allows.
+
+## HTTP 414 URI Too Long | http 414 uri too long status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/414
+HTTP 414 URI Too Long (client error): The address is longer than the server accepts.
+
+## HTTP 415 Unsupported Media Type | http 415 unsupported media type status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/415
+HTTP 415 Unsupported Media Type (client error): The body's format, given by Content-Type, is not accepted.
+
+## HTTP 416 Range Not Satisfiable | http 416 range not satisfiable status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/416
+HTTP 416 Range Not Satisfiable (client error): The byte range requested is outside the file.
+
+## HTTP 418 I'm a teapot | http 418 i'm a teapot status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/418
+HTTP 418 I'm a teapot (client error): An April Fools' joke code from RFC 2324; some servers use it to refuse bots.
+
+## HTTP 422 Unprocessable Content | http 422 unprocessable content status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422
+HTTP 422 Unprocessable Content (client error): The request is well formed but the data fails validation, such as a missing required field.
+
+## HTTP 425 Too Early | http 425 too early status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/425
+HTTP 425 Too Early (client error): The server will not risk processing a request that might be replayed.
+
+## HTTP 426 Upgrade Required | http 426 upgrade required status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/426
+HTTP 426 Upgrade Required (client error): The client must switch to another protocol, such as a newer TLS or HTTP version.
+
+## HTTP 428 Precondition Required | http 428 precondition required status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/428
+HTTP 428 Precondition Required (client error): The server requires a conditional request to avoid lost updates.
+
+## HTTP 429 Too Many Requests | http 429 too many requests status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+HTTP 429 Too Many Requests (client error): Rate limited: slow down, wait for the Retry-After time, then retry with backoff.
+
+## HTTP 431 Request Header Fields Too Large | http 431 request header fields too large status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/431
+HTTP 431 Request Header Fields Too Large (client error): Headers, often cookies, are too big; clearing cookies for the site usually fixes it.
+
+## HTTP 451 Unavailable For Legal Reasons | http 451 unavailable for legal reasons status code error response client website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/451
+HTTP 451 Unavailable For Legal Reasons (client error): Blocked for legal reasons, such as a court order or regional law.
+
+## HTTP 500 Internal Server Error | http 500 internal server error status code response website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+HTTP 500 Internal Server Error (server error): Something broke on the server; it is not your request's fault. Retry later or report it.
+
+## HTTP 501 Not Implemented | http 501 not implemented status code error response server website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/501
+HTTP 501 Not Implemented (server error): The server does not support the requested function.
+
+## HTTP 502 Bad Gateway | http 502 bad gateway status code error response server website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502
+HTTP 502 Bad Gateway (server error): A proxy or gateway got a bad answer from the server behind it, often during a deploy or outage.
+
+## HTTP 503 Service Unavailable | http 503 service unavailable status code error response server website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+HTTP 503 Service Unavailable (server error): The server is overloaded or down for maintenance; retry after a while.
+
+## HTTP 504 Gateway Timeout | http 504 gateway timeout status code error response server website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504
+HTTP 504 Gateway Timeout (server error): A proxy waited too long for the server behind it; the request may still have run.
+
+## HTTP 505 HTTP Version Not Supported | http 505 version not supported status code error response server website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/505
+HTTP 505 HTTP Version Not Supported (server error): The server does not support that HTTP version.
+
+## HTTP 507 Insufficient Storage | http 507 insufficient storage status code error response server website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/507
+HTTP 507 Insufficient Storage (server error): The server cannot store what is needed to finish the request.
+
+## HTTP 508 Loop Detected | http 508 loop detected status code error response server website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/508
+HTTP 508 Loop Detected (server error): The server found an infinite loop while processing.
+
+## HTTP 511 Network Authentication Required | http 511 network authentication required status code error response server website api | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/511
+HTTP 511 Network Authentication Required (server error): You must sign in to the network, as on hotel or airport Wi-Fi captive portals.

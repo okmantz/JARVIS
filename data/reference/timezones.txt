@@ -1,0 +1,935 @@
+## Europe/Andorra Time Zone | europe andorra time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Europe/Andorra is the IANA time-zone name used by phones and computers for Andorra. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Asia/Dubai Time Zone | asia dubai time zone tz iana utc offset daylight saving united arab emirates oman r union seychelles french southern and antarctic lands crozet | https://www.iana.org/time-zones
+Asia/Dubai is the IANA time-zone name used by phones and computers for United Arab Emirates, Oman, Réunion, Seychelles, French Southern and Antarctic Lands (Crozet). Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## Asia/Kabul Time Zone | asia kabul time zone tz iana utc offset daylight saving afghanistan | https://www.iana.org/time-zones
+Asia/Kabul is the IANA time-zone name used by phones and computers for Afghanistan. Offset is UTC+4:30 all year (no daylight saving time as of 2026).
+
+## Europe/Tirane Time Zone | europe tirane time zone tz iana utc offset daylight saving albania | https://www.iana.org/time-zones
+Europe/Tirane is the IANA time-zone name used by phones and computers for Albania. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Asia/Yerevan Time Zone | asia yerevan time zone tz iana utc offset daylight saving armenia | https://www.iana.org/time-zones
+Asia/Yerevan is the IANA time-zone name used by phones and computers for Armenia. Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## Antarctica/Casey Time Zone | antarctica casey time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Antarctica/Casey is the IANA time-zone name used by phones and computers for Antarctica (Casey). Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Antarctica/Davis Time Zone | antarctica davis time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Antarctica/Davis is the IANA time-zone name used by phones and computers for Antarctica (Davis). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Antarctica/Mawson Time Zone | antarctica mawson time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Antarctica/Mawson is the IANA time-zone name used by phones and computers for Antarctica (Mawson). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Antarctica/Palmer Time Zone | antarctica palmer time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Antarctica/Palmer is the IANA time-zone name used by phones and computers for Antarctica (Palmer). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Antarctica/Rothera Time Zone | antarctica rothera time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Antarctica/Rothera is the IANA time-zone name used by phones and computers for Antarctica (Rothera). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Antarctica/Troll Time Zone | antarctica troll time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Antarctica/Troll is the IANA time-zone name used by phones and computers for Antarctica (Troll). Offset is UTC+0 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Antarctica/Vostok Time Zone | antarctica vostok time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Antarctica/Vostok is the IANA time-zone name used by phones and computers for Antarctica (Vostok). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Buenos_Aires Time Zone | america argentina buenos aires time zone tz iana utc offset daylight saving ba cf | https://www.iana.org/time-zones
+America/Argentina/Buenos_Aires is the IANA time-zone name used by phones and computers for Argentina (Buenos Aires (BA, CF)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Cordoba Time Zone | america argentina cordoba time zone tz iana utc offset daylight saving most areas cb cc cn er fm mn se sf | https://www.iana.org/time-zones
+America/Argentina/Cordoba is the IANA time-zone name used by phones and computers for Argentina (most areas: CB, CC, CN, ER, FM, MN, SE, SF). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Salta Time Zone | america argentina salta time zone tz iana utc offset daylight saving sa lp nq rn | https://www.iana.org/time-zones
+America/Argentina/Salta is the IANA time-zone name used by phones and computers for Argentina (Salta (SA, LP, NQ, RN)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Jujuy Time Zone | america argentina jujuy time zone tz iana utc offset daylight saving jy | https://www.iana.org/time-zones
+America/Argentina/Jujuy is the IANA time-zone name used by phones and computers for Argentina (Jujuy (JY)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Tucuman Time Zone | america argentina tucuman time zone tz iana utc offset daylight saving tucum n tm | https://www.iana.org/time-zones
+America/Argentina/Tucuman is the IANA time-zone name used by phones and computers for Argentina (Tucumán (TM)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Catamarca Time Zone | america argentina catamarca time zone tz iana utc offset daylight saving ct chubut ch | https://www.iana.org/time-zones
+America/Argentina/Catamarca is the IANA time-zone name used by phones and computers for Argentina (Catamarca (CT), Chubut (CH)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/La_Rioja Time Zone | america argentina la rioja time zone tz iana utc offset daylight saving lr | https://www.iana.org/time-zones
+America/Argentina/La_Rioja is the IANA time-zone name used by phones and computers for Argentina (La Rioja (LR)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/San_Juan Time Zone | america argentina san juan time zone tz iana utc offset daylight saving sj | https://www.iana.org/time-zones
+America/Argentina/San_Juan is the IANA time-zone name used by phones and computers for Argentina (San Juan (SJ)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Mendoza Time Zone | america argentina mendoza time zone tz iana utc offset daylight saving mz | https://www.iana.org/time-zones
+America/Argentina/Mendoza is the IANA time-zone name used by phones and computers for Argentina (Mendoza (MZ)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/San_Luis Time Zone | america argentina san luis time zone tz iana utc offset daylight saving sl | https://www.iana.org/time-zones
+America/Argentina/San_Luis is the IANA time-zone name used by phones and computers for Argentina (San Luis (SL)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Rio_Gallegos Time Zone | america argentina rio gallegos time zone tz iana utc offset daylight saving santa cruz sc | https://www.iana.org/time-zones
+America/Argentina/Rio_Gallegos is the IANA time-zone name used by phones and computers for Argentina (Santa Cruz (SC)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Argentina/Ushuaia Time Zone | america argentina ushuaia time zone tz iana utc offset daylight saving tierra del fuego tf | https://www.iana.org/time-zones
+America/Argentina/Ushuaia is the IANA time-zone name used by phones and computers for Argentina (Tierra del Fuego (TF)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Pacific/Pago_Pago Time Zone | pacific pago time zone tz iana utc offset daylight saving american samoa united states minor outlying islands midway | https://www.iana.org/time-zones
+Pacific/Pago_Pago is the IANA time-zone name used by phones and computers for American Samoa, United States Minor Outlying Islands (Midway). Offset is UTC−11 all year (no daylight saving time as of 2026).
+
+## Europe/Vienna Time Zone | europe vienna time zone tz iana utc offset daylight saving austria | https://www.iana.org/time-zones
+Europe/Vienna is the IANA time-zone name used by phones and computers for Austria. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Australia/Lord_Howe Time Zone | australia lord howe time zone tz iana utc offset daylight saving island | https://www.iana.org/time-zones
+Australia/Lord_Howe is the IANA time-zone name used by phones and computers for Australia (Lord Howe Island). Offset is UTC+11 in January and UTC+10:30 in July, so it observes daylight saving time.
+
+## Antarctica/Macquarie Time Zone | antarctica macquarie time zone tz iana utc offset daylight saving australia island | https://www.iana.org/time-zones
+Antarctica/Macquarie is the IANA time-zone name used by phones and computers for Australia (Macquarie Island). Offset is UTC+11 in January and UTC+10 in July, so it observes daylight saving time.
+
+## Australia/Hobart Time Zone | australia hobart time zone tz iana utc offset daylight saving tasmania | https://www.iana.org/time-zones
+Australia/Hobart is the IANA time-zone name used by phones and computers for Australia (Tasmania). Offset is UTC+11 in January and UTC+10 in July, so it observes daylight saving time.
+
+## Australia/Melbourne Time Zone | australia melbourne time zone tz iana utc offset daylight saving victoria | https://www.iana.org/time-zones
+Australia/Melbourne is the IANA time-zone name used by phones and computers for Australia (Victoria). Offset is UTC+11 in January and UTC+10 in July, so it observes daylight saving time.
+
+## Australia/Sydney Time Zone | australia sydney time zone tz iana utc offset daylight saving new south wales most areas | https://www.iana.org/time-zones
+Australia/Sydney is the IANA time-zone name used by phones and computers for Australia (New South Wales (most areas)). Offset is UTC+11 in January and UTC+10 in July, so it observes daylight saving time.
+
+## Australia/Broken_Hill Time Zone | australia broken hill time zone tz iana utc offset daylight saving new south wales yancowinna | https://www.iana.org/time-zones
+Australia/Broken_Hill is the IANA time-zone name used by phones and computers for Australia (New South Wales (Yancowinna)). Offset is UTC+10:30 in January and UTC+9:30 in July, so it observes daylight saving time.
+
+## Australia/Brisbane Time Zone | australia brisbane time zone tz iana utc offset daylight saving queensland most areas | https://www.iana.org/time-zones
+Australia/Brisbane is the IANA time-zone name used by phones and computers for Australia (Queensland (most areas)). Offset is UTC+10 all year (no daylight saving time as of 2026).
+
+## Australia/Lindeman Time Zone | australia lindeman time zone tz iana utc offset daylight saving queensland whitsunday islands | https://www.iana.org/time-zones
+Australia/Lindeman is the IANA time-zone name used by phones and computers for Australia (Queensland (Whitsunday Islands)). Offset is UTC+10 all year (no daylight saving time as of 2026).
+
+## Australia/Adelaide Time Zone | australia adelaide time zone tz iana utc offset daylight saving south | https://www.iana.org/time-zones
+Australia/Adelaide is the IANA time-zone name used by phones and computers for Australia (South Australia). Offset is UTC+10:30 in January and UTC+9:30 in July, so it observes daylight saving time.
+
+## Australia/Darwin Time Zone | australia darwin time zone tz iana utc offset daylight saving northern territory | https://www.iana.org/time-zones
+Australia/Darwin is the IANA time-zone name used by phones and computers for Australia (Northern Territory). Offset is UTC+9:30 all year (no daylight saving time as of 2026).
+
+## Australia/Perth Time Zone | australia perth time zone tz iana utc offset daylight saving western most areas | https://www.iana.org/time-zones
+Australia/Perth is the IANA time-zone name used by phones and computers for Australia (Western Australia (most areas)). Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Australia/Eucla Time Zone | australia eucla time zone tz iana utc offset daylight saving western | https://www.iana.org/time-zones
+Australia/Eucla is the IANA time-zone name used by phones and computers for Australia (Western Australia (Eucla)). Offset is UTC+8:45 all year (no daylight saving time as of 2026).
+
+## Asia/Baku Time Zone | asia baku time zone tz iana utc offset daylight saving azerbaijan | https://www.iana.org/time-zones
+Asia/Baku is the IANA time-zone name used by phones and computers for Azerbaijan. Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## America/Barbados Time Zone | america barbados time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+America/Barbados is the IANA time-zone name used by phones and computers for Barbados. Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## Asia/Dhaka Time Zone | asia dhaka time zone tz iana utc offset daylight saving bangladesh | https://www.iana.org/time-zones
+Asia/Dhaka is the IANA time-zone name used by phones and computers for Bangladesh. Offset is UTC+6 all year (no daylight saving time as of 2026).
+
+## Europe/Brussels Time Zone | europe brussels time zone tz iana utc offset daylight saving belgium luxembourg netherlands | https://www.iana.org/time-zones
+Europe/Brussels is the IANA time-zone name used by phones and computers for Belgium, Luxembourg, Netherlands. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Europe/Sofia Time Zone | europe sofia time zone tz iana utc offset daylight saving bulgaria | https://www.iana.org/time-zones
+Europe/Sofia is the IANA time-zone name used by phones and computers for Bulgaria. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Atlantic/Bermuda Time Zone | atlantic bermuda time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Atlantic/Bermuda is the IANA time-zone name used by phones and computers for Bermuda. Offset is UTC−4 in January and UTC−3 in July, so it observes daylight saving time.
+
+## America/La_Paz Time Zone | america la paz time zone tz iana utc offset daylight saving bolivia | https://www.iana.org/time-zones
+America/La_Paz is the IANA time-zone name used by phones and computers for Bolivia. Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## America/Noronha Time Zone | america noronha time zone tz iana utc offset daylight saving brazil atlantic islands | https://www.iana.org/time-zones
+America/Noronha is the IANA time-zone name used by phones and computers for Brazil (Atlantic islands). Offset is UTC−2 all year (no daylight saving time as of 2026).
+
+## America/Belem Time Zone | america belem time zone tz iana utc offset daylight saving brazil par east amap | https://www.iana.org/time-zones
+America/Belem is the IANA time-zone name used by phones and computers for Brazil (Pará (east), Amapá). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Fortaleza Time Zone | america fortaleza time zone tz iana utc offset daylight saving brazil northeast ma pi ce rn pb | https://www.iana.org/time-zones
+America/Fortaleza is the IANA time-zone name used by phones and computers for Brazil (Brazil (northeast: MA, PI, CE, RN, PB)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Recife Time Zone | america recife time zone tz iana utc offset daylight saving brazil pernambuco | https://www.iana.org/time-zones
+America/Recife is the IANA time-zone name used by phones and computers for Brazil (Pernambuco). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Araguaina Time Zone | america araguaina time zone tz iana utc offset daylight saving brazil tocantins | https://www.iana.org/time-zones
+America/Araguaina is the IANA time-zone name used by phones and computers for Brazil (Tocantins). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Maceio Time Zone | america maceio time zone tz iana utc offset daylight saving brazil alagoas sergipe | https://www.iana.org/time-zones
+America/Maceio is the IANA time-zone name used by phones and computers for Brazil (Alagoas, Sergipe). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Bahia Time Zone | america bahia time zone tz iana utc offset daylight saving brazil | https://www.iana.org/time-zones
+America/Bahia is the IANA time-zone name used by phones and computers for Brazil (Bahia). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Sao_Paulo Time Zone | america sao paulo time zone tz iana utc offset daylight saving brazil southeast go df mg es rj sp pr sc rs | https://www.iana.org/time-zones
+America/Sao_Paulo is the IANA time-zone name used by phones and computers for Brazil (Brazil (southeast: GO, DF, MG, ES, RJ, SP, PR, SC, RS)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Campo_Grande Time Zone | america campo grande time zone tz iana utc offset daylight saving brazil mato grosso do sul | https://www.iana.org/time-zones
+America/Campo_Grande is the IANA time-zone name used by phones and computers for Brazil (Mato Grosso do Sul). Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## America/Cuiaba Time Zone | america cuiaba time zone tz iana utc offset daylight saving brazil mato grosso | https://www.iana.org/time-zones
+America/Cuiaba is the IANA time-zone name used by phones and computers for Brazil (Mato Grosso). Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## America/Santarem Time Zone | america santarem time zone tz iana utc offset daylight saving brazil par west | https://www.iana.org/time-zones
+America/Santarem is the IANA time-zone name used by phones and computers for Brazil (Pará (west)). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Porto_Velho Time Zone | america porto velho time zone tz iana utc offset daylight saving brazil rond nia | https://www.iana.org/time-zones
+America/Porto_Velho is the IANA time-zone name used by phones and computers for Brazil (Rondônia). Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## America/Boa_Vista Time Zone | america boa vista time zone tz iana utc offset daylight saving brazil roraima | https://www.iana.org/time-zones
+America/Boa_Vista is the IANA time-zone name used by phones and computers for Brazil (Roraima). Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## America/Manaus Time Zone | america manaus time zone tz iana utc offset daylight saving brazil amazonas east | https://www.iana.org/time-zones
+America/Manaus is the IANA time-zone name used by phones and computers for Brazil (Amazonas (east)). Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## America/Eirunepe Time Zone | america eirunepe time zone tz iana utc offset daylight saving brazil amazonas west | https://www.iana.org/time-zones
+America/Eirunepe is the IANA time-zone name used by phones and computers for Brazil (Amazonas (west)). Offset is UTC−5 all year (no daylight saving time as of 2026).
+
+## America/Rio_Branco Time Zone | america rio branco time zone tz iana utc offset daylight saving brazil acre | https://www.iana.org/time-zones
+America/Rio_Branco is the IANA time-zone name used by phones and computers for Brazil (Acre). Offset is UTC−5 all year (no daylight saving time as of 2026).
+
+## Asia/Thimphu Time Zone | asia thimphu time zone tz iana utc offset daylight saving bhutan | https://www.iana.org/time-zones
+Asia/Thimphu is the IANA time-zone name used by phones and computers for Bhutan. Offset is UTC+6 all year (no daylight saving time as of 2026).
+
+## Europe/Minsk Time Zone | europe minsk time zone tz iana utc offset daylight saving belarus | https://www.iana.org/time-zones
+Europe/Minsk is the IANA time-zone name used by phones and computers for Belarus. Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## America/Belize Time Zone | america belize time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+America/Belize is the IANA time-zone name used by phones and computers for Belize. Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/St_Johns Time Zone | america st johns time zone tz iana utc offset daylight saving canada newfoundland labrador se | https://www.iana.org/time-zones
+America/St_Johns is the IANA time-zone name used by phones and computers for Canada (Newfoundland, Labrador (SE)). Offset is UTC−3:30 in January and UTC−2:30 in July, so it observes daylight saving time.
+
+## America/Halifax Time Zone | america halifax time zone tz iana utc offset daylight saving canada atlantic - ns most areas pe | https://www.iana.org/time-zones
+America/Halifax is the IANA time-zone name used by phones and computers for Canada (Atlantic - NS (most areas), PE). Offset is UTC−4 in January and UTC−3 in July, so it observes daylight saving time.
+
+## America/Glace_Bay Time Zone | america glace bay time zone tz iana utc offset daylight saving canada atlantic - ns cape breton | https://www.iana.org/time-zones
+America/Glace_Bay is the IANA time-zone name used by phones and computers for Canada (Atlantic - NS (Cape Breton)). Offset is UTC−4 in January and UTC−3 in July, so it observes daylight saving time.
+
+## America/Moncton Time Zone | america moncton time zone tz iana utc offset daylight saving canada atlantic - new brunswick | https://www.iana.org/time-zones
+America/Moncton is the IANA time-zone name used by phones and computers for Canada (Atlantic - New Brunswick). Offset is UTC−4 in January and UTC−3 in July, so it observes daylight saving time.
+
+## America/Goose_Bay Time Zone | america goose bay time zone tz iana utc offset daylight saving canada atlantic - labrador most areas | https://www.iana.org/time-zones
+America/Goose_Bay is the IANA time-zone name used by phones and computers for Canada (Atlantic - Labrador (most areas)). Offset is UTC−4 in January and UTC−3 in July, so it observes daylight saving time.
+
+## America/Toronto Time Zone | america toronto time zone tz iana utc offset daylight saving canada bahamas eastern - on qc most areas | https://www.iana.org/time-zones
+America/Toronto is the IANA time-zone name used by phones and computers for Canada, Bahamas (Eastern - ON & QC (most areas)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Iqaluit Time Zone | america iqaluit time zone tz iana utc offset daylight saving canada eastern - nu most areas | https://www.iana.org/time-zones
+America/Iqaluit is the IANA time-zone name used by phones and computers for Canada (Eastern - NU (most areas)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Winnipeg Time Zone | america winnipeg time zone tz iana utc offset daylight saving canada est - manitoba on northwest | https://www.iana.org/time-zones
+America/Winnipeg is the IANA time-zone name used by phones and computers for Canada (EST - Manitoba, ON (northwest)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Resolute Time Zone | america resolute time zone tz iana utc offset daylight saving canada central - nu | https://www.iana.org/time-zones
+America/Resolute is the IANA time-zone name used by phones and computers for Canada (Central - NU (Resolute)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Rankin_Inlet Time Zone | america rankin inlet time zone tz iana utc offset daylight saving canada central - nu | https://www.iana.org/time-zones
+America/Rankin_Inlet is the IANA time-zone name used by phones and computers for Canada (Central - NU (central)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Regina Time Zone | america regina time zone tz iana utc offset daylight saving canada cst - sk most areas | https://www.iana.org/time-zones
+America/Regina is the IANA time-zone name used by phones and computers for Canada (CST - SK (most areas)). Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Swift_Current Time Zone | america swift current time zone tz iana utc offset daylight saving canada cst - sk midwest | https://www.iana.org/time-zones
+America/Swift_Current is the IANA time-zone name used by phones and computers for Canada (CST - SK (midwest)). Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Edmonton Time Zone | america edmonton time zone tz iana utc offset daylight saving canada cst - ab bc e nt sk w | https://www.iana.org/time-zones
+America/Edmonton is the IANA time-zone name used by phones and computers for Canada (CST - AB, BC(E), NT(E), SK(W)). Offset is UTC−7 in January and UTC−6 in July, so it observes daylight saving time.
+
+## America/Cambridge_Bay Time Zone | america cambridge bay time zone tz iana utc offset daylight saving canada mountain - nu west | https://www.iana.org/time-zones
+America/Cambridge_Bay is the IANA time-zone name used by phones and computers for Canada (Mountain - NU (west)). Offset is UTC−7 in January and UTC−6 in July, so it observes daylight saving time.
+
+## America/Inuvik Time Zone | america inuvik time zone tz iana utc offset daylight saving canada cst - nt west | https://www.iana.org/time-zones
+America/Inuvik is the IANA time-zone name used by phones and computers for Canada (CST - NT (west)). Offset is UTC−7 in January and UTC−6 in July, so it observes daylight saving time.
+
+## America/Vancouver Time Zone | america vancouver time zone tz iana utc offset daylight saving canada mst - bc most areas | https://www.iana.org/time-zones
+America/Vancouver is the IANA time-zone name used by phones and computers for Canada (MST - BC (most areas)). Offset is UTC−8 in January and UTC−7 in July, so it observes daylight saving time.
+
+## America/Dawson_Creek Time Zone | america dawson creek time zone tz iana utc offset daylight saving canada mst - bc cr ft st john | https://www.iana.org/time-zones
+America/Dawson_Creek is the IANA time-zone name used by phones and computers for Canada (MST - BC (Dawson Cr, Ft St John)). Offset is UTC−7 all year (no daylight saving time as of 2026).
+
+## America/Fort_Nelson Time Zone | america fort nelson time zone tz iana utc offset daylight saving canada mst - bc ft | https://www.iana.org/time-zones
+America/Fort_Nelson is the IANA time-zone name used by phones and computers for Canada (MST - BC (Ft Nelson)). Offset is UTC−7 all year (no daylight saving time as of 2026).
+
+## America/Whitehorse Time Zone | america whitehorse time zone tz iana utc offset daylight saving canada mst - yukon east | https://www.iana.org/time-zones
+America/Whitehorse is the IANA time-zone name used by phones and computers for Canada (MST - Yukon (east)). Offset is UTC−7 all year (no daylight saving time as of 2026).
+
+## America/Dawson Time Zone | america dawson time zone tz iana utc offset daylight saving canada mst - yukon west | https://www.iana.org/time-zones
+America/Dawson is the IANA time-zone name used by phones and computers for Canada (MST - Yukon (west)). Offset is UTC−7 all year (no daylight saving time as of 2026).
+
+## Europe/Zurich Time Zone | europe zurich time zone tz iana utc offset daylight saving switzerland germany liechtenstein b singen | https://www.iana.org/time-zones
+Europe/Zurich is the IANA time-zone name used by phones and computers for Switzerland, Germany, Liechtenstein (Büsingen). Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Africa/Abidjan Time Zone | africa abidjan time zone tz iana utc offset daylight saving ivory coast burkina faso ghana gambia guinea iceland mali mauritania saint helena ascension and tristan da cunha sierra leone senegal togo | https://www.iana.org/time-zones
+Africa/Abidjan is the IANA time-zone name used by phones and computers for Ivory Coast, Burkina Faso, Ghana, Gambia, Guinea, Iceland, Mali, Mauritania, Saint Helena, Ascension and Tristan da Cunha, Sierra Leone, Senegal, Togo. Offset is UTC+0 all year (no daylight saving time as of 2026).
+
+## Pacific/Rarotonga Time Zone | pacific rarotonga time zone tz iana utc offset daylight saving cook islands | https://www.iana.org/time-zones
+Pacific/Rarotonga is the IANA time-zone name used by phones and computers for Cook Islands. Offset is UTC−10 all year (no daylight saving time as of 2026).
+
+## America/Santiago Time Zone | america santiago time zone tz iana utc offset daylight saving chile most of | https://www.iana.org/time-zones
+America/Santiago is the IANA time-zone name used by phones and computers for Chile (most of Chile). Offset is UTC−3 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Coyhaique Time Zone | america coyhaique time zone tz iana utc offset daylight saving chile ays n region | https://www.iana.org/time-zones
+America/Coyhaique is the IANA time-zone name used by phones and computers for Chile (Aysén Region). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## America/Punta_Arenas Time Zone | america punta arenas time zone tz iana utc offset daylight saving chile magallanes region | https://www.iana.org/time-zones
+America/Punta_Arenas is the IANA time-zone name used by phones and computers for Chile (Magallanes Region). Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Pacific/Easter Time Zone | pacific easter time zone tz iana utc offset daylight saving chile island | https://www.iana.org/time-zones
+Pacific/Easter is the IANA time-zone name used by phones and computers for Chile (Easter Island). Offset is UTC−5 in January and UTC−6 in July, so it observes daylight saving time.
+
+## Asia/Shanghai Time Zone | asia shanghai time zone tz iana utc offset daylight saving china beijing | https://www.iana.org/time-zones
+Asia/Shanghai is the IANA time-zone name used by phones and computers for China (Beijing Time). Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Asia/Urumqi Time Zone | asia urumqi time zone tz iana utc offset daylight saving china xinjiang | https://www.iana.org/time-zones
+Asia/Urumqi is the IANA time-zone name used by phones and computers for China (Xinjiang Time). Offset is UTC+6 all year (no daylight saving time as of 2026).
+
+## America/Bogota Time Zone | america bogota time zone tz iana utc offset daylight saving colombia | https://www.iana.org/time-zones
+America/Bogota is the IANA time-zone name used by phones and computers for Colombia. Offset is UTC−5 all year (no daylight saving time as of 2026).
+
+## America/Costa_Rica Time Zone | america costa rica time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+America/Costa_Rica is the IANA time-zone name used by phones and computers for Costa Rica. Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Havana Time Zone | america havana time zone tz iana utc offset daylight saving cuba | https://www.iana.org/time-zones
+America/Havana is the IANA time-zone name used by phones and computers for Cuba. Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## Atlantic/Cape_Verde Time Zone | atlantic cape verde time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Atlantic/Cape_Verde is the IANA time-zone name used by phones and computers for Cape Verde. Offset is UTC−1 all year (no daylight saving time as of 2026).
+
+## Asia/Nicosia Time Zone | asia nicosia time zone tz iana utc offset daylight saving cyprus most of | https://www.iana.org/time-zones
+Asia/Nicosia is the IANA time-zone name used by phones and computers for Cyprus (most of Cyprus). Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Asia/Famagusta Time Zone | asia famagusta time zone tz iana utc offset daylight saving cyprus northern | https://www.iana.org/time-zones
+Asia/Famagusta is the IANA time-zone name used by phones and computers for Cyprus (Northern Cyprus). Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Europe/Prague Time Zone | europe prague time zone tz iana utc offset daylight saving czechia slovakia | https://www.iana.org/time-zones
+Europe/Prague is the IANA time-zone name used by phones and computers for Czechia, Slovakia. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Europe/Berlin Time Zone | europe berlin time zone tz iana utc offset daylight saving germany denmark norway sweden svalbard and jan mayen most of | https://www.iana.org/time-zones
+Europe/Berlin is the IANA time-zone name used by phones and computers for Germany, Denmark, Norway, Sweden, Svalbard and Jan Mayen (most of Germany). Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## America/Santo_Domingo Time Zone | america santo domingo time zone tz iana utc offset daylight saving dominican republic | https://www.iana.org/time-zones
+America/Santo_Domingo is the IANA time-zone name used by phones and computers for Dominican Republic. Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## Africa/Algiers Time Zone | africa algiers time zone tz iana utc offset daylight saving algeria | https://www.iana.org/time-zones
+Africa/Algiers is the IANA time-zone name used by phones and computers for Algeria. Offset is UTC+1 all year (no daylight saving time as of 2026).
+
+## America/Guayaquil Time Zone | america guayaquil time zone tz iana utc offset daylight saving ecuador mainland | https://www.iana.org/time-zones
+America/Guayaquil is the IANA time-zone name used by phones and computers for Ecuador (Ecuador (mainland)). Offset is UTC−5 all year (no daylight saving time as of 2026).
+
+## Pacific/Galapagos Time Zone | pacific galapagos time zone tz iana utc offset daylight saving ecuador gal pagos islands | https://www.iana.org/time-zones
+Pacific/Galapagos is the IANA time-zone name used by phones and computers for Ecuador (Galápagos Islands). Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## Europe/Tallinn Time Zone | europe tallinn time zone tz iana utc offset daylight saving estonia | https://www.iana.org/time-zones
+Europe/Tallinn is the IANA time-zone name used by phones and computers for Estonia. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Africa/Cairo Time Zone | africa cairo time zone tz iana utc offset daylight saving egypt | https://www.iana.org/time-zones
+Africa/Cairo is the IANA time-zone name used by phones and computers for Egypt. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Africa/El_Aaiun Time Zone | africa el aaiun time zone tz iana utc offset daylight saving western sahara | https://www.iana.org/time-zones
+Africa/El_Aaiun is the IANA time-zone name used by phones and computers for Western Sahara. Offset is UTC+1 all year (no daylight saving time as of 2026).
+
+## Europe/Madrid Time Zone | europe madrid time zone tz iana utc offset daylight saving spain mainland | https://www.iana.org/time-zones
+Europe/Madrid is the IANA time-zone name used by phones and computers for Spain (Spain (mainland)). Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Africa/Ceuta Time Zone | africa ceuta time zone tz iana utc offset daylight saving spain melilla | https://www.iana.org/time-zones
+Africa/Ceuta is the IANA time-zone name used by phones and computers for Spain (Ceuta, Melilla). Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Atlantic/Canary Time Zone | atlantic canary time zone tz iana utc offset daylight saving spain islands | https://www.iana.org/time-zones
+Atlantic/Canary is the IANA time-zone name used by phones and computers for Spain (Canary Islands). Offset is UTC+0 in January and UTC+1 in July, so it observes daylight saving time.
+
+## Europe/Helsinki Time Zone | europe helsinki time zone tz iana utc offset daylight saving finland land islands | https://www.iana.org/time-zones
+Europe/Helsinki is the IANA time-zone name used by phones and computers for Finland, Åland Islands. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Pacific/Fiji Time Zone | pacific fiji time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Pacific/Fiji is the IANA time-zone name used by phones and computers for Fiji. Offset is UTC+12 all year (no daylight saving time as of 2026).
+
+## Atlantic/Stanley Time Zone | atlantic stanley time zone tz iana utc offset daylight saving falkland islands | https://www.iana.org/time-zones
+Atlantic/Stanley is the IANA time-zone name used by phones and computers for Falkland Islands. Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Pacific/Kosrae Time Zone | pacific kosrae time zone tz iana utc offset daylight saving micronesia | https://www.iana.org/time-zones
+Pacific/Kosrae is the IANA time-zone name used by phones and computers for Micronesia (Kosrae). Offset is UTC+11 all year (no daylight saving time as of 2026).
+
+## Atlantic/Faroe Time Zone | atlantic faroe time zone tz iana utc offset daylight saving islands | https://www.iana.org/time-zones
+Atlantic/Faroe is the IANA time-zone name used by phones and computers for Faroe Islands. Offset is UTC+0 in January and UTC+1 in July, so it observes daylight saving time.
+
+## Europe/Paris Time Zone | europe paris time zone tz iana utc offset daylight saving france monaco | https://www.iana.org/time-zones
+Europe/Paris is the IANA time-zone name used by phones and computers for France, Monaco. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Europe/London Time Zone | europe london time zone tz iana utc offset daylight saving united kingdom guernsey isle of man jersey | https://www.iana.org/time-zones
+Europe/London is the IANA time-zone name used by phones and computers for United Kingdom, Guernsey, Isle of Man, Jersey. Offset is UTC+0 in January and UTC+1 in July, so it observes daylight saving time.
+
+## Asia/Tbilisi Time Zone | asia tbilisi time zone tz iana utc offset daylight saving georgia | https://www.iana.org/time-zones
+Asia/Tbilisi is the IANA time-zone name used by phones and computers for Georgia. Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## America/Cayenne Time Zone | america cayenne time zone tz iana utc offset daylight saving french guiana | https://www.iana.org/time-zones
+America/Cayenne is the IANA time-zone name used by phones and computers for French Guiana. Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Europe/Gibraltar Time Zone | europe gibraltar time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Europe/Gibraltar is the IANA time-zone name used by phones and computers for Gibraltar. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## America/Nuuk Time Zone | america nuuk time zone tz iana utc offset daylight saving greenland most of | https://www.iana.org/time-zones
+America/Nuuk is the IANA time-zone name used by phones and computers for Greenland (most of Greenland). Offset is UTC−2 in January and UTC−1 in July, so it observes daylight saving time.
+
+## America/Danmarkshavn Time Zone | america danmarkshavn time zone tz iana utc offset daylight saving greenland national park east coast | https://www.iana.org/time-zones
+America/Danmarkshavn is the IANA time-zone name used by phones and computers for Greenland (National Park (east coast)). Offset is UTC+0 all year (no daylight saving time as of 2026).
+
+## America/Scoresbysund Time Zone | america scoresbysund time zone tz iana utc offset daylight saving greenland ittoqqortoormiit | https://www.iana.org/time-zones
+America/Scoresbysund is the IANA time-zone name used by phones and computers for Greenland (Scoresbysund/Ittoqqortoormiit). Offset is UTC−2 in January and UTC−1 in July, so it observes daylight saving time.
+
+## America/Thule Time Zone | america thule time zone tz iana utc offset daylight saving greenland pituffik | https://www.iana.org/time-zones
+America/Thule is the IANA time-zone name used by phones and computers for Greenland (Thule/Pituffik). Offset is UTC−4 in January and UTC−3 in July, so it observes daylight saving time.
+
+## Europe/Athens Time Zone | europe athens time zone tz iana utc offset daylight saving greece | https://www.iana.org/time-zones
+Europe/Athens is the IANA time-zone name used by phones and computers for Greece. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Atlantic/South_Georgia Time Zone | atlantic south georgia time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Atlantic/South_Georgia is the IANA time-zone name used by phones and computers for South Georgia. Offset is UTC−2 all year (no daylight saving time as of 2026).
+
+## America/Guatemala Time Zone | america guatemala time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+America/Guatemala is the IANA time-zone name used by phones and computers for Guatemala. Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## Pacific/Guam Time Zone | pacific guam time zone tz iana utc offset daylight saving northern mariana islands | https://www.iana.org/time-zones
+Pacific/Guam is the IANA time-zone name used by phones and computers for Guam, Northern Mariana Islands. Offset is UTC+10 all year (no daylight saving time as of 2026).
+
+## Africa/Bissau Time Zone | africa bissau time zone tz iana utc offset daylight saving guinea-bissau | https://www.iana.org/time-zones
+Africa/Bissau is the IANA time-zone name used by phones and computers for Guinea-Bissau. Offset is UTC+0 all year (no daylight saving time as of 2026).
+
+## America/Guyana Time Zone | america guyana time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+America/Guyana is the IANA time-zone name used by phones and computers for Guyana. Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## Asia/Hong_Kong Time Zone | asia hong kong time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Asia/Hong_Kong is the IANA time-zone name used by phones and computers for Hong Kong. Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## America/Tegucigalpa Time Zone | america tegucigalpa time zone tz iana utc offset daylight saving honduras | https://www.iana.org/time-zones
+America/Tegucigalpa is the IANA time-zone name used by phones and computers for Honduras. Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Port-au-Prince Time Zone | america port-au-prince time zone tz iana utc offset daylight saving haiti | https://www.iana.org/time-zones
+America/Port-au-Prince is the IANA time-zone name used by phones and computers for Haiti. Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## Europe/Budapest Time Zone | europe budapest time zone tz iana utc offset daylight saving hungary | https://www.iana.org/time-zones
+Europe/Budapest is the IANA time-zone name used by phones and computers for Hungary. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Asia/Jakarta Time Zone | asia jakarta time zone tz iana utc offset daylight saving indonesia java sumatra | https://www.iana.org/time-zones
+Asia/Jakarta is the IANA time-zone name used by phones and computers for Indonesia (Java, Sumatra). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Pontianak Time Zone | asia pontianak time zone tz iana utc offset daylight saving indonesia borneo west central | https://www.iana.org/time-zones
+Asia/Pontianak is the IANA time-zone name used by phones and computers for Indonesia (Borneo (west, central)). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Makassar Time Zone | asia makassar time zone tz iana utc offset daylight saving indonesia borneo east south sulawesi celebes bali nusa tengarra timor west | https://www.iana.org/time-zones
+Asia/Makassar is the IANA time-zone name used by phones and computers for Indonesia (Borneo (east, south), Sulawesi/Celebes, Bali, Nusa Tengarra, Timor (west)). Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Asia/Jayapura Time Zone | asia jayapura time zone tz iana utc offset daylight saving indonesia new guinea west papua irian jaya malukus moluccas | https://www.iana.org/time-zones
+Asia/Jayapura is the IANA time-zone name used by phones and computers for Indonesia (New Guinea (West Papua / Irian Jaya), Malukus/Moluccas). Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## Europe/Dublin Time Zone | europe dublin time zone tz iana utc offset daylight saving ireland | https://www.iana.org/time-zones
+Europe/Dublin is the IANA time-zone name used by phones and computers for Ireland. Offset is UTC+0 in January and UTC+1 in July, so it observes daylight saving time.
+
+## Asia/Jerusalem Time Zone | asia jerusalem time zone tz iana utc offset daylight saving israel | https://www.iana.org/time-zones
+Asia/Jerusalem is the IANA time-zone name used by phones and computers for Israel. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Asia/Kolkata Time Zone | asia kolkata time zone tz iana utc offset daylight saving india | https://www.iana.org/time-zones
+Asia/Kolkata is the IANA time-zone name used by phones and computers for India. Offset is UTC+5:30 all year (no daylight saving time as of 2026).
+
+## Indian/Chagos Time Zone | indian chagos time zone tz iana utc offset daylight saving british ocean territory | https://www.iana.org/time-zones
+Indian/Chagos is the IANA time-zone name used by phones and computers for British Indian Ocean Territory. Offset is UTC+6 all year (no daylight saving time as of 2026).
+
+## Asia/Baghdad Time Zone | asia baghdad time zone tz iana utc offset daylight saving iraq | https://www.iana.org/time-zones
+Asia/Baghdad is the IANA time-zone name used by phones and computers for Iraq. Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Asia/Tehran Time Zone | asia tehran time zone tz iana utc offset daylight saving iran | https://www.iana.org/time-zones
+Asia/Tehran is the IANA time-zone name used by phones and computers for Iran. Offset is UTC+3:30 all year (no daylight saving time as of 2026).
+
+## Europe/Rome Time Zone | europe rome time zone tz iana utc offset daylight saving italy san marino vatican city | https://www.iana.org/time-zones
+Europe/Rome is the IANA time-zone name used by phones and computers for Italy, San Marino, Vatican City. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## America/Jamaica Time Zone | america jamaica time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+America/Jamaica is the IANA time-zone name used by phones and computers for Jamaica. Offset is UTC−5 all year (no daylight saving time as of 2026).
+
+## Asia/Amman Time Zone | asia amman time zone tz iana utc offset daylight saving jordan | https://www.iana.org/time-zones
+Asia/Amman is the IANA time-zone name used by phones and computers for Jordan. Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Asia/Tokyo Time Zone | asia tokyo time zone tz iana utc offset daylight saving japan australia eyre bird observatory | https://www.iana.org/time-zones
+Asia/Tokyo is the IANA time-zone name used by phones and computers for Japan, Australia (Eyre Bird Observatory). Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## Africa/Nairobi Time Zone | africa nairobi time zone tz iana utc offset daylight saving kenya djibouti eritrea ethiopia comoros madagascar somalia tanzania uganda mayotte | https://www.iana.org/time-zones
+Africa/Nairobi is the IANA time-zone name used by phones and computers for Kenya, Djibouti, Eritrea, Ethiopia, Comoros, Madagascar, Somalia, Tanzania, Uganda, Mayotte. Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Asia/Bishkek Time Zone | asia bishkek time zone tz iana utc offset daylight saving kyrgyzstan | https://www.iana.org/time-zones
+Asia/Bishkek is the IANA time-zone name used by phones and computers for Kyrgyzstan. Offset is UTC+6 all year (no daylight saving time as of 2026).
+
+## Pacific/Tarawa Time Zone | pacific tarawa time zone tz iana utc offset daylight saving kiribati marshall islands tuvalu united states minor outlying wallis and futuna gilberts marshalls wake | https://www.iana.org/time-zones
+Pacific/Tarawa is the IANA time-zone name used by phones and computers for Kiribati, Marshall Islands, Tuvalu, United States Minor Outlying Islands, Wallis and Futuna (Gilberts, Marshalls, Wake). Offset is UTC+12 all year (no daylight saving time as of 2026).
+
+## Pacific/Kanton Time Zone | pacific kanton time zone tz iana utc offset daylight saving kiribati phoenix islands | https://www.iana.org/time-zones
+Pacific/Kanton is the IANA time-zone name used by phones and computers for Kiribati (Phoenix Islands). Offset is UTC+13 all year (no daylight saving time as of 2026).
+
+## Pacific/Kiritimati Time Zone | pacific kiritimati time zone tz iana utc offset daylight saving kiribati line islands | https://www.iana.org/time-zones
+Pacific/Kiritimati is the IANA time-zone name used by phones and computers for Kiribati (Line Islands). Offset is UTC+14 all year (no daylight saving time as of 2026).
+
+## Asia/Pyongyang Time Zone | asia pyongyang time zone tz iana utc offset daylight saving north korea | https://www.iana.org/time-zones
+Asia/Pyongyang is the IANA time-zone name used by phones and computers for North Korea. Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## Asia/Seoul Time Zone | asia seoul time zone tz iana utc offset daylight saving south korea | https://www.iana.org/time-zones
+Asia/Seoul is the IANA time-zone name used by phones and computers for South Korea. Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## Asia/Almaty Time Zone | asia almaty time zone tz iana utc offset daylight saving kazakhstan most of | https://www.iana.org/time-zones
+Asia/Almaty is the IANA time-zone name used by phones and computers for Kazakhstan (most of Kazakhstan). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Qyzylorda Time Zone | asia qyzylorda time zone tz iana utc offset daylight saving kazakhstan kyzylorda kzyl-orda | https://www.iana.org/time-zones
+Asia/Qyzylorda is the IANA time-zone name used by phones and computers for Kazakhstan (Qyzylorda/Kyzylorda/Kzyl-Orda). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Qostanay Time Zone | asia qostanay time zone tz iana utc offset daylight saving kazakhstan kostanay kustanay | https://www.iana.org/time-zones
+Asia/Qostanay is the IANA time-zone name used by phones and computers for Kazakhstan (Qostanay/Kostanay/Kustanay). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Aqtobe Time Zone | asia aqtobe time zone tz iana utc offset daylight saving kazakhstan aqt be aktobe | https://www.iana.org/time-zones
+Asia/Aqtobe is the IANA time-zone name used by phones and computers for Kazakhstan (Aqtöbe/Aktobe). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Aqtau Time Zone | asia aqtau time zone tz iana utc offset daylight saving kazakhstan mangghysta mankistau | https://www.iana.org/time-zones
+Asia/Aqtau is the IANA time-zone name used by phones and computers for Kazakhstan (Mangghystaū/Mankistau). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Atyrau Time Zone | asia atyrau time zone tz iana utc offset daylight saving kazakhstan atyra atirau gur yev | https://www.iana.org/time-zones
+Asia/Atyrau is the IANA time-zone name used by phones and computers for Kazakhstan (Atyraū/Atirau/Gur’yev). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Oral Time Zone | asia oral time zone tz iana utc offset daylight saving kazakhstan west | https://www.iana.org/time-zones
+Asia/Oral is the IANA time-zone name used by phones and computers for Kazakhstan (West Kazakhstan). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Beirut Time Zone | asia beirut time zone tz iana utc offset daylight saving lebanon | https://www.iana.org/time-zones
+Asia/Beirut is the IANA time-zone name used by phones and computers for Lebanon. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Asia/Colombo Time Zone | asia colombo time zone tz iana utc offset daylight saving sri lanka | https://www.iana.org/time-zones
+Asia/Colombo is the IANA time-zone name used by phones and computers for Sri Lanka. Offset is UTC+5:30 all year (no daylight saving time as of 2026).
+
+## Africa/Monrovia Time Zone | africa monrovia time zone tz iana utc offset daylight saving liberia | https://www.iana.org/time-zones
+Africa/Monrovia is the IANA time-zone name used by phones and computers for Liberia. Offset is UTC+0 all year (no daylight saving time as of 2026).
+
+## Europe/Vilnius Time Zone | europe vilnius time zone tz iana utc offset daylight saving lithuania | https://www.iana.org/time-zones
+Europe/Vilnius is the IANA time-zone name used by phones and computers for Lithuania. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Europe/Riga Time Zone | europe riga time zone tz iana utc offset daylight saving latvia | https://www.iana.org/time-zones
+Europe/Riga is the IANA time-zone name used by phones and computers for Latvia. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Africa/Tripoli Time Zone | africa tripoli time zone tz iana utc offset daylight saving libya | https://www.iana.org/time-zones
+Africa/Tripoli is the IANA time-zone name used by phones and computers for Libya. Offset is UTC+2 all year (no daylight saving time as of 2026).
+
+## Africa/Casablanca Time Zone | africa casablanca time zone tz iana utc offset daylight saving morocco | https://www.iana.org/time-zones
+Africa/Casablanca is the IANA time-zone name used by phones and computers for Morocco. Offset is UTC+1 all year (no daylight saving time as of 2026).
+
+## Europe/Chisinau Time Zone | europe chisinau time zone tz iana utc offset daylight saving moldova | https://www.iana.org/time-zones
+Europe/Chisinau is the IANA time-zone name used by phones and computers for Moldova. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Pacific/Kwajalein Time Zone | pacific kwajalein time zone tz iana utc offset daylight saving marshall islands | https://www.iana.org/time-zones
+Pacific/Kwajalein is the IANA time-zone name used by phones and computers for Marshall Islands (Kwajalein). Offset is UTC+12 all year (no daylight saving time as of 2026).
+
+## Asia/Yangon Time Zone | asia yangon time zone tz iana utc offset daylight saving myanmar cocos keeling islands | https://www.iana.org/time-zones
+Asia/Yangon is the IANA time-zone name used by phones and computers for Myanmar, Cocos (Keeling) Islands. Offset is UTC+6:30 all year (no daylight saving time as of 2026).
+
+## Asia/Ulaanbaatar Time Zone | asia ulaanbaatar time zone tz iana utc offset daylight saving mongolia most of | https://www.iana.org/time-zones
+Asia/Ulaanbaatar is the IANA time-zone name used by phones and computers for Mongolia (most of Mongolia). Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Asia/Hovd Time Zone | asia hovd time zone tz iana utc offset daylight saving mongolia bayan- lgii uvs | https://www.iana.org/time-zones
+Asia/Hovd is the IANA time-zone name used by phones and computers for Mongolia (Bayan-Ölgii, Hovd, Uvs). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Macau Time Zone | asia macau time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Asia/Macau is the IANA time-zone name used by phones and computers for Macau. Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## America/Martinique Time Zone | america martinique time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+America/Martinique is the IANA time-zone name used by phones and computers for Martinique. Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## Europe/Malta Time Zone | europe malta time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Europe/Malta is the IANA time-zone name used by phones and computers for Malta. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Indian/Mauritius Time Zone | indian mauritius time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Indian/Mauritius is the IANA time-zone name used by phones and computers for Mauritius. Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## Indian/Maldives Time Zone | indian maldives time zone tz iana utc offset daylight saving french southern and antarctic lands kerguelen st paul i amsterdam | https://www.iana.org/time-zones
+Indian/Maldives is the IANA time-zone name used by phones and computers for Maldives, French Southern and Antarctic Lands (Kerguelen, St Paul I, Amsterdam I). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## America/Mexico_City Time Zone | america mexico city time zone tz iana utc offset daylight saving central | https://www.iana.org/time-zones
+America/Mexico_City is the IANA time-zone name used by phones and computers for Mexico (Central Mexico). Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Cancun Time Zone | america cancun time zone tz iana utc offset daylight saving mexico quintana roo | https://www.iana.org/time-zones
+America/Cancun is the IANA time-zone name used by phones and computers for Mexico (Quintana Roo). Offset is UTC−5 all year (no daylight saving time as of 2026).
+
+## America/Merida Time Zone | america merida time zone tz iana utc offset daylight saving mexico campeche yucat n | https://www.iana.org/time-zones
+America/Merida is the IANA time-zone name used by phones and computers for Mexico (Campeche, Yucatán). Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Monterrey Time Zone | america monterrey time zone tz iana utc offset daylight saving mexico durango coahuila nuevo le n tamaulipas most areas | https://www.iana.org/time-zones
+America/Monterrey is the IANA time-zone name used by phones and computers for Mexico (Durango; Coahuila, Nuevo León, Tamaulipas (most areas)). Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Matamoros Time Zone | america matamoros time zone tz iana utc offset daylight saving mexico coahuila nuevo le n tamaulipas us border | https://www.iana.org/time-zones
+America/Matamoros is the IANA time-zone name used by phones and computers for Mexico (Coahuila, Nuevo León, Tamaulipas (US border)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Chihuahua Time Zone | america chihuahua time zone tz iana utc offset daylight saving mexico most areas | https://www.iana.org/time-zones
+America/Chihuahua is the IANA time-zone name used by phones and computers for Mexico (Chihuahua (most areas)). Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Ciudad_Juarez Time Zone | america ciudad juarez time zone tz iana utc offset daylight saving mexico chihuahua us border - west | https://www.iana.org/time-zones
+America/Ciudad_Juarez is the IANA time-zone name used by phones and computers for Mexico (Chihuahua (US border - west)). Offset is UTC−7 in January and UTC−6 in July, so it observes daylight saving time.
+
+## America/Ojinaga Time Zone | america ojinaga time zone tz iana utc offset daylight saving mexico chihuahua us border - east | https://www.iana.org/time-zones
+America/Ojinaga is the IANA time-zone name used by phones and computers for Mexico (Chihuahua (US border - east)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Mazatlan Time Zone | america mazatlan time zone tz iana utc offset daylight saving mexico baja california sur nayarit most areas sinaloa | https://www.iana.org/time-zones
+America/Mazatlan is the IANA time-zone name used by phones and computers for Mexico (Baja California Sur, Nayarit (most areas), Sinaloa). Offset is UTC−7 all year (no daylight saving time as of 2026).
+
+## America/Bahia_Banderas Time Zone | america bahia banderas time zone tz iana utc offset daylight saving mexico bah a de | https://www.iana.org/time-zones
+America/Bahia_Banderas is the IANA time-zone name used by phones and computers for Mexico (Bahía de Banderas). Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## America/Hermosillo Time Zone | america hermosillo time zone tz iana utc offset daylight saving mexico sonora | https://www.iana.org/time-zones
+America/Hermosillo is the IANA time-zone name used by phones and computers for Mexico (Sonora). Offset is UTC−7 all year (no daylight saving time as of 2026).
+
+## America/Tijuana Time Zone | america tijuana time zone tz iana utc offset daylight saving mexico baja california | https://www.iana.org/time-zones
+America/Tijuana is the IANA time-zone name used by phones and computers for Mexico (Baja California). Offset is UTC−8 in January and UTC−7 in July, so it observes daylight saving time.
+
+## Asia/Kuching Time Zone | asia kuching time zone tz iana utc offset daylight saving malaysia brunei sabah sarawak | https://www.iana.org/time-zones
+Asia/Kuching is the IANA time-zone name used by phones and computers for Malaysia, Brunei (Sabah, Sarawak). Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Africa/Maputo Time Zone | africa maputo time zone tz iana utc offset daylight saving mozambique burundi botswana dr congo malawi rwanda zambia zimbabwe central | https://www.iana.org/time-zones
+Africa/Maputo is the IANA time-zone name used by phones and computers for Mozambique, Burundi, Botswana, DR Congo, Malawi, Rwanda, Zambia, Zimbabwe (Central Africa Time). Offset is UTC+2 all year (no daylight saving time as of 2026).
+
+## Africa/Windhoek Time Zone | africa windhoek time zone tz iana utc offset daylight saving namibia | https://www.iana.org/time-zones
+Africa/Windhoek is the IANA time-zone name used by phones and computers for Namibia. Offset is UTC+2 all year (no daylight saving time as of 2026).
+
+## Pacific/Noumea Time Zone | pacific noumea time zone tz iana utc offset daylight saving new caledonia | https://www.iana.org/time-zones
+Pacific/Noumea is the IANA time-zone name used by phones and computers for New Caledonia. Offset is UTC+11 all year (no daylight saving time as of 2026).
+
+## Pacific/Norfolk Time Zone | pacific norfolk time zone tz iana utc offset daylight saving island | https://www.iana.org/time-zones
+Pacific/Norfolk is the IANA time-zone name used by phones and computers for Norfolk Island. Offset is UTC+12 in January and UTC+11 in July, so it observes daylight saving time.
+
+## Africa/Lagos Time Zone | africa lagos time zone tz iana utc offset daylight saving nigeria angola benin dr congo central african republic cameroon gabon equatorial guinea niger west | https://www.iana.org/time-zones
+Africa/Lagos is the IANA time-zone name used by phones and computers for Nigeria, Angola, Benin, DR Congo, Central African Republic, Congo, Cameroon, Gabon, Equatorial Guinea, Niger (West Africa Time). Offset is UTC+1 all year (no daylight saving time as of 2026).
+
+## America/Managua Time Zone | america managua time zone tz iana utc offset daylight saving nicaragua | https://www.iana.org/time-zones
+America/Managua is the IANA time-zone name used by phones and computers for Nicaragua. Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## Asia/Kathmandu Time Zone | asia kathmandu time zone tz iana utc offset daylight saving nepal | https://www.iana.org/time-zones
+Asia/Kathmandu is the IANA time-zone name used by phones and computers for Nepal. Offset is UTC+5:45 all year (no daylight saving time as of 2026).
+
+## Pacific/Nauru Time Zone | pacific nauru time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Pacific/Nauru is the IANA time-zone name used by phones and computers for Nauru. Offset is UTC+12 all year (no daylight saving time as of 2026).
+
+## Pacific/Niue Time Zone | pacific niue time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Pacific/Niue is the IANA time-zone name used by phones and computers for Niue. Offset is UTC−11 all year (no daylight saving time as of 2026).
+
+## Pacific/Auckland Time Zone | pacific auckland time zone tz iana utc offset daylight saving new zealand antarctica | https://www.iana.org/time-zones
+Pacific/Auckland is the IANA time-zone name used by phones and computers for New Zealand, Antarctica (New Zealand time). Offset is UTC+13 in January and UTC+12 in July, so it observes daylight saving time.
+
+## Pacific/Chatham Time Zone | pacific chatham time zone tz iana utc offset daylight saving new zealand islands | https://www.iana.org/time-zones
+Pacific/Chatham is the IANA time-zone name used by phones and computers for New Zealand (Chatham Islands). Offset is UTC+13:45 in January and UTC+12:45 in July, so it observes daylight saving time.
+
+## America/Panama Time Zone | america panama time zone tz iana utc offset daylight saving canada cayman islands est - on atikokan nu coral h | https://www.iana.org/time-zones
+America/Panama is the IANA time-zone name used by phones and computers for Panama, Canada, Cayman Islands (EST - ON (Atikokan), NU (Coral H)). Offset is UTC−5 all year (no daylight saving time as of 2026).
+
+## America/Lima Time Zone | america lima time zone tz iana utc offset daylight saving peru | https://www.iana.org/time-zones
+America/Lima is the IANA time-zone name used by phones and computers for Peru. Offset is UTC−5 all year (no daylight saving time as of 2026).
+
+## Pacific/Tahiti Time Zone | pacific tahiti time zone tz iana utc offset daylight saving french polynesia society islands | https://www.iana.org/time-zones
+Pacific/Tahiti is the IANA time-zone name used by phones and computers for French Polynesia (Society Islands). Offset is UTC−10 all year (no daylight saving time as of 2026).
+
+## Pacific/Marquesas Time Zone | pacific marquesas time zone tz iana utc offset daylight saving french polynesia islands | https://www.iana.org/time-zones
+Pacific/Marquesas is the IANA time-zone name used by phones and computers for French Polynesia (Marquesas Islands). Offset is UTC−9:30 all year (no daylight saving time as of 2026).
+
+## Pacific/Gambier Time Zone | pacific gambier time zone tz iana utc offset daylight saving french polynesia islands | https://www.iana.org/time-zones
+Pacific/Gambier is the IANA time-zone name used by phones and computers for French Polynesia (Gambier Islands). Offset is UTC−9 all year (no daylight saving time as of 2026).
+
+## Pacific/Port_Moresby Time Zone | pacific port moresby time zone tz iana utc offset daylight saving papua new guinea antarctica micronesia most areas chuuk yap dumont d urville | https://www.iana.org/time-zones
+Pacific/Port_Moresby is the IANA time-zone name used by phones and computers for Papua New Guinea, Antarctica, Micronesia (Papua New Guinea (most areas), Chuuk, Yap, Dumont d’Urville). Offset is UTC+10 all year (no daylight saving time as of 2026).
+
+## Pacific/Bougainville Time Zone | pacific bougainville time zone tz iana utc offset daylight saving papua new guinea | https://www.iana.org/time-zones
+Pacific/Bougainville is the IANA time-zone name used by phones and computers for Papua New Guinea (Bougainville). Offset is UTC+11 all year (no daylight saving time as of 2026).
+
+## Asia/Manila Time Zone | asia manila time zone tz iana utc offset daylight saving philippines | https://www.iana.org/time-zones
+Asia/Manila is the IANA time-zone name used by phones and computers for Philippines. Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Asia/Karachi Time Zone | asia karachi time zone tz iana utc offset daylight saving pakistan | https://www.iana.org/time-zones
+Asia/Karachi is the IANA time-zone name used by phones and computers for Pakistan. Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Europe/Warsaw Time Zone | europe warsaw time zone tz iana utc offset daylight saving poland | https://www.iana.org/time-zones
+Europe/Warsaw is the IANA time-zone name used by phones and computers for Poland. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## America/Miquelon Time Zone | america miquelon time zone tz iana utc offset daylight saving saint pierre and | https://www.iana.org/time-zones
+America/Miquelon is the IANA time-zone name used by phones and computers for Saint Pierre and Miquelon. Offset is UTC−3 in January and UTC−2 in July, so it observes daylight saving time.
+
+## Pacific/Pitcairn Time Zone | pacific pitcairn time zone tz iana utc offset daylight saving islands | https://www.iana.org/time-zones
+Pacific/Pitcairn is the IANA time-zone name used by phones and computers for Pitcairn Islands. Offset is UTC−8 all year (no daylight saving time as of 2026).
+
+## America/Puerto_Rico Time Zone | america puerto rico time zone tz iana utc offset daylight saving antigua and barbuda canada anguilla aruba saint barth lemy caribbean netherlands cura ao dominica grenada guadeloupe kitts nevis lucia martin montserrat sint maarten trinidad tobago vincent the grenadines british virgin islands united states ast - qc lower north shore | https://www.iana.org/time-zones
+America/Puerto_Rico is the IANA time-zone name used by phones and computers for Puerto Rico, Antigua and Barbuda, Canada, Anguilla, Aruba, Saint Barthélemy, Caribbean Netherlands, Curaçao, Dominica, Grenada, Guadeloupe, Saint Kitts and Nevis, Saint Lucia, Saint Martin, Montserrat, Sint Maarten, Trinidad and Tobago, Saint Vincent and the Grenadines, British Virgin Islands, United States Virgin Islands (AST - QC (Lower North Shore)). Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## Asia/Gaza Time Zone | asia gaza time zone tz iana utc offset daylight saving palestine strip | https://www.iana.org/time-zones
+Asia/Gaza is the IANA time-zone name used by phones and computers for Palestine (Gaza Strip). Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Asia/Hebron Time Zone | asia hebron time zone tz iana utc offset daylight saving palestine west bank | https://www.iana.org/time-zones
+Asia/Hebron is the IANA time-zone name used by phones and computers for Palestine (West Bank). Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Europe/Lisbon Time Zone | europe lisbon time zone tz iana utc offset daylight saving portugal mainland | https://www.iana.org/time-zones
+Europe/Lisbon is the IANA time-zone name used by phones and computers for Portugal (Portugal (mainland)). Offset is UTC+0 in January and UTC+1 in July, so it observes daylight saving time.
+
+## Atlantic/Madeira Time Zone | atlantic madeira time zone tz iana utc offset daylight saving portugal islands | https://www.iana.org/time-zones
+Atlantic/Madeira is the IANA time-zone name used by phones and computers for Portugal (Madeira Islands). Offset is UTC+0 in January and UTC+1 in July, so it observes daylight saving time.
+
+## Atlantic/Azores Time Zone | atlantic azores time zone tz iana utc offset daylight saving portugal | https://www.iana.org/time-zones
+Atlantic/Azores is the IANA time-zone name used by phones and computers for Portugal (Azores). Offset is UTC−1 in January and UTC+0 in July, so it observes daylight saving time.
+
+## Pacific/Palau Time Zone | pacific palau time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+Pacific/Palau is the IANA time-zone name used by phones and computers for Palau. Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## America/Asuncion Time Zone | america asuncion time zone tz iana utc offset daylight saving paraguay | https://www.iana.org/time-zones
+America/Asuncion is the IANA time-zone name used by phones and computers for Paraguay. Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Asia/Qatar Time Zone | asia qatar time zone tz iana utc offset daylight saving bahrain | https://www.iana.org/time-zones
+Asia/Qatar is the IANA time-zone name used by phones and computers for Qatar, Bahrain. Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Europe/Bucharest Time Zone | europe bucharest time zone tz iana utc offset daylight saving romania | https://www.iana.org/time-zones
+Europe/Bucharest is the IANA time-zone name used by phones and computers for Romania. Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## Europe/Belgrade Time Zone | europe belgrade time zone tz iana utc offset daylight saving serbia bosnia and herzegovina croatia montenegro north macedonia slovenia | https://www.iana.org/time-zones
+Europe/Belgrade is the IANA time-zone name used by phones and computers for Serbia, Bosnia and Herzegovina, Croatia, Montenegro, North Macedonia, Slovenia. Offset is UTC+1 in January and UTC+2 in July, so it observes daylight saving time.
+
+## Europe/Kaliningrad Time Zone | europe kaliningrad time zone tz iana utc offset daylight saving russia msk-01 - | https://www.iana.org/time-zones
+Europe/Kaliningrad is the IANA time-zone name used by phones and computers for Russia (MSK-01 - Kaliningrad). Offset is UTC+2 all year (no daylight saving time as of 2026).
+
+## Europe/Moscow Time Zone | europe moscow time zone tz iana utc offset daylight saving russia msk+00 - area | https://www.iana.org/time-zones
+Europe/Moscow is the IANA time-zone name used by phones and computers for Russia (MSK+00 - Moscow area). Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Europe/Simferopol Time Zone | europe simferopol time zone tz iana utc offset daylight saving russia ukraine crimea | https://www.iana.org/time-zones
+Europe/Simferopol is the IANA time-zone name used by phones and computers for Russia, Ukraine (Crimea). Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Europe/Kirov Time Zone | europe kirov time zone tz iana utc offset daylight saving russia msk+00 - | https://www.iana.org/time-zones
+Europe/Kirov is the IANA time-zone name used by phones and computers for Russia (MSK+00 - Kirov). Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Europe/Volgograd Time Zone | europe volgograd time zone tz iana utc offset daylight saving russia msk+00 - | https://www.iana.org/time-zones
+Europe/Volgograd is the IANA time-zone name used by phones and computers for Russia (MSK+00 - Volgograd). Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Europe/Astrakhan Time Zone | europe astrakhan time zone tz iana utc offset daylight saving russia msk+01 - | https://www.iana.org/time-zones
+Europe/Astrakhan is the IANA time-zone name used by phones and computers for Russia (MSK+01 - Astrakhan). Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## Europe/Saratov Time Zone | europe saratov time zone tz iana utc offset daylight saving russia msk+01 - | https://www.iana.org/time-zones
+Europe/Saratov is the IANA time-zone name used by phones and computers for Russia (MSK+01 - Saratov). Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## Europe/Ulyanovsk Time Zone | europe ulyanovsk time zone tz iana utc offset daylight saving russia msk+01 - | https://www.iana.org/time-zones
+Europe/Ulyanovsk is the IANA time-zone name used by phones and computers for Russia (MSK+01 - Ulyanovsk). Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## Europe/Samara Time Zone | europe samara time zone tz iana utc offset daylight saving russia msk+01 - udmurtia | https://www.iana.org/time-zones
+Europe/Samara is the IANA time-zone name used by phones and computers for Russia (MSK+01 - Samara, Udmurtia). Offset is UTC+4 all year (no daylight saving time as of 2026).
+
+## Asia/Yekaterinburg Time Zone | asia yekaterinburg time zone tz iana utc offset daylight saving russia msk+02 - urals | https://www.iana.org/time-zones
+Asia/Yekaterinburg is the IANA time-zone name used by phones and computers for Russia (MSK+02 - Urals). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Omsk Time Zone | asia omsk time zone tz iana utc offset daylight saving russia msk+03 - | https://www.iana.org/time-zones
+Asia/Omsk is the IANA time-zone name used by phones and computers for Russia (MSK+03 - Omsk). Offset is UTC+6 all year (no daylight saving time as of 2026).
+
+## Asia/Novosibirsk Time Zone | asia novosibirsk time zone tz iana utc offset daylight saving russia msk+04 - | https://www.iana.org/time-zones
+Asia/Novosibirsk is the IANA time-zone name used by phones and computers for Russia (MSK+04 - Novosibirsk). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Barnaul Time Zone | asia barnaul time zone tz iana utc offset daylight saving russia msk+04 - altai | https://www.iana.org/time-zones
+Asia/Barnaul is the IANA time-zone name used by phones and computers for Russia (MSK+04 - Altai). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Tomsk Time Zone | asia tomsk time zone tz iana utc offset daylight saving russia msk+04 - | https://www.iana.org/time-zones
+Asia/Tomsk is the IANA time-zone name used by phones and computers for Russia (MSK+04 - Tomsk). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Novokuznetsk Time Zone | asia novokuznetsk time zone tz iana utc offset daylight saving russia msk+04 - kemerovo | https://www.iana.org/time-zones
+Asia/Novokuznetsk is the IANA time-zone name used by phones and computers for Russia (MSK+04 - Kemerovo). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Krasnoyarsk Time Zone | asia krasnoyarsk time zone tz iana utc offset daylight saving russia msk+04 - area | https://www.iana.org/time-zones
+Asia/Krasnoyarsk is the IANA time-zone name used by phones and computers for Russia (MSK+04 - Krasnoyarsk area). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Irkutsk Time Zone | asia irkutsk time zone tz iana utc offset daylight saving russia msk+05 - buryatia | https://www.iana.org/time-zones
+Asia/Irkutsk is the IANA time-zone name used by phones and computers for Russia (MSK+05 - Irkutsk, Buryatia). Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Asia/Chita Time Zone | asia chita time zone tz iana utc offset daylight saving russia msk+06 - zabaykalsky | https://www.iana.org/time-zones
+Asia/Chita is the IANA time-zone name used by phones and computers for Russia (MSK+06 - Zabaykalsky). Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## Asia/Yakutsk Time Zone | asia yakutsk time zone tz iana utc offset daylight saving russia msk+06 - lena river | https://www.iana.org/time-zones
+Asia/Yakutsk is the IANA time-zone name used by phones and computers for Russia (MSK+06 - Lena River). Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## Asia/Khandyga Time Zone | asia khandyga time zone tz iana utc offset daylight saving russia msk+06 - tomponsky ust-maysky | https://www.iana.org/time-zones
+Asia/Khandyga is the IANA time-zone name used by phones and computers for Russia (MSK+06 - Tomponsky, Ust-Maysky). Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## Asia/Vladivostok Time Zone | asia vladivostok time zone tz iana utc offset daylight saving russia msk+07 - amur river | https://www.iana.org/time-zones
+Asia/Vladivostok is the IANA time-zone name used by phones and computers for Russia (MSK+07 - Amur River). Offset is UTC+10 all year (no daylight saving time as of 2026).
+
+## Asia/Ust-Nera Time Zone | asia ust-nera time zone tz iana utc offset daylight saving russia msk+07 - oymyakonsky | https://www.iana.org/time-zones
+Asia/Ust-Nera is the IANA time-zone name used by phones and computers for Russia (MSK+07 - Oymyakonsky). Offset is UTC+10 all year (no daylight saving time as of 2026).
+
+## Asia/Magadan Time Zone | asia magadan time zone tz iana utc offset daylight saving russia msk+08 - | https://www.iana.org/time-zones
+Asia/Magadan is the IANA time-zone name used by phones and computers for Russia (MSK+08 - Magadan). Offset is UTC+11 all year (no daylight saving time as of 2026).
+
+## Asia/Sakhalin Time Zone | asia sakhalin time zone tz iana utc offset daylight saving russia msk+08 - island | https://www.iana.org/time-zones
+Asia/Sakhalin is the IANA time-zone name used by phones and computers for Russia (MSK+08 - Sakhalin Island). Offset is UTC+11 all year (no daylight saving time as of 2026).
+
+## Asia/Srednekolymsk Time Zone | asia srednekolymsk time zone tz iana utc offset daylight saving russia msk+08 - sakha e n kuril is | https://www.iana.org/time-zones
+Asia/Srednekolymsk is the IANA time-zone name used by phones and computers for Russia (MSK+08 - Sakha (E), N Kuril Is). Offset is UTC+11 all year (no daylight saving time as of 2026).
+
+## Asia/Kamchatka Time Zone | asia kamchatka time zone tz iana utc offset daylight saving russia msk+09 - | https://www.iana.org/time-zones
+Asia/Kamchatka is the IANA time-zone name used by phones and computers for Russia (MSK+09 - Kamchatka). Offset is UTC+12 all year (no daylight saving time as of 2026).
+
+## Asia/Anadyr Time Zone | asia anadyr time zone tz iana utc offset daylight saving russia msk+09 - bering sea | https://www.iana.org/time-zones
+Asia/Anadyr is the IANA time-zone name used by phones and computers for Russia (MSK+09 - Bering Sea). Offset is UTC+12 all year (no daylight saving time as of 2026).
+
+## Asia/Riyadh Time Zone | asia riyadh time zone tz iana utc offset daylight saving saudi arabia antarctica kuwait yemen syowa | https://www.iana.org/time-zones
+Asia/Riyadh is the IANA time-zone name used by phones and computers for Saudi Arabia, Antarctica, Kuwait, Yemen (Syowa). Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Pacific/Guadalcanal Time Zone | pacific guadalcanal time zone tz iana utc offset daylight saving solomon islands micronesia pohnpei | https://www.iana.org/time-zones
+Pacific/Guadalcanal is the IANA time-zone name used by phones and computers for Solomon Islands, Micronesia (Pohnpei). Offset is UTC+11 all year (no daylight saving time as of 2026).
+
+## Africa/Khartoum Time Zone | africa khartoum time zone tz iana utc offset daylight saving sudan | https://www.iana.org/time-zones
+Africa/Khartoum is the IANA time-zone name used by phones and computers for Sudan. Offset is UTC+2 all year (no daylight saving time as of 2026).
+
+## Asia/Singapore Time Zone | asia singapore time zone tz iana utc offset daylight saving antarctica malaysia peninsular concordia | https://www.iana.org/time-zones
+Asia/Singapore is the IANA time-zone name used by phones and computers for Singapore, Antarctica, Malaysia (peninsular Malaysia, Concordia). Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## America/Paramaribo Time Zone | america paramaribo time zone tz iana utc offset daylight saving suriname | https://www.iana.org/time-zones
+America/Paramaribo is the IANA time-zone name used by phones and computers for Suriname. Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Africa/Juba Time Zone | africa juba time zone tz iana utc offset daylight saving south sudan | https://www.iana.org/time-zones
+Africa/Juba is the IANA time-zone name used by phones and computers for South Sudan. Offset is UTC+2 all year (no daylight saving time as of 2026).
+
+## Africa/Sao_Tome Time Zone | africa sao tome time zone tz iana utc offset daylight saving s o tom and pr ncipe | https://www.iana.org/time-zones
+Africa/Sao_Tome is the IANA time-zone name used by phones and computers for São Tomé and Príncipe. Offset is UTC+0 all year (no daylight saving time as of 2026).
+
+## America/El_Salvador Time Zone | america el salvador time zone tz iana utc offset daylight saving | https://www.iana.org/time-zones
+America/El_Salvador is the IANA time-zone name used by phones and computers for El Salvador. Offset is UTC−6 all year (no daylight saving time as of 2026).
+
+## Asia/Damascus Time Zone | asia damascus time zone tz iana utc offset daylight saving syria | https://www.iana.org/time-zones
+Asia/Damascus is the IANA time-zone name used by phones and computers for Syria. Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## America/Grand_Turk Time Zone | america grand turk time zone tz iana utc offset daylight saving turks and caicos islands | https://www.iana.org/time-zones
+America/Grand_Turk is the IANA time-zone name used by phones and computers for Turks and Caicos Islands. Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## Africa/Ndjamena Time Zone | africa ndjamena time zone tz iana utc offset daylight saving chad | https://www.iana.org/time-zones
+Africa/Ndjamena is the IANA time-zone name used by phones and computers for Chad. Offset is UTC+1 all year (no daylight saving time as of 2026).
+
+## Asia/Bangkok Time Zone | asia bangkok time zone tz iana utc offset daylight saving thailand christmas island cambodia laos vietnam north | https://www.iana.org/time-zones
+Asia/Bangkok is the IANA time-zone name used by phones and computers for Thailand, Christmas Island, Cambodia, Laos, Vietnam (north Vietnam). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Asia/Dushanbe Time Zone | asia dushanbe time zone tz iana utc offset daylight saving tajikistan | https://www.iana.org/time-zones
+Asia/Dushanbe is the IANA time-zone name used by phones and computers for Tajikistan. Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Pacific/Fakaofo Time Zone | pacific fakaofo time zone tz iana utc offset daylight saving tokelau | https://www.iana.org/time-zones
+Pacific/Fakaofo is the IANA time-zone name used by phones and computers for Tokelau. Offset is UTC+13 all year (no daylight saving time as of 2026).
+
+## Asia/Dili Time Zone | asia dili time zone tz iana utc offset daylight saving timor-leste | https://www.iana.org/time-zones
+Asia/Dili is the IANA time-zone name used by phones and computers for Timor-Leste. Offset is UTC+9 all year (no daylight saving time as of 2026).
+
+## Asia/Ashgabat Time Zone | asia ashgabat time zone tz iana utc offset daylight saving turkmenistan | https://www.iana.org/time-zones
+Asia/Ashgabat is the IANA time-zone name used by phones and computers for Turkmenistan. Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Africa/Tunis Time Zone | africa tunis time zone tz iana utc offset daylight saving tunisia | https://www.iana.org/time-zones
+Africa/Tunis is the IANA time-zone name used by phones and computers for Tunisia. Offset is UTC+1 all year (no daylight saving time as of 2026).
+
+## Pacific/Tongatapu Time Zone | pacific tongatapu time zone tz iana utc offset daylight saving tonga | https://www.iana.org/time-zones
+Pacific/Tongatapu is the IANA time-zone name used by phones and computers for Tonga. Offset is UTC+13 all year (no daylight saving time as of 2026).
+
+## Europe/Istanbul Time Zone | europe istanbul time zone tz iana utc offset daylight saving t rkiye | https://www.iana.org/time-zones
+Europe/Istanbul is the IANA time-zone name used by phones and computers for Türkiye. Offset is UTC+3 all year (no daylight saving time as of 2026).
+
+## Asia/Taipei Time Zone | asia taipei time zone tz iana utc offset daylight saving taiwan | https://www.iana.org/time-zones
+Asia/Taipei is the IANA time-zone name used by phones and computers for Taiwan. Offset is UTC+8 all year (no daylight saving time as of 2026).
+
+## Europe/Kyiv Time Zone | europe kyiv time zone tz iana utc offset daylight saving ukraine most of | https://www.iana.org/time-zones
+Europe/Kyiv is the IANA time-zone name used by phones and computers for Ukraine (most of Ukraine). Offset is UTC+2 in January and UTC+3 in July, so it observes daylight saving time.
+
+## America/New_York Time Zone | america new york time zone tz iana utc offset daylight saving united states eastern most areas | https://www.iana.org/time-zones
+America/New_York is the IANA time-zone name used by phones and computers for United States (Eastern (most areas)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Detroit Time Zone | america detroit time zone tz iana utc offset daylight saving united states eastern - mi most areas | https://www.iana.org/time-zones
+America/Detroit is the IANA time-zone name used by phones and computers for United States (Eastern - MI (most areas)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Kentucky/Louisville Time Zone | america kentucky louisville time zone tz iana utc offset daylight saving united states eastern - ky area | https://www.iana.org/time-zones
+America/Kentucky/Louisville is the IANA time-zone name used by phones and computers for United States (Eastern - KY (Louisville area)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Kentucky/Monticello Time Zone | america kentucky monticello time zone tz iana utc offset daylight saving united states eastern - ky wayne | https://www.iana.org/time-zones
+America/Kentucky/Monticello is the IANA time-zone name used by phones and computers for United States (Eastern - KY (Wayne)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Indiana/Indianapolis Time Zone | america indiana indianapolis time zone tz iana utc offset daylight saving united states eastern - in most areas | https://www.iana.org/time-zones
+America/Indiana/Indianapolis is the IANA time-zone name used by phones and computers for United States (Eastern - IN (most areas)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Indiana/Vincennes Time Zone | america indiana vincennes time zone tz iana utc offset daylight saving united states eastern - in da du k mn | https://www.iana.org/time-zones
+America/Indiana/Vincennes is the IANA time-zone name used by phones and computers for United States (Eastern - IN (Da, Du, K, Mn)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Indiana/Winamac Time Zone | america indiana winamac time zone tz iana utc offset daylight saving united states eastern - in pulaski | https://www.iana.org/time-zones
+America/Indiana/Winamac is the IANA time-zone name used by phones and computers for United States (Eastern - IN (Pulaski)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Indiana/Marengo Time Zone | america indiana marengo time zone tz iana utc offset daylight saving united states eastern - in crawford | https://www.iana.org/time-zones
+America/Indiana/Marengo is the IANA time-zone name used by phones and computers for United States (Eastern - IN (Crawford)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Indiana/Petersburg Time Zone | america indiana petersburg time zone tz iana utc offset daylight saving united states eastern - in pike | https://www.iana.org/time-zones
+America/Indiana/Petersburg is the IANA time-zone name used by phones and computers for United States (Eastern - IN (Pike)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Indiana/Vevay Time Zone | america indiana vevay time zone tz iana utc offset daylight saving united states eastern - in switzerland | https://www.iana.org/time-zones
+America/Indiana/Vevay is the IANA time-zone name used by phones and computers for United States (Eastern - IN (Switzerland)). Offset is UTC−5 in January and UTC−4 in July, so it observes daylight saving time.
+
+## America/Chicago Time Zone | america chicago time zone tz iana utc offset daylight saving united states central most areas | https://www.iana.org/time-zones
+America/Chicago is the IANA time-zone name used by phones and computers for United States (Central (most areas)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Indiana/Tell_City Time Zone | america indiana tell city time zone tz iana utc offset daylight saving united states central - in perry | https://www.iana.org/time-zones
+America/Indiana/Tell_City is the IANA time-zone name used by phones and computers for United States (Central - IN (Perry)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Indiana/Knox Time Zone | america indiana knox time zone tz iana utc offset daylight saving united states central - in starke | https://www.iana.org/time-zones
+America/Indiana/Knox is the IANA time-zone name used by phones and computers for United States (Central - IN (Starke)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Menominee Time Zone | america menominee time zone tz iana utc offset daylight saving united states central - mi wisconsin border | https://www.iana.org/time-zones
+America/Menominee is the IANA time-zone name used by phones and computers for United States (Central - MI (Wisconsin border)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/North_Dakota/Center Time Zone | america north dakota center time zone tz iana utc offset daylight saving united states central - nd oliver | https://www.iana.org/time-zones
+America/North_Dakota/Center is the IANA time-zone name used by phones and computers for United States (Central - ND (Oliver)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/North_Dakota/New_Salem Time Zone | america north dakota new salem time zone tz iana utc offset daylight saving united states central - nd morton rural | https://www.iana.org/time-zones
+America/North_Dakota/New_Salem is the IANA time-zone name used by phones and computers for United States (Central - ND (Morton rural)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/North_Dakota/Beulah Time Zone | america north dakota beulah time zone tz iana utc offset daylight saving united states central - nd mercer | https://www.iana.org/time-zones
+America/North_Dakota/Beulah is the IANA time-zone name used by phones and computers for United States (Central - ND (Mercer)). Offset is UTC−6 in January and UTC−5 in July, so it observes daylight saving time.
+
+## America/Denver Time Zone | america denver time zone tz iana utc offset daylight saving united states mountain most areas | https://www.iana.org/time-zones
+America/Denver is the IANA time-zone name used by phones and computers for United States (Mountain (most areas)). Offset is UTC−7 in January and UTC−6 in July, so it observes daylight saving time.
+
+## America/Boise Time Zone | america boise time zone tz iana utc offset daylight saving united states mountain - id south or east | https://www.iana.org/time-zones
+America/Boise is the IANA time-zone name used by phones and computers for United States (Mountain - ID (south), OR (east)). Offset is UTC−7 in January and UTC−6 in July, so it observes daylight saving time.
+
+## America/Phoenix Time Zone | america phoenix time zone tz iana utc offset daylight saving united states canada mst - az most areas creston bc | https://www.iana.org/time-zones
+America/Phoenix is the IANA time-zone name used by phones and computers for United States, Canada (MST - AZ (most areas), Creston BC). Offset is UTC−7 all year (no daylight saving time as of 2026).
+
+## America/Los_Angeles Time Zone | america los angeles time zone tz iana utc offset daylight saving united states pacific | https://www.iana.org/time-zones
+America/Los_Angeles is the IANA time-zone name used by phones and computers for United States (Pacific). Offset is UTC−8 in January and UTC−7 in July, so it observes daylight saving time.
+
+## America/Anchorage Time Zone | america anchorage time zone tz iana utc offset daylight saving united states alaska most areas | https://www.iana.org/time-zones
+America/Anchorage is the IANA time-zone name used by phones and computers for United States (Alaska (most areas)). Offset is UTC−9 in January and UTC−8 in July, so it observes daylight saving time.
+
+## America/Juneau Time Zone | america juneau time zone tz iana utc offset daylight saving united states alaska - area | https://www.iana.org/time-zones
+America/Juneau is the IANA time-zone name used by phones and computers for United States (Alaska - Juneau area). Offset is UTC−9 in January and UTC−8 in July, so it observes daylight saving time.
+
+## America/Sitka Time Zone | america sitka time zone tz iana utc offset daylight saving united states alaska - area | https://www.iana.org/time-zones
+America/Sitka is the IANA time-zone name used by phones and computers for United States (Alaska - Sitka area). Offset is UTC−9 in January and UTC−8 in July, so it observes daylight saving time.
+
+## America/Metlakatla Time Zone | america metlakatla time zone tz iana utc offset daylight saving united states alaska - annette island | https://www.iana.org/time-zones
+America/Metlakatla is the IANA time-zone name used by phones and computers for United States (Alaska - Annette Island). Offset is UTC−9 in January and UTC−8 in July, so it observes daylight saving time.
+
+## America/Yakutat Time Zone | america yakutat time zone tz iana utc offset daylight saving united states alaska - | https://www.iana.org/time-zones
+America/Yakutat is the IANA time-zone name used by phones and computers for United States (Alaska - Yakutat). Offset is UTC−9 in January and UTC−8 in July, so it observes daylight saving time.
+
+## America/Nome Time Zone | america nome time zone tz iana utc offset daylight saving united states alaska west | https://www.iana.org/time-zones
+America/Nome is the IANA time-zone name used by phones and computers for United States (Alaska (west)). Offset is UTC−9 in January and UTC−8 in July, so it observes daylight saving time.
+
+## America/Adak Time Zone | america adak time zone tz iana utc offset daylight saving united states alaska - western aleutians | https://www.iana.org/time-zones
+America/Adak is the IANA time-zone name used by phones and computers for United States (Alaska - western Aleutians). Offset is UTC−10 in January and UTC−9 in July, so it observes daylight saving time.
+
+## Pacific/Honolulu Time Zone | pacific honolulu time zone tz iana utc offset daylight saving united states hawaii | https://www.iana.org/time-zones
+Pacific/Honolulu is the IANA time-zone name used by phones and computers for United States (Hawaii). Offset is UTC−10 all year (no daylight saving time as of 2026).
+
+## America/Montevideo Time Zone | america montevideo time zone tz iana utc offset daylight saving uruguay | https://www.iana.org/time-zones
+America/Montevideo is the IANA time-zone name used by phones and computers for Uruguay. Offset is UTC−3 all year (no daylight saving time as of 2026).
+
+## Asia/Samarkand Time Zone | asia samarkand time zone tz iana utc offset daylight saving uzbekistan west | https://www.iana.org/time-zones
+Asia/Samarkand is the IANA time-zone name used by phones and computers for Uzbekistan (Uzbekistan (west)). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## Asia/Tashkent Time Zone | asia tashkent time zone tz iana utc offset daylight saving uzbekistan east | https://www.iana.org/time-zones
+Asia/Tashkent is the IANA time-zone name used by phones and computers for Uzbekistan (Uzbekistan (east)). Offset is UTC+5 all year (no daylight saving time as of 2026).
+
+## America/Caracas Time Zone | america caracas time zone tz iana utc offset daylight saving venezuela | https://www.iana.org/time-zones
+America/Caracas is the IANA time-zone name used by phones and computers for Venezuela. Offset is UTC−4 all year (no daylight saving time as of 2026).
+
+## Asia/Ho_Chi_Minh Time Zone | asia ho chi minh time zone tz iana utc offset daylight saving vietnam south | https://www.iana.org/time-zones
+Asia/Ho_Chi_Minh is the IANA time-zone name used by phones and computers for Vietnam (south Vietnam). Offset is UTC+7 all year (no daylight saving time as of 2026).
+
+## Pacific/Efate Time Zone | pacific efate time zone tz iana utc offset daylight saving vanuatu | https://www.iana.org/time-zones
+Pacific/Efate is the IANA time-zone name used by phones and computers for Vanuatu. Offset is UTC+11 all year (no daylight saving time as of 2026).
+
+## Pacific/Apia Time Zone | pacific apia time zone tz iana utc offset daylight saving samoa | https://www.iana.org/time-zones
+Pacific/Apia is the IANA time-zone name used by phones and computers for Samoa. Offset is UTC+13 all year (no daylight saving time as of 2026).
+
+## Africa/Johannesburg Time Zone | africa johannesburg time zone tz iana utc offset daylight saving south lesotho eswatini | https://www.iana.org/time-zones
+Africa/Johannesburg is the IANA time-zone name used by phones and computers for South Africa, Lesotho, Eswatini. Offset is UTC+2 all year (no daylight saving time as of 2026).

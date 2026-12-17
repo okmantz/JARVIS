@@ -1,0 +1,548 @@
+## Language Code aa Afar | aa aar afar language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Afar has the ISO 639-1 language code "aa" and ISO 639-2 code "aar". Websites, subtitles and translation apps use it in language tags such as lang=aa, sometimes with a region added.
+
+## Language Code ab Abkhazian | ab abk abkhazian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Abkhazian has the ISO 639-1 language code "ab" and ISO 639-2 code "abk". Websites, subtitles and translation apps use it in language tags such as lang=ab, sometimes with a region added.
+
+## Language Code af Afrikaans | af afr afrikaans language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Afrikaans has the ISO 639-1 language code "af" and ISO 639-2 code "afr". Websites, subtitles and translation apps use it in language tags such as lang=af, sometimes with a region added.
+
+## Language Code ak Akan | ak aka akan language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Akan has the ISO 639-1 language code "ak" and ISO 639-2 code "aka". Websites, subtitles and translation apps use it in language tags such as lang=ak, sometimes with a region added.
+
+## Language Code sq Albanian | sq alb albanian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Albanian has the ISO 639-1 language code "sq" and ISO 639-2 code "alb" (also sqi). Websites, subtitles and translation apps use it in language tags such as lang=sq, sometimes with a region added.
+
+## Language Code am Amharic | am amh amharic language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Amharic has the ISO 639-1 language code "am" and ISO 639-2 code "amh". Websites, subtitles and translation apps use it in language tags such as lang=am, sometimes with a region added.
+
+## Language Code ar Arabic | ar ara arabic language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Arabic has the ISO 639-1 language code "ar" and ISO 639-2 code "ara". Websites, subtitles and translation apps use it in language tags such as lang=ar, sometimes with a region added.
+
+## Language Code an Aragonese | an arg aragonese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Aragonese has the ISO 639-1 language code "an" and ISO 639-2 code "arg". Websites, subtitles and translation apps use it in language tags such as lang=an, sometimes with a region added.
+
+## Language Code hy Armenian | hy arm armenian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Armenian has the ISO 639-1 language code "hy" and ISO 639-2 code "arm" (also hye). Websites, subtitles and translation apps use it in language tags such as lang=hy, sometimes with a region added.
+
+## Language Code as Assamese | as asm assamese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Assamese has the ISO 639-1 language code "as" and ISO 639-2 code "asm". Websites, subtitles and translation apps use it in language tags such as lang=as, sometimes with a region added.
+
+## Language Code av Avaric | av ava avaric language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Avaric has the ISO 639-1 language code "av" and ISO 639-2 code "ava". Websites, subtitles and translation apps use it in language tags such as lang=av, sometimes with a region added.
+
+## Language Code ae Avestan | ae ave avestan language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Avestan has the ISO 639-1 language code "ae" and ISO 639-2 code "ave". Websites, subtitles and translation apps use it in language tags such as lang=ae, sometimes with a region added.
+
+## Language Code ay Aymara | ay aym aymara language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Aymara has the ISO 639-1 language code "ay" and ISO 639-2 code "aym". Websites, subtitles and translation apps use it in language tags such as lang=ay, sometimes with a region added.
+
+## Language Code az Azerbaijani | az aze azerbaijani language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Azerbaijani has the ISO 639-1 language code "az" and ISO 639-2 code "aze". Websites, subtitles and translation apps use it in language tags such as lang=az, sometimes with a region added.
+
+## Language Code ba Bashkir | ba bak bashkir language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Bashkir has the ISO 639-1 language code "ba" and ISO 639-2 code "bak". Websites, subtitles and translation apps use it in language tags such as lang=ba, sometimes with a region added.
+
+## Language Code bm Bambara | bm bam bambara language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Bambara has the ISO 639-1 language code "bm" and ISO 639-2 code "bam". Websites, subtitles and translation apps use it in language tags such as lang=bm, sometimes with a region added.
+
+## Language Code eu Basque | eu baq basque language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Basque has the ISO 639-1 language code "eu" and ISO 639-2 code "baq" (also eus). Websites, subtitles and translation apps use it in language tags such as lang=eu, sometimes with a region added.
+
+## Language Code be Belarusian | be bel belarusian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Belarusian has the ISO 639-1 language code "be" and ISO 639-2 code "bel". Websites, subtitles and translation apps use it in language tags such as lang=be, sometimes with a region added.
+
+## Language Code bn Bengali | bn ben bengali language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Bengali has the ISO 639-1 language code "bn" and ISO 639-2 code "ben". Websites, subtitles and translation apps use it in language tags such as lang=bn, sometimes with a region added.
+
+## Language Code bi Bislama | bi bis bislama language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Bislama has the ISO 639-1 language code "bi" and ISO 639-2 code "bis". Websites, subtitles and translation apps use it in language tags such as lang=bi, sometimes with a region added.
+
+## Language Code bs Bosnian | bs bos bosnian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Bosnian has the ISO 639-1 language code "bs" and ISO 639-2 code "bos". Websites, subtitles and translation apps use it in language tags such as lang=bs, sometimes with a region added.
+
+## Language Code br Breton | br bre breton language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Breton has the ISO 639-1 language code "br" and ISO 639-2 code "bre". Websites, subtitles and translation apps use it in language tags such as lang=br, sometimes with a region added.
+
+## Language Code bg Bulgarian | bg bul bulgarian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Bulgarian has the ISO 639-1 language code "bg" and ISO 639-2 code "bul". Websites, subtitles and translation apps use it in language tags such as lang=bg, sometimes with a region added.
+
+## Language Code my Burmese | my bur burmese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Burmese has the ISO 639-1 language code "my" and ISO 639-2 code "bur" (also mya). Websites, subtitles and translation apps use it in language tags such as lang=my, sometimes with a region added.
+
+## Language Code ca Catalan | ca cat catalan valencian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Catalan; Valencian has the ISO 639-1 language code "ca" and ISO 639-2 code "cat". Websites, subtitles and translation apps use it in language tags such as lang=ca, sometimes with a region added.
+
+## Language Code ch Chamorro | ch cha chamorro language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Chamorro has the ISO 639-1 language code "ch" and ISO 639-2 code "cha". Websites, subtitles and translation apps use it in language tags such as lang=ch, sometimes with a region added.
+
+## Language Code ce Chechen | ce che chechen language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Chechen has the ISO 639-1 language code "ce" and ISO 639-2 code "che". Websites, subtitles and translation apps use it in language tags such as lang=ce, sometimes with a region added.
+
+## Language Code zh Chinese | zh chi chinese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Chinese has the ISO 639-1 language code "zh" and ISO 639-2 code "chi" (also zho). Websites, subtitles and translation apps use it in language tags such as lang=zh, sometimes with a region added.
+
+## Language Code cu Church Slavic | cu chu church slavic old slavonic bulgarian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Church Slavic; Old Slavonic; Church Slavonic; Old Bulgarian; Old Church Slavonic has the ISO 639-1 language code "cu" and ISO 639-2 code "chu". Websites, subtitles and translation apps use it in language tags such as lang=cu, sometimes with a region added.
+
+## Language Code cv Chuvash | cv chv chuvash language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Chuvash has the ISO 639-1 language code "cv" and ISO 639-2 code "chv". Websites, subtitles and translation apps use it in language tags such as lang=cv, sometimes with a region added.
+
+## Language Code kw Cornish | kw cor cornish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Cornish has the ISO 639-1 language code "kw" and ISO 639-2 code "cor". Websites, subtitles and translation apps use it in language tags such as lang=kw, sometimes with a region added.
+
+## Language Code co Corsican | co cos corsican language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Corsican has the ISO 639-1 language code "co" and ISO 639-2 code "cos". Websites, subtitles and translation apps use it in language tags such as lang=co, sometimes with a region added.
+
+## Language Code cr Cree | cr cre cree language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Cree has the ISO 639-1 language code "cr" and ISO 639-2 code "cre". Websites, subtitles and translation apps use it in language tags such as lang=cr, sometimes with a region added.
+
+## Language Code cs Czech | cs cze czech language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Czech has the ISO 639-1 language code "cs" and ISO 639-2 code "cze" (also ces). Websites, subtitles and translation apps use it in language tags such as lang=cs, sometimes with a region added.
+
+## Language Code da Danish | da dan danish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Danish has the ISO 639-1 language code "da" and ISO 639-2 code "dan". Websites, subtitles and translation apps use it in language tags such as lang=da, sometimes with a region added.
+
+## Language Code dv Divehi | dv div divehi dhivehi maldivian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Divehi; Dhivehi; Maldivian has the ISO 639-1 language code "dv" and ISO 639-2 code "div". Websites, subtitles and translation apps use it in language tags such as lang=dv, sometimes with a region added.
+
+## Language Code nl Dutch | nl dut dutch flemish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Dutch; Flemish has the ISO 639-1 language code "nl" and ISO 639-2 code "dut" (also nld). Websites, subtitles and translation apps use it in language tags such as lang=nl, sometimes with a region added.
+
+## Language Code dz Dzongkha | dz dzo dzongkha language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Dzongkha has the ISO 639-1 language code "dz" and ISO 639-2 code "dzo". Websites, subtitles and translation apps use it in language tags such as lang=dz, sometimes with a region added.
+
+## Language Code en English | en eng english language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+English has the ISO 639-1 language code "en" and ISO 639-2 code "eng". Websites, subtitles and translation apps use it in language tags such as lang=en, sometimes with a region added.
+
+## Language Code eo Esperanto | eo epo esperanto language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Esperanto has the ISO 639-1 language code "eo" and ISO 639-2 code "epo". Websites, subtitles and translation apps use it in language tags such as lang=eo, sometimes with a region added.
+
+## Language Code et Estonian | et est estonian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Estonian has the ISO 639-1 language code "et" and ISO 639-2 code "est". Websites, subtitles and translation apps use it in language tags such as lang=et, sometimes with a region added.
+
+## Language Code ee Ewe | ee ewe language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Ewe has the ISO 639-1 language code "ee" and ISO 639-2 code "ewe". Websites, subtitles and translation apps use it in language tags such as lang=ee, sometimes with a region added.
+
+## Language Code fo Faroese | fo fao faroese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Faroese has the ISO 639-1 language code "fo" and ISO 639-2 code "fao". Websites, subtitles and translation apps use it in language tags such as lang=fo, sometimes with a region added.
+
+## Language Code fj Fijian | fj fij fijian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Fijian has the ISO 639-1 language code "fj" and ISO 639-2 code "fij". Websites, subtitles and translation apps use it in language tags such as lang=fj, sometimes with a region added.
+
+## Language Code fi Finnish | fi fin finnish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Finnish has the ISO 639-1 language code "fi" and ISO 639-2 code "fin". Websites, subtitles and translation apps use it in language tags such as lang=fi, sometimes with a region added.
+
+## Language Code fr French | fr fre french language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+French has the ISO 639-1 language code "fr" and ISO 639-2 code "fre" (also fra). Websites, subtitles and translation apps use it in language tags such as lang=fr, sometimes with a region added.
+
+## Language Code fy Western Frisian | fy fry western frisian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Western Frisian has the ISO 639-1 language code "fy" and ISO 639-2 code "fry". Websites, subtitles and translation apps use it in language tags such as lang=fy, sometimes with a region added.
+
+## Language Code ff Fulah | ff ful fulah language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Fulah has the ISO 639-1 language code "ff" and ISO 639-2 code "ful". Websites, subtitles and translation apps use it in language tags such as lang=ff, sometimes with a region added.
+
+## Language Code ka Georgian | ka geo georgian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Georgian has the ISO 639-1 language code "ka" and ISO 639-2 code "geo" (also kat). Websites, subtitles and translation apps use it in language tags such as lang=ka, sometimes with a region added.
+
+## Language Code de German | de ger german language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+German has the ISO 639-1 language code "de" and ISO 639-2 code "ger" (also deu). Websites, subtitles and translation apps use it in language tags such as lang=de, sometimes with a region added.
+
+## Language Code gd Gaelic | gd gla gaelic scottish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Gaelic; Scottish Gaelic has the ISO 639-1 language code "gd" and ISO 639-2 code "gla". Websites, subtitles and translation apps use it in language tags such as lang=gd, sometimes with a region added.
+
+## Language Code ga Irish | ga gle irish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Irish has the ISO 639-1 language code "ga" and ISO 639-2 code "gle". Websites, subtitles and translation apps use it in language tags such as lang=ga, sometimes with a region added.
+
+## Language Code gl Galician | gl glg galician language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Galician has the ISO 639-1 language code "gl" and ISO 639-2 code "glg". Websites, subtitles and translation apps use it in language tags such as lang=gl, sometimes with a region added.
+
+## Language Code gv Manx | gv glv manx language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Manx has the ISO 639-1 language code "gv" and ISO 639-2 code "glv". Websites, subtitles and translation apps use it in language tags such as lang=gv, sometimes with a region added.
+
+## Language Code el Modern Greek (1453-) | el gre modern greek 1453- language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Modern Greek (1453-) has the ISO 639-1 language code "el" and ISO 639-2 code "gre" (also ell). Websites, subtitles and translation apps use it in language tags such as lang=el, sometimes with a region added.
+
+## Language Code gn Guarani | gn grn guarani language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Guarani has the ISO 639-1 language code "gn" and ISO 639-2 code "grn". Websites, subtitles and translation apps use it in language tags such as lang=gn, sometimes with a region added.
+
+## Language Code gu Gujarati | gu guj gujarati language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Gujarati has the ISO 639-1 language code "gu" and ISO 639-2 code "guj". Websites, subtitles and translation apps use it in language tags such as lang=gu, sometimes with a region added.
+
+## Language Code ht Haitian | ht hat haitian creole language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Haitian; Haitian Creole has the ISO 639-1 language code "ht" and ISO 639-2 code "hat". Websites, subtitles and translation apps use it in language tags such as lang=ht, sometimes with a region added.
+
+## Language Code ha Hausa | ha hau hausa language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Hausa has the ISO 639-1 language code "ha" and ISO 639-2 code "hau". Websites, subtitles and translation apps use it in language tags such as lang=ha, sometimes with a region added.
+
+## Language Code he Hebrew | he heb hebrew language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Hebrew has the ISO 639-1 language code "he" and ISO 639-2 code "heb". Websites, subtitles and translation apps use it in language tags such as lang=he, sometimes with a region added.
+
+## Language Code hz Herero | hz her herero language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Herero has the ISO 639-1 language code "hz" and ISO 639-2 code "her". Websites, subtitles and translation apps use it in language tags such as lang=hz, sometimes with a region added.
+
+## Language Code hi Hindi | hi hin hindi language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Hindi has the ISO 639-1 language code "hi" and ISO 639-2 code "hin". Websites, subtitles and translation apps use it in language tags such as lang=hi, sometimes with a region added.
+
+## Language Code ho Hiri Motu | ho hmo hiri motu language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Hiri Motu has the ISO 639-1 language code "ho" and ISO 639-2 code "hmo". Websites, subtitles and translation apps use it in language tags such as lang=ho, sometimes with a region added.
+
+## Language Code hr Croatian | hr hrv croatian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Croatian has the ISO 639-1 language code "hr" and ISO 639-2 code "hrv". Websites, subtitles and translation apps use it in language tags such as lang=hr, sometimes with a region added.
+
+## Language Code hu Hungarian | hu hun hungarian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Hungarian has the ISO 639-1 language code "hu" and ISO 639-2 code "hun". Websites, subtitles and translation apps use it in language tags such as lang=hu, sometimes with a region added.
+
+## Language Code ig Igbo | ig ibo igbo language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Igbo has the ISO 639-1 language code "ig" and ISO 639-2 code "ibo". Websites, subtitles and translation apps use it in language tags such as lang=ig, sometimes with a region added.
+
+## Language Code is Icelandic | is ice icelandic language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Icelandic has the ISO 639-1 language code "is" and ISO 639-2 code "ice" (also isl). Websites, subtitles and translation apps use it in language tags such as lang=is, sometimes with a region added.
+
+## Language Code io Ido | io ido language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Ido has the ISO 639-1 language code "io" and ISO 639-2 code "ido". Websites, subtitles and translation apps use it in language tags such as lang=io, sometimes with a region added.
+
+## Language Code ii Sichuan Yi | ii iii sichuan yi nuosu language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Sichuan Yi; Nuosu has the ISO 639-1 language code "ii" and ISO 639-2 code "iii". Websites, subtitles and translation apps use it in language tags such as lang=ii, sometimes with a region added.
+
+## Language Code iu Inuktitut | iu iku inuktitut language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Inuktitut has the ISO 639-1 language code "iu" and ISO 639-2 code "iku". Websites, subtitles and translation apps use it in language tags such as lang=iu, sometimes with a region added.
+
+## Language Code ie Interlingue | ie ile interlingue occidental language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Interlingue; Occidental has the ISO 639-1 language code "ie" and ISO 639-2 code "ile". Websites, subtitles and translation apps use it in language tags such as lang=ie, sometimes with a region added.
+
+## Language Code ia Interlingua (International Auxiliary Language Association) | ia ina interlingua international auxiliary language association code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Interlingua (International Auxiliary Language Association) has the ISO 639-1 language code "ia" and ISO 639-2 code "ina". Websites, subtitles and translation apps use it in language tags such as lang=ia, sometimes with a region added.
+
+## Language Code id Indonesian | id ind indonesian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Indonesian has the ISO 639-1 language code "id" and ISO 639-2 code "ind". Websites, subtitles and translation apps use it in language tags such as lang=id, sometimes with a region added.
+
+## Language Code ik Inupiaq | ik ipk inupiaq language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Inupiaq has the ISO 639-1 language code "ik" and ISO 639-2 code "ipk". Websites, subtitles and translation apps use it in language tags such as lang=ik, sometimes with a region added.
+
+## Language Code it Italian | it ita italian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Italian has the ISO 639-1 language code "it" and ISO 639-2 code "ita". Websites, subtitles and translation apps use it in language tags such as lang=it, sometimes with a region added.
+
+## Language Code jv Javanese | jv jav javanese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Javanese has the ISO 639-1 language code "jv" and ISO 639-2 code "jav". Websites, subtitles and translation apps use it in language tags such as lang=jv, sometimes with a region added.
+
+## Language Code ja Japanese | ja jpn japanese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Japanese has the ISO 639-1 language code "ja" and ISO 639-2 code "jpn". Websites, subtitles and translation apps use it in language tags such as lang=ja, sometimes with a region added.
+
+## Language Code kl Kalaallisut | kl kal kalaallisut greenlandic language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kalaallisut; Greenlandic has the ISO 639-1 language code "kl" and ISO 639-2 code "kal". Websites, subtitles and translation apps use it in language tags such as lang=kl, sometimes with a region added.
+
+## Language Code kn Kannada | kn kan kannada language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kannada has the ISO 639-1 language code "kn" and ISO 639-2 code "kan". Websites, subtitles and translation apps use it in language tags such as lang=kn, sometimes with a region added.
+
+## Language Code ks Kashmiri | ks kas kashmiri language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kashmiri has the ISO 639-1 language code "ks" and ISO 639-2 code "kas". Websites, subtitles and translation apps use it in language tags such as lang=ks, sometimes with a region added.
+
+## Language Code kr Kanuri | kr kau kanuri language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kanuri has the ISO 639-1 language code "kr" and ISO 639-2 code "kau". Websites, subtitles and translation apps use it in language tags such as lang=kr, sometimes with a region added.
+
+## Language Code kk Kazakh | kk kaz kazakh language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kazakh has the ISO 639-1 language code "kk" and ISO 639-2 code "kaz". Websites, subtitles and translation apps use it in language tags such as lang=kk, sometimes with a region added.
+
+## Language Code km Central Khmer | km khm central khmer language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Central Khmer has the ISO 639-1 language code "km" and ISO 639-2 code "khm". Websites, subtitles and translation apps use it in language tags such as lang=km, sometimes with a region added.
+
+## Language Code ki Kikuyu | ki kik kikuyu gikuyu language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kikuyu; Gikuyu has the ISO 639-1 language code "ki" and ISO 639-2 code "kik". Websites, subtitles and translation apps use it in language tags such as lang=ki, sometimes with a region added.
+
+## Language Code rw Kinyarwanda | rw kin kinyarwanda language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kinyarwanda has the ISO 639-1 language code "rw" and ISO 639-2 code "kin". Websites, subtitles and translation apps use it in language tags such as lang=rw, sometimes with a region added.
+
+## Language Code ky Kirghiz | ky kir kirghiz kyrgyz language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kirghiz; Kyrgyz has the ISO 639-1 language code "ky" and ISO 639-2 code "kir". Websites, subtitles and translation apps use it in language tags such as lang=ky, sometimes with a region added.
+
+## Language Code kv Komi | kv kom komi language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Komi has the ISO 639-1 language code "kv" and ISO 639-2 code "kom". Websites, subtitles and translation apps use it in language tags such as lang=kv, sometimes with a region added.
+
+## Language Code kg Kongo | kg kon kongo language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kongo has the ISO 639-1 language code "kg" and ISO 639-2 code "kon". Websites, subtitles and translation apps use it in language tags such as lang=kg, sometimes with a region added.
+
+## Language Code ko Korean | ko kor korean language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Korean has the ISO 639-1 language code "ko" and ISO 639-2 code "kor". Websites, subtitles and translation apps use it in language tags such as lang=ko, sometimes with a region added.
+
+## Language Code kj Kuanyama | kj kua kuanyama kwanyama language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kuanyama; Kwanyama has the ISO 639-1 language code "kj" and ISO 639-2 code "kua". Websites, subtitles and translation apps use it in language tags such as lang=kj, sometimes with a region added.
+
+## Language Code ku Kurdish | ku kur kurdish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Kurdish has the ISO 639-1 language code "ku" and ISO 639-2 code "kur". Websites, subtitles and translation apps use it in language tags such as lang=ku, sometimes with a region added.
+
+## Language Code lo Lao | lo lao language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Lao has the ISO 639-1 language code "lo" and ISO 639-2 code "lao". Websites, subtitles and translation apps use it in language tags such as lang=lo, sometimes with a region added.
+
+## Language Code la Latin | la lat latin language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Latin has the ISO 639-1 language code "la" and ISO 639-2 code "lat". Websites, subtitles and translation apps use it in language tags such as lang=la, sometimes with a region added.
+
+## Language Code lv Latvian | lv lav latvian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Latvian has the ISO 639-1 language code "lv" and ISO 639-2 code "lav". Websites, subtitles and translation apps use it in language tags such as lang=lv, sometimes with a region added.
+
+## Language Code li Limburgan | li lim limburgan limburger limburgish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Limburgan; Limburger; Limburgish has the ISO 639-1 language code "li" and ISO 639-2 code "lim". Websites, subtitles and translation apps use it in language tags such as lang=li, sometimes with a region added.
+
+## Language Code ln Lingala | ln lin lingala language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Lingala has the ISO 639-1 language code "ln" and ISO 639-2 code "lin". Websites, subtitles and translation apps use it in language tags such as lang=ln, sometimes with a region added.
+
+## Language Code lt Lithuanian | lt lit lithuanian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Lithuanian has the ISO 639-1 language code "lt" and ISO 639-2 code "lit". Websites, subtitles and translation apps use it in language tags such as lang=lt, sometimes with a region added.
+
+## Language Code lb Luxembourgish | lb ltz luxembourgish letzeburgesch language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Luxembourgish; Letzeburgesch has the ISO 639-1 language code "lb" and ISO 639-2 code "ltz". Websites, subtitles and translation apps use it in language tags such as lang=lb, sometimes with a region added.
+
+## Language Code lu Luba-Katanga | lu lub luba-katanga language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Luba-Katanga has the ISO 639-1 language code "lu" and ISO 639-2 code "lub". Websites, subtitles and translation apps use it in language tags such as lang=lu, sometimes with a region added.
+
+## Language Code lg Ganda | lg lug ganda language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Ganda has the ISO 639-1 language code "lg" and ISO 639-2 code "lug". Websites, subtitles and translation apps use it in language tags such as lang=lg, sometimes with a region added.
+
+## Language Code mk Macedonian | mk mac macedonian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Macedonian has the ISO 639-1 language code "mk" and ISO 639-2 code "mac" (also mkd). Websites, subtitles and translation apps use it in language tags such as lang=mk, sometimes with a region added.
+
+## Language Code mh Marshallese | mh mah marshallese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Marshallese has the ISO 639-1 language code "mh" and ISO 639-2 code "mah". Websites, subtitles and translation apps use it in language tags such as lang=mh, sometimes with a region added.
+
+## Language Code ml Malayalam | ml mal malayalam language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Malayalam has the ISO 639-1 language code "ml" and ISO 639-2 code "mal". Websites, subtitles and translation apps use it in language tags such as lang=ml, sometimes with a region added.
+
+## Language Code mi Maori | mi mao maori language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Maori has the ISO 639-1 language code "mi" and ISO 639-2 code "mao" (also mri). Websites, subtitles and translation apps use it in language tags such as lang=mi, sometimes with a region added.
+
+## Language Code mr Marathi | mr mar marathi language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Marathi has the ISO 639-1 language code "mr" and ISO 639-2 code "mar". Websites, subtitles and translation apps use it in language tags such as lang=mr, sometimes with a region added.
+
+## Language Code ms Malay | ms may malay language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Malay has the ISO 639-1 language code "ms" and ISO 639-2 code "may" (also msa). Websites, subtitles and translation apps use it in language tags such as lang=ms, sometimes with a region added.
+
+## Language Code mg Malagasy | mg mlg malagasy language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Malagasy has the ISO 639-1 language code "mg" and ISO 639-2 code "mlg". Websites, subtitles and translation apps use it in language tags such as lang=mg, sometimes with a region added.
+
+## Language Code mt Maltese | mt mlt maltese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Maltese has the ISO 639-1 language code "mt" and ISO 639-2 code "mlt". Websites, subtitles and translation apps use it in language tags such as lang=mt, sometimes with a region added.
+
+## Language Code mn Mongolian | mn mon mongolian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Mongolian has the ISO 639-1 language code "mn" and ISO 639-2 code "mon". Websites, subtitles and translation apps use it in language tags such as lang=mn, sometimes with a region added.
+
+## Language Code na Nauru | na nau nauru language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Nauru has the ISO 639-1 language code "na" and ISO 639-2 code "nau". Websites, subtitles and translation apps use it in language tags such as lang=na, sometimes with a region added.
+
+## Language Code nv Navajo | nv nav navajo navaho language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Navajo; Navaho has the ISO 639-1 language code "nv" and ISO 639-2 code "nav". Websites, subtitles and translation apps use it in language tags such as lang=nv, sometimes with a region added.
+
+## Language Code nr South Ndebele | nr nbl south ndebele language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+South Ndebele has the ISO 639-1 language code "nr" and ISO 639-2 code "nbl". Websites, subtitles and translation apps use it in language tags such as lang=nr, sometimes with a region added.
+
+## Language Code nd North Ndebele | nd nde north ndebele language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+North Ndebele has the ISO 639-1 language code "nd" and ISO 639-2 code "nde". Websites, subtitles and translation apps use it in language tags such as lang=nd, sometimes with a region added.
+
+## Language Code ng Ndonga | ng ndo ndonga language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Ndonga has the ISO 639-1 language code "ng" and ISO 639-2 code "ndo". Websites, subtitles and translation apps use it in language tags such as lang=ng, sometimes with a region added.
+
+## Language Code ne Nepali | ne nep nepali language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Nepali has the ISO 639-1 language code "ne" and ISO 639-2 code "nep". Websites, subtitles and translation apps use it in language tags such as lang=ne, sometimes with a region added.
+
+## Language Code nn Norwegian Nynorsk | nn nno norwegian nynorsk language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Norwegian Nynorsk has the ISO 639-1 language code "nn" and ISO 639-2 code "nno". Websites, subtitles and translation apps use it in language tags such as lang=nn, sometimes with a region added.
+
+## Language Code nb Norwegian Bokmål | nb nob norwegian bokm l language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Norwegian Bokmål has the ISO 639-1 language code "nb" and ISO 639-2 code "nob". Websites, subtitles and translation apps use it in language tags such as lang=nb, sometimes with a region added.
+
+## Language Code no Norwegian | no nor norwegian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Norwegian has the ISO 639-1 language code "no" and ISO 639-2 code "nor". Websites, subtitles and translation apps use it in language tags such as lang=no, sometimes with a region added.
+
+## Language Code ny Chichewa | ny nya chichewa chewa nyanja language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Chichewa; Chewa; Nyanja has the ISO 639-1 language code "ny" and ISO 639-2 code "nya". Websites, subtitles and translation apps use it in language tags such as lang=ny, sometimes with a region added.
+
+## Language Code oc Occitan (post 1500) | oc oci occitan post 1500 language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Occitan (post 1500) has the ISO 639-1 language code "oc" and ISO 639-2 code "oci". Websites, subtitles and translation apps use it in language tags such as lang=oc, sometimes with a region added.
+
+## Language Code oj Ojibwa | oj oji ojibwa language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Ojibwa has the ISO 639-1 language code "oj" and ISO 639-2 code "oji". Websites, subtitles and translation apps use it in language tags such as lang=oj, sometimes with a region added.
+
+## Language Code or Oriya | or ori oriya language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Oriya has the ISO 639-1 language code "or" and ISO 639-2 code "ori". Websites, subtitles and translation apps use it in language tags such as lang=or, sometimes with a region added.
+
+## Language Code om Oromo | om orm oromo language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Oromo has the ISO 639-1 language code "om" and ISO 639-2 code "orm". Websites, subtitles and translation apps use it in language tags such as lang=om, sometimes with a region added.
+
+## Language Code os Ossetian | os oss ossetian ossetic language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Ossetian; Ossetic has the ISO 639-1 language code "os" and ISO 639-2 code "oss". Websites, subtitles and translation apps use it in language tags such as lang=os, sometimes with a region added.
+
+## Language Code pa Panjabi | pa pan panjabi punjabi language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Panjabi; Punjabi has the ISO 639-1 language code "pa" and ISO 639-2 code "pan". Websites, subtitles and translation apps use it in language tags such as lang=pa, sometimes with a region added.
+
+## Language Code fa Persian | fa per persian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Persian has the ISO 639-1 language code "fa" and ISO 639-2 code "per" (also fas). Websites, subtitles and translation apps use it in language tags such as lang=fa, sometimes with a region added.
+
+## Language Code pi Pali | pi pli pali language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Pali has the ISO 639-1 language code "pi" and ISO 639-2 code "pli". Websites, subtitles and translation apps use it in language tags such as lang=pi, sometimes with a region added.
+
+## Language Code pl Polish | pl pol polish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Polish has the ISO 639-1 language code "pl" and ISO 639-2 code "pol". Websites, subtitles and translation apps use it in language tags such as lang=pl, sometimes with a region added.
+
+## Language Code pt Portuguese | pt por portuguese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Portuguese has the ISO 639-1 language code "pt" and ISO 639-2 code "por". Websites, subtitles and translation apps use it in language tags such as lang=pt, sometimes with a region added.
+
+## Language Code ps Pushto | ps pus pushto pashto language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Pushto; Pashto has the ISO 639-1 language code "ps" and ISO 639-2 code "pus". Websites, subtitles and translation apps use it in language tags such as lang=ps, sometimes with a region added.
+
+## Language Code qu Quechua | qu que quechua language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Quechua has the ISO 639-1 language code "qu" and ISO 639-2 code "que". Websites, subtitles and translation apps use it in language tags such as lang=qu, sometimes with a region added.
+
+## Language Code rm Romansh | rm roh romansh language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Romansh has the ISO 639-1 language code "rm" and ISO 639-2 code "roh". Websites, subtitles and translation apps use it in language tags such as lang=rm, sometimes with a region added.
+
+## Language Code ro Romanian | ro rum romanian moldavian moldovan language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Romanian; Moldavian; Moldovan has the ISO 639-1 language code "ro" and ISO 639-2 code "rum" (also ron). Websites, subtitles and translation apps use it in language tags such as lang=ro, sometimes with a region added.
+
+## Language Code rn Rundi | rn run rundi language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Rundi has the ISO 639-1 language code "rn" and ISO 639-2 code "run". Websites, subtitles and translation apps use it in language tags such as lang=rn, sometimes with a region added.
+
+## Language Code ru Russian | ru rus russian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Russian has the ISO 639-1 language code "ru" and ISO 639-2 code "rus". Websites, subtitles and translation apps use it in language tags such as lang=ru, sometimes with a region added.
+
+## Language Code sg Sango | sg sag sango language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Sango has the ISO 639-1 language code "sg" and ISO 639-2 code "sag". Websites, subtitles and translation apps use it in language tags such as lang=sg, sometimes with a region added.
+
+## Language Code sa Sanskrit | sa san sanskrit language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Sanskrit has the ISO 639-1 language code "sa" and ISO 639-2 code "san". Websites, subtitles and translation apps use it in language tags such as lang=sa, sometimes with a region added.
+
+## Language Code si Sinhala | si sin sinhala sinhalese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Sinhala; Sinhalese has the ISO 639-1 language code "si" and ISO 639-2 code "sin". Websites, subtitles and translation apps use it in language tags such as lang=si, sometimes with a region added.
+
+## Language Code sk Slovak | sk slo slovak language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Slovak has the ISO 639-1 language code "sk" and ISO 639-2 code "slo" (also slk). Websites, subtitles and translation apps use it in language tags such as lang=sk, sometimes with a region added.
+
+## Language Code sl Slovenian | sl slv slovenian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Slovenian has the ISO 639-1 language code "sl" and ISO 639-2 code "slv". Websites, subtitles and translation apps use it in language tags such as lang=sl, sometimes with a region added.
+
+## Language Code se Northern Sami | se sme northern sami language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Northern Sami has the ISO 639-1 language code "se" and ISO 639-2 code "sme". Websites, subtitles and translation apps use it in language tags such as lang=se, sometimes with a region added.
+
+## Language Code sm Samoan | sm smo samoan language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Samoan has the ISO 639-1 language code "sm" and ISO 639-2 code "smo". Websites, subtitles and translation apps use it in language tags such as lang=sm, sometimes with a region added.
+
+## Language Code sn Shona | sn sna shona language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Shona has the ISO 639-1 language code "sn" and ISO 639-2 code "sna". Websites, subtitles and translation apps use it in language tags such as lang=sn, sometimes with a region added.
+
+## Language Code sd Sindhi | sd snd sindhi language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Sindhi has the ISO 639-1 language code "sd" and ISO 639-2 code "snd". Websites, subtitles and translation apps use it in language tags such as lang=sd, sometimes with a region added.
+
+## Language Code so Somali | so som somali language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Somali has the ISO 639-1 language code "so" and ISO 639-2 code "som". Websites, subtitles and translation apps use it in language tags such as lang=so, sometimes with a region added.
+
+## Language Code st Sotho, Southern | st sot sotho southern language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Sotho, Southern has the ISO 639-1 language code "st" and ISO 639-2 code "sot". Websites, subtitles and translation apps use it in language tags such as lang=st, sometimes with a region added.
+
+## Language Code es Spanish | es spa spanish castilian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Spanish; Castilian has the ISO 639-1 language code "es" and ISO 639-2 code "spa". Websites, subtitles and translation apps use it in language tags such as lang=es, sometimes with a region added.
+
+## Language Code sc Sardinian | sc srd sardinian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Sardinian has the ISO 639-1 language code "sc" and ISO 639-2 code "srd". Websites, subtitles and translation apps use it in language tags such as lang=sc, sometimes with a region added.
+
+## Language Code sr Serbian | sr srp serbian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Serbian has the ISO 639-1 language code "sr" and ISO 639-2 code "srp". Websites, subtitles and translation apps use it in language tags such as lang=sr, sometimes with a region added.
+
+## Language Code ss Swati | ss ssw swati language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Swati has the ISO 639-1 language code "ss" and ISO 639-2 code "ssw". Websites, subtitles and translation apps use it in language tags such as lang=ss, sometimes with a region added.
+
+## Language Code su Sundanese | su sun sundanese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Sundanese has the ISO 639-1 language code "su" and ISO 639-2 code "sun". Websites, subtitles and translation apps use it in language tags such as lang=su, sometimes with a region added.
+
+## Language Code sw Swahili | sw swa swahili language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Swahili has the ISO 639-1 language code "sw" and ISO 639-2 code "swa". Websites, subtitles and translation apps use it in language tags such as lang=sw, sometimes with a region added.
+
+## Language Code sv Swedish | sv swe swedish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Swedish has the ISO 639-1 language code "sv" and ISO 639-2 code "swe". Websites, subtitles and translation apps use it in language tags such as lang=sv, sometimes with a region added.
+
+## Language Code ty Tahitian | ty tah tahitian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tahitian has the ISO 639-1 language code "ty" and ISO 639-2 code "tah". Websites, subtitles and translation apps use it in language tags such as lang=ty, sometimes with a region added.
+
+## Language Code ta Tamil | ta tam tamil language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tamil has the ISO 639-1 language code "ta" and ISO 639-2 code "tam". Websites, subtitles and translation apps use it in language tags such as lang=ta, sometimes with a region added.
+
+## Language Code tt Tatar | tt tat tatar language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tatar has the ISO 639-1 language code "tt" and ISO 639-2 code "tat". Websites, subtitles and translation apps use it in language tags such as lang=tt, sometimes with a region added.
+
+## Language Code te Telugu | te tel telugu language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Telugu has the ISO 639-1 language code "te" and ISO 639-2 code "tel". Websites, subtitles and translation apps use it in language tags such as lang=te, sometimes with a region added.
+
+## Language Code tg Tajik | tg tgk tajik language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tajik has the ISO 639-1 language code "tg" and ISO 639-2 code "tgk". Websites, subtitles and translation apps use it in language tags such as lang=tg, sometimes with a region added.
+
+## Language Code tl Tagalog | tl tgl tagalog language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tagalog has the ISO 639-1 language code "tl" and ISO 639-2 code "tgl". Websites, subtitles and translation apps use it in language tags such as lang=tl, sometimes with a region added.
+
+## Language Code th Thai | th tha thai language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Thai has the ISO 639-1 language code "th" and ISO 639-2 code "tha". Websites, subtitles and translation apps use it in language tags such as lang=th, sometimes with a region added.
+
+## Language Code bo Tibetan | bo tib tibetan language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tibetan has the ISO 639-1 language code "bo" and ISO 639-2 code "tib" (also bod). Websites, subtitles and translation apps use it in language tags such as lang=bo, sometimes with a region added.
+
+## Language Code ti Tigrinya | ti tir tigrinya language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tigrinya has the ISO 639-1 language code "ti" and ISO 639-2 code "tir". Websites, subtitles and translation apps use it in language tags such as lang=ti, sometimes with a region added.
+
+## Language Code to Tonga (Tonga Islands) | to ton tonga islands language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tonga (Tonga Islands) has the ISO 639-1 language code "to" and ISO 639-2 code "ton". Websites, subtitles and translation apps use it in language tags such as lang=to, sometimes with a region added.
+
+## Language Code tn Tswana | tn tsn tswana language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tswana has the ISO 639-1 language code "tn" and ISO 639-2 code "tsn". Websites, subtitles and translation apps use it in language tags such as lang=tn, sometimes with a region added.
+
+## Language Code ts Tsonga | ts tso tsonga language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Tsonga has the ISO 639-1 language code "ts" and ISO 639-2 code "tso". Websites, subtitles and translation apps use it in language tags such as lang=ts, sometimes with a region added.
+
+## Language Code tk Turkmen | tk tuk turkmen language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Turkmen has the ISO 639-1 language code "tk" and ISO 639-2 code "tuk". Websites, subtitles and translation apps use it in language tags such as lang=tk, sometimes with a region added.
+
+## Language Code tr Turkish | tr tur turkish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Turkish has the ISO 639-1 language code "tr" and ISO 639-2 code "tur". Websites, subtitles and translation apps use it in language tags such as lang=tr, sometimes with a region added.
+
+## Language Code tw Twi | tw twi language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Twi has the ISO 639-1 language code "tw" and ISO 639-2 code "twi". Websites, subtitles and translation apps use it in language tags such as lang=tw, sometimes with a region added.
+
+## Language Code ug Uighur | ug uig uighur uyghur language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Uighur; Uyghur has the ISO 639-1 language code "ug" and ISO 639-2 code "uig". Websites, subtitles and translation apps use it in language tags such as lang=ug, sometimes with a region added.
+
+## Language Code uk Ukrainian | uk ukr ukrainian language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Ukrainian has the ISO 639-1 language code "uk" and ISO 639-2 code "ukr". Websites, subtitles and translation apps use it in language tags such as lang=uk, sometimes with a region added.
+
+## Language Code ur Urdu | ur urd urdu language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Urdu has the ISO 639-1 language code "ur" and ISO 639-2 code "urd". Websites, subtitles and translation apps use it in language tags such as lang=ur, sometimes with a region added.
+
+## Language Code uz Uzbek | uz uzb uzbek language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Uzbek has the ISO 639-1 language code "uz" and ISO 639-2 code "uzb". Websites, subtitles and translation apps use it in language tags such as lang=uz, sometimes with a region added.
+
+## Language Code ve Venda | ve ven venda language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Venda has the ISO 639-1 language code "ve" and ISO 639-2 code "ven". Websites, subtitles and translation apps use it in language tags such as lang=ve, sometimes with a region added.
+
+## Language Code vi Vietnamese | vi vie vietnamese language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Vietnamese has the ISO 639-1 language code "vi" and ISO 639-2 code "vie". Websites, subtitles and translation apps use it in language tags such as lang=vi, sometimes with a region added.
+
+## Language Code vo Volapük | vo vol volap k language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Volapük has the ISO 639-1 language code "vo" and ISO 639-2 code "vol". Websites, subtitles and translation apps use it in language tags such as lang=vo, sometimes with a region added.
+
+## Language Code cy Welsh | cy wel welsh language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Welsh has the ISO 639-1 language code "cy" and ISO 639-2 code "wel" (also cym). Websites, subtitles and translation apps use it in language tags such as lang=cy, sometimes with a region added.
+
+## Language Code wa Walloon | wa wln walloon language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Walloon has the ISO 639-1 language code "wa" and ISO 639-2 code "wln". Websites, subtitles and translation apps use it in language tags such as lang=wa, sometimes with a region added.
+
+## Language Code wo Wolof | wo wol wolof language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Wolof has the ISO 639-1 language code "wo" and ISO 639-2 code "wol". Websites, subtitles and translation apps use it in language tags such as lang=wo, sometimes with a region added.
+
+## Language Code xh Xhosa | xh xho xhosa language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Xhosa has the ISO 639-1 language code "xh" and ISO 639-2 code "xho". Websites, subtitles and translation apps use it in language tags such as lang=xh, sometimes with a region added.
+
+## Language Code yi Yiddish | yi yid yiddish language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Yiddish has the ISO 639-1 language code "yi" and ISO 639-2 code "yid". Websites, subtitles and translation apps use it in language tags such as lang=yi, sometimes with a region added.
+
+## Language Code yo Yoruba | yo yor yoruba language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Yoruba has the ISO 639-1 language code "yo" and ISO 639-2 code "yor". Websites, subtitles and translation apps use it in language tags such as lang=yo, sometimes with a region added.
+
+## Language Code za Zhuang | za zha zhuang chuang language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Zhuang; Chuang has the ISO 639-1 language code "za" and ISO 639-2 code "zha". Websites, subtitles and translation apps use it in language tags such as lang=za, sometimes with a region added.
+
+## Language Code zu Zulu | zu zul zulu language code iso 639 locale translate | https://www.loc.gov/standards/iso639-2/php/code_list.php
+Zulu has the ISO 639-1 language code "zu" and ISO 639-2 code "zul". Websites, subtitles and translation apps use it in language tags such as lang=zu, sometimes with a region added.
