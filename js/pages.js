@@ -14,9 +14,28 @@ const card = (title, ...kids) => h('section', { class: 'card' }, title && h('h3'
 const field = (label, input) => h('label', { class: 'field' }, label, input);
 const head = (title, sub) => h('div', { class: 'view-head' }, h('h1', {}, title), sub && h('p', { class: 'muted' }, sub));
 
+function guestProfile({ me, username, email, render, toast, go, sheet, confirmBox }) {
+  const password = h('input', { type: 'password', autocomplete: 'new-password' });
+  const make = async () => {
+    try {
+      const { recovery } = await auth.claim({ username: username.value, email: email.value, password: password.value });
+      if (!state.settings.name) { state.settings.name = username.value.trim(); save(); }
+      const d = sheet('Save this code', h('p', {}, 'It is the only way back in if you forget your password.'), h('h2', { style: 'text-align:center;letter-spacing:.1em;user-select:all' }, recovery), h('button', { class: 'primary', onclick: () => { d.close(); render(); } }, 'I saved it'));
+    } catch (e) { toast(e.message); }
+  };
+  return h('div', { class: 'page' }, head('Profile', 'You are using JARVIS without an account. Everything is saved on this device.'),
+    card('Your name', h('input', { value: state.settings.name, placeholder: 'What should I call you?', 'aria-label': 'Your name', onchange: e => { state.settings.name = e.target.value.trim(); save(true); toast('Saved'); } })),
+    card('Profile picture', avatarPicker(render)),
+    card('Tailor it', h('p', { class: 'muted' }, 'Six quick taps: what you use it for, its voice and colour.'), h('button', { onclick: () => { const d = sheet('About you', questionnaire(() => { d.close(); render(); })); } }, 'Answer the questions')),
+    card('Add a password (optional)', field('Username', username), field('Email', email), field('Password (6+ characters)', password), h('button', { class: 'primary', onclick: make }, 'Protect my JARVIS')),
+    card('This device', h('div', { class: 'row' }, h('button', { onclick: () => go('settings') }, 'Appearance and settings'),
+      h('button', { class: 'danger', onclick: async () => { if (await confirmBox('Delete everything JARVIS has saved on this device? This cannot be undone.')) { auth.remove(); location.reload(); } } }, 'Erase everything'))));
+}
+
 export function profile({ render, toast, go, sheet, confirmBox }) {
   const me = auth.me();
-  const username = h('input', { value: me.username }), email = h('input', { type: 'email', value: me.email });
+  const username = h('input', { value: me.guest ? '' : me.username }), email = h('input', { type: 'email', value: me.email });
+  if (me.guest) return guestProfile({ me, username, email, render, toast, go, sheet, confirmBox });
   const current = h('input', { type: 'password', autocomplete: 'current-password' }), next = h('input', { type: 'password', autocomplete: 'new-password' });
   const tryIt = async (fn, ok) => { try { await fn(); toast(ok); render(); } catch (e) { toast(e.message); } };
   return h('div', { class: 'page' }, head('Profile'),

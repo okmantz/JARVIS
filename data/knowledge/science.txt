@@ -1,0 +1,899 @@
+## Newton First Law Inertia | newton first law inertia rest motion
+An object stays at rest or moves at constant velocity unless a net external force acts on it. This resistance to changes in motion is inertia, which increases with mass.
+
+## Newton Second Law Force Mass Acceleration | newton second law force equals mass acceleration f ma
+Net force equals mass times acceleration, written F equals m times a. Doubling net force doubles acceleration, while doubling mass halves acceleration for the same force.
+
+## Newton Third Law Action Reaction | newton third law action reaction equal opposite
+For every action force there is an equal and opposite reaction force acting on a different object. A rocket pushes exhaust backward and the exhaust pushes the rocket forward.
+
+## Universal Gravitation Law | gravity gravitation newton inverse square mass distance
+Every mass attracts every other mass with a force proportional to the product of their masses and inversely proportional to the square of the distance between them. Near Earth this gives weight equals mass times about 9.8 meters per second squared.
+
+## Conservation Of Energy Principle | conservation energy cannot created destroyed transform
+Energy cannot be created or destroyed, only transformed between forms such as kinetic, potential, thermal, chemical, and electrical. In an isolated system the total energy remains constant.
+
+## Conservation Of Momentum Principle | conservation momentum collision mass velocity
+Total momentum, mass times velocity, stays constant in an isolated system with no net external force. This explains recoil and why colliding objects exchange velocity according to their masses.
+
+## Kinetic Energy Formula | kinetic energy half mass velocity squared moving
+Kinetic energy equals one half times mass times velocity squared. Because velocity is squared, doubling speed quadruples kinetic energy.
+
+## Gravitational Potential Energy | potential energy mgh height gravity stored
+Gravitational potential energy near Earth equals mass times gravitational acceleration times height, or m g h. Lifting an object stores energy that can become kinetic energy when it falls.
+
+## Work Power And Watts Physics | work power watt joule force distance time
+Work equals force times distance moved in the direction of the force, measured in joules. Power is work per time, measured in watts, where one watt equals one joule per second.
+
+## Friction Static And Kinetic | friction static kinetic sliding grip surface
+Static friction prevents surfaces from sliding and can vary up to a maximum, while kinetic friction opposes sliding already underway and is usually smaller. Friction converts mechanical energy into heat.
+
+## Velocity Acceleration And Speed | velocity acceleration speed direction meters second
+Speed is distance per time, velocity is speed with direction, and acceleration is change in velocity per time. An object moving in a circle at constant speed still accelerates because its direction changes.
+
+## Projectile Motion Basics | projectile motion gravity parabola trajectory launch
+A projectile moves horizontally at nearly constant velocity while gravity accelerates it downward at about 9.8 meters per second squared, producing a parabolic path when air resistance is ignored. Launch angle and speed determine range and height.
+
+## Circular Motion Centripetal Force | circular motion centripetal force center orbit turn
+Objects moving in a circle need a net centripetal force directed toward the center, equal to mass times velocity squared divided by radius. Without that inward force the object would move straight along a tangent.
+
+## Torque And Rotational Motion | torque rotation lever force radius turning
+Torque is the turning effect of a force, equal to force times perpendicular distance from the pivot. Greater torque produces greater angular acceleration for a given moment of inertia.
+
+## Simple Harmonic Motion Pendulum | pendulum harmonic oscillation period swing spring
+Simple harmonic motion is repetitive oscillation where restoring force is proportional to displacement, as in springs and small-angle pendulums. A pendulum period depends mainly on its length and gravity, not its mass.
+
+## Waves Wavelength Frequency Amplitude | wave wavelength frequency amplitude crest trough
+A wave transfers energy without transferring matter overall, with wavelength the distance between crests, frequency the cycles per second in hertz, and amplitude the maximum displacement. Wave speed equals frequency times wavelength.
+
+## Sound Waves And Speed Of Sound | sound speed air 343 mach hearing vibration
+Sound is a longitudinal pressure wave needing a medium, traveling about 343 meters per second in air at 20 degrees Celsius and much faster in water and solids. Higher frequency means higher pitch and larger amplitude means louder sound.
+
+## Light Speed And Electromagnetic Spectrum | light speed electromagnetic spectrum radio xray gamma
+Light in vacuum travels 299,792,458 meters per second, about 300,000 kilometers per second. The electromagnetic spectrum runs from radio and microwaves through infrared, visible light, and ultraviolet to X-rays and gamma rays.
+
+## Reflection Refraction And Lenses | reflection refraction lens mirror bend light snell
+Reflection bounces light at an angle equal to the incoming angle, while refraction bends light when it changes speed between materials. Convex lenses converge light and concave lenses diverge it.
+
+## Voltage Current Resistance Basics | electricity voltage current resistance amp volt ohm
+Voltage is electrical potential difference in volts, current is charge flow in amperes, and resistance in ohms opposes current. Batteries supply voltage that drives current through a circuit.
+
+## Ohms Law Explained | ohms law voltage current resistance v ir
+Ohm's law states voltage equals current times resistance, V equals I times R. Rearranged, current equals voltage divided by resistance and resistance equals voltage divided by current.
+
+## Electric Circuits Series Parallel | circuit series parallel resistor current voltage
+In a series circuit the same current flows through each component and resistances add, while in a parallel circuit voltage is the same across branches and currents add. Homes use parallel wiring so devices operate independently.
+
+## Magnetism And Electromagnets | magnetism magnet north south electromagnet coil
+Magnets have north and south poles, opposite poles attract and like poles repel, and moving electric charges create magnetic fields. An electromagnet is a coil, often around iron, that becomes magnetic when current flows.
+
+## Thermodynamics First Law | thermodynamics first law internal energy heat work
+The first law of thermodynamics is energy conservation for heat systems: change in internal energy equals heat added minus work done by the system. Heat and work are ways energy crosses a boundary.
+
+## Thermodynamics Second Law Entropy | thermodynamics second law entropy disorder heat engine
+The second law says total entropy of an isolated system never decreases, so heat naturally flows from hot to cold and no heat engine is perfectly efficient. Entropy measures the dispersal of energy and number of microscopic arrangements.
+
+## Heat Conduction Convection Radiation | heat transfer conduction convection radiation thermal
+Conduction transfers heat through direct contact, convection through moving fluids, and radiation through electromagnetic waves that can cross vacuum. Metals conduct well, while trapped air in insulation slows conduction and convection.
+
+## Pressure Force Per Area | pressure pascal force area psi atmosphere
+Pressure equals force divided by area and is measured in pascals, where one pascal is one newton per square meter. Standard atmospheric pressure at sea level is about 101,325 pascals.
+
+## Density Mass Per Volume | density mass volume float sink grams milliliter
+Density equals mass divided by volume, often grams per milliliter or kilograms per cubic meter. Water has density near 1 gram per milliliter, so objects less dense than water tend to float.
+
+## Buoyancy Archimedes Principle | buoyancy archimedes float displaced water uplift
+Buoyant force equals the weight of fluid displaced by a submerged or floating object. An object floats when buoyant force balances its weight, which is why ships displace large volumes of water.
+
+## Fluid Pressure Bernoulli Principle | bernoulli fluid pressure speed lift flow
+Bernoulli's principle says faster-moving fluid has lower pressure along a streamline when height and density are steady. It helps explain lift, venturi meters, and why shower curtains move inward.
+
+## Special Relativity Time Dilation | relativity einstein time dilation speed light twin
+Einstein's special relativity says the speed of light is constant for all observers, so moving clocks run slower and moving lengths contract along motion relative to a stationary frame. Effects become large only near light speed.
+
+## Mass Energy Equivalence E Mc2 | e equals mc squared mass energy einstein
+Mass-energy equivalence, E equals m c squared, says mass is a form of energy and a small mass corresponds to enormous energy because c squared is huge. It underlies nuclear reactions and particle creation.
+
+## Quantum Mechanics Uncertainty Principle | quantum uncertainty heisenberg position momentum particle
+Heisenberg's uncertainty principle says position and momentum cannot both be known with unlimited precision at once. Quantum systems are described by probabilities and wave functions rather than definite classical paths.
+
+## Photoelectric Effect Explained | photoelectric effect photon electron einstein light
+Light striking a metal can eject electrons only if each photon has enough energy, set by frequency rather than brightness alone. Einstein explained this with photons and helped establish quantum theory.
+
+## Nuclear Fission And Fusion Physics | nuclear fission fusion atom split combine energy
+Fission splits heavy nuclei such as uranium-235, releasing energy and neutrons that can sustain a chain reaction. Fusion joins light nuclei such as hydrogen isotopes, powering stars and releasing even more energy per mass.
+
+## Radioactive Decay Half Life Physics | radioactive decay half life radiation alpha beta gamma
+Radioactive nuclei decay by emitting alpha, beta, or gamma radiation, and half-life is the time for half of a sample to decay. Carbon-14 has a half-life of about 5,730 years, useful for dating once-living material.
+
+## Atomic Structure Protons Neutrons Electrons | atom proton neutron electron nucleus charge
+Atoms consist of a dense nucleus of protons and neutrons surrounded by electrons. Proton number defines the element, neutron number defines the isotope, and electron arrangement controls chemistry.
+
+## Forces Balanced And Unbalanced | balanced unbalanced forces net zero acceleration
+Balanced forces sum to zero and do not change velocity, while unbalanced forces produce acceleration in the direction of the net force. A book resting on a table has gravity balanced by the table's normal force.
+
+## Levers Pulleys Simple Machines | simple machines lever pulley inclined plane wedge screw
+Simple machines trade force for distance: levers, pulleys, inclined planes, wedges, screws, and wheels with axles. They do not reduce total work ideally, but make tasks easier by reducing required force.
+
+## Optics Color And Prisms | optics color prism spectrum wavelength visible
+Visible colors correspond to wavelengths roughly 380 to 750 nanometers, violet shortest and red longest. A prism refracts different wavelengths by different amounts, splitting white light into a spectrum.
+
+## Element Hydrogen H 1 | hydrogen element h atomic number one fuel water
+Hydrogen is element H, atomic number 1, the lightest and most abundant element in the universe. It is used in ammonia and refining, as a rocket fuel, and in fuel cells.
+
+## Element Helium He 2 | helium element he atomic number two balloon inert
+Helium is element He, atomic number 2, a noble gas that is chemically inert and lighter than air. It fills balloons and airships and cools superconducting magnets and MRI machines.
+
+## Element Lithium Li 3 | lithium element li atomic number three battery
+Lithium is element Li, atomic number 3, the lightest metal and highly reactive. Its compounds are central to rechargeable lithium-ion batteries and some medicines.
+
+## Element Carbon C 6 | carbon element c atomic number six diamond graphite organic
+Carbon is element C, atomic number 6, forming four bonds and the backbone of organic chemistry and life. Its forms include diamond, graphite, charcoal, and fullerenes.
+
+## Element Nitrogen N 7 | nitrogen element n atomic number seven air fertilizer
+Nitrogen is element N, atomic number 7, making about 78 percent of Earth's atmosphere as inert N2 gas. It is essential in proteins and DNA and in fertilizers as ammonia and nitrates.
+
+## Element Oxygen O 8 | oxygen element o atomic number eight breathing combustion
+Oxygen is element O, atomic number 8, about 21 percent of air and essential for respiration and combustion. It is the most abundant element in Earth's crust by mass.
+
+## Element Sodium Na 11 | sodium element na atomic number eleven salt reactive
+Sodium is element Na, atomic number 11, a soft reactive alkali metal that reacts violently with water. Its best-known compound is sodium chloride, table salt.
+
+## Element Magnesium Mg 12 | magnesium element mg atomic number twelve chlorophyll alloy
+Magnesium is element Mg, atomic number 12, a light metal used in alloys and flares. It sits at the center of chlorophyll and is needed by human enzymes, bones, and muscles.
+
+## Element Aluminum Al 13 | aluminum aluminium element al atomic number thirteen metal
+Aluminum, also spelled aluminium, is element Al, atomic number 13, the most abundant metal in Earth's crust. It is light, corrosion-resistant, and used in aircraft, cans, foil, and wiring.
+
+## Element Silicon Si 14 | silicon element si atomic number fourteen semiconductor sand
+Silicon is element Si, atomic number 14, a metalloid and the basis of computer chips and solar cells. Silica sand and silicate rocks make it the second most abundant crustal element.
+
+## Element Phosphorus P 15 | phosphorus element p atomic number fifteen fertilizer dna
+Phosphorus is element P, atomic number 15, essential in DNA, ATP, bones, and teeth. It is mined for fertilizers, and white phosphorus ignites easily in air.
+
+## Element Sulfur S 16 | sulfur sulphur element s atomic number sixteen acid smell
+Sulfur is element S, atomic number 16, a yellow nonmetal known since antiquity. Most sulfur becomes sulfuric acid for fertilizers, batteries, and chemical manufacturing.
+
+## Element Chlorine Cl 17 | chlorine element cl atomic number seventeen disinfectant bleach
+Chlorine is element Cl, atomic number 17, a greenish toxic gas in pure form. Its compounds disinfect water and make bleach, PVC plastic, and many chemicals.
+
+## Element Potassium K 19 | potassium element k atomic number nineteen banana nerve
+Potassium is element K, atomic number 19, a reactive alkali metal essential for nerves, muscles, and fluid balance. Potassium salts are major fertilizers, often called potash.
+
+## Element Calcium Ca 20 | calcium element ca atomic number twenty bone limestone
+Calcium is element Ca, atomic number 20, essential for bones, teeth, muscles, and nerves. Calcium carbonate forms limestone, chalk, marble, and seashells.
+
+## Element Iron Fe 26 | iron element fe atomic number twenty six steel blood
+Iron is element Fe, atomic number 26, the main ingredient of steel and the oxygen-carrying center of hemoglobin. Earth's core is mostly iron and nickel.
+
+## Element Copper Cu 29 | copper element cu atomic number twenty nine wire conductor
+Copper is element Cu, atomic number 29, a reddish metal that conducts electricity and heat very well. It is used in wiring, motors, plumbing, and alloys such as bronze and brass.
+
+## Element Zinc Zn 30 | zinc element zn atomic number thirty galvanize brass
+Zinc is element Zn, atomic number 30, used to galvanize steel against rust and to make brass with copper. It is also an essential nutrient for immunity and enzymes.
+
+## Element Silver Ag 47 | silver element ag atomic number forty seven jewelry conductor
+Silver is element Ag, atomic number 47, the best electrical conductor of all metals. It is used in jewelry, coins, electronics, solar cells, and antimicrobial applications.
+
+## Element Tin Sn 50 | tin element sn atomic number fifty solder can coating
+Tin is element Sn, atomic number 50, a soft metal used in solder, bronze, and protective coatings on steel cans. Tin melts at about 232 degrees Celsius.
+
+## Element Iodine I 53 | iodine element i atomic number fifty three thyroid antiseptic
+Iodine is element I, atomic number 53, a halogen needed by the thyroid gland to make hormones. Iodized salt prevents deficiency, and iodine solutions disinfect skin.
+
+## Element Gold Au 79 | gold element au atomic number seventy nine jewelry money
+Gold is element Au, atomic number 79, a dense, unreactive, highly malleable metal. It is used in jewelry, money reserves, dentistry, and corrosion-proof electrical contacts.
+
+## Element Mercury Hg 80 | mercury element hg atomic number eighty liquid metal toxic
+Mercury is element Hg, atomic number 80, the only metal liquid at room temperature and highly toxic. It was used in thermometers and lamps, now largely replaced for safety.
+
+## Element Lead Pb 82 | lead element pb atomic number eighty two battery toxic
+Lead is element Pb, atomic number 82, a dense soft metal used in car batteries and radiation shielding. It is toxic, especially to children's brains, and was removed from paint and gasoline.
+
+## Element Uranium U 92 | uranium element u atomic number ninety two nuclear fuel
+Uranium is element U, atomic number 92, a dense radioactive metal. Uranium-235 undergoes fission and fuels nuclear reactors and weapons, while uranium-238 is far more common.
+
+## Element Neon Ne 10 | neon element ne atomic number ten sign noble gas
+Neon is element Ne, atomic number 10, an inert noble gas that glows orange-red in discharge tubes. It is used in signs, lasers, and cryogenic cooling.
+
+## Element Fluorine F 9 | fluorine element f atomic number nine toothpaste reactive
+Fluorine is element F, atomic number 9, the most reactive element and a pale yellow toxic gas. Fluoride compounds strengthen tooth enamel and make nonstick coatings such as Teflon.
+
+## Element Titanium Ti 22 | titanium element ti atomic number twenty two aircraft strong
+Titanium is element Ti, atomic number 22, a strong light corrosion-resistant metal. It is used in aircraft, spacecraft, medical implants, and white pigment titanium dioxide.
+
+## Element Nickel Ni 28 | nickel element ni atomic number twenty eight stainless battery
+Nickel is element Ni, atomic number 28, used in stainless steel, coins, batteries, and plating. Earth's core contains much nickel with iron.
+
+## Element Platinum Pt 78 | platinum element pt atomic number seventy eight catalyst jewelry
+Platinum is element Pt, atomic number 78, a rare dense precious metal resistant to corrosion. It is used in catalytic converters, jewelry, fuel cells, and cancer drugs.
+
+## Water Molecule Chemistry H2O | water molecule h2o hydrogen oxygen polar solvent
+A water molecule, H2O, has two hydrogen atoms bonded to one oxygen in a bent polar shape. Hydrogen bonding gives water high surface tension, a high boiling point for its size, and ice that floats.
+
+## Carbon Dioxide Chemistry CO2 | carbon dioxide co2 greenhouse gas photosynthesis respiration
+Carbon dioxide, CO2, is produced by respiration and burning fuels and consumed by photosynthesis. It is a greenhouse gas, and rising atmospheric levels from fossil fuels drive climate warming.
+
+## Sodium Chloride Table Salt | sodium chloride nacl table salt ionic crystal
+Sodium chloride, NaCl, is table salt, an ionic crystal of sodium and chloride ions. It seasons and preserves food and is essential in small amounts for nerves and fluid balance.
+
+## Acids Bases And PH Scale | acid base ph scale hydrogen ion neutral seven
+The pH scale measures acidity from 0 to 14, with 7 neutral, below 7 acidic, and above 7 basic or alkaline. Each whole pH step is a tenfold change in hydrogen ion concentration.
+
+## Periodic Table Groups Periods | periodic table groups periods rows columns elements
+The periodic table arranges elements by atomic number into rows called periods and columns called groups with similar chemistry. Groups include alkali metals, halogens, and noble gases.
+
+## Chemical Bonds Ionic Covalent | chemical bond ionic covalent metallic electrons share transfer
+Ionic bonds transfer electrons between metals and nonmetals, covalent bonds share electrons between nonmetals, and metallic bonds pool electrons among metal atoms. Bond type shapes melting point, conductivity, and solubility.
+
+## Oxidation Reduction Redox | redox oxidation reduction electron transfer rust combustion
+Redox reactions transfer electrons: oxidation loses electrons and reduction gains them, remembered as OIL RIG. Rusting, combustion, batteries, and respiration are redox processes.
+
+## Moles Avogadro Number Chemistry | mole avogadro number 6.022 chemistry amount
+One mole contains exactly 6.02214076 times 10 to the 23rd particles, Avogadro's number. Chemists use moles to convert between atomic masses in grams and numbers of atoms or molecules.
+
+## Chemical Reactions Types | chemical reaction synthesis decomposition combustion replacement
+Common reaction types include synthesis, decomposition, single and double replacement, and combustion. In every chemical reaction atoms are rearranged but total mass is conserved.
+
+## States Of Matter Chemistry | states matter solid liquid gas plasma phase change
+Matter commonly exists as solid, liquid, gas, and plasma, differing in particle spacing and energy. Heating can melt, vaporize, and ionize matter, while cooling reverses those changes.
+
+## Solutions Solutes Solvents Concentration | solution solute solvent dissolve concentration molarity
+A solution is a uniform mixture where a solute dissolves in a solvent, such as salt in water. Concentration describes solute amount per volume, often moles per liter called molarity.
+
+## Hydrocarbons Methane Ethane Fuels | hydrocarbon methane ethane propane fuel organic
+Hydrocarbons contain only carbon and hydrogen, including methane CH4, ethane, propane, and butane. They are fuels and feedstocks for plastics, and burning them produces carbon dioxide and water.
+
+## Ammonia Compound Uses NH3 | ammonia nh3 fertilizer haber cleaning nitrogen
+Ammonia, NH3, is a pungent gas made industrially by the Haber process from nitrogen and hydrogen. Most becomes fertilizer, and diluted ammonia is also a household cleaner.
+
+## Sulfuric Acid Industrial Chemical | sulfuric acid h2so4 industrial fertilizer battery corrosive
+Sulfuric acid, H2SO4, is a strong corrosive acid and one of the most produced industrial chemicals. It is used in fertilizers, lead-acid batteries, metal processing, and chemical synthesis.
+
+## Glucose Molecule Chemistry C6H12O6 | glucose c6h12o6 sugar energy photosynthesis blood
+Glucose, C6H12O6, is a simple sugar made by photosynthesis and broken down in respiration to release energy. Blood glucose is regulated by insulin and glucagon.
+
+## Cell Membrane Function | cell membrane phospholipid bilayer selective barrier transport
+The cell membrane is a phospholipid bilayer with embedded proteins that controls what enters and leaves the cell. It is selectively permeable and maintains the cell's internal environment.
+
+## Mitochondria Powerhouse Cell | mitochondria atp energy respiration powerhouse organelle
+Mitochondria produce most of a cell's ATP through aerobic respiration using oxygen and glucose. They have their own small DNA and likely evolved from ancient bacteria.
+
+## Nucleus DNA Control Center | nucleus dna chromosome control center cell gene
+The nucleus stores DNA in chromosomes and controls gene expression and cell activities. It is surrounded by a nuclear envelope with pores that regulate traffic with the cytoplasm.
+
+## Ribosomes Protein Synthesis | ribosome protein synthesis translation amino acid mrna
+Ribosomes build proteins by translating messenger RNA sequences into chains of amino acids. They occur free in the cytoplasm and attached to the rough endoplasmic reticulum.
+
+## Chloroplasts Photosynthesis Organelle | chloroplast chlorophyll photosynthesis plant algae organelle
+Chloroplasts are organelles in plants and algae where photosynthesis captures light energy. Their green pigment chlorophyll absorbs mainly blue and red light and reflects green.
+
+## Cytoplasm Cytoskeleton Cell Structure | cytoplasm cytoskeleton microtubule actin cell shape movement
+Cytoplasm is the gel-like interior where organelles sit and many reactions occur. The cytoskeleton of actin filaments, microtubules, and intermediate filaments gives shape, moves materials, and enables cell division.
+
+## Bacteria Prokaryotic Cells | bacteria prokaryote single cell no nucleus microbiome
+Bacteria are single-celled prokaryotes without a membrane-bound nucleus, reproducing mainly by binary fission. Many are harmless or helpful, such as gut microbes, while some cause disease.
+
+## Viruses Biology Basics | virus dna rna host infection vaccine capsid
+Viruses are nonliving particles of DNA or RNA in a protein coat that must infect host cells to replicate. They cause illnesses from colds and flu to HIV, and vaccines train immunity against many of them.
+
+## DNA Double Helix Structure | dna double helix base pair adenine thymine guanine cytosine
+DNA is a double helix of nucleotides with bases adenine pairing thymine and guanine pairing cytosine. Its sequence stores genetic instructions copied when cells divide.
+
+## RNA Messenger Transfer Ribosomal | rna messenger transfer ribosomal uracil protein
+RNA is usually single-stranded, uses uracil instead of thymine, and carries genetic instructions into action. Messenger RNA carries the code, transfer RNA brings amino acids, and ribosomal RNA forms part of ribosomes.
+
+## Genes Chromosomes Inheritance | gene chromosome allele inheritance trait dominant recessive
+Genes are DNA segments encoding proteins or RNA, carried on chromosomes inherited from both parents. Alleles are gene variants, and dominant alleles mask recessive ones in heterozygous individuals.
+
+## Mitosis Cell Division Growth | mitosis cell division identical daughter chromosome growth repair
+Mitosis divides one cell into two genetically identical daughter cells for growth and repair. It proceeds through prophase, metaphase, anaphase, and telophase followed by cytokinesis.
+
+## Meiosis Gamete Formation Diversity | meiosis gamete sperm egg haploid crossing over
+Meiosis produces haploid gametes, sperm and eggs, with half the chromosome number for sexual reproduction. Crossing over and independent assortment create genetic diversity in offspring.
+
+## Photosynthesis Equation Plants | photosynthesis equation carbon dioxide water glucose oxygen light
+Photosynthesis uses light energy to convert carbon dioxide and water into glucose and oxygen: 6CO2 plus 6H2O yields C6H12O6 plus 6O2. It sustains nearly all life and produced Earth's oxygen atmosphere.
+
+## Cellular Respiration ATP Energy | cellular respiration glucose oxygen atp mitochondria energy
+Cellular respiration breaks glucose with oxygen into carbon dioxide and water, releasing energy stored as ATP. A glucose molecule yields roughly 30 to 32 ATP in eukaryotic cells.
+
+## Enzymes Biological Catalysts | enzyme catalyst activation energy substrate active site
+Enzymes are mostly proteins that speed reactions by lowering activation energy without being consumed. Each enzyme's active site fits specific substrates, and temperature or pH extremes can denature it.
+
+## Proteins Amino Acids Biology | protein amino acid polypeptide folding enzyme muscle
+Proteins are chains of 20 kinds of amino acids folded into specific shapes that determine function. They act as enzymes, antibodies, hormones, transporters, and structural materials such as collagen and keratin.
+
+## Lipids Fats Membranes Energy | lipid fat oil phospholipid triglyceride membrane energy
+Lipids include fats, oils, phospholipids, and steroids, and are largely hydrophobic. They store concentrated energy, form cell membranes, insulate the body, and include hormones such as testosterone and estrogen.
+
+## Carbohydrates Sugars Starch Cellulose | carbohydrate sugar starch cellulose glucose energy fiber
+Carbohydrates include simple sugars, starch for energy storage in plants, glycogen in animals, and cellulose fiber for plant cell walls. Glucose is the main fuel for cells.
+
+## Evolution Natural Selection Darwin | evolution natural selection darwin adaptation fitness species
+Evolution is change in inherited traits of populations over generations, driven by mutation, selection, drift, and gene flow. Natural selection favors traits that increase survival and reproduction in a given environment.
+
+## Speciation And Adaptation Biology | speciation adaptation reproductive isolation new species
+Speciation occurs when populations become reproductively isolated and diverge into separate species. Adaptations are inherited traits, such as camouflage or beak shape, that improve fitness in a particular environment.
+
+## Ecosystems Food Webs Energy Flow | ecosystem food web producer consumer decomposer energy
+An ecosystem includes living organisms plus their physical environment, linked by food webs of producers, consumers, and decomposers. Only about 10 percent of energy typically passes to the next trophic level.
+
+## Predators Prey Populations Balance | predator prey population cycle hunting herbivore carnivore
+Predator and prey populations influence each other, often cycling as abundant prey support more predators, which then reduce prey. Predators also shape prey behavior, health, and evolution.
+
+## Biodiversity Species Richness Importance | biodiversity species variety extinction ecosystem resilience
+Biodiversity is the variety of species, genes, and ecosystems in an area. Higher biodiversity generally improves ecosystem resilience, pollination, water purification, and disease regulation.
+
+## Human Heart Anatomy Chambers | heart anatomy atrium ventricle valve aorta circulation
+The human heart has four chambers, two atria receiving blood and two ventricles pumping it, with valves preventing backflow. The right side sends blood to the lungs and the left side pumps oxygenated blood to the body.
+
+## Human Brain Lobes Functions | brain frontal parietal temporal occipital lobe cortex
+The cerebrum has frontal, parietal, temporal, and occipital lobes handling planning, sensation, hearing and memory, and vision. The cerebellum coordinates movement and the brainstem controls breathing and heartbeat.
+
+## Human Lungs Breathing Alveoli | lungs breathing alveoli oxygen carbon dioxide diaphragm
+Lungs exchange gases in millions of tiny alveoli where oxygen enters blood and carbon dioxide leaves. The diaphragm contracts to inhale and relaxes to exhale, about 12 to 20 times per minute at rest in adults.
+
+## Human Digestive System Organs | digestive system stomach intestine liver enzyme absorption
+Digestion breaks food mechanically and chemically through the mouth, stomach, and small intestine, where most nutrients are absorbed. The liver, pancreas, and gallbladder supply bile and enzymes, and the large intestine absorbs water.
+
+## Human Liver Functions Detox | liver detox bile metabolism glycogen protein organ
+The liver processes nutrients, stores glycogen and vitamins, makes bile and blood proteins, and detoxifies drugs and alcohol. It is the largest internal organ and can regenerate after partial loss.
+
+## Human Kidneys Filtration Urine | kidney nephron urine filtration waste blood pressure
+Kidneys filter blood through about a million nephrons each, removing urea and excess salts and water as urine. They also regulate blood pressure, red blood cell production, and acid-base balance.
+
+## Human Skeleton Bones Joints | skeleton bones 206 adult joints calcium marrow
+An adult human skeleton has 206 bones, providing support, protection, movement with muscles, mineral storage, and blood cell production in marrow. Babies are born with about 300 bones, many of which fuse.
+
+## Human Muscles Types Movement | muscle skeletal smooth cardiac contraction actin myosin
+Humans have skeletal muscle for voluntary movement, smooth muscle in organs and vessels, and cardiac muscle in the heart. Muscles contract when actin and myosin filaments slide past each other using ATP.
+
+## Human Skin Layers Protection | skin epidermis dermis hypodermis protection temperature
+Skin has epidermis, dermis, and fatty hypodermis layers that protect against pathogens, water loss, and injury. It regulates temperature through sweat and blood flow and makes vitamin D in sunlight.
+
+## Human Eye Vision Retina | eye vision retina cornea lens iris pupil photoreceptor
+Light enters through the cornea and pupil, is focused by the lens onto the retina, and photoreceptor rods and cones convert it to signals. The optic nerve carries those signals to the brain, which forms the image.
+
+## Human Ear Hearing Balance | ear hearing cochlea eardrum balance vestibular sound
+The eardrum and three middle-ear bones transmit vibrations to the cochlea, where hair cells convert them to nerve signals. Semicircular canals in the inner ear sense head movement and balance.
+
+## Blood Cells Red White Platelets | blood red white cells platelets plasma hemoglobin immune
+Blood is plasma carrying red cells with hemoglobin for oxygen, white cells for immunity, and platelets for clotting. Adults have about 5 liters of blood, roughly 7 to 8 percent of body weight.
+
+## Immune System Antibodies Defense | immune system antibody white blood cell pathogen vaccine memory
+The immune system uses barriers, white blood cells, and antibodies to identify and destroy pathogens. Memory cells respond faster on re-exposure, which is how vaccines protect.
+
+## Nervous System Neurons Signals | nervous system neuron axon dendrite synapse brain spinal
+Neurons transmit electrical signals along axons and chemical signals across synapses using neurotransmitters. The central nervous system is brain and spinal cord, and the peripheral system connects it to the body.
+
+## Hormones Endocrine System Glands | hormone endocrine gland insulin thyroid adrenaline pituitary
+Hormones are chemical messengers released by endocrine glands into blood, including insulin from the pancreas, thyroxine from the thyroid, and adrenaline from the adrenal glands. They regulate metabolism, growth, stress, and reproduction.
+
+## Human Reproductive System Basics | reproduction sperm egg fertilization uterus pregnancy puberty
+Human reproduction joins sperm from testes and an egg from ovaries at fertilization, usually in a fallopian tube. The fertilized egg implants in the uterus, where pregnancy develops for about 40 weeks.
+
+## Mammals Characteristics Examples | mammal hair milk warm blooded live birth characteristics
+Mammals are warm-blooded vertebrates with hair or fur, mammary glands producing milk, and usually live birth. Examples include humans, bats, whales, elephants, and platypuses, which lay eggs.
+
+## Birds Characteristics Flight Feathers | bird feathers beak hollow bones flight egg warm blooded
+Birds are warm-blooded vertebrates with feathers, beaks, hollow bones, and hard-shelled eggs. Most fly, while penguins, ostriches, and kiwis are flightless.
+
+## Fish Gills Scales Aquatic | fish gills scales fins aquatic vertebrate swim bladder
+Fish are aquatic vertebrates that breathe through gills extracting oxygen from water, usually with scales and fins. Bony fish have swim bladders for buoyancy, while sharks have cartilage skeletons.
+
+## Amphibians Frogs Lifecycle Metamorphosis | amphibian frog tadpole metamorphosis moist skin salamander
+Amphibians such as frogs and salamanders typically start as aquatic larvae with gills and metamorphose into adults with lungs. Their moist permeable skin makes them sensitive to pollution.
+
+## Reptiles Snakes Lizards Turtles | reptile snake lizard turtle crocodile scales cold blooded
+Reptiles are mostly cold-blooded vertebrates with dry scaly skin, including snakes, lizards, turtles, and crocodilians. Most lay leathery eggs on land, though some snakes bear live young.
+
+## Insects Six Legs Metamorphosis | insect six legs three body parts antennae metamorphosis
+Insects have six legs, three body parts (head, thorax, abdomen), antennae, and often wings. Butterflies and beetles undergo complete metamorphosis from larva to pupa to adult.
+
+## Arachnids Spiders Eight Legs | arachnid spider eight legs scorpion tick mite
+Arachnids have eight legs and two body parts, including spiders, scorpions, ticks, and mites. Spiders produce silk from spinnerets and most have venom for subduing prey.
+
+## Mollusks Octopus Squid Snails | mollusk octopus squid snail clam shell invertebrate
+Mollusks are soft-bodied invertebrates including snails, clams, squid, and octopuses, many with shells. Octopuses have three hearts, blue blood, and remarkable problem-solving ability.
+
+## Cnidarians Jellyfish Coral Anemones | cnidarian jellyfish coral anemone stinging cells tentacle
+Cnidarians such as jellyfish, corals, and sea anemones have stinging cells called cnidocytes on tentacles for capturing prey. Corals build reefs that shelter about a quarter of marine species.
+
+## Plants Roots Stems Leaves Functions | plant roots stems leaves photosynthesis transport xylem phloem
+Roots absorb water and minerals and anchor plants, stems support and transport, and leaves photosynthesize. Xylem carries water upward and phloem distributes sugars.
+
+## Flowers Pollination Seeds Reproduction | flower pollination bee pollen seed fruit reproduction plant
+Flowers are reproductive structures where pollen fertilizes ovules to form seeds, often with help from bees and other pollinators. Fruits develop from ovaries and aid seed dispersal.
+
+## Trees Deciduous Coniferous Evergreen | tree deciduous coniferous evergreen leaves needles forest
+Deciduous trees such as oaks and maples shed broad leaves in autumn, while conifers such as pines keep needle leaves year-round and bear cones. Trees store carbon and provide habitat, shade, and oxygen.
+
+## Fungi Mushrooms Yeast Molds | fungi mushroom yeast mold decomposer spores mycelium
+Fungi include mushrooms, yeasts, and molds, absorbing nutrients from dead or living matter rather than photosynthesizing. Their threadlike mycelium decomposes organic matter and recycles nutrients.
+
+## Algae Photosynthetic Organisms Kelp | algae kelp phytoplankton photosynthesis aquatic oxygen
+Algae are photosynthetic organisms from microscopic phytoplankton to giant kelp, producing roughly half of Earth's oxygen. They form the base of most aquatic food webs.
+
+## Whales Dolphins Marine Mammals | whale dolphin marine mammal blowhole echolocation ocean
+Whales and dolphins are marine mammals that breathe air, nurse calves, and maintain warm body temperature. Toothed whales use echolocation, while baleen whales filter krill and small fish.
+
+## Elephants Largest Land Animals | elephant largest land animal trunk tusks herd africa asia
+Elephants are the largest living land animals, with trunks for breathing, smelling, grasping, and drinking. African bush elephants are larger than Asian elephants, and herds are led by older females.
+
+## Lions Tigers Big Cats Predators | lion tiger big cat predator mane stripes carnivore
+Lions live in social prides on African and Indian grasslands, while tigers are mostly solitary striped cats of Asia. Both are apex predators and endangered or vulnerable from habitat loss and poaching.
+
+## Penguins Flightless Birds Antarctica | penguin flightless bird antarctica swim colony emperor
+Penguins are flightless seabirds of the Southern Hemisphere, superb swimmers with flipper wings and dense waterproof feathers. Emperor penguins breed through the Antarctic winter.
+
+## Bees Pollinators Honey Colonies | bee pollinator honey colony queen worker drone hive
+Honey bees live in colonies with one queen, thousands of female workers, and male drones, communicating food locations by waggle dances. Bees pollinate many crops and wild plants and produce honey from nectar.
+
+## Wolves Pack Social Animals | wolf pack social predator howl territory family
+Wolves are social predators living in family packs that hunt deer, elk, and moose and defend territories. Howling communicates location and pack identity over long distances.
+
+## Planet Mercury Facts | mercury planet smallest closest sun crater orbit
+Mercury is the smallest planet and closest to the Sun, orbiting in 88 Earth days with a heavily cratered surface. Without a thick atmosphere its temperature swings from about minus 180 to 430 degrees Celsius.
+
+## Planet Venus Facts | venus planet hottest greenhouse retrograde morning star
+Venus is the hottest planet, about 465 degrees Celsius, due to a thick carbon dioxide atmosphere and runaway greenhouse effect. It rotates backward very slowly, with a day longer than its 225-day year.
+
+## Planet Earth Facts Astronomy | earth planet third sun water life atmosphere orbit
+Earth is the third planet from the Sun, the only known world with life, liquid-water oceans, and an oxygen atmosphere. It orbits in 365.25 days at an average 149.6 million kilometers from the Sun.
+
+## Planet Mars Facts | mars red planet olympus mons rover thin atmosphere
+Mars is a cold desert planet, red from iron oxide dust, with the largest volcano Olympus Mons and ancient riverbeds. Its thin atmosphere is mostly carbon dioxide and rovers explore its surface.
+
+## Planet Jupiter Facts | jupiter largest planet great red spot gas giant moons
+Jupiter is the largest planet, more massive than all other planets combined, a gas giant with the centuries-old Great Red Spot storm. It has at least 95 known moons, including Europa with a subsurface ocean.
+
+## Planet Saturn Facts Rings | saturn rings gas giant titan hexagon planet
+Saturn is a gas giant famous for bright rings of ice and rock particles spanning about 280,000 kilometers yet often only about 10 meters thick. Its moon Titan has lakes of liquid methane.
+
+## Planet Uranus Facts Tilt | uranus ice giant tilted sideways rotation planet
+Uranus is an ice giant tilted about 98 degrees, rolling around the Sun on its side, likely from an ancient collision. Methane gives it a pale blue-green color and it is among the coldest planets.
+
+## Planet Neptune Facts Winds | neptune ice giant farthest planet fastest winds blue
+Neptune is the farthest planet from the Sun, a deep blue ice giant with the fastest winds in the solar system, up to about 2,100 kilometers per hour. It was found by mathematics before telescopes in 1846.
+
+## Dwarf Planet Pluto Facts | pluto dwarf planet kuiper belt charon heart glacier
+Pluto is a dwarf planet in the Kuiper Belt, smaller than Earth's Moon, with a heart-shaped nitrogen glacier. Its large moon Charon is about half Pluto's diameter, so they orbit a point between them.
+
+## Sun Star Structure Fusion | sun star fusion core corona photosphere solar wind
+The Sun is a G-type star containing 99.86 percent of solar system mass, fusing hydrogen into helium in its core at about 15 million degrees Celsius. Its surface is about 5,505 degrees Celsius and light takes about 8 minutes 20 seconds to reach Earth.
+
+## Moon Phases Lunar Cycle | moon phases new crescent quarter full gibbous cycle
+Moon phases cycle every about 29.5 days from new through crescent, first quarter, gibbous, and full as sunlight illuminates different portions we see. The Moon is tidally locked, always showing nearly the same face to Earth.
+
+## Solar Eclipse Explained Totality | solar eclipse totality moon blocks sun corona shadow
+A solar eclipse occurs when the Moon passes between Earth and Sun, and in totality the Moon fully covers the Sun's disk revealing the corona. Never look directly at a partial solar eclipse without certified eye protection.
+
+## Lunar Eclipse Explained Blood Moon | lunar eclipse blood moon earth shadow full moon
+A lunar eclipse occurs when Earth passes between Sun and full Moon, casting its shadow on the Moon. The Moon often turns copper-red as Earth's atmosphere bends red sunlight onto it.
+
+## Comets Ice Dust Tails Orbits | comet ice dust tail halley kuiper oort nucleus
+Comets are icy bodies that grow glowing comas and tails when solar heat vaporizes ice near the Sun, with tails pointing away from the Sun. Halley's comet returns about every 76 years.
+
+## Asteroids Belt Near Earth Objects | asteroid belt mars jupiter near earth rock metal
+Asteroids are rocky or metallic bodies mostly orbiting between Mars and Jupiter, remnants of planet formation. Near-Earth asteroids are tracked because a large impact could be catastrophic, as with the dinosaur extinction 66 million years ago.
+
+## Meteor Meteoroid Meteorite Difference | meteor meteoroid meteorite shooting star fall rock
+A meteoroid is a small rock in space, a meteor is its glowing streak burning in the atmosphere, and a meteorite is any fragment reaching the ground. Most meteors are sand-sized and burn up completely.
+
+## Milky Way Galaxy Structure Spiral | milky way galaxy spiral stars sagittarius black hole
+The Milky Way is a barred spiral galaxy of roughly 100 to 400 billion stars, about 100,000 light-years across. Our Sun orbits its center in about 230 million years, and a supermassive black hole, Sagittarius A-star, sits at the center.
+
+## Black Holes Event Horizon Singularity | black hole event horizon singularity gravity light escape
+A black hole is a region where gravity is so strong nothing, not even light, escapes from inside its event horizon. Stellar black holes form from collapsed massive stars and supermassive ones anchor galaxy centers.
+
+## Neutron Stars Pulsars Density | neutron star pulsar dense supernova rotation lighthouse
+Neutron stars are collapsed stellar cores packing more than a Sun's mass into a city-sized sphere. Rotating ones sweeping beams of radiation past Earth are called pulsars.
+
+## White Dwarf Stars Remnants | white dwarf star remnant sun future dense cooling
+A white dwarf is the dense leftover core of a Sun-like star after it sheds its outer layers, about Earth-sized with near-solar mass. It slowly cools over billions of years toward a black dwarf.
+
+## Red Giant Stars Evolution | red giant star expansion sun future helium shell
+A red giant is an aging star that has exhausted core hydrogen, expanded greatly, and cooled at the surface to red. In about 5 billion years the Sun will become a red giant, possibly engulfing Earth.
+
+## Supernova Stellar Explosion Elements | supernova explosion star death elements iron neutron
+A supernova is a catastrophic stellar explosion that can outshine a galaxy and forge heavy elements such as iron, gold, and uranium. It leaves a neutron star or black hole, or destroys a white dwarf entirely.
+
+## Nebula Star Formation Clouds | nebula gas dust star formation orion stellar nursery
+A nebula is a cloud of gas and dust, and dense cold nebulae collapse under gravity to form stars and planets. The Orion Nebula, about 1,344 light-years away, is a visible stellar nursery.
+
+## Exoplanets Worlds Beyond Solar System | exoplanet planet other star transit radial velocity habitable
+Exoplanets orbit stars beyond our Sun, with over 5,500 confirmed, found mainly by transit dimming and radial-velocity wobbles. Some rocky planets sit in habitable zones where liquid water could exist.
+
+## Stars Spectral Types Colors | star spectral type o b a f g k m color temperature
+Stars are classified O, B, A, F, G, K, M from hottest blue to coolest red, remembered as Oh Be A Fine Girl Kiss Me. The Sun is a G-type star with surface temperature about 5,505 degrees Celsius.
+
+## Constellations Star Patterns Sky | constellation star pattern orion ursa major zodiac sky
+Constellations are recognized star patterns, 88 covering the whole sky, used to locate objects though their stars are at varied distances. Orion, Ursa Major, and the zodiac constellations are well known.
+
+## Big Bang Cosmology Origin Universe | big bang universe origin expansion 13.8 billion cosmic background
+The Big Bang model says the universe expanded from an extremely hot dense state about 13.8 billion years ago and has cooled as it expands. Evidence includes galactic redshift, cosmic microwave background radiation, and light-element abundances.
+
+## Dark Matter Dark Energy Universe | dark matter dark energy universe expansion unknown composition
+Dark matter is unseen mass inferred from galaxy rotation and gravitational lensing, about 27 percent of the universe, while dark energy drives accelerating expansion at about 68 percent. Ordinary matter is only about 5 percent.
+
+## Hubble Space Telescope Discoveries | hubble space telescope orbit images universe expansion nasa
+The Hubble Space Telescope, launched in 1990, orbits above Earth's atmosphere taking sharp images and measuring cosmic expansion. It helped establish dark energy and the universe's age.
+
+## James Webb Space Telescope Infrared | james webb space telescope infrared exoplanet early galaxies
+The James Webb Space Telescope, launched in 2021, is the largest space telescope, observing infrared light from the first galaxies and exoplanet atmospheres. It orbits the Sun at the L2 point about 1.5 million kilometers from Earth.
+
+## International Space Station ISS Orbit | international space station iss orbit astronauts microgravity
+The International Space Station orbits Earth about every 93 minutes at roughly 400 kilometers altitude, traveling about 7.66 kilometers per second. Crews from multiple nations conduct research in microgravity aboard it since 2000.
+
+## Apollo Moon Landing History 1969 | apollo 11 moon landing armstrong aldrin 1969 nasa
+Apollo 11 landed on the Moon on July 20, 1969, and Neil Armstrong and Buzz Aldrin walked on the surface while Michael Collins orbited above. Twelve astronauts walked on the Moon through Apollo 17 in 1972.
+
+## Seasons Axial Tilt Earth Explained | seasons axial tilt 23.5 solstice equinox earth orbit
+Seasons result from Earth's 23.5-degree axial tilt, not changing distance from the Sun. The hemisphere tilted toward the Sun gets longer days and more direct sunlight, producing summer.
+
+## Tides Moon Gravity Oceans | tides moon gravity high low spring neap ocean
+Ocean tides are mainly caused by the Moon's gravity creating bulges on Earth's near and far sides, giving most coasts two high tides daily. Spring tides at new and full Moon are largest and neap tides at quarters are smallest.
+
+## Aurora Northern Lights Solar Wind | aurora northern lights borealis solar wind magnetic poles
+Auroras occur when charged particles from the solar wind excite gases in the upper atmosphere near magnetic poles, glowing green, red, and purple. They are called aurora borealis in the north and aurora australis in the south.
+
+## Earth Crust Mantle Core Layers | earth layers crust mantle outer inner core iron
+Earth has a thin rocky crust, a thick silicate mantle, a liquid iron-nickel outer core generating the magnetic field, and a solid inner core. The inner core is about as hot as the Sun's surface, near 5,400 degrees Celsius.
+
+## Plate Tectonics Movement Boundaries | plate tectonics continental oceanic plates subduction boundary
+Earth's lithosphere is broken into tectonic plates moving centimeters per year over the mantle. Plates collide, separate, or slide past each other, building mountains, opening oceans, and causing earthquakes and volcanoes.
+
+## Earthquakes Seismic Waves Magnitude | earthquake seismic waves magnitude richter fault shaking
+Earthquakes release energy when rock along faults slips, sending P-waves, S-waves, and surface waves through Earth. Magnitude measures energy released, and each whole magnitude step is about 32 times more energy.
+
+## Volcanoes Eruption Types Lava | volcano eruption lava magma shield stratovolcano caldera
+Volcanoes erupt magma as lava, ash, and gases, from fluid shield volcanoes like Hawaii's to explosive stratovolcanoes like Mount St. Helens. Most occur at plate boundaries, especially subduction zones and mid-ocean ridges.
+
+## Mountains Formation Orogeny Ranges | mountain formation collision uplift erosion himalayas andes
+Mountains form mainly when tectonic plates collide and crumple crust upward, as in the Himalayas, or by volcanic activity. Erosion by water, ice, and wind constantly wears them down.
+
+## Rocks Igneous Sedimentary Metamorphic | rock igneous sedimentary metamorphic granite sandstone marble
+Igneous rocks cool from magma, sedimentary rocks compact from sediments and fossils, and metamorphic rocks transform under heat and pressure. Granite, sandstone, and marble are respective examples in the rock cycle.
+
+## Minerals Quartz Feldspar Mica Properties | mineral quartz feldspar mica hardness crystal cleavage
+Minerals are naturally occurring inorganic solids with definite composition and crystal structure, identified by hardness, streak, luster, and cleavage. Quartz and feldspar are among the most abundant in Earth's crust.
+
+## Soil Formation Horizons Layers | soil horizons topsoil subsoil parent material formation
+Soil forms from weathered rock plus organic matter, water, and organisms over long times, developing horizons from organic topsoil down to parent material. Fertile topsoil can take centuries to form and erodes quickly if unprotected.
+
+## Erosion Weathering Deposition Landforms | erosion weathering deposition water wind ice sediment
+Weathering breaks rock down chemically and physically, erosion transports the pieces by water, wind, ice, or gravity, and deposition drops them in new places. These processes carve valleys, canyons, dunes, and deltas.
+
+## Rivers Watersheds Drainage Basins | river watershed drainage basin tributary floodplain delta
+A watershed or drainage basin is land draining into a river system of tributaries joining a main channel to a lake or sea. Rivers erode upstream, deposit sediment on floodplains, and build deltas at mouths.
+
+## Oceans Basins Trenches Currents | ocean basin trench continental shelf abyssal plain depth
+Ocean floors include continental shelves, slopes, abyssal plains, mid-ocean ridges, and deep trenches. The Mariana Trench reaches about 10,935 meters deep, deeper than Everest is tall.
+
+## Glaciers Ice Sheets Movement Valleys | glacier ice sheet moraine valley antarctica greenland movement
+Glaciers are moving masses of compacted snow and ice that carve U-shaped valleys and deposit moraines of rock debris. The Antarctic and Greenland ice sheets hold most of Earth's fresh water.
+
+## Fossils Formation Dating Record | fossil formation sediment petrified dating paleontology record
+Fossils form when organisms are buried quickly in sediment and mineralized or leave impressions over millions of years. They reveal past life, evolution, and ancient environments, and index fossils help date rock layers.
+
+## Geologic Time Scale Eras Periods | geologic time scale era period cambrian dinosaur extinction
+The geologic time scale divides Earth's 4.54 billion years into eons, eras, periods, and epochs marked by major events. Dinosaurs ruled the Mesozoic Era and non-bird dinosaurs went extinct 66 million years ago.
+
+## Continental Drift Pangaea Wegener | continental drift pangaea wegener supercontinent plates evidence
+Alfred Wegener proposed continents drifted from a supercontinent, Pangaea, about 300 million years ago, supported by matching coastlines, fossils, and rock formations. Plate tectonics later supplied the mechanism.
+
+## Mid Ocean Ridges Seafloor Spreading | mid ocean ridge seafloor spreading new crust magnetic stripes
+At mid-ocean ridges plates separate and magma rises to form new oceanic crust, pushing older seafloor outward. Magnetic stripes in the crust record Earth's field reversals and prove seafloor spreading.
+
+## Faults Folds Rock Deformation | fault fold anticline syncline normal reverse strike slip
+Faults are fractures where rock masses move, including normal, reverse, and strike-slip types, while folds bend rock layers into anticlines and synclines. Both result from tectonic stress.
+
+## Groundwater Aquifers Wells Springs | groundwater aquifer well water table spring permeability
+Groundwater fills pores and cracks underground in aquifers, supplying wells and springs, with the water table marking saturation. Overpumping can lower water tables, dry wells, and cause land subsidence.
+
+## Deserts Formation Types Sahara | desert sahara dry rainfall sand dune hot cold
+Deserts receive under about 250 millimeters of rain yearly and can be hot like the Sahara or cold like Antarctica. Many form under subtropical high pressure, in rain shadows, or far from oceans.
+
+## Rainforests Tropical Climate Biodiversity | rainforest tropical amazon canopy rainfall biodiversity carbon
+Tropical rainforests near the equator get heavy year-round rain and hold over half of Earth's species in layered canopies. The Amazon is the largest, storing vast carbon and recycling its own rainfall.
+
+## Coral Reefs Earth Science Formation | coral reef calcium carbonate polyps warm shallow ocean
+Coral reefs are limestone structures built by coral polyps with symbiotic algae in warm, shallow, clear seas. They support immense biodiversity but bleach when ocean water stays too warm.
+
+## Wetlands Marshes Swamps Benefits | wetland marsh swamp bog flood filter habitat
+Wetlands such as marshes, swamps, and bogs are saturated lands that filter pollutants, store floodwater, recharge groundwater, and shelter wildlife. They store large amounts of carbon in waterlogged soils.
+
+## Carbon Cycle Earth Reservoirs | carbon cycle photosynthesis respiration fossil fuel ocean atmosphere
+Carbon cycles among atmosphere, oceans, living things, soils, and rocks through photosynthesis, respiration, decay, and burning. Fossil fuel combustion moves long-buried carbon into the air faster than natural sinks absorb it.
+
+## Water Cycle Evaporation Condensation Precipitation | water cycle evaporation condensation precipitation runoff groundwater
+The water cycle moves water by evaporation from surfaces, transpiration from plants, condensation into clouds, precipitation, runoff, and groundwater flow. Solar energy drives it and the same water is endlessly recycled.
+
+## Atmosphere Layers Troposphere Stratosphere | atmosphere layers troposphere stratosphere ozone mesosphere thermosphere
+Earth's atmosphere has the troposphere where weather occurs, the stratosphere containing the ozone layer, then mesosphere, thermosphere, and exosphere. Air pressure and density decrease rapidly with altitude.
+
+## Hurricanes Tropical Cyclones Formation | hurricane tropical cyclone category eye storm surge warm ocean
+Hurricanes are rotating tropical cyclones with winds at least 119 kilometers per hour, forming over warm oceans and rated Category 1 to 5 on the Saffir-Simpson scale. Storm surge flooding is usually their deadliest hazard.
+
+## Tornadoes Formation EF Rating | tornado funnel cloud supercell ef scale winds damage
+Tornadoes are violently rotating columns from thunderstorms, most often from supercells in places like Tornado Alley. The Enhanced Fujita scale rates damage EF0 to EF5, with EF5 winds estimated over 322 kilometers per hour.
+
+## Thunderstorms Lightning Safety Rules | thunderstorm lightning thunder safety indoors thirty thirty
+Thunderstorms need moisture, instability, and lift, producing lightning, heavy rain, hail, and gusty winds. When thunder roars go indoors, and wait 30 minutes after the last thunder before going back outside.
+
+## Clouds Cumulus Stratus Cirrus Types | cloud cumulus stratus cirrus cumulonimbus types sky
+Cumulus are puffy fair-weather clouds, stratus are flat gray layers, cirrus are wispy high ice clouds, and cumulonimbus are towering thunderstorm clouds. Cloud height and form help forecast weather.
+
+## Rain Snow Sleet Hail Precipitation | precipitation rain snow sleet hail freezing rain difference
+Precipitation falls as rain, snow, sleet, or hail depending on temperature layers in the atmosphere. Hail grows as ice pellets cycle in thunderstorm updrafts, while sleet is refrozen raindrops and freezing rain coats surfaces with ice.
+
+## Fog Formation Types Visibility | fog radiation advection visibility dew point cloud ground
+Fog is a cloud at ground level formed when air cools to its dew point, by nighttime radiation cooling or warm moist air moving over cold surfaces. It reduces visibility and makes driving hazardous.
+
+## Wind Pressure Systems High Low | wind high low pressure system isobar coriolis direction
+Wind blows from high to low pressure, deflected by Earth's rotation through the Coriolis effect, curving right in the Northern Hemisphere. Closely spaced isobars on weather maps mean stronger winds.
+
+## Cold Fronts Warm Fronts Weather | cold front warm front occluded stationary boundary air mass
+A cold front pushes cold air under warm air, often bringing brief heavy rain and storms, while a warm front slides warm air over cold air with steadier rain. Fronts mark boundaries between air masses.
+
+## Jet Stream Weather Patterns | jet stream high altitude wind storm track polar subtropical
+Jet streams are fast high-altitude air currents, often 160 to 320 kilometers per hour, steering storms and separating cold polar from warm tropical air. Their waves bring heat waves, cold snaps, and prolonged rain.
+
+## El Nino La Nina Pacific Oscillation | el nino la nina pacific ocean warming cooling enso
+El Niño is unusual warming of the central and eastern tropical Pacific, and La Niña is cooling, together called ENSO. They shift rainfall, drought, hurricane activity, and temperatures worldwide every few years.
+
+## Monsoon Seasonal Winds Rains | monsoon seasonal wind rain india wet dry season
+Monsoons are seasonal wind reversals bringing wet and dry seasons, most famously heavy summer rains to India and Southeast Asia. Agriculture for billions depends on monsoon timing and amount.
+
+## Drought Causes Effects Water Shortage | drought dry rainfall shortage agriculture water conservation
+Drought is prolonged below-normal precipitation causing water shortages for farms, cities, and ecosystems. Heat worsens it by evaporating soil moisture, and impacts build slowly but can last years.
+
+## Floods Flash River Safety | flood flash river water safety turn around drown
+Floods come from heavy rain, snowmelt, dam failure, or storm surge, and flash floods can rise in minutes. Never drive through flooded roads, since 30 centimeters of moving water can sweep away a car.
+
+## Heat Waves Extreme Heat Health | heat wave extreme heat humidity heatstroke cooling safety
+A heat wave is prolonged unusually hot weather, dangerous when humidity blocks sweat cooling and nights stay warm. Heat illness ranges from cramps and exhaustion to life-threatening heatstroke needing emergency cooling.
+
+## Blizzards Winter Storms Snow Wind | blizzard winter storm snow wind whiteout visibility cold
+A blizzard is a severe winter storm with sustained or frequent winds at least 56 kilometers per hour and blowing snow reducing visibility under 400 meters for three hours or more. Wind chill makes exposed skin freeze in minutes.
+
+## Humidity Dew Point Comfort | humidity relative dew point moisture air muggy comfort
+Relative humidity compares water vapor in air to the maximum it can hold at that temperature, while dew point is the temperature where condensation begins. Dew points above about 18 degrees Celsius feel muggy.
+
+## Barometric Pressure Weather Forecasting | barometric pressure falling rising storm fair weather barometer
+Barometric pressure measures air weight, averaging about 1013 hectopascals at sea level. Falling pressure often precedes storms and rising pressure usually brings fair weather.
+
+## Climate Versus Weather Difference | climate weather difference long term average thirty years
+Weather is short-term atmospheric conditions over hours to days, while climate is the long-term average pattern over about 30 years or more. Climate change shifts the odds and intensity of weather events.
+
+## Addition Subtraction Arithmetic Basics | addition subtraction sum difference arithmetic numbers
+Addition combines quantities into a sum and subtraction finds a difference or remainder, as inverse operations. Column methods align place values and borrow or carry between tens.
+
+## Multiplication Division Arithmetic Basics | multiplication division product quotient times tables arithmetic
+Multiplication is repeated addition giving a product, and division splits into equal groups giving a quotient, as inverse operations. Knowing times tables and estimating size prevents most errors.
+
+## Fractions Numerator Denominator Operations | fraction numerator denominator half quarter simplify common
+A fraction has a numerator over a denominator showing parts of a whole, and equivalent fractions name the same value. Add or subtract fractions using a common denominator, multiply straight across, and divide by multiplying by the reciprocal.
+
+## Decimals Place Value Rounding | decimal place value tenths hundredths rounding money
+Decimals extend place value right of the decimal point into tenths, hundredths, and thousandths. Rounding looks at the next digit, rounding up if it is 5 or greater.
+
+## Percentages Percent Change Calculation | percent percentage change increase decrease discount tip
+Percent means per hundred, so 25 percent equals 0.25 or one quarter. Percent change equals change divided by original value times 100, used for discounts, tips, interest, and growth.
+
+## Ratios Proportions Rates Scaling | ratio proportion rate scale recipe speed unit rate
+A ratio compares quantities, a proportion states two ratios are equal, and a rate compares different units such as kilometers per hour. Cross-multiplication solves proportions for scaling recipes, maps, and mixtures.
+
+## Exponents Powers Roots Notation | exponent power base squared cubed notation multiply
+An exponent tells how many times a base is multiplied by itself, so 2 to the 5th equals 32. Multiplying powers adds exponents, dividing subtracts them, and any nonzero number to the zero power equals 1.
+
+## Square Roots Cube Roots Values | square root cube root radical perfect square value
+A square root reverses squaring, so the square root of 144 is 12, and a cube root reverses cubing, so the cube root of 27 is 3. Irrational roots such as square root of 2 cannot be written as exact fractions.
+
+## Prime Numbers Composite Numbers | prime composite numbers factors two three five seven eleven
+Prime numbers greater than 1 have exactly two factors, 1 and themselves, starting 2, 3, 5, 7, 11, and 13. Composite numbers have additional factors, and 1 is neither prime nor composite.
+
+## Factors Multiples Greatest Common Factor | factor multiple greatest common factor least common multiple
+Factors divide a number evenly and multiples are its times-table results. The greatest common factor simplifies fractions and the least common multiple finds common denominators.
+
+## Order Of Operations PEMDAS Rules | order operations pemdas parentheses exponents multiply divide add subtract
+Order of operations is parentheses, exponents, multiplication and division left to right, then addition and subtraction left to right, remembered as PEMDAS. This convention makes expressions like 2 plus 3 times 4 equal 14, not 20.
+
+## Variables Algebraic Expressions Terms | variable algebra expression term coefficient constant simplify
+Variables are letters standing for unknown or changing numbers, combined with coefficients and constants into algebraic expressions. Like terms combine, so 3x plus 5x equals 8x.
+
+## Linear Equations Slope Intercept Form | linear equation slope intercept y mx b graph line
+A linear equation graphs as a straight line, often written y equals m x plus b where m is slope and b is y-intercept. Slope is rise over run, the rate of change between points.
+
+## Quadratic Equations Parabolas Vertex | quadratic equation parabola vertex roots factoring formula
+Quadratic equations contain an x-squared term and graph as parabolas opening up or down depending on the leading coefficient. Solutions come from factoring, completing the square, or the quadratic formula.
+
+## Systems Of Equations Math Solving | system equations substitution elimination intersection solution
+A system of equations asks for values satisfying all equations at once, found by substitution, elimination, or graphing the intersection. Two lines can intersect once, never if parallel, or everywhere if identical.
+
+## Inequalities Number Line Graphing | inequality greater less number line graph solution range
+Inequalities compare values with greater-than or less-than signs and solutions are ranges shown on number lines. Multiplying or dividing an inequality by a negative number reverses the sign.
+
+## Functions Domain Range Input Output | function domain range input output f x mapping
+A function assigns each input exactly one output, written f of x, with domain the allowed inputs and range the outputs. Vertical lines intersect a function's graph at most once.
+
+## Logarithms Base Ten Natural Ln | logarithm log base ten natural ln exponent inverse
+A logarithm asks what exponent produces a number, so log base 10 of 1000 equals 3. Natural logarithms, ln, use base e about 2.718 and appear in growth, decay, and calculus.
+
+## Trigonometry Sine Cosine Tangent Ratios | trigonometry sine cosine tangent sohcahtoa right triangle angle
+In a right triangle sine equals opposite over hypotenuse, cosine equals adjacent over hypotenuse, and tangent equals opposite over adjacent, remembered as SOHCAHTOA. Trigonometry finds unknown sides and angles in surveying, navigation, and physics.
+
+## Pythagorean Theorem Right Triangles | pythagorean theorem a squared b squared c squared hypotenuse
+The Pythagorean theorem states a squared plus b squared equals c squared for right triangles, where c is the hypotenuse. A classic example is 3-4-5, since 9 plus 16 equals 25.
+
+## Triangles Types Angles Sum 180 | triangle types equilateral isosceles scalene angles 180 degrees
+Triangles are equilateral, isosceles, or scalene by sides and acute, right, or obtuse by angles. Interior angles always sum to 180 degrees.
+
+## Circles Radius Diameter Circumference Pi | circle radius diameter circumference pi area chord arc
+A circle's radius is center to edge, diameter is twice the radius, circumference equals 2 pi r, and area equals pi r squared. Pi is about 3.14159, the ratio of circumference to diameter.
+
+## Area Perimeter Formulas Shapes | area perimeter rectangle triangle trapezoid formula square units
+Perimeter measures distance around a shape and area measures surface in square units. Rectangle area is length times width, triangle area is half base times height, and trapezoid area is average of parallel sides times height.
+
+## Volume Surface Area Solids Formulas | volume surface area cube sphere cylinder cone prism
+Volume measures space inside a solid in cubic units, such as length times width times height for a box and four thirds pi r cubed for a sphere. Surface area sums the areas of all faces.
+
+## Angles Degrees Radians Math Conversion | angle degrees radians 360 circle 180 pi conversion
+A full circle is 360 degrees or 2 pi radians, so 180 degrees equals pi radians and one radian is about 57.3 degrees. Right angles are 90 degrees and straight angles are 180 degrees.
+
+## Parallel Perpendicular Lines Slopes | parallel perpendicular lines slope reciprocal negative intersect
+Parallel lines never meet and have equal slopes, while perpendicular lines meet at right angles with slopes that are negative reciprocals. Horizontal lines have slope zero and vertical lines have undefined slope.
+
+## Coordinate Plane X Y Axes Points | coordinate plane x y axis point quadrant graph origin
+The coordinate plane uses perpendicular x and y axes meeting at the origin, with ordered pairs (x, y) locating points in four quadrants. Distance and midpoint formulas measure between points.
+
+## Probability Chance Outcomes Fractions | probability chance outcome favorable total dice coin odds
+Probability equals favorable outcomes divided by total equally likely outcomes, ranging from 0 impossible to 1 certain. A fair coin has probability one half heads and a die has one sixth for each face.
+
+## Statistics Mean Median Mode Range | statistics mean median mode range average data center
+Mean is the average, median the middle value, mode the most frequent, and range the spread from lowest to highest. Median resists outliers better than mean for incomes and house prices.
+
+## Standard Deviation Variance Spread | standard deviation variance spread bell curve data variability
+Standard deviation measures typical distance of data from the mean, and variance is its square. In a normal distribution about 68 percent of values lie within one standard deviation of the mean.
+
+## Combinations Permutations Counting Choices | combination permutation counting factorial choose arrangement order
+Permutations count arrangements where order matters and combinations count selections where order does not, both using factorials. Choosing 3 people from 10 gives 120 combinations but 720 ordered permutations.
+
+## Sequences Arithmetic Geometric Patterns | sequence arithmetic geometric common difference ratio pattern series
+Arithmetic sequences add a constant difference each term, like 3, 7, 11, 15, while geometric sequences multiply by a constant ratio, like 3, 6, 12, 24. Series are sums of sequence terms.
+
+## Pi Number 3 Point 14159 Irrational | pi 3.14159 irrational circle constant circumference diameter
+Pi is the irrational constant about 3.14159, the ratio of a circle's circumference to its diameter for every circle. Its decimal digits never end or repeat.
+
+## Zero Negative Numbers Integers Line | zero negative numbers integers number line debt temperature
+Integers include positive and negative whole numbers and zero, shown on a number line with negatives left of zero. Subtracting a negative equals adding a positive, and negative times negative is positive.
+
+## Absolute Value Distance From Zero | absolute value distance zero positive magnitude bars
+Absolute value is a number's distance from zero, always nonnegative, written with vertical bars. The absolute value of negative 7 is 7.
+
+## Scientific Notation Powers Of Ten | scientific notation powers ten exponent large small numbers
+Scientific notation writes numbers as a coefficient between 1 and 10 times a power of ten, such as 6.02 times 10 to the 23rd. It compactly handles very large and very small quantities.
+
+## Roman Numerals Symbols Values | roman numerals i v x l c d m values year
+Roman numerals use I 1, V 5, X 10, L 50, C 100, D 500, and M 1000, with subtraction for values like IV 4 and IX 9. They appear on clocks, book chapters, and Super Bowls.
+
+## Miles To Kilometers Conversion | miles to kilometers convert mi km distance factor
+Multiply miles by 1.609344 to get kilometers exactly, so 10 miles equals 16.09344 kilometers. For a quick estimate multiply miles by 1.6.
+
+## Kilometers To Miles Conversion | kilometers to miles convert km mi distance factor
+Multiply kilometers by 0.621371 to get miles, so 10 kilometers equals about 6.214 miles. For a quick estimate divide kilometers by 1.6.
+
+## Inches To Centimeters Conversion | inches to centimeters convert in cm length 2.54
+Multiply inches by exactly 2.54 to get centimeters, so 12 inches equals 30.48 centimeters. One inch is defined as exactly 2.54 centimeters.
+
+## Centimeters To Inches Conversion | centimeters to inches convert cm in length divide
+Multiply centimeters by 0.393701 to get inches, or divide by 2.54, so 100 centimeters equals about 39.37 inches.
+
+## Feet To Meters Conversion | feet to meters convert ft m height length
+Multiply feet by exactly 0.3048 to get meters, so 6 feet equals 1.8288 meters. One foot is defined as exactly 0.3048 meters.
+
+## Meters To Feet Conversion | meters to feet convert m ft height length
+Multiply meters by 3.28084 to get feet, so 10 meters equals about 32.808 feet. One meter is about 3 feet 3.37 inches.
+
+## Yards To Meters Conversion | yards to meters convert yd m football field length
+Multiply yards by exactly 0.9144 to get meters, so 100 yards equals 91.44 meters. One yard is 3 feet and slightly shorter than one meter.
+
+## Pounds To Kilograms Conversion | pounds to kilograms convert lb kg weight mass
+Multiply pounds by 0.45359237 to get kilograms exactly, so 100 pounds equals about 45.359 kilograms. For a quick estimate divide pounds by 2.2.
+
+## Kilograms To Pounds Conversion | kilograms to pounds convert kg lb weight mass
+Multiply kilograms by 2.20462 to get pounds, so 10 kilograms equals about 22.046 pounds. One kilogram is about 2.2 pounds.
+
+## Ounces To Grams Conversion | ounces to grams convert oz g weight kitchen
+Multiply ounces by 28.349523125 to get grams, so 16 ounces equals about 453.592 grams. One ounce is about 28.35 grams.
+
+## Grams To Ounces Conversion | grams to ounces convert g oz weight kitchen
+Multiply grams by 0.035274 to get ounces, so 100 grams equals about 3.527 ounces. Divide grams by 28.35 for the same result.
+
+## Gallons To Liters US Conversion | gallons to liters us convert gal l fuel volume
+Multiply US gallons by 3.785411784 to get liters exactly, so 10 gallons equals about 37.854 liters. An imperial gallon is larger at 4.54609 liters.
+
+## Liters To Gallons US Conversion | liters to gallons us convert l gal fuel volume
+Multiply liters by 0.264172 to get US gallons, so 10 liters equals about 2.642 US gallons. Divide liters by 3.785 for the same result.
+
+## Cups To Milliliters Conversion | cups to milliliters convert cup ml cooking volume
+Multiply US cups by 236.588 to get milliliters, so one cup is about 237 milliliters and a quarter cup about 59 milliliters. Nutrition labels often round one cup to 240 milliliters.
+
+## Milliliters To Cups Conversion | milliliters to cups convert ml cup cooking volume
+Multiply milliliters by 0.004227 to get US cups, so 500 milliliters equals about 2.113 cups. Divide milliliters by 236.588 for the same result.
+
+## Miles Per Hour To Kilometers Per Hour | mph to kmh miles per hour kilometers speed convert
+Multiply miles per hour by 1.609344 to get kilometers per hour, so 60 mph equals about 96.56 km per hour. Multiply km per hour by 0.621371 to get mph.
+
+## Acres To Hectares Conversion | acres to hectares convert land area farm
+Multiply acres by 0.404686 to get hectares, so 10 acres equals about 4.047 hectares. One hectare is 10,000 square meters and equals about 2.471 acres.
+
+## Square Feet To Square Meters | square feet to square meters convert sqft sqm area house
+Multiply square feet by 0.09290304 to get square meters, so 1,000 square feet equals about 92.903 square meters. One square meter equals about 10.764 square feet.
+
+## Fahrenheit To Celsius Formula | fahrenheit to celsius formula convert temperature degrees
+Celsius equals Fahrenheit minus 32, times 5 divided by 9, so 68 degrees Fahrenheit equals 20 degrees Celsius. Water freezes at 32 Fahrenheit and 0 Celsius and boils at 212 Fahrenheit and 100 Celsius at sea level.
+
+## Celsius To Fahrenheit Formula | celsius to fahrenheit formula convert temperature degrees
+Fahrenheit equals Celsius times 9 divided by 5, plus 32, so 20 degrees Celsius equals 68 degrees Fahrenheit and 37 Celsius is about 98.6 Fahrenheit, normal body temperature.
+
+## Kelvin Temperature Conversion Absolute Zero | kelvin conversion celsius absolute zero temperature scale
+Kelvin equals Celsius plus 273.15, so 0 degrees Celsius is 273.15 kelvin and absolute zero is 0 kelvin or minus 273.15 Celsius. Kelvin degrees are the same size as Celsius degrees and kelvin takes no degree symbol.
+
+## Nautical Miles To Kilometers Conversion | nautical mile kilometers convert sea navigation 1852 meters
+One nautical mile equals exactly 1,852 meters or 1.852 kilometers, about 1.151 statute miles. It was based on one minute of latitude, and 60 nautical miles make one degree of latitude.
+
+## Knots Speed Conversion Nautical | knot speed nautical miles per hour kmh mph convert
+One knot is one nautical mile per hour, equal to 1.852 kilometers per hour or about 1.151 miles per hour. Ships and aircraft report speed in knots.
+
+## Horsepower To Watts Conversion | horsepower watts convert hp kw engine power
+One mechanical horsepower equals about 745.7 watts, so 100 horsepower equals about 74.57 kilowatts. Multiply kilowatts by 1.341 to get horsepower.
+
+## Calories To Joules Conversion Energy | calorie joule kilocalorie food energy convert 4.184
+One calorie equals exactly 4.184 joules, and one food Calorie or kilocalorie equals 4,184 joules or 4.184 kilojoules. Food labels use kilocalories, written Calorie with a capital C.
+
+## Psi To Bar And Kilopascals | psi bar kilopascal pressure convert tire air
+One pound per square inch, psi, equals about 6.89476 kilopascals or 0.0689476 bar, so 32 psi tire pressure is about 220.6 kilopascals or 2.206 bar. One bar equals about 14.504 psi.
+
+## Bytes Kilobytes Megabytes Gigabytes Units | byte kilobyte megabyte gigabyte terabyte storage units 1024 1000
+A byte is 8 bits, and storage units step by 1,000 in decimal SI (kilobyte, megabyte, gigabyte, terabyte) or 1,024 in binary (kibibyte, mebibyte, gibibyte). A gigabyte is about one billion bytes decimally or 1,073,741,824 bytes binary.
+
+## Dozen Gross Counting Units | dozen gross counting twelve 144 great gross units
+A dozen is 12, a baker's dozen is 13, a gross is 12 dozen or 144, and a great gross is 12 gross or 1,728. A score is 20.
+
+## Light Year Distance Conversion | light year distance kilometers miles astronomy 9.46 trillion
+One light-year is the distance light travels in one year, about 9.4607 trillion kilometers or 5.8786 trillion miles. The nearest star beyond the Sun, Proxima Centauri, is about 4.25 light-years away.
+
+## Astronomical Unit AU Distance | astronomical unit au earth sun distance 149.6 million km
+One astronomical unit, AU, is the average Earth-Sun distance, exactly 149,597,870.7 kilometers or about 93 million miles. Jupiter orbits about 5.2 AU from the Sun.
+
+## Parsec Distance Conversion Astronomy | parsec light years distance astronomy 3.26 parallax
+One parsec equals about 3.26156 light-years or about 30.857 trillion kilometers, based on a parallax of one arcsecond. Proxima Centauri is about 1.30 parsecs away.
+
+## Tons Metric Imperial Conversion | ton tonne metric short long conversion kilograms pounds
+A US short ton is 2,000 pounds or about 907.185 kilograms, a metric tonne is 1,000 kilograms or about 2,204.62 pounds, and a UK long ton is 2,240 pounds. Always check which ton is meant.
+
+## Stone Weight Pounds Kilograms | stone weight pounds kilograms british body weight convert
+One stone equals 14 pounds or about 6.35029 kilograms, used in Britain for body weight. Ten stone equals 140 pounds or about 63.5 kilograms.
+
+## Fluid Ounces To Milliliters Conversion | fluid ounces milliliters convert fl oz ml drink volume
+Multiply US fluid ounces by 29.5735 to get milliliters, so a 12 fluid ounce can is about 355 milliliters. One US cup is 8 fluid ounces.
+
+## Tablespoons Teaspoons Milliliters Cooking | tablespoon teaspoon milliliters cooking convert tbsp tsp
+One US tablespoon equals about 14.787 milliliters and 3 teaspoons, while one teaspoon equals about 4.929 milliliters. Recipes often round these to 15 and 5 milliliters.
+
+## Square Miles To Square Kilometers | square miles square kilometers convert area land
+Multiply square miles by 2.58999 to get square kilometers, so 10 square miles equals about 25.90 square kilometers. One square kilometer equals about 0.386 square miles.
+
+## Cubic Feet To Cubic Meters | cubic feet cubic meters convert volume space
+Multiply cubic feet by 0.0283168 to get cubic meters, so 100 cubic feet equals about 2.832 cubic meters. One cubic meter equals about 35.315 cubic feet.
+
+## Liters To Cubic Meters Volume | liters cubic meters volume convert water 1000 liters
+One cubic meter equals exactly 1,000 liters, so multiply liters by 0.001 to get cubic meters. One liter of water has a mass of about one kilogram.
+
+## Inches To Feet Fractions Conversion | inches feet conversion twelve inches foot height fraction
+Twelve inches equal one foot, so divide inches by 12 to get feet, and 70 inches equals 5 feet 10 inches. One yard is 3 feet or 36 inches.
+
+## Minutes Hours Days Seconds Time Units | time units seconds minutes hours days weeks years convert
+One minute is 60 seconds, one hour 60 minutes or 3,600 seconds, one day 24 hours or 86,400 seconds, and one week 7 days. An average year is about 365.25 days accounting for leap years.

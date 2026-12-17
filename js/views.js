@@ -7,6 +7,7 @@ import { VOICES, CHIMES, chime } from './voices.js';
 import { h, fmtWhen, download, slug, markdown, toCSV, ics, gcalLink } from './util.js';
 import { state, save, uid, getSecret, setSecret, persistSecrets, exportData, importData, wipe } from './store.js';
 import * as ai from './ai.js';
+import { builtinAI } from './builtinAI.js';
 import * as voice from './voice.js';
 import * as remote from './remote.js';
 import { upcoming } from './skills.js';
@@ -198,10 +199,11 @@ export function connect({ refresh, toast, checkAI, command }) {
     }
   };
   const tryIt = (label, cmd) => h('button', { class: 'small', onclick: () => command(cmd) }, label);
-  const aiCard = service('ai', 'AI brain', ai.status.online, 'Claude, ChatGPT, Gemini or local Ollama. Unlocks open-ended, multi-step requests.',
+  const aiCard = service('ai', 'AI brain', ai.status.online, 'Built into this device, or Claude, ChatGPT, Gemini or Ollama. Unlocks open-ended requests.',
     field('Provider', h('select', { onchange: async e => { s.provider = e.target.value; save(true); await checkAI(); refresh(); } },
       Object.entries(ai.PROVIDERS).map(([k, v]) => h('option', { value: k, selected: k === p }, v.label)))),
-    p !== 'none' && [
+    (p === 'local' || p === 'ollama') && builtinAI({ refresh, checkAI }),
+    p !== 'none' && p !== 'local' && [
       (p === 'ollama' || p === 'custom') && text(p === 'ollama' ? 'Ollama address' : 'Server address (ending in /v1)', s.urls[p], v => { s.urls[p] = v; }),
       (ai.PROVIDERS[p].key || p === 'custom') && secret('API key', p),
       field('Model', h('input', { value: s.models[p], list: 'models', placeholder: 'Press Test connection to list models', onchange: async e => { s.models[p] = e.target.value.trim(); save(true); await checkAI(); } })),

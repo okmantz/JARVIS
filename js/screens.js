@@ -2,13 +2,15 @@
 import { h, fmtWhen, download, slug, markdown } from './util.js';
 import { state, save, remove } from './store.js';
 import * as feeds from './feeds.js';
+import { builtinAI } from './builtinAI.js';
+import * as ai from './ai.js';
+import * as google from './google.js';
 import * as hands from './hands.js';
 import * as downloads from './downloads.js';
 import { heatmap } from './worldmap.js';
 import * as folders from './folders.js';
 import * as alerts from './alerts.js';
 import * as bible from './bible.js';
-import * as chess from './chessgame.js';
 import * as lang from './lang.js';
 import * as remote from './remote.js';
 import * as skills2 from './skills2.js';
@@ -195,57 +197,6 @@ export function research({ command, refresh, sheet, confirmBox, toast }) {
     list);
 }
 
-/* ================= Chess ================= */
-let picked = '', targets = [], chessLine = '', chessBusy = false;
-const squares = fen => fen.split(' ')[0].split('/').flatMap((rank, r) => [...rank].flatMap(c => /\d/.test(c) ? Array(+c).fill(null) : [{ type: c.toLowerCase(), color: c === c.toUpperCase() ? 'w' : 'b' }])
-  .map((p, f) => ({ square: `${'abcdefgh'[f]}${8 - r}`, p })));
-export function chessView({ command, refresh, toast, sheet }) {
-  const s = chess.saved() || { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', side: 'w', level: 'medium', pgn: '' };
-  const status = h('p', { class: 'chess-status', 'aria-live': 'polite' }, chessLine || (s.puzzle ? 'Puzzle: find the best move.' : `${s.fen.split(' ')[1] === 'w' ? 'White' : 'Black'} to move.`));
-  const run = async (label, fn) => {
-    if (chessBusy) return; chessBusy = true; status.textContent = label;
-    try { const r = await fn(); if (r?.say) { chessLine = r.say; speak(r.say); } else if (typeof r === 'string') chessLine = r; }
-    catch (e) { chessLine = e.message; }
-    chessBusy = false; picked = ''; targets = []; refresh();
-  };
-  const tap = async sq => {
-    if (chessBusy) return;
-    if (picked && targets.includes(sq)) return run('Thinking…', () => skills2.chessMove(`${picked} ${sq}`));
-    try {
-      const g = await chess.current(), moves = g.moves({ square: sq, verbose: true });
-      picked = moves.length ? sq : ''; targets = moves.map(m => m.to); refresh();
-    } catch (e) { toast(e.message); }
-  };
-  const order = squares(s.fen);
-  if (s.side === 'b') order.reverse();
-  const boardEl = h('div', { class: 'chessboard' }, order.map(({ square, p }) => {
-    const dark = ('abcdefgh'.indexOf(square[0]) + +square[1]) % 2 === 1;
-    return h('button', { class: `sq ${dark ? 'dark' : 'light'}${picked === square ? ' picked' : ''}${targets.includes(square) ? ' target' : ''}`, 'aria-label': `${square}${p ? ` ${p.color === 'w' ? 'white' : 'black'} ${p.type}` : ''}`, onclick: () => tap(square) },
-      p ? h('img', { src: chess.pieceSrc(p), alt: '', draggable: 'false' }) : null);
-  }));
-  const level = h('select', { 'aria-label': 'Strength', onchange: e => { state.settings.chess = { ...s, level: e.target.value }; save(true); } }, Object.keys(chess.LEVELS).map(l => h('option', { value: l, selected: l === s.level }, l)));
-  const paste = () => {
-    const box = h('textarea', { rows: 6, placeholder: 'Paste a FEN position or a PGN game', 'aria-label': 'FEN or PGN' });
-    const d = sheet('Analyze a position or game', box, h('button', { class: 'primary', onclick: () => { d.close(); command(`analyze this pgn: ${box.value}`).then(refresh); } }, 'Analyze'));
-  };
-  const moves = String(s.pgn || '').replace(/\[[^\]]*\]/g, '').trim();
-  return page('Chess',
-    h('div', { class: 'chess-wrap' }, boardEl,
-      h('div', { class: 'chess-side' }, status,
-        h('div', { class: 'bar' }, h('button', { class: 'primary small', onclick: () => run('New game…', async () => { await chess.newGame('w', level.value); return 'New game. You are White.'; }) }, 'New as White'),
-          h('button', { class: 'small', onclick: () => run('New game…', async () => { await chess.newGame('b', level.value); return 'New game. You are Black.'; }) }, 'New as Black'), level),
-        h('div', { class: 'bar' },
-          h('button', { class: 'small', onclick: () => run('Looking…', async () => (s.puzzle ? { say: `Look at the piece on ${s.puzzle.solution[s.puzzle.step].slice(0, 2)}.` } : chess.analyze(13).then(a => ({ say: a.lines[0] ? `Best is ${a.lines[0].moves[0]}. ${a.verdict}.` : a.verdict })))) }, 'Hint'),
-          h('button', { class: 'small', onclick: () => run('Undoing…', async () => await chess.undo() ? 'Took it back.' : 'Nothing to take back.') }, 'Undo'),
-          h('button', { class: 'small', onclick: () => run('Analyzing…', async () => { const a = await chess.analyze(); return `${a.verdict}. ${a.lines.map(l => `${l.moves.join(' ')} (${l.eval})`).join(' | ')}`; }) }, 'Analyze'),
-          h('button', { class: 'small', onclick: () => run('Reviewing the game…', async () => { const r = await chess.review(p => { status.textContent = `Reviewing ${p}%`; }); return r.found.length ? r.found.map(f => `${f.n}: ${f.kind}, better was ${f.better}`).join(' · ') : 'No big mistakes. Well played.'; }) }, 'Review game'),
-          h('button', { class: 'small', onclick: () => run('Finding a puzzle…', async () => { const p = await chess.puzzle(); return `Puzzle rated ${p.rating}. ${p.turn} to move.`; }) }, 'Puzzle'),
-          h('button', { class: 'small', onclick: paste }, 'Paste FEN or PGN')),
-        moves ? h('p', { class: 'movelist' }, moves) : muted('Tap a piece, then where it goes. Or say “knight to f3”.'),
-        h('div', { class: 'bar' }, h('button', { class: 'small', onclick: () => command('chess openings') }, 'Openings'), ext(chess.coachLink(), 'Open full CHESS-COACH', 'btn small')),
-        muted(`Puzzles solved: ${state.settings.puzzles || 0}. Engine and puzzles come from your CHESS-COACH app.`))));
-}
-
 /* ================= Languages ================= */
 export function languages({ command, go, refresh }) {
   const code = state.settings.learning || 'es', name = lang.NAMES[code], lower = name.toLowerCase();
@@ -316,15 +267,31 @@ function step(id, title, check, ...body) {
   run();
   return el;
 }
+/** What works with no effort, and the few things only you can switch on (a browser won't let a page do them for you). */
+function ready({ go, refresh, checkAI }) {
+  const s = state.settings;
+  const tick = text => h('li', {}, icon('check'), h('span', {}, text));
+  const need = (title, why, label, run) => h('div', { class: 'row' }, h('span', { class: 'grow' }, h('strong', {}, title), h('div', { class: 'muted' }, why)), h('button', { class: 'small primary', onclick: run }, label));
+  const todo = [
+    !ai.status.online && h('div', {}, h('strong', {}, 'Built-in AI'), h('div', { class: 'muted' }, 'A real language model on this device.'), builtinAI({ refresh, checkAI, compact: true })),
+    !google.connected() && need('Gmail, Calendar, Drive', s.googleClientId ? 'One tap and a Google approval.' : 'Google requires your own free client ID once.', s.googleClientId ? 'Connect Google' : 'Show me', () => s.googleClientId ? google.connect() : go('connect')),
+    globalThis.Notification?.permission === 'default' && need('Notifications', 'For reminders and alerts.', 'Allow', () => Notification.requestPermission().then(refresh)),
+    !hands.available() && !matchMedia('(pointer: coarse)').matches && need('JARVIS Hands', 'A browser extension. Chrome only lets you install it yourself.', 'Get it', () => downloads.hands()),
+  ].filter(Boolean);
+  return h('section', { class: 'card' }, h('h2', {}, 'Already working'),
+    h('ul', { class: 'ready-list' }, tick(`Answers and reasoning from the built-in library${ai.status.online ? `, plus AI (${ai.status.detail})` : ''}`), tick(`Weather${s.city ? ` for ${s.city}` : ''}, news, markets, sports and lookups, no keys needed`), tick('Tasks, reminders, notes, calendar, documents and trackers'), tick('Chess, languages and Bible study')),
+    todo.length ? [h('h3', {}, 'Needs you once'), ...todo] : h('p', {}, 'Nothing else needs you. You’re fully set up.'));
+}
 const reachable = async url => (await fetch(url, { method: 'GET', cache: 'no-store', signal: AbortSignal.timeout(8000) })).ok;
-export function setup({ go, toast, refresh, command }) {
+export function setup({ go, toast, refresh, command, checkAI }) {
   const s = state.settings;
   const here = location.origin + location.pathname;
   const onPages = location.hostname.endsWith('.github.io');
   const info = () => remote.api('/api/setup', null, { timeout: 15000 });
   const tsStatus = h('div', {});
   return page('Setup',
-    h('p', { class: 'lead' }, 'Work from the top. Each step checks itself. Only the first three are needed to start.'),
+    h('p', { class: 'lead' }, 'You can already type or talk. Everything below the first box is optional, and each step checks itself.'),
+    ready({ go, refresh, checkAI }),
     step('you', '1. Your name and city', () => ({ ok: !!(s.name && s.city), note: s.city ? `Weather uses ${s.city}.` : 'Add your city for weather and severe weather warnings.' }),
       h('label', { class: 'field' }, h('span', {}, 'Name'), h('input', { value: s.name, onchange: e => { s.name = e.target.value.trim(); save(true); } })),
       h('label', { class: 'field' }, h('span', {}, 'City'), h('input', { value: s.city, placeholder: 'Austin, Texas', onchange: e => { s.city = e.target.value.trim(); save(true); refresh(); } }))),

@@ -1,0 +1,1085 @@
+## Percentage Points Versus Percent | percentage points vs percent difference rate change spoken
+A rise from 10% to 12% is +2 percentage points but +20% relatively (2/10). Say which you mean; mixing them inflates or shrinks a change by design.
+
+## Compound Annual Growth Rate | cagr growth rate yearly annual return formula calculate
+CAGR=(End/Start)^(1/years)-1. $10,000 to $16,000 in 5 years: 1.6^0.2-1=9.86%/yr, smoother and more honest than averaging yearly percents.
+
+## Real Return After Inflation | real return inflation adjusted purchasing power formula
+Real return=(1+nominal)/(1+inflation)-1, approx nominal minus inflation. 7% nominal with 3% inflation =3.88% real, not a full 4%.
+
+## Future Value Lump Sum | future value lump sum compound fv pv formula savings
+FV=PV(1+r)^n with r per period and n periods. $5,000 at 6% for 10 years=5,000x1.7908=$8,954; monthly compounding uses r/12 and n=120.
+
+## Present Value Discounting | present value discount future money worth today formula
+PV=FV/(1+r)^n. $10,000 in 5 years at 5% discount=10,000/1.2763=$7,835 today; higher discount rate means future money is worth less now.
+
+## Annuity Payment Savings Goal | annuity savings goal monthly deposit reach target formula
+Monthly deposit=PMT needed: Goal x r/((1+r)^n-1), r monthly. For $50,000 in 10 years at 6%/yr (r=.005,n=120): about $306/mo.
+
+## Amortization Interest Portion | amortization interest principal portion payment loan schedule
+Each payment: interest=balance x annual rate/12, principal=payment-interest, new balance=old-principal. Early payments are mostly interest because the balance is largest then.
+
+## Extra Principal Payment Effect | extra principal mortgage payoff faster interest saved calculate
+Extra principal cuts balance immediately, so every future month's interest shrinks. Check prepayment penalties and confirm the servicer applies it to principal, not next month's payment.
+
+## Debt Avalanche Versus Snowball Math | avalanche snowball debt payoff highest interest smallest balance
+Avalanche (highest APR first) minimizes total interest; snowball (smallest balance first) maximizes early wins. Math favors avalanche, adherence may favor snowball—pick the one you will finish.
+
+## Credit Card Interest Daily Balance | credit card interest daily balance apr grace period calculate
+Daily interest=balance x APR/365, added daily and compounding. $3,000 at 24% APR costs about $1.97/day, roughly $60/mo if the balance stays put.
+
+## Effective APR With Fees | effective apr fees loan true cost compare borrowing
+True cost includes origination fees spread over the loan term, not just the stated rate. Compare loans by total dollars paid plus fees for the same term, not rate alone.
+
+## Break Even Months Refinance | refinance break even months closing costs savings divide
+Break-even months=closing costs/monthly savings. $4,000 costs saving $200/mo=20 months; refinance only if you will keep the loan well past that and total interest does not rise from resetting the term.
+
+## Rent Increase Percent Cap Check | rent increase percent cap landlord raise calculate allowed
+Increase %=(new-old)/old. $1,500 to $1,650 is 10%; check local caps, notice periods, and whether utilities or fees changed before accepting.
+
+## Gross Rent Multiplier Property | gross rent multiplier grm property price rent ratio
+GRM=price/annual gross rent; lower is cheaper relative to rent. A $240,000 house renting $1,600/mo ($19,200/yr) has GRM 12.5, before expenses, vacancy, and repairs.
+
+## Cap Rate Rental Property | cap rate noi property value rental return formula
+Cap rate=net operating income/price, where NOI is rent minus operating expenses excluding mortgage. $12,000 NOI on $200,000=6%; compare only similar properties and verified expenses.
+
+## Cash On Cash Return | cash on cash return rental down payment cash flow percent
+Cash-on-cash=annual pre-tax cash flow/total cash invested. $3,600/yr on $40,000 cash in=9%; it ignores appreciation, principal paydown, taxes, and big repairs.
+
+## One Percent Rule Rental Screen | one percent rule rental monthly rent price screen investing
+Screen: monthly rent near 1% of purchase price ($200,000 needs ~$2,000/mo) suggests possible cash flow. It is a filter, not proof—expenses, taxes, insurance, and vacancy decide.
+
+## Salary Offer Total Compensation | total compensation salary bonus benefits equity compare offer
+Compare base+bonus expected value+retirement match+health premium saved+PTO value, minus commute and hours. A $5,000 lower salary with a 6% match and cheap insurance can win.
+
+## Hourly Rate Freelance Pricing | freelance hourly rate salary overhead billable hours price
+Rate=(desired salary+taxes/benefits+overhead)/billable hours, often only 50-60% of worked hours. Wanting $80,000 with $20,000 costs over 1,000 billable hours means $100/hr minimum.
+
+## Markup Versus Margin Conversion | markup margin convert price cost percent difference formula
+Margin=markup/(1+markup); markup=margin/(1-margin). 50% markup on $100 cost=$150 price=33.3% margin; 50% margin needs $200 price, a 100% markup.
+
+## Discount Stacking Math | stacking discounts percent off combined coupon total savings
+Stacked discounts multiply, not add: 20% off then 10% off=0.8x0.9=0.72, a 28% total discount, not 30%. Order does not change the final price.
+
+## Tax Bracket Marginal Rate | marginal tax bracket effective rate next dollar income
+Only income inside a bracket is taxed at that rate; a raise never makes all income taxed higher. Effective rate=total tax/taxable income and is always below your top marginal rate.
+
+## Withholding Versus Tax Owed | withholding refund tax owed paycheck w4 adjust
+A refund means you over-withheld and lent the government money interest-free; owing means under-withholding. Aim near zero by adjusting W-4 after marriage, kids, second jobs, or big deductions.
+
+## Emergency Fund Months Formula | emergency fund months expenses save cushion how much
+Target=monthly essential expenses x months (3-6 typical, more for single income or variable pay). Essentials exclude subscriptions and dining you could cut in a crisis.
+
+## Savings Rate Calculation | savings rate percent income save invest calculate fi
+Savings rate=(income-taxes-spending)/after-tax income, counting employer match consistently. It predicts time to financial independence better than income alone; 50% saved roughly funds a year off per year worked before returns.
+
+## Net Worth Change Reconciliation | net worth change reconcile assets debts monthly track
+Change in net worth=savings+investment gains-debt interest-new borrowing, not just account balances. Reconcile quarterly so a rising brokerage does not hide rising card debt.
+
+## BMI Formula And Limits | bmi body mass index weight height calculate health
+BMI=703 x pounds/inches^2 (or kg/m^2); 18.5-24.9 is the standard adult range. It misreads muscular and older bodies, so pair it with waist size, strength, and labs.
+
+## BMR Mifflin St Jeor | bmr basal metabolic rate calories mifflin formula resting
+Men: 10xkg+6.25xcm-5xage+5; women: same minus 161 instead of +5. Multiply by activity 1.2 sedentary to 1.9 very active for maintenance calories, then adjust by real weight trend.
+
+## Calorie Deficit Weight Loss Rate | calorie deficit pounds week fat loss 3500 rule diet
+A 500 kcal/day deficit is about 1 lb/week by the rough 3,500 kcal/lb rule; real loss slows as you shrink. Prefer 0.5-1% bodyweight/week and enough protein to protect muscle.
+
+## Protein Target Grams | protein grams per pound muscle diet target calculate
+General target 0.7-1.0 g protein per lb goal bodyweight for active adults, spread over meals. Older adults and dieters sit at the high end; kidney disease needs clinician guidance.
+
+## Heart Rate Zones Karvonen | heart rate zones karvonen max resting training pulse
+Karvonen target=resting HR+intensity% x (max HR-resting HR), max HR roughly 220-age. Zone 2 is about 60-70% and should allow full sentences while moving.
+
+## Pace Speed Running Conversion | running pace minutes mile speed mph convert race
+Speed mph=60/pace in min-per-mile; 10:00 pace=6 mph, 8:00 pace=7.5 mph. Race time=pace x distance, plus slowdown for heat, hills, and distance.
+
+## One Rep Max Estimate Epley | one rep max 1rm epley strength estimate weight reps
+Epley 1RM=weight x (1+reps/30); 200 lb x 5 reps estimates 233 lb. Estimates degrade above ~10 reps and never replace a safe, spotted test.
+
+## Alcohol Drink Standard Units | standard drink alcohol beer wine spirits ounces units
+One US standard drink is 12 oz 5% beer, 5 oz 12% wine, or 1.5 oz 40% spirits, each about 14 g alcohol. Big pours and craft beer often count as 1.5-2 drinks.
+
+## Water Intake Rough Guide | water intake ounces hydration body weight guide daily
+A starting guide is about half your bodyweight in pounds as ounces of fluid daily, more with heat and exercise. Thirst, pale-yellow urine, and medical conditions override any formula.
+
+## Oven Temperature Conversion Fan | oven temperature fahrenheit celsius fan convection convert baking
+C=(F-32)x5/9; 350F=177C, 400F=204C, 450F=232C. Fan/convection ovens usually run 25F (about 15C) lower than a conventional recipe states.
+
+## Meat Doneness Temperatures | meat temperature internal safe chicken beef pork thermometer
+USDA minimums: poultry 165F, ground meats 160F, pork and steaks/roasts 145F plus 3-minute rest. Carryover cooking adds roughly 5-10F after removing large cuts from heat.
+
+## Baking Ratio Bread Hydration | bread hydration bakers percent flour water dough ratio
+Hydration=water weight/flour weight; 500 g flour+350 g water=70% hydration, slack and open-crumbed. Salt near 2% and yeast near 1% of flour weight are standard starting points.
+
+## Rice Water Ratio Cooking | rice water ratio cook jasmine basmati brown rice cups
+Rinsed jasmine/basmati about 1:1.25 rice-to-water by volume, brown rice about 1:1.75, then rest covered 10 minutes. Altitude, pot lid seal, and rice age shift the ratio slightly.
+
+## Pasta Water Salt Ratio | pasta water salt ratio quarts boil seasoning cook
+Use about 4-6 quarts water and 1-2 tablespoons kosher salt per pound of pasta. Salty water seasons the pasta itself; sauce alone cannot fix bland noodles.
+
+## Coffee Brew Ratio | coffee ratio grams water brew strength french press pour over
+Start 1:15 to 1:17 coffee-to-water by weight, e.g. 20 g coffee to 320 g water for 1:16. Stronger is a lower second number; grind and time change extraction as much as ratio.
+
+## Cocktail Dilution And Ratio | cocktail ratio dilution shake stir ice balance drink
+Classic sours run about 2:1:1 spirit:sweet:citrus; shaking adds roughly 25-30% dilution, stirring about 20%. Taste before serving—citrus acidity varies by fruit.
+
+## Paint Coverage Calculation | paint coverage gallons room walls square feet calculate
+Gallons=(wall area minus doors/windows)/350 sq ft per gallon, times coats. A 12x12 room with 8 ft walls is about 384 sq ft of wall, so roughly 1.1 gallons per coat.
+
+## Flooring Waste Factor | flooring waste factor extra boxes cuts square feet order
+Order area x 1.10 for straight lay, x 1.15-1.20 for diagonal or herringbone. Keep one spare box from the same dye lot for future repairs.
+
+## Concrete Bags Calculation | concrete bags cubic feet slab volume how many buy
+Volume cu ft=length x width x thickness in feet; an 80 lb bag yields about 0.6 cu ft. A 10x10 ft, 4-inch slab is 33.3 cu ft, about 56 bags—usually a truck beats bags.
+
+## Mulch Cubic Yards Coverage | mulch cubic yards coverage depth beds calculate bags
+Cubic yards=area sq ft x depth inches/324. 100 sq ft at 3 inches=0.93 cu yd; one cubic yard covers about 108 sq ft at 3 inches.
+
+## BTU Heating Room Size | btu heating cooling room size square feet hvac estimate
+Rough guide 20 BTU per sq ft for cooling and 30-40 for heating in cold climates, adjusted for insulation, windows, and ceiling height. Oversized AC short-cycles and dehumidifies poorly.
+
+## Electricity Cost Kilowatt Hour | electricity cost kwh appliance watts bill calculate usage
+Cost=watts/1000 x hours x price per kWh. A 1,500 W heater for 8 hours at $0.20/kWh=12 kWh=$2.40; always-on small loads often beat big brief ones.
+
+## Ohm's Law Watts Volts Amps | ohms law watts volts amps electrical formula circuit
+V=IR and P=VI; a 120 V, 15 A circuit maxes at 1,800 W, with 80% continuous load about 1,440 W. Breaker trips are protection, not an invitation to upsize the breaker.
+
+## Wire Gauge Ampacity Basics | wire gauge ampacity breaker 14 12 awg circuit amps
+Typical copper: 14 AWG=15 A breaker, 12 AWG=20 A, 10 AWG=30 A. Never put a bigger breaker on existing wire; the wire, not the appliance, sets the limit.
+
+## Ladder Angle Four To One | ladder angle 4 to 1 safety extension feet rule
+Set an extension ladder base 1 ft out for every 4 ft of height, extend 3 ft above the roof edge, and keep three points of contact. The top rungs are not steps.
+
+## Board Feet Lumber Math | board feet lumber thickness width length calculate wood
+Board feet=thickness in x width in x length ft/12. A 2x6 board 8 ft long is nominally 8 board feet, though actual dimensions are 1.5x5.5 inches.
+
+## Stud Wall Material Estimate | stud wall framing estimate studs spacing plates lumber
+Studs at 16-inch centers: count=wall length ft x 0.75+1, plus extras for corners, doors, and windows. Add top and bottom plates equal to wall length, doubled top plate if load-bearing.
+
+## Tire Size Diameter Math | tire size diameter sidewall aspect ratio wheel calculate
+Sidewall height=width mm x aspect%/25.4 inches; diameter=wheel diameter+2x sidewall. 265/70R17: sidewall 7.3 in, total about 31.6 in; changing diameter alters speedometer and gearing.
+
+## Gear Ratio RPM Speed | gear ratio rpm speed axle transmission tire calculate
+Engine rpm at speed depends on tire diameter, axle ratio, and transmission gear; taller tires lower rpm but blunt acceleration. Compare final drive, not one ratio alone.
+
+## Braking Distance Speed Squared | braking distance stopping speed squared following distance drive
+Braking distance grows with speed squared: double speed, roughly quadruple braking distance, plus reaction distance. The 3-second following gap buys reaction time at any speed.
+
+## Fuel Economy Cost Per Mile | cost per mile driving fuel tires maintenance depreciation car
+True cost/mile=fuel+maintenance+tires+insurance+depreciation divided by miles, often $0.50-$0.80 for a typical car. Fuel alone understates trip and rideshare economics badly.
+
+## Flight Time Timezone Arrival | flight arrival time zones duration depart land calculate travel
+Arrival local=departure local+flight duration+timezone shift eastbound add, westbound subtract. Always convert both ends to UTC to avoid date-line and daylight-saving errors.
+
+## Jet Lag Adjustment Rule | jet lag adjustment days time zones east west travel sleep
+Expect roughly one day per time zone crossed, eastward harder than westward. Shift sleep and light exposure toward destination 2-3 days early and get morning light on arrival.
+
+## Currency Conversion Spread Cost | currency exchange spread fee convert money travel rate
+True cost is the gap from the mid-market rate plus fees; airport kiosks often take 7-12%. Compare total received for total paid, and decline dynamic currency conversion at ATMs and card terminals.
+
+## Tip By Country Norms | tipping abroad country restaurant percent travel customs
+US sit-down 18-22%; much of Europe rounds up or 5-10% if service is not included; Japan generally no tipping. Check whether service charge is already on the bill before adding more.
+
+## Latitude Longitude Distance Rough | latitude longitude distance degree miles km estimate map
+One degree latitude is about 69 miles (111 km) everywhere; one degree longitude is 69 x cos(latitude) miles. At 40 degrees latitude a longitude degree is about 53 miles.
+
+## Map Scale Distance Measure | map scale distance measure inches miles ratio navigate
+Scale 1:24,000 means 1 inch=2,000 ft; measure the route with string for curves, then multiply. Digital maps hide scale, so check the scale bar after every zoom.
+
+## Compass Bearing Reciprocal | compass bearing reciprocal back azimuth direction degrees navigate
+Reciprocal bearing=add 180 if under 180, subtract 180 if over. Declination separates magnetic from true north; set the compass for your area before trusting bearings.
+
+## Triangle Area Heron Formula | heron formula triangle area three sides calculate geometry
+With sides a,b,c and s=(a+b+c)/2, area=sqrt(s(s-a)(s-b)(s-c)). Useful for odd lots and sails when height is hard to measure.
+
+## Circle Circumference And Sector | circle circumference sector arc area radius angle formula
+Circumference=2 pi r, area=pi r^2, sector area=(angle/360) x pi r^2. Doubling radius quadruples area, which is why pizza size upgrades are usually good value.
+
+## Slope Grade Percent Rise Run | slope grade percent rise run ramp hill calculate
+Grade%=rise/run x100; a 1:12 wheelchair ramp is 8.33%. Road signs showing 6% mean 6 ft rise per 100 ft forward, about 3.4 degrees, not 6 degrees.
+
+## Logarithm Scale Intuition | logarithm scale decibel ph earthquake magnitude ten times
+Each +1 on a log10 scale is 10x: pH 5 is 10x more acidic than pH 6, +10 dB is 10x sound intensity and sounds about twice as loud. Magnitude 7 releases about 32x the energy of magnitude 6.
+
+## Scientific Notation Orders | scientific notation powers ten big small numbers convert
+Move the decimal so one digit sits left of it and count moves as the exponent: 0.00042=4.2x10^-4. Multiplying adds exponents, dividing subtracts them.
+
+## Factorial Permutation Combination | permutation combination factorial choose arrange probability count
+Permutations n!/(n-r)! count order; combinations n!/(r!(n-r)!) ignore order. Choosing 3 from 10=120 combos, but arranging them in rank order=720.
+
+## Arithmetic Sequence Sum | arithmetic sequence sum series first last terms formula math
+Sum=n/2 x (first+last); 1 through 100=50x101=5,050. Pairing ends is the mental-math shortcut for evenly spaced numbers.
+
+## Geometric Series Sum | geometric series sum doubling ratio formula math sequence
+Sum=a(r^n-1)/(r-1) for ratio r not 1. Doubling a penny daily explodes because each term equals the sum of all previous terms plus one.
+
+## Quadratic Formula Roots | quadratic formula roots solve ax2 bx c equation
+x=(-b plus/minus sqrt(b^2-4ac))/2a; the discriminant b^2-4ac tells root count: positive two, zero one, negative none real. Check by plugging roots back in.
+
+## Slope Intercept Line Equation | slope intercept y mx b line graph equation algebra
+y=mx+b where m=rise/run and b is the y-intercept. Parallel lines share m; perpendicular slopes multiply to -1, e.g. 2 and -1/2.
+
+## Newtons Second Law Force | newton force mass acceleration f ma physics push
+F=ma; in pounds, force scales with mass and acceleration, so stopping a loaded truck needs far more force than starting it gently. Weight is mass x gravity, about 9.8 m/s^2 on Earth.
+
+## Kinetic Energy Speed Squared | kinetic energy half mv squared speed crash physics
+KE=1/2 mv^2, so doubling speed quadruples crash energy and braking demand. That square law is why small speed increases sharply raise fatality risk.
+
+## Potential Energy Height | potential energy mgh height gravity stored energy physics
+PE=mgh; lifting 10 kg by 2 m stores about 196 joules. Hydro dams, raised weights, and roller coasters all trade this height energy for motion.
+
+## Power Work Time Watts | power work time watts horsepower energy rate formula
+Power=work/time; 1 horsepower is about 746 watts. A stronger motor does the same work faster, it does not repeal the total energy required.
+
+## Torque Lever Arm | torque force lever arm wrench fulcrum mechanical advantage
+Torque=force x lever arm; doubling handle length doubles turning force for the same push. Cheater bars work by this rule and can snap bolts or tools.
+
+## Pressure Force Area | pressure force area psi pascal snowshoe knife physics
+Pressure=force/area; spreading weight over snowshoes lowers pressure, concentrating it on a knife edge raises it. Tire pressure, in psi, is literally pounds per square inch of contact patch support.
+
+## Density Buoyancy Float | density buoyancy float sink displacement water physics
+Objects float if average density is below water at 1 g/cm3; displaced water weight equals buoyant force. Steel ships float because the hull encloses mostly air.
+
+## Heat Transfer Three Modes | heat transfer conduction convection radiation insulation physics
+Conduction moves heat through contact, convection through moving fluid, radiation through waves needing no medium. Insulation fights conduction and convection; shiny barriers fight radiation.
+
+## Sound Speed Temperature | speed sound temperature air distance thunder lightning seconds
+Sound travels about 343 m/s (1,125 ft/s) in room-temperature air, faster when warm. Count seconds from lightning to thunder and divide by 5 for miles, by 3 for kilometers.
+
+## Light Speed Delay Signal | light speed delay signal distance latency satellite physics
+Light covers about 186,000 miles/sec; a geostationary satellite round trip adds roughly half a second of delay. No network gear beats distance divided by light speed.
+
+## Frequency Wavelength Wave | frequency wavelength wave speed hertz formula physics sound
+Wave speed=frequency x wavelength; higher frequency means shorter wavelength at the same speed. That is why bass wraps around obstacles and treble beams straight.
+
+## Doppler Shift Pitch | doppler shift pitch siren approaching receding frequency
+Pitch rises as a source approaches and drops as it recedes because waves compress then stretch. Radar guns and medical ultrasound measure speed from this shift.
+
+## Friction Static Kinetic | friction static kinetic grip sliding surface force physics
+Static friction, holding still, usually exceeds kinetic friction once sliding, which is why starting to push is hardest and locked wheels steer poorly. Anti-lock brakes keep tires near peak grip.
+
+## Center Of Gravity Stability | center gravity stability balance tip base support physics
+An object tips when its center of gravity moves outside its base of support. Lower the load and widen the stance to carry, climb, or drive more safely.
+
+## Simple Machines Six Types | simple machines lever pulley wedge screw wheel incline
+Lever, pulley, wheel and axle, inclined plane, wedge, and screw all trade distance for force. Total work stays the same minus friction; there is no free force.
+
+## Pulley Mechanical Advantage | pulley mechanical advantage rope segments lifting force count
+Ideal advantage equals the number of rope segments supporting the moving load; 4 segments means about one-quarter pull force for four times the rope pulled. Friction eats part of the gain.
+
+## Gear Teeth Ratio Torque | gear ratio teeth torque speed reduction mechanical
+Gear ratio=driven teeth/driver teeth; a 40-tooth driven by 10-tooth gives 4:1, quarter speed and roughly quadruple torque. Idlers change direction, not ratio.
+
+## Thermal Expansion Gap | thermal expansion metal concrete gap bridge rail heat
+Materials expand when heated; bridges, rails, and long pipes need expansion joints or they buckle. Bimetal thermostats bend because two metals expand at different rates.
+
+## Gas Law Pressure Temperature | gas law pressure volume temperature ideal pv nrt tire
+For a fixed gas amount, pressure rises with absolute temperature and falls as volume grows. Tire pressure drops roughly 1 psi per 10F colder, so check tires cold.
+
+## Half Life Decay Math | half life decay remaining fraction time exponential science
+Remaining=(1/2)^(time/half-life); after 3 half-lives 12.5% remains, after 10 about 0.1%. The same math governs drug clearance and carbon dating.
+
+## Concentration Dilution C1V1 | dilution concentration c1v1 c2v2 solution mix chemistry
+C1V1=C2V2: to make 1 L of 10% from 50% stock, V1=0.10x1000/0.50=200 mL stock plus water to 1 L. Add acid to water, never water to concentrated acid.
+
+## PH Scale Acid Base | ph scale acid base neutral logarithmic chemistry measure
+pH 7 is neutral, below is acidic, above is basic, and each step is a 10x change in hydrogen ions. Lemon juice near pH 2 is about 100,000x more acidic than neutral water.
+
+## Molarity Moles Solution | molarity moles liter concentration solution chemistry calculate
+Molarity=moles solute/liters solution; moles=grams/molar mass. A 1 M salt solution is about 58.5 g NaCl per liter of finished solution, not per liter of water added.
+
+## Truth Table And Or Not | truth table and or not logic boolean gates puzzle
+AND needs both true, OR needs at least one true, NOT flips the value. Exclusive or, XOR, is true only when exactly one input is true.
+
+## Contrapositive Logic Equivalence | contrapositive if then logic equivalent converse inverse puzzle
+"If P then Q" equals "If not Q then not P" (contrapositive), but not its converse "If Q then P." Rain implies wet ground does not mean wet ground implies rain.
+
+## Necessary Versus Sufficient | necessary sufficient condition logic required enough reasoning
+Necessary means required but maybe not enough (oxygen for fire); sufficient means enough by itself (a flood for wet ground). Confusing them breaks contracts, diagnoses, and puzzle solutions.
+
+## Knights And Knaves Method | knights knaves truth liar puzzle solve logic method
+Assume one speaker's type, derive statements, and reject any branch with a contradiction. Knights always tell truth, knaves always lie; self-referential claims crack first.
+
+## River Crossing Puzzle Pattern | river crossing puzzle boat capacity wolf goat cabbage logic
+List forbidden pairs left alone together, shuttle the item that conflicts with both others, and expect backtracking trips. State tables prevent loops in river, bridge, and elevator puzzles.
+
+## Bridge And Torch Timing | bridge torch puzzle fastest slowest crossing time logic
+With one torch, send the two slowest together and use the fastest as shuttle; compare that against fastest escorting each slow person. Total time is set by return trips, not just crossings.
+
+## Zebra Logic Grid Method | zebra puzzle logic grid clues elimination houses solve
+Build a grid of categories, mark direct clues, then propagate exclusions until each cell has one candidate. Relative clues like "left of" prune positions even without exact places.
+
+## Sudoku Candidate Elimination | sudoku candidates elimination naked singles pairs solve strategy
+Fill cells with one candidate first, then look for a number with one home in a row, column, or box. Pencil candidates and update them after every placement.
+
+## Nonogram Line Logic | nonogram picross line logic overlap clues solve puzzle
+In a line, place each run as left and right as possible; cells covered in both extremes are filled. Cross-reference rows and columns, marking definite empties with X.
+
+## Minesweeper Number Logic | minesweeper numbers logic safe cells flags probability solve
+A number equals adjacent mines; if flagged neighbors equal the number, the rest are safe, and if unknown neighbors equal the number, all are mines. Subtract overlapping constraints to crack walls.
+
+## Mastermind Code Breaking | mastermind code breaking guess feedback eliminate possibilities logic
+Track exact-position and right-color-wrong-position pegs separately, and keep only codes consistent with every guess. A varied second guess usually beats small tweaks to the first.
+
+## Twenty Questions Strategy | twenty questions binary search halve possibilities guessing game
+Ask questions that split remaining possibilities near half, category before detail. Twenty yes/no halvings can distinguish about a million options (2^20).
+
+## Weighing Puzzle Balance Scale | balance scale weighing puzzle fake coin three weighings logic
+Each weighing has three outcomes (left, right, balance), so n weighings distinguish up to 3^n cases. Split coins in thirds, not halves, to find a lighter fake fastest.
+
+## Hat Color Puzzle Reasoning | hat puzzle color guessing logic common knowledge prisoners
+Silence is information: if someone who could deduce stays silent, that eliminates worlds where they would have known. Common knowledge, not just shared knowledge, drives these puzzles.
+
+## Prisoners And Light Bulb | prisoners light bulb puzzle counter strategy logic classic
+Designate one counter; others toggle the bulb on once only, counter turns it off and counts. When the count reaches the prisoner total minus one, everyone has visited.
+
+## Monty Hall Switch Logic | monty hall switch doors goat car probability puzzle
+Switching wins 2/3 because the host's reveal concentrates the original 2/3 chance on the other door. The key is the host knows and always reveals a goat.
+
+## Birthday Paradox Pairs | birthday paradox probability shared birthday 23 people math
+With 23 people, shared-birthday chance passes 50% because there are 253 pairs, not 23 chances. At 50 people it is about 97%, assuming uniform birthdays.
+
+## Pigeonhole Principle Uses | pigeonhole principle more items boxes guarantee proof logic
+If items exceed boxes, some box holds at least two: 13 people guarantee a shared birth month. Strong form: n items in k boxes guarantee a box with at least ceiling(n/k).
+
+## Induction Proof Pattern | mathematical induction proof base case step domino logic
+Prove the first case, then prove each case implies the next; the chain covers all. Induction fails if the step assumes what it must prove or the base case is missing.
+
+## Proof By Contradiction Pattern | proof contradiction assume opposite absurd logic reasoning method
+Assume the negation, derive an impossible result, and conclude the original. It suits irrationality and infinitude proofs where direct construction is hard.
+
+## Counterexample Disproof Rule | counterexample disprove always never claim logic example
+One valid counterexample kills an "always" or "never" claim. To prove a universal you need general reasoning; to refute it, a single case suffices.
+
+## Set Venn Overlap Counting | venn diagram overlap sets both neither count inclusion exclusion
+Both=A+B-total+neither; inclusion-exclusion: |A union B|=|A|+|B|-|A intersect B|. Double-counted overlap is the classic survey and probability trap.
+
+## Binary Search Halving | binary search halving sorted list steps log guessing number
+Check the middle, discard half, repeat; 1,000 sorted items need at most 10 checks, a million about 20. It only works on sorted data or monotonic yes/no boundaries.
+
+## Sorting Network Comparison Count | sorting comparisons bubble quicksort big o algorithm speed
+Bubble sort is about n^2 comparisons, quicksort/mergesort about n log n on average. Doubling input quadruples naive sort time but only slightly more than doubles a good sort.
+
+## Recursion Base Case Thinking | recursion base case smaller problem stack solve divide
+Define the smallest case directly, then shrink every other case toward it. Missing or unreachable base cases cause infinite loops and stack overflows.
+
+## Graph Path Shortest Route | graph shortest path nodes edges route dijkstra network thinking
+Model places as nodes and roads as weighted edges; Dijkstra's algorithm expands the cheapest unvisited node first. It needs non-negative weights, true for distances and times.
+
+## Decision Tree Expected Branches | decision tree branches probability outcomes rollback choose
+Draw choices as squares, chance events as circles with probabilities, and roll expected values back from the leaves. The tree forces hidden assumptions about odds and payoffs into the open.
+
+## Game Theory Prisoners Dilemma | prisoners dilemma cooperate defect payoff dominant strategy game
+Defecting dominates for each player alone, yet mutual defection is worse than mutual cooperation. Repeated play, reputation, and enforceable agreements change the equilibrium.
+
+## Nash Equilibrium Plain | nash equilibrium best response strategy game theory stable
+A Nash equilibrium is where no player gains by unilaterally changing strategy. It can still be collectively bad, as in traffic arms races and price wars.
+
+## Zero Sum Versus Positive Sum | zero sum positive sum win win negotiation game framing
+Zero-sum gains come from the other side's loss; positive-sum trades create value through different priorities, timing, or risk tolerance. Ask what each side values cheaply that the other values highly.
+
+## Tragedy Of Commons Pattern | tragedy commons shared resource overuse incentives governance
+When benefits are private and costs shared, rational users overgraze the commons. Fixes are quotas, pricing, ownership, monitoring, or norms with real sanctions.
+
+## Coordination Game Focal Point | coordination focal point schelling meeting place convention game
+When several equilibria work, people converge on the salient one: noon at the main station, driving on the right. Clear defaults and standards are coordination technology.
+
+## Auction Winner Curse | winners curse auction overbid common value estimate caution
+Winning a common-value auction often means you estimated highest, so shade bids below your estimate. More bidders and more uncertainty demand a bigger shade.
+
+## Dutch Auction Descending Price | dutch auction descending price first accept sale mechanism
+Price falls until a buyer accepts; it is fast and reveals the highest willingness to pay. Flower markets and some IPOs use variants to clear inventory quickly.
+
+## Sealed Bid First Price | sealed bid first price auction bid shading strategy tender
+In first-price sealed bids, bid below true value to keep surplus, shading less as rivals increase. Second-price auctions make honest bidding the dominant strategy.
+
+## Tit For Tat Cooperation | tit for tat cooperate retaliate forgive repeated game strategy
+Start cooperating, mirror the other side's last move, and forgive after punishment. It is nice, retaliatory, forgiving, and clear—four traits that sustain cooperation.
+
+## Backward Induction Endgame | backward induction endgame final move strategy chess negotiation
+Solve from the last move backward: if the endgame is losing, earlier choices must change the path. Chess, bargaining deadlines, and ultimatums reward this view.
+
+## Minimax Worst Case Choice | minimax worst case minimize maximum loss decision robust
+Minimax picks the option whose worst outcome is least bad, ignoring probabilities. Use it for survival decisions, not everyday choices where odds are knowable.
+
+## Regret Minimization Choice | regret minimization future self looking back decision bezos
+Imagine yourself at 80 reviewing the choice; pick the path with least expected regret, not least short-term discomfort. It favors reversible experiments and against lifelong what-ifs.
+
+## Regret Table Minimax Regret | minimax regret table opportunity loss decision matrix choose
+Regret for an option in a scenario is best payoff in that scenario minus its payoff; choose the option with the smallest maximum regret. It balances caution without pure pessimism.
+
+## Hurwicz Optimism Coefficient | hurwicz criterion optimism pessimism weighted best worst decision
+Score=alpha x best+(1-alpha) x worst, where alpha is your optimism. It makes temperament explicit instead of hiding it inside a gut call.
+
+## Laplace Equal Probability Criterion | laplace criterion equal probability average outcomes decision unknown
+When probabilities are truly unknown, average outcomes as if equally likely and pick the highest. It is a placeholder for ignorance, not evidence the odds are equal.
+
+## Satisficing Threshold Setting | satisficing threshold criteria stop search good enough decision detail
+Set must-have thresholds before searching, then take the first option clearing all of them. Pre-set thresholds stop both endless comparison and post-hoc rationalizing.
+
+## Maximizer Versus Satisficer Cost | maximizer satisficer paradox choice overload happiness decision
+Maximizers search exhaustively and often end less satisfied despite objectively better picks. Cap search time and options for low-stakes, reversible choices.
+
+## Choice Overload Reduction | choice overload too many options simplify shortlist decide faster
+Cut to 3-5 finalists with one differentiator each, then decide by the top criterion. Defaults and curated bundles beat presenting every variant.
+
+## Analysis Paralysis Breaker | analysis paralysis stuck overthinking decide deadline experiment
+Set a decision deadline, name the one fact that would change the answer, and run the cheapest test for it. If no fact would change it, decide now.
+
+## Decision Deadline And Default | decision deadline default option precommit choose by date
+Pre-commit: "If no better option by Friday, we take A." Defaults convert endless deliberation into a scheduled outcome and reveal who truly objects.
+
+## Coin Flip Reveal Preference | coin flip decide preference reveal heads tails gut check
+Assign options, flip, and notice whether you feel relief or disappointment before obeying it. The reaction exposes a preference your pros list was hiding.
+
+## Ten Coin Weighted Gut Check | weighted gut check allocate ten points options preference decide
+Split 10 points across options by gut, then explain the split in words. Gaps between gut allocation and scored matrix point at missing criteria.
+
+## Kill Criteria Precommitment | kill criteria stop project precommit quit thresholds decide
+Before starting, write the numbers that would make you stop: date, spend, response rate. Pre-committed kill criteria beat sunk-cost debates mid-project.
+
+## Pivot Versus Persevere Test | pivot persevere startup project evidence traction decide change
+Persevere if leading indicators improve with effort; pivot if the same wall repeats across honest tests. Change one of customer, problem, or solution at a time so learning stays readable.
+
+## Wedding Planning Backward Timeline | wedding plan timeline venue budget guests backward checklist
+Book venue and date first, then photographer, catering, attire, rings, license, and day-of coordinator in that scarcity order. Work backward: invitations 8 weeks out, final headcount 2 weeks, payments and seating 1 week.
+
+## Baby Arrival Preparation Plan | baby newborn preparation hospital bag nursery plan checklist parents
+By week 36: hospital bag, car seat installed and checked, pediatrician chosen, feeding supplies, and a night-shift rotation agreed. Freeze meals and line up help for the first two weeks, not just day one.
+
+## Funeral Planning Checklist Order | funeral planning arrangements burial cremation documents checklist family
+First secure death certificates (order 8-10 copies), then choose burial or cremation, service, obituary, and notify banks, insurers, and Social Security. Pre-written wishes and a document folder spare family the hardest guesses.
+
+## Birthday Party Plan Template | birthday party plan guests food cake venue budget template
+Decide headcount, venue, and start/end time first; food, cake, drinks, music, and one activity follow. Send invites 3 weeks out, confirm 3 days out, and plan cleanup before guests arrive.
+
+## Dinner Party Menu Timing Plan | dinner party menu timing courses prep schedule host cook
+Choose one showpiece dish and make everything else simple or make-ahead; write a backward timeline from serving time. Set the table and drinks station before cooking starts.
+
+## Holiday Hosting Plan Template | holiday hosting thanksgiving christmas plan menu guests schedule
+Fix guest list, menu, oven schedule, seating, and dietary needs a week ahead; shop in two trips, shelf-stable then fresh. Assign dishes to guests explicitly or everyone brings dessert.
+
+## Vacation Itinerary Day Template | vacation itinerary daily plan anchor activity free time travel
+Plan one anchor activity per day, one meal reservation worth keeping, and leave the rest open. Alternate heavy and light days and put must-dos early in the trip, not the last day.
+
+## Road Trip Route Plan Template | road trip route stops fuel lodging daily miles plan drive
+Cap driving at 6-8 hours/day, book first and last nights, and mark fuel, food, and scenic stops every 2 hours. Download offline maps and share the route with someone at home.
+
+## Conference Attendance Plan | conference plan sessions networking goals schedule attendee template
+Pick 3 target people and 3 sessions before arriving; schedule meetings in gaps, not over keynotes. Capture notes and send follow-ups within 48 hours while faces are fresh.
+
+## Job Search Weekly Plan | job search plan applications networking weekly targets hunt template
+Weekly: 10 tailored applications, 5 networking touches, 2 skill-building sessions, 1 review of response rates. Track company, role, date, contact, and next step in one sheet.
+
+## Interview Day Plan Template | interview day plan arrive questions documents follow up prepare
+Research the company, rehearse 5 STAR stories, prepare 3 questions, and lay out clothes and documents the night before. Arrive 10 minutes early; send a specific thank-you within 24 hours.
+
+## First Week New Job Plan | first week new job onboarding learn names wins plan start
+Learn names, tools, and where decisions happen; deliver one small visible win and ask how success is measured at 30-60-90 days. Take notes publicly and confirm priorities with your manager in writing.
+
+## Performance Review Prep Plan | performance review prep accomplishments metrics goals self review
+List results with numbers, tie each to team goals, name one growth area with a plan, and bring next-period goals. Surprises in a review mean the year lacked feedback, so fix that cadence.
+
+## Raise Request Preparation Plan | raise request prepare market data accomplishments timing ask salary
+Gather market range, quantified wins, and expanded scope; ask in a scheduled meeting, not by ambush. Script: "Based on X results and market Y, I am asking for Z, effective next cycle."
+
+## Business Launch Ninety Day Plan | business launch 90 day plan offer customers revenue milestones
+Days 1-30 validate with paying customers, 31-60 systematize delivery, 61-90 add one acquisition channel that already showed signal. Revenue and retention outrank logo, website, and entity polish.
+
+## Product Launch Checklist Sequence | product launch checklist announcement email social support release
+Warm the list, seed reviewers, prepare support answers and a rollback plan, then announce in waves: insiders, list, public. Monitor the first hours personally; launch day bugs are reputation events.
+
+## Home Purchase Timeline Plan | home buying timeline preapproval offer inspection closing steps
+Get pre-approved, tour with must-haves set, offer with contingencies, then inspection, appraisal, loan underwriting, and closing in about 30-45 days. Do not open new credit or change jobs mid-loan.
+
+## Home Sale Preparation Plan | home selling prepare staging repairs pricing listing plan realtor
+Fix safety and leak issues, declutter, deep clean, stage key rooms, then price from recent comparable sales, not hope. First two weeks on market draw the most attention; price for that window.
+
+## Renovation Project Plan Template | renovation remodel plan scope budget contractor schedule permits
+Define scope in writing, get 3 bids on the same spec, verify license and insurance, and tie payments to milestones, never large upfront sums. Add 15-20% contingency for what walls hide.
+
+## Garden Season Plan Template | garden plan planting zones frost dates beds schedule grow
+Start from last frost date, count backward for indoor seedlings, and map beds by sun hours. Succession-plant greens every 2-3 weeks instead of one giant harvest.
+
+## Marathon Training Plan Structure | marathon training plan long run taper weeks mileage build
+Build weekly mileage about 10% at a time with a cutback every 3-4 weeks, one long run, and a 2-3 week taper. Practice race fueling on long runs; nothing new on race day.
+
+## Exam Study Backward Plan | exam study plan backward syllabus practice tests schedule revise
+Map topics to days backward from the exam, weight by marks and weakness, and schedule full practice tests weekly. Final 48 hours: light review, sleep, logistics—no new material.
+
+## Book Writing Outline Plan | book writing outline chapters word count schedule draft plan
+Outline the ending and chapter beats, set a daily word target (500/day finishes 60,000 words in 4 months), and draft ugly before editing. Track scenes, not just words, to see structure holes.
+
+## Move Apartment Checklist Timeline | apartment move checklist lease utilities address change timeline
+Eight weeks out: notice, movers, supplies; two weeks: utilities transfer, address changes, packing non-essentials; move week: confirm elevator, parking, and keys. Photograph meter readings and unit condition both ends.
+
+## Emergency Response Family Plan | family emergency plan meeting point contacts go bag disaster
+Pick an out-of-area contact, two meeting points, and a go-bag with water, meds, documents, cash, and chargers. Practice the plan once; unpracticed plans fail at the first surprise.
+
+## Budget Wedding Cost Cutting Plan | budget wedding save costs venue food flowers priorities plan
+Spend on what guests remember—food, music, photos—and cut favors, elaborate decor, and Saturday premiums. Friday or Sunday dates and off-season venues often save 20-40%.
+
+## Side Hustle Validation Plan | side hustle validate idea customers pre sell test plan income
+Interview 10 target customers, pre-sell a minimum version, and deliver manually before building anything. Ten paying strangers beat a thousand likes as validation.
+
+## Retirement Transition Plan | retirement transition plan income healthcare purpose schedule retire
+Sequence Social Security, pension, and account withdrawals for taxes; solve health coverage before Medicare at 65. Plan the week, not just the money: purpose, people, and movement.
+
+## Elder Care Planning Template | elder care plan parents documents housing medical family talk
+Gather will, powers of attorney, medication list, accounts, and wishes while parents can decide. Tour housing options before a crisis forces the first available bed.
+
+## Pet Adoption Readiness Plan | pet adoption plan costs vet home schedule readiness dog cat
+Budget food, vet, insurance or emergency fund, training, and boarding before adopting. Match energy level and lifespan to your real schedule, not your aspirational one.
+
+## Car Purchase Negotiation Plan | car buying plan budget out door price financing dealer negotiate
+Set an out-the-door target from market listings, arrange financing first, and negotiate total price, never monthly payment. Walk-away power and a second dealer quote do the heavy lifting.
+
+## Debt Payoff Plan Template | debt payoff plan list balances apr minimums extra payment order
+List every balance, APR, minimum, and due date; automate minimums, then aim all extra at one target debt. When it dies, roll its whole payment into the next target.
+
+## Insurance Review Annual Plan | insurance review annual coverage deductible beneficiaries check plan
+Yearly verify home replacement cost, auto liability limits, life coverage at 10-12x income for dependents, and beneficiary names. Raise deductibles only to what your emergency fund covers.
+
+## Digital Cleanup Plan Template | digital cleanup passwords backups subscriptions files organize plan
+One password manager, two-factor everywhere important, 3-2-1 backups, and a subscription audit each quarter. Name files YYYY-MM-DD-topic so search works years later.
+
+## Asking For Help Script | asking help script request favor wording polite specific say
+"I am stuck on X and you are great at Y. Could you spend 20 minutes Thursday looking at it with me? I will bring coffee and the specifics." Specific, time-boxed, and easy to decline gets yeses.
+
+## Saying No To Extra Work Script | say no extra work script boss workload capacity wording
+"I can take that on if we move B to next week or drop C— which do you prefer?" Trade-offs beat flat refusal and make the cost visible to the requester.
+
+## Setting Boundary With Family Script | boundary family script limits visits money wording calm say
+"I love seeing you, and I need visits to end by 9 so I can sleep before work. Let us plan the next one for Saturday afternoon." State the limit, the reason briefly, and the alternative.
+
+## Apologizing To Partner Script | apologize partner script sorry specific repair wording relationship
+"I was wrong to raise my voice about the bill. You deserved a calm conversation. Next time I will pause and come back in 20 minutes." Name the act, skip excuses, state the change.
+
+## Giving Critical Feedback Script | critical feedback script coworker behavior impact request wording
+"When the report arrived Friday instead of Wednesday, the client call slipped. Can we agree on Wednesday, or flag delays by Tuesday?" Behavior, impact, request—no character labels.
+
+## Receiving Criticism Response Script | receiving criticism response script listen thank clarify wording
+"Thank you for telling me directly. Can you give me a recent example so I fix the right thing?" Buy time, get specifics, and decide later what to accept.
+
+## Asking For Clarification Script | clarification script unclear instructions ask confirm wording work
+"To make sure I do this right: you want A by Friday for audience B, correct? What does done look like?" Restating catches mismatches while they are cheap.
+
+## Disagreeing In Meeting Script | disagree meeting script respectful challenge idea wording team
+"I see the appeal of X. My worry is Y, based on Z data. Could we test both on a small group?" Attack the risk, offer a test, keep people intact.
+
+## Escalating A Problem Script | escalate problem script manager blocked risk options wording
+"Flagging a risk: X will miss Friday unless we get Y. Options are A or B; I recommend A and need your call by noon." Escalate early with options, not just alarm.
+
+## Delivering Bad News Script | bad news script delay failure honest update wording client
+"Bad news first: we will miss the 15th and land the 22nd, because the part failed testing. Here is what we changed so it does not repeat." Lead with impact, then cause, then fix.
+
+## Asking For Deadline Extension Script | deadline extension script ask more time manager wording professional
+"The analysis is 80% done; one data source is late. I can deliver a solid draft Friday or the full version Tuesday—which serves you better?" Offer choices with a partial deliverable.
+
+## Negotiating Rent Script | negotiate rent script landlord renewal increase wording tenant
+"I have paid on time for two years and want to renew. At $1,550 instead of $1,650 I will sign a 14-month lease today." Trade term length and reliability for price.
+
+## Asking Landlord For Repair Script | landlord repair request script maintenance wording tenant written
+"Writing to report the kitchen leak started today, photos attached. It is dripping into the cabinet; please confirm a repair time this week." Written, dated, photographed requests create a record.
+
+## Returning Item Without Receipt Script | return item no receipt script store refund exchange wording
+"I bought this here last week and lost the receipt; the card charge is on my statement. Can you do store credit or an exchange?" Offer the easiest remedy the clerk can approve.
+
+## Complaining About Service Script | complaint service script restaurant hotel calm fix wording
+"I want to enjoy this, and the entree arrived cold twice. Could you remake it or take it off the bill?" State facts, one clear remedy, stay calm and specific.
+
+## Asking For Discount Script | ask discount script price match bulk loyal customer wording
+"I am ready to buy today at $X, which matches the competitor offer I have here. Can you meet it so I can buy from you?" Ready-to-buy plus evidence moves managers.
+
+## Interview Salary Expectation Script | salary expectation interview script range market answer wording
+"Based on the role scope and market range of $70-85k, I am targeting the upper part depending on total compensation." Give a researched range and defer exact numbers until the offer.
+
+## Declining Job Offer Script | decline job offer script polite keep door open wording email
+"Thank you for the offer and the team's time. I have accepted a role closer to my long-term direction, and I hope we stay in touch." Brief, grateful, no disparagement of terms.
+
+## Resigning Professionally Script | resign script quit job two weeks notice wording manager
+"I have decided to accept a new opportunity; my last day will be the 30th. I will document my projects and train whoever you assign." In person first, then a short written confirmation.
+
+## Asking Coworker To Cover Script | ask cover shift script coworker swap favor wording schedule
+"Could you cover my Saturday shift? I will take your Sunday next week and owe you lunch." A concrete swap beats an open-ended favor.
+
+## Introducing Yourself Networking Script | introduce yourself networking script who help result wording event
+"I help small clinics fill cancelled appointments; we cut no-shows about 30% for two practices last year. What brings you here?" Who, result, then a question back.
+
+## Cold Outreach Email Script | cold email outreach script prospect pain proof cta wording
+"Noticed your team is hiring three reps—new reps usually lose deals to slow follow-up. We helped a similar firm reply in under 5 minutes. Open to a 15-minute look Thursday?" Observation, pain, proof, small ask.
+
+## Follow Up After Silence Script | follow up silence script bump email no reply wording polite
+"Floating this back up—should I close the loop, or is timing the issue? A one-word reply works." Giving permission to say no often earns the real answer.
+
+## Asking For Referral Script | ask referral script client introduction wording business happy
+"Glad the project landed well. Who else do you know dealing with X? I am happy to draft the intro so it takes you 30 seconds." Make the referral effortless and specific.
+
+## Asking For Testimonial Script | ask testimonial script review client wording questions prompt
+"Would you be willing to share two sentences on what changed after we worked together? I can draft from your words for your approval." Prompt with before/after questions, then draft for them.
+
+## Handling Angry Customer Script | angry customer script deescalate listen empathize fix wording
+"You are right to be frustrated—this is the second delay. I am taking ownership now: here is what happens next and when I will update you." Validate, own, give a timeline.
+
+## Telling Friend Hard Truth Script | hard truth friend script concern behavior care wording honest
+"I am saying this because I care: the drinking has changed how you show up, and I miss you. Can we talk about getting support?" Observation, care, invitation—not diagnosis or ultimatum first.
+
+## Inviting Someone Without Pressure Script | invite no pressure script friend event easy out wording
+"We are hiking Saturday at 9 if you want in; no worries at all if not, we will catch the next one." A real exit ramp makes yes mean yes.
+
+## Ending Conversation Politely Script | end conversation politely script exit small talk wording leave
+"I have enjoyed this; I need to catch Maya before she leaves. Let us swap numbers and continue Thursday." Name a reason, a next step, and go warmly.
+
+## Small Talk Choice Questions Script | small talk openers conversation starters strangers questions talk
+Ask about choices, not facts: "What brought you to this event?" "What are you working on that excites you?" Follow the energy in the answer with one deeper question.
+
+## Remembering Names Technique Script | remember names technique repeat associate introduce conversation skill
+Repeat the name immediately ("Nice to meet you, Priya"), link it to an image or known person, and use it once more before parting. Writing it down after doubles retention.
+
+## Public Speaking Opening Script | public speaking opening hook story question audience talk start
+Open with a scene, a startling number, or a question the audience must answer silently—never with your bio or agenda. Promise the payoff: "By the end you will be able to X."
+
+## Toast Speech Template Script | toast speech wedding birthday template short heartfelt wording
+One specific memory, one quality it reveals, one wish for the future, under two minutes. Practice aloud; toasts fail on length, not sincerity.
+
+## Condolence Message Script | condolence message sympathy script loss wording card text
+"I was so sorry to hear about your dad. I remember his laugh at your graduation. I am here—for errands, company, or silence." Specific memory plus concrete availability beats "let me know if you need anything."
+
+## Congratulation Message Script | congratulations message script promotion baby achievement wording
+Name the achievement, the effort behind it, and the future it opens: "You earned that promotion through two brutal launches—they are lucky to have you leading." Specific beats generic every time.
+
+## Asking Doctor Questions Script | doctor questions script appointment diagnosis options wording patient
+"What is the most likely cause, what else could it be, what test distinguishes them, and what should make me call sooner?" Write answers down and repeat the plan back.
+
+## Second Opinion Request Script | second opinion script doctor referral records wording medical
+"I respect your judgment and want a second set of eyes before surgery. Could your office send my records to Dr. Lee?" Good clinicians expect this for major decisions.
+
+## Talking To Teacher Script | talk teacher script child school concern meeting wording parent
+"I have noticed homework taking three hours and tears most nights. What are you seeing in class, and what can we try together for two weeks?" Observations and a trial plan beat blame.
+
+## Neighbor Noise Conversation Script | neighbor noise script polite talk apartment house wording
+"Hi, I am next door—sound carries through our shared wall after 11 and I am up at 5. Could we keep weeknights quieter after 10:30?" Friendly, specific hours, assume goodwill first.
+
+## Splitting Expenses With Friends Script | split expenses friends script trip money awkward wording settle
+"To keep it simple, I put the cabin and groceries on my card—$180 each covers it, Venmo whenever. Shout if that math looks off." One payer, one number, one easy channel.
+
+## Lending Money To Family Script | lend money family script terms gift loan wording boundaries
+Decide gift or loan before the talk; if loan, write amount, repayment dates, and what happens if late. "I can do $500 as a gift, no strings; more than that I cannot risk."
+
+## Dating Profile Opener Script | dating opener message profile specific question wording app
+Comment on a specific detail and ask an easy question: "That trail photo—Cascade loop? I got lost there last spring." Generic "hey" signals mass messaging.
+
+## Breaking Up Respectfully Script | break up script respectful honest kind wording relationship end
+"I have valued our time, and I do not see this becoming what either of us needs. I am ending it now rather than letting it drift." Clear, kind, in person when safe, no false hope.
+
+## Reconnecting Old Friend Script | reconnect old friend script message years later wording catch up
+"Saw the marathon photo and thought of our college runs. No agenda—would love to hear what life looks like now. Coffee or a call sometime?" Warm, brief, zero guilt about the gap.
+
+## BATNA Strengthening Before Talks | batna best alternative negotiate leverage walk away prepare
+Your power is your best alternative if talks fail; improve it before negotiating—other offers, other buyers, waiting. Never reveal a weak BATNA, and never accept below it.
+
+## Reservation Price Walk Away Point | reservation price walk away minimum maximum negotiation limit
+Set your walk-away number in private before talks, based on BATNA plus costs of switching. Deciding it mid-negotiation under pressure is how limits quietly move.
+
+## ZOPA Zone Of Possible Agreement | zopa zone possible agreement overlap buyer seller range
+Agreement exists only where buyer maximum meets seller minimum; that overlap is the ZOPA. No overlap means change terms—timing, scope, risk—or walk away politely.
+
+## Anchoring First Offer Tactic | anchor first offer negotiation number set range tactic
+A justified first offer anchors the range; make it ambitious but defensible with market data. If they anchor first, re-anchor with your own evidence instead of splitting from theirs.
+
+## Bracketing Counteroffer Tactic | bracketing counteroffer negotiation midpoint target offer tactic
+To land at target T after their offer O, counter at 2T-O so the midpoint equals your target. Use sparingly; obvious bracketing reads as gamesmanship.
+
+## Concession Pattern Signaling | concessions negotiation smaller slower signal limit tactic trade
+Make concessions smaller and slower over time, and trade each for something: "If I move on price, I need faster payment." Unilateral concessions teach the other side to wait.
+
+## Never Split Difference Blindly | split difference negotiation midpoint fairness trap tactic
+Splitting rewards whoever anchored more extremely; ask "split based on what standard?" Tie movement to market comps, costs, or scope changes instead of arithmetic fairness.
+
+## Logrolling Trade Priorities | logrolling trade priorities negotiation package deal value
+Trade items you value little for items they value little but you prize: delivery date for payment terms, warranty for price. Package trades create value single-issue haggling cannot.
+
+## Expanding Pie Before Dividing | expand pie negotiation create value interests options brainstorm
+Before dividing value, invent options: longer term, referrals, phased scope, performance bonuses. More issues on the table usually means more possible trades.
+
+## Interests Behind Positions | interests positions negotiation why want underlying needs fisher ury
+Positions are demands; interests are why—security, status, cash flow, fairness. Ask "what would that solve for you?" and solve the interest, sometimes cheaper than the position.
+
+## Objective Criteria Negotiation | objective criteria negotiation market standard fair benchmark argue
+Anchor arguments to outside standards: market rates, published prices, precedent, expert appraisal. "The market says" beats "I want" and lets both sides save face.
+
+## Tactical Empathy Labeling | tactical empathy labeling negotiation seems sounds feels chris voss
+Label emotions: "It seems like the timeline is the real worry." Accurate labels calm people and surface the true obstacle; wrong labels get corrected with useful information.
+
+## Calibrated Questions Negotiation | calibrated questions how what negotiation no why voss tactic
+Ask "How am I supposed to do that?" and "What about this works for you?"—open questions that make the other side solve your problem. Avoid "why," which sounds accusatory.
+
+## Strategic Silence Negotiation | silence negotiation pause after offer let them talk tactic
+After stating your offer or hearing theirs, stay silent and let discomfort work. The first person to fill silence often concedes against themselves.
+
+## Flinch Reaction Tactic | flinch negotiation reaction price shock tactic respond counter
+A visible wince at their price invites a concession; respond to flinches by asking what number they had in mind and what justifies it. Do not bid against yourself after your own offer.
+
+## Good Cop Bad Cop Defense | good cop bad cop negotiation defense recognize tactic respond
+When one negotiator is friendly and the other immovable, negotiate with the pair as one party and verify every "my partner will never accept" claim. Ask to hear limits from the decision-maker directly.
+
+## Deadline Pressure Defense | deadline pressure negotiation expiring offer tactic verify calm
+Artificial deadlines pressure hasty yeses; ask what changes after the deadline and whether the offer survives a night's sleep. Real deadlines have external causes they can name.
+
+## Nibbling Small Extras Defense | nibbling negotiation small extras after deal tactic defense
+After agreement, small extra asks ("throw in delivery?") erode margin; respond "That was not in the deal—what can you trade for it?" Price every nibble or decline it.
+
+## Higher Authority Tactic Defense | higher authority negotiation manager approval tactic defense counter
+"I need my boss to approve" may be real or a stall; ask their authority limits upfront and get reciprocal commitments: "If your boss approves, do we have a deal?" Pin conditional yeses.
+
+## Written Term Sheet First | term sheet negotiation written summary agreement before contract
+Summarize price, scope, dates, and contingencies in a one-page term sheet before lawyers draft. Cheap clarity early prevents expensive reinterpretation later.
+
+## Salary Negotiation Package Levers | salary negotiation levers signing bonus equity pto title remote
+If base is capped, negotiate signing bonus, review timing, equity, PTO, remote days, title, and start date. A 6-month review with written criteria can beat a small base bump.
+
+## Freelance Rate Negotiation Defense | freelance rate negotiation discount scope cut price defend
+Defend rate by cutting scope, not price: "At that budget I can do A and B; C moves to phase two." Discounting the same work teaches clients your rate was padded.
+
+## Vendor Contract Negotiation Levers | vendor contract negotiation terms payment auto renew termination clause
+Negotiate payment terms, price-lock years, termination for convenience, service credits, and auto-renewal notice—not just headline price. The renewal clause is where vendors quietly win.
+
+## House Offer Negotiation Levers | house offer negotiation earnest inspection closing date contingencies
+Price is one lever among earnest money, inspection terms, closing date, rent-back, and proof of funds. Sellers often trade price for certainty and speed.
+
+## Medical Bill Negotiation Steps | medical bill negotiate hospital itemized error payment plan discount
+Request an itemized bill, dispute errors and duplicate charges, ask for self-pay or prompt-pay discounts, and negotiate interest-free payment plans. Check charity-care policies before paying in full.
+
+## Debt Settlement Negotiation Caution | debt settlement negotiate creditor lump sum credit damage caution
+Settlements usually require delinquency, damage credit, and forgiven amounts over $600 may be taxable income. Get any agreement in writing before paying a cent.
+
+## Five Whys With Evidence Check | five whys evidence verify cause chain problem solving root
+Ask why five times but verify each link with data, not plausibility. Stop at a cause you can actually change; "human error" is a symptom, not a root.
+
+## Ishikawa Diagram Deep Use | ishikawa fishbone categories man machine method material measurement
+Sort causes into people, process, equipment, materials, measurement, and environment, then test the likeliest branches. The diagram organizes hypotheses; experiments identify the cause.
+
+## Kepner Tregoe Problem Analysis | kepner tregoe problem analysis is is not distinction change
+Specify what the problem is and is not—where, when, how much—then hunt what changed at the boundary. Distinctions between affected and unaffected cases point at the cause.
+
+## First Principles Decomposition | first principles decompose assumptions physics cost problem solve
+Strip the problem to physical or economic fundamentals and rebuild, ignoring how it is usually done. Battery costs fell when priced per kWh of raw materials, not per finished pack.
+
+## Inversion Avoid Failure Method | inversion avoid stupidity failure munger problem solving reverse
+Ask "How would I guarantee failure?" then avoid those moves. Inversion finds risks that forward planning, focused on success, systematically misses.
+
+## Pre Mortem Failure Stories | premortem failure story imagine project died reasons risks plan
+Imagine it is a year later and the project failed; have everyone write the story independently, then cluster causes. It licenses dissent that optimism suppresses in normal planning.
+
+## Red Team Challenge Method | red team challenge plan attack assumptions adversarial review
+Assign a team to attack the plan as a competitor, auditor, or failure mode would. Reward them for finding holes before reality does, and fix the top three.
+
+## Steelman Opposing Argument | steelman opposing argument strongest version debate understand
+Restate the other side in its strongest form, to their satisfaction, before rebutting. If you cannot steelman it, you do not yet understand what you are rejecting.
+
+## Occam Razor Simplest Explanation | occam razor simplest explanation fewer assumptions diagnose choose
+Prefer the explanation needing fewest new assumptions that fits the facts. It is a tie-breaker, not proof—sometimes the complicated answer is true.
+
+## Hanlon Razor Intent Check | hanlon razor stupidity malice intent mistake explain behavior
+Do not attribute to malice what carelessness, overload, or miscommunication explains. Verify intent before escalating; most workplace harm is process failure wearing a villain costume.
+
+## Chesterton Fence Reform Rule | chesterton fence reform remove rule reason exists caution
+Do not tear down a rule or structure until you understand why it was built. The fence may guard a cliff you cannot see from your side.
+
+## Theory Of Constraints Bottleneck | theory constraints bottleneck throughput weakest link improve system
+System output equals the bottleneck's output; improving non-bottlenecks only builds inventory. Find the constraint, exploit it, subordinate everything else, then elevate it.
+
+## DMAIC Improvement Cycle | dmaic define measure analyze improve control six sigma quality
+Define the problem, measure baseline, analyze causes, improve with tests, control with monitoring so gains stick. Skipping measure and control is why fixes quietly relapse.
+
+## PDCA Experiment Cycle | pdca plan do check act experiment small test improve
+Plan a small change with a prediction, do it, check results against prediction, act to adopt, adapt, or abandon. Small fast cycles beat grand rollouts of untested ideas.
+
+## A3 Problem Solving Sheet | a3 report one page problem countermeasures owner follow up
+One page: background, current state, goal, root cause, countermeasures, owner, and check date. The constraint forces clarity that 40-slide decks avoid.
+
+## Eight Disciplines 8D Method | 8d eight disciplines containment root cause corrective action quality
+Contain the damage first, find root cause, correct it, prevent recurrence in similar products, then close with recognition. Containment without correction is just expensive bandaging.
+
+## Fault Tree Analysis Method | fault tree analysis top event and or gates failure probability
+Work backward from the failure, branching into AND gates (all needed) and OR gates (any suffices). It shows which single points of failure deserve redundancy.
+
+## Failure Mode Effects Analysis | fmea failure mode severity occurrence detection risk priority
+Score each failure mode by severity, likelihood, and detectability; fix high-severity, hard-to-detect modes first. The product score is a ranking aid, not precise risk.
+
+## Divide And Conquer Debugging | divide conquer debugging binary search isolate fault halves test
+Split the system in half, test which half holds the fault, repeat. Swapping known-good parts and bisecting changes beats random tinkering.
+
+## Rubber Duck Explanation Method | rubber duck debugging explain aloud problem find bug think
+Explain the problem aloud line by line to an imaginary listener; gaps in the story mark the bug. Writing the question clearly often answers it before sending.
+
+## Fermi Piano Tuners Method | fermi piano tuners estimate decompose population households method
+Break the unknown into estimable factors: population, households, pianos per household, tunings per year, tunings per tuner. Multiply ranges, not false-precision points.
+
+## Estimate Gas Stations Town | fermi estimate gas stations town population cars fuel demand
+Population to cars to gallons per week to stations needed at typical throughput. Cross-check with stations per highway mile for a second independent estimate.
+
+## Estimate Heartbeats Lifetime | fermi estimate heartbeats lifetime beats per minute years calculate
+About 70 beats/min x 60 x 24 x 365 x 80 years is roughly 2.9 billion beats. Sanity-check by noting a billion seconds is about 31.7 years.
+
+## Estimate Books Library Shelves | fermi estimate books library shelf length average thickness count
+Measure one shelf's books, average thickness about 1 inch, then scale by total shelf feet. Sampling one typical shelf beats guessing the whole building.
+
+## Estimate Rain Volume Roof | fermi estimate rain volume roof inches gallons runoff calculate
+One inch of rain on 1,000 sq ft is about 623 gallons; multiply roof area and rainfall inches. That is why gutters and drainage fail fast in downpours.
+
+## Estimate Moving Boxes Needed | estimate moving boxes rooms belongings volume packing plan count
+Roughly 10-15 boxes per room, more for books and kitchen, fewer for minimalist spaces. Order extra small boxes; heavy items in small boxes save backs.
+
+## Estimate Catering Food Quantities | catering food quantities per person pounds party estimate servings
+Plan about 1/2 lb main protein and 1 lb total food per adult, 3-4 appetizer pieces per person per hour before dinner. Increase 20% for teen boys and decrease for seated formal meals.
+
+## Estimate Ice And Drinks Party | party ice drinks estimate pounds per guest beverages plan
+Plan 1-1.5 lb ice per guest and 1-2 drinks per person for the first hour, one per hour after. Hot weather and cocktails push both numbers up.
+
+## Estimate Paint Time Room | estimate painting time room prep coats hours diy plan
+Prep is half the job: a 12x12 room takes roughly 1-2 hours prep, 1 hour cutting in, 1 hour rolling per coat. Two coats plus drying means a full day, not an afternoon.
+
+## Estimate Freelance Project Hours | estimate project hours tasks buffer unknowns freelance quote time
+Break work into tasks, estimate each, add 25-50% for communication, revisions, and unknowns. Track actuals to calibrate; most people underestimate by a third.
+
+## Order Of Magnitude Sanity | order magnitude estimate powers ten sanity check answer scale
+Round every input to one significant figure and check the exponent of the result. If a budget answer is off by 10x, a decimal or unit error is almost certain.
+
+## Rule Of Three Estimation | rule three estimate proportion scale known unknown ratio solve
+If 4 workers finish in 6 days (24 worker-days), 8 workers need about 3 days if work parallelizes. Watch for serial bottlenecks that break linear scaling.
+
+## Sampling Estimate Population | sampling estimate count sample extrapolate population survey method
+Count a representative sample, scale by the sampling fraction, and widen uncertainty for small or biased samples. A handful from the top of the jar is not representative.
+
+## Capture Recapture Estimate | capture recapture estimate population marked sample lincoln index
+Mark M animals, later catch C with R marked; population estimate is about M x C/R. It assumes mixing, no births or deaths, and equal catchability.
+
+## Bayes Theorem Worked Example | bayes theorem example test positive disease probability update calculate
+With 1% prevalence, 99% sensitivity, 95% specificity, a positive test is only about 17% likely true: 0.0099/(0.0099+0.0495). Rare conditions make even good tests produce mostly false alarms.
+
+## Sensitivity Specificity Tradeoff | sensitivity specificity false positive negative test screening tradeoff
+Sensitivity catches true cases; specificity clears true negatives; tightening a threshold trades one for the other. Screening favors sensitivity, confirmation favors specificity.
+
+## Positive Predictive Value Base Rate | positive predictive value base rate prevalence test result meaning
+PPV rises with prevalence: the same test means far more in a high-risk clinic than in mass screening. Always ask "how common is it in people like me?"
+
+## Regression To The Mean Trap | regression mean extreme performance next average trap evaluate
+Extreme results partly reflect luck and move toward average next time regardless of intervention. Do not credit the new coach, supplement, or scolding for regression alone.
+
+## Law Of Large Numbers Use | law large numbers average converge sample size probability casino
+Averages stabilize as sample size grows, but individual streaks do not self-correct. Casinos win on volume and edge, not because losses are "due" to balance.
+
+## Central Limit Theorem Intuition | central limit theorem sample means normal distribution average stats
+Averages of many independent samples cluster in a bell curve around the true mean, with spread shrinking as 1/sqrt(n). Quadrupling sample size halves the standard error.
+
+## Standard Deviation Interpretation | standard deviation spread typical distance mean interpret data
+About 68% of normal data lies within 1 SD of the mean, 95% within 2, 99.7% within 3. A value 3 SD out deserves a data-quality check before a theory.
+
+## Confidence Interval Meaning | confidence interval margin error 95 percent interpret poll survey
+A 95% interval is a procedure that captures the true value 95% of the time across repeats; this specific interval either contains it or not. Wider intervals mean less precision, not less honesty.
+
+## P Value Misreading Guard | p value significance misinterpret probability hypothesis stats caution
+P is the chance of data this extreme if the null were true, not the chance the null is true or the effect matters. Tiny effects reach significance with huge samples; check effect size.
+
+## Correlation Coefficient Reading | correlation coefficient r strength direction scatter relationship interpret
+R runs -1 to +1; 0.1 is weak, 0.3 moderate, 0.5 strong for social data, and r^2 is variance explained. Outliers can manufacture or destroy correlations—plot the data.
+
+## Simpson Paradox Groups | simpson paradox groups aggregate trend reverses subgroups stats
+A trend in combined data can reverse inside every subgroup when group sizes differ. Always check whether a confounder like severity or department flips the headline.
+
+## Selection Bias Sampling Trap | selection bias sample unrepresentative survey respondents stats trap
+Who shows up in the sample shapes the answer: online polls, volunteers, and survivors skew results. Ask who is missing before trusting any average.
+
+## Survivorship In Statistics | survivorship bias statistics missing failures funds companies data
+Databases of mutual funds, startups, and old buildings overrepresent winners because losers vanish. Ask for the full starting cohort, including the dead.
+
+## Multiple Comparisons False Discovery | multiple comparisons false positive many tests significance correction
+Testing 20 hypotheses at 5% significance expects about one false positive by chance. Pre-register the main test or correct thresholds when fishing through many variables.
+
+## Effect Size Versus Significance | effect size practical significance difference matters statistics decide
+Ask "how big, in real units, and at what cost?" before "is it significant?" A 0.2% conversion lift can be significant and still not worth a rebuild.
+
+## Odds Ratio Versus Risk Ratio | odds ratio risk ratio relative risk interpret study numbers
+Risk ratio compares probabilities; odds ratio compares odds and exaggerates when outcomes are common. "Twice the odds" is not "twice as likely" for frequent events.
+
+## Absolute Versus Relative Risk | absolute relative risk reduction percent points treatment benefit
+A drug cutting risk from 2% to 1% is 50% relative but 1 point absolute; number needed to treat is 100. Demand absolute numbers before fearing or buying.
+
+## Number Needed To Treat | number needed treat nnt benefit patients absolute risk calculate
+NNT=1/absolute risk reduction; ARR of 2% means treat 50 for one to benefit. Compare with number needed to harm for side effects.
+
+## Expected Value With Costs | expected value costs fees net decision gamble business calculate
+EV=sum of probability x outcome minus all costs, including time and fees. A positive-EV bet can still ruin you if sized too large for its variance.
+
+## Variance And Risk Of Ruin | variance risk ruin bankroll sizing probability survival gambling trading
+Even winning systems bust if bet size risks ruin before the edge plays out. Size so a plausible losing streak, not the average case, leaves you solvent.
+
+## Kelly Criterion Bet Sizing | kelly criterion bet size edge odds bankroll fraction formula
+Kelly fraction=edge/odds; for a 55% coin at even money, bet 10% of bankroll. Most practitioners use half-Kelly because edge estimates are optimistic and variance hurts.
+
+## Monte Carlo Simulation Thinking | monte carlo simulation random scenarios distribution forecast model
+Run thousands of random draws from input ranges to get an outcome distribution instead of one fake-precise forecast. Garbage input ranges still give garbage distributions, just prettier.
+
+## Sensitivity Analysis Tornado | sensitivity analysis variables impact tornado chart model test
+Vary one input at a time across its plausible range and rank which swings the answer most. Spend research time only on inputs that can change the decision.
+
+## Decision Under Uncertainty Types | uncertainty risk ambiguity ignorance decision types probability known
+Risk has known odds, ambiguity has unknown odds, ignorance has unknown outcomes. Match the tool: EV for risk, robustness for ambiguity, small experiments for ignorance.
+
+## Feedback Loops Reinforcing Balancing | feedback loops reinforcing balancing systems growth stability dynamics
+Reinforcing loops amplify (interest, word of mouth, panic); balancing loops stabilize (thermostats, prices, fatigue). Identify the dominant loop before pushing on a system.
+
+## Stocks And Flows Thinking | stocks flows bathtub inventory accumulation systems rate level
+Stocks accumulate, flows change them: savings is a stock, income and spending are flows. You cannot fix a stock instantly except by changing flows over time or a one-time transfer.
+
+## Delays In Systems Response | delays systems lag overshoot oscillation feedback timing control
+Long delays between action and feedback cause overshoot and oscillation, like shower temperature hunting. Make smaller adjustments and wait longer when delays are long.
+
+## Leverage Points In Systems | leverage points systems intervention rules goals paradigm Meadows
+Weak leverage is tweaking numbers; strong leverage is changing rules, goals, information flows, and paradigms. A dashboard everyone sees often beats a bigger budget.
+
+## Unintended Consequences Cobra Effect | cobra effect unintended consequences incentive perverse policy backfire
+Paying per dead cobra made people breed cobras; incentives create the behavior they reward, not the outcome intended. Ask "how would I game this metric?" before launching it.
+
+## Goodhart Law Metric Gaming | goodhart law measure target gaming metric kpi distortion
+When a measure becomes a target, it stops measuring well: call centers optimizing handle time rush real problems off the phone. Pair quantity metrics with quality audits.
+
+## Jevons Paradox Efficiency Rebound | jevons paradox efficiency consumption rebound energy cheaper use more
+Cheaper efficiency can raise total use: fuel-efficient cars get driven more, efficient lighting gets left on. Efficiency cuts cost per unit, not necessarily total consumption.
+
+## Network Effects Value Growth | network effects value users platform metcalfe adoption systems
+Each new user raises value for all users in phones, marketplaces, and social platforms, creating winner-take-most markets. Early growth is slow until critical mass flips the loop.
+
+## Switching Costs Lock In | switching costs lock in vendor platform exit barriers evaluate
+Data, training, integrations, and contracts raise exit costs until mediocre tools become permanent. Price the exit before signing the entrance.
+
+## Path Dependence Early Choices | path dependence early choices lock history qwerty standards systems
+Early, sometimes arbitrary choices constrain later options: keyboard layouts, city street grids, tech stacks. Choose foundations as if you will live with them, because you will.
+
+## Emergence Whole System Behavior | emergence system behavior parts interaction traffic flocking patterns
+Traffic jams, flocking, and market prices emerge from local rules without a controller. Changing local incentives often works better than commanding the whole.
+
+## Resilience Versus Efficiency Tradeoff | resilience efficiency redundancy slack robustness systems tradeoff
+Lean systems are efficient until the first shock; slack, inventory, and redundancy look wasteful and buy survival. Match slack to how bad failure is, not how rare.
+
+## Single Point Of Failure Audit | single point failure audit redundancy backup critical dependency risk
+List what stops everything if it breaks: one person, server, supplier, account, or key. Duplicate, document, or cross-train each before it fails on a deadline.
+
+## Cascade Failure Prevention | cascade failure domino grid supply chain buffers decoupling prevent
+Tightly coupled systems propagate failures: one late supplier idles a factory, one tripped line blacks out a grid. Buffers and decoupling points stop cascades.
+
+## Queueing Theory Wait Times | queueing theory wait utilization arrival service lines capacity
+Waits explode as utilization nears 100%: a server 90% busy has far longer lines than at 70%. Keep slack capacity anywhere queues matter, including your calendar.
+
+## Little Law Throughput Inventory | little law throughput lead time work in progress queue formula
+Work in progress=throughput x lead time; cutting WIP shortens lead time at the same throughput. Finishing fewer things at once delivers each sooner.
+
+## Two Pizza Team Size Rule | two pizza team size small team communication overhead rule
+Teams beyond about 8-10 people spend more time coordinating than doing; communication paths grow as n(n-1)/2. Split big teams by outcome, not by function alone.
+
+## Brooks Law Adding People Late | brooks law adding people late project slower communication ramp
+Adding people to a late software project makes it later: onboarding and communication eat the gains. Add scope cuts or time instead of bodies at the end.
+
+## Parkinson Law Work Expands | parkinson law work expands time available deadline scope creep
+Work expands to fill the time allotted; tight, realistic deadlines force prioritization. Timebox tasks and define "done" before starting.
+
+## Hofstadter Law Estimation Humility | hofstadter law takes longer estimate even accounting longer planning
+It always takes longer than expected, even when you account for that fact. Use reference-class actuals from past projects instead of bottom-up optimism.
+
+## Compare Job Offers Framework | compare job offers salary growth commute manager risk framework choose
+Score total comp, manager quality, growth, commute, stability, and exit options; weight manager and growth highest early in a career. A great manager at slightly lower pay usually wins within two years.
+
+## Compare Cities To Live Framework | compare cities live cost jobs weather community taxes choose move
+Compare total housing cost, job market depth, taxes, climate tolerance, community, and distance to family over a 5-year horizon. Visit in the worst season before committing.
+
+## Compare College Majors Framework | compare college majors earnings interest skills debt choose degree
+Weigh genuine interest, median earnings, unemployment, required graduate school, and transferable skills. A finished degree in a decent field beats dropping out of a prestigious one.
+
+## Compare Health Insurance Plans Math | compare health insurance plans premium deductible out pocket math choose
+Total cost=12x premium+expected care under each plan's deductible and copays, checked at low, typical, and worst-case use. Healthy years favor high-deductible plus HSA; planned surgery flips it.
+
+## Compare Phone Plans Total Cost | compare phone plans total cost data coverage fees contract choose
+Compare 24-month total including device payments, fees, and data overages, plus coverage where you actually live and travel. Unlimited is wasted on mostly-Wi-Fi users.
+
+## Compare Gym Versus Home Workout | compare gym home workout cost equipment adherence convenience choose
+Gym wins on equipment and social pull; home wins on friction and long-run cost if you actually train. The best option is the one with the highest honest adherence rate.
+
+## Compare Public Versus Private School | compare public private school cost outcomes fit choose education
+Compare specific schools, not categories: teacher stability, class size, peers, commute, and total cost against college savings. Fit for the actual child beats brand prestige.
+
+## Compare Freelance Versus Employment | compare freelance employment income stability benefits taxes freedom choose
+Freelance gross must beat salary by roughly 30-50% to cover taxes, benefits, unpaid time, and income variance. Price in autonomy honestly—some pay for it, some overpay.
+
+## Compare Buying Business Versus Starting | compare buying business starting franchise risk cash flow choose
+Buying brings customers and cash flow at a price; starting is cheaper with unproven demand. Verify seller financials through tax returns, not spreadsheets, before valuing either.
+
+## Compare Index Versus Active Investing | compare index active investing fees performance evidence choose funds
+Most active funds underperform their index after fees over long horizons, and past winners rarely repeat. If you go active, demand a reason beyond recent returns.
+
+## Compare Paying Debt Versus Investing | compare pay debt invest interest rate guaranteed return choose money
+Paying a 20% card is a guaranteed 20% return; investing might earn 7% with risk. Clear high-interest debt first, capture any employer match, then split extra by rate.
+
+## Compare Emergency Fund Versus Debt | compare emergency fund debt payoff order starter cushion choose
+Keep a starter cushion of about $1,000-2,000, kill high-interest debt, then build the full 3-6 month fund. Zero cushion turns every surprise into new card debt.
+
+## Compare Renting Tools Versus Buying | compare rent buy tools frequency storage cost break even choose
+Buy if you will use it enough that rental fees exceed purchase plus storage and maintenance; rent specialty, bulky, or one-time tools. The break-even uses count is the whole decision.
+
+## Compare Repair Car Versus Replace Deep | compare repair replace car cost per year reliability safety choose
+Compare repair cost against a year of replacement payments and the car's remaining reliable life, not its book value. Rust, safety, and repeated strandings end the argument.
+
+## Compare Meal Kit Versus Groceries | compare meal kit groceries cost time waste convenience choose food
+Meal kits cost roughly 2-3x grocery ingredients per serving but cut planning, waste, and takeout. They win only if they replace restaurant meals, not home cooking.
+
+## Compare Streaming Services Rotation | compare streaming services rotate subscribe cancel catalogs save money
+Rotate one or two services monthly instead of holding all: binge a catalog, cancel, switch. Annual plans only for services used year-round.
+
+## Compare Travel Booking Timing | compare booking timing flights hotels advance last minute price
+Domestic flights are usually cheapest 1-3 months out, international 2-6 months; last-minute deals exist mainly for flexible travelers. Set fare alerts and buy when price hits your preset threshold.
+
+## Heuristic If It Takes Two Minutes | two minute rule do now small task gtd productivity heuristic
+If a task takes under two minutes, do it immediately instead of tracking it. The list management costs more than the task.
+
+## Heuristic Eat The Frog Priority | eat frog hardest task first morning priority productivity rule
+Do the hardest important task first, before willpower and the day get spent. Everything after feels downhill and the day cannot be a total loss.
+
+## Heuristic Hell Yes Or No | hell yes or no decision opportunity filter derek sivers rule
+For optional commitments, if it is not a clear enthusiastic yes, it is a no. Lukewarm yeses crowd out the few opportunities that matter.
+
+## Heuristic Reversible Try Fast | reversible decision try fast experiment cheap test heuristic move
+If a decision is cheap to reverse, decide in minutes and learn from reality. Save deliberation for one-way doors.
+
+## Heuristic Sleep On Big Decisions | sleep on it big decision overnight emotion cool off rule
+For expensive or emotional decisions, sleep one night and re-read the terms fresh. Urgency that cannot survive sleep was sales pressure, not opportunity.
+
+## Heuristic Ask What Would Expert Do | expert perspective decision what would mentor do heuristic distance
+Ask how a respected expert, your future self, or a friend in your shoes should act. Distance dissolves the emotional fog around your own case.
+
+## Heuristic Base Rate Before Story | base rate before story statistics anecdote decision heuristic check
+Start from how often this usually works out, then adjust for your specifics. Vivid stories should move estimates a little, not replace the base rate.
+
+## Heuristic Write Decision Criteria First | write criteria first decision options scoring avoid rationalize rule
+Write and weight criteria before seeing options, prices, or pitches. Criteria written after exposure quietly bend toward the favorite.
+
+## Heuristic Price Per Use Thinking | price per use cost divide uses quality buy durable heuristic
+Divide price by expected uses: $200 boots worn 200 times cost $1 per wear, $40 boots worn 20 times cost $2. Buy quality where use is frequent, cheap where rare.
+
+## Heuristic Total Cost Ownership Check | total cost ownership maintenance consumables disposal buy compare rule
+Add purchase, consumables, maintenance, energy, subscriptions, and disposal over the life. Cheap printers and free puppies share the same trap.
+
+## Heuristic Check Incentives Of Advisor | incentives advisor commission bias advice follow money heuristic
+Ask how the advisor gets paid: commission, salary, fee-only, or your repeat business. Incentives predict advice better than credentials alone.
+
+## Heuristic Premortem Plus Checklist | premortem checklist combine risks verify launch heuristic prepare
+Pair a premortem's imagination with a checklist's memory: imagine failure, list causes, then verify each prevention is actually done. Either alone misses what the other catches.
+
+## Heuristic Small Test Before Big Commitment | small test pilot commitment lease trial before buy heuristic
+Rent the neighborhood before buying, trial the software on one team, date the business idea with a pop-up. Cheap tests convert arguments into evidence.
+
+## Heuristic Document Decisions And Reasons | document decision reasons log review learn judgment heuristic
+Record the decision, options, reasons, and expected outcome with a review date. Memory rewrites history; a log teaches you your actual judgment quality.
+
+## Heuristic When In Doubt Choose Kindness | kindness default doubt relationship long term heuristic people rule
+When facts are equal, choose the option you would be proud to explain to the people affected. Reputation compounds longer than any single win.

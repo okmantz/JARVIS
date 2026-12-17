@@ -1,12 +1,140 @@
-## Jump starting a car | dead battery jump start cables
-Red to dead positive, red to good positive, black to good negative, black to bare metal on the dead car. Start the good car, wait a few minutes, start the dead one, remove cables in reverse. Drive 20 to 30 minutes.
-## Changing a flat tire | flat tire spare change jack
-Park level, parking brake on, hazards on. Loosen lug nuts a little, jack at the marked point, remove nuts and wheel, fit the spare, hand tighten, lower, then tighten in a star pattern. Keep a compact spare under 50 mph.
-## Car maintenance intervals | oil change tire rotation brakes maintenance schedule
-Follow the owner manual. Typical: oil every 5,000 to 7,500 miles, tire rotation every 5,000 to 8,000, cabin and engine filters every 15,000 to 30,000, check tire pressure monthly.
-## Check engine light | check engine light warning car code
-A steady light means book a diagnosis soon; many parts stores read the code free. A flashing light means an active misfire: ease off and stop when safe. A red oil or temperature light means stop the engine now.
-## After a car accident | car accident crash what to do insurance
-Check for injuries and call 911 if needed. Move to safety. Photograph the scene, plates and damage. Exchange details, get witness contacts, do not argue fault, and tell your insurer promptly.
-## Buying a used car | buy used car inspection title
-Check the title status and history report, test drive cold and on the highway, and pay an independent mechanic for an inspection before agreeing. Compare the total price, not the monthly payment.
+## Oil Change Intervals | oil change interval synthetic miles maintenance schedule
+Follow your owner's manual; many modern cars on full synthetic oil go 7,500-10,000 miles or 12 months, while severe service (short trips, towing, extreme temperatures) may be 5,000 miles. Conventional oil typically needs 3,000-5,000 miles. Check oil level monthly on the dipstick, between the marks, and top up with the specified viscosity like 0W-20 or 5W-30. Change the filter with every oil change. Dark oil alone does not mean it is worn out; time and mileage matter.
+
+## Warning Lights Guide | dashboard warning light check engine oil battery brake meaning
+Red lights mean stop safely soon: oil pressure, coolant temperature, brake system, charging system. Amber/yellow means service soon: check engine, ABS, traction control, tire pressure. A flashing check engine light indicates a severe misfire; reduce load and get service immediately to protect the catalytic converter. TPMS light means a tire is about 25 percent underinflated. Always check the manual for your model's symbols, and get codes read free at many auto parts stores.
+
+## Jump Starting a Car | jump start dead battery cables booster order connect
+Park donor car close, both off. Connect red cable to dead battery positive, then red to donor positive, black to donor negative, and final black to unpainted metal on the dead car's engine away from the battery. Start donor, wait 2-3 minutes, start dead car, then remove cables in reverse order. Drive 20-30 minutes to recharge, and have the battery and alternator tested. Never jump a frozen, cracked, or leaking battery, and keep sparks away because batteries vent hydrogen gas.
+
+## Changing a Flat Tire | flat tire change spare jack lug nuts roadside
+Pull fully off the road, hazards on, parking brake set, wheels chocked. Loosen lug nuts a quarter turn while the tire is on the ground, jack at the manufacturer's lift point until the tire clears, remove nuts and wheel. Mount the spare, hand-tighten nuts in a star pattern, lower the car, then torque nuts firmly in star pattern. Check spare pressure; donut spares usually need 60 psi and are limited to about 50 mph and 50-70 miles. Re-torque after 50 miles and repair or replace the flat promptly.
+
+## Tire Pressure and Rotation | tire pressure psi rotation tread wear alignment balance
+Use the pressure on the driver's door jamb sticker, not the tire sidewall maximum, checked cold monthly and before trips. Underinflation wastes fuel, wears shoulders, and risks blowouts; overinflation wears the center and reduces grip. Rotate tires every 5,000-7,500 miles, often with oil changes. Tread depth: the penny test, if Lincoln's head top is visible, tread is under 2/32 inch and tires need replacement; consider replacing at 4/32 for wet and snow grip. Uneven wear signals alignment or suspension issues.
+
+## Brake Maintenance | brakes pads rotors squeal grinding stopping distance service
+Brake pads typically last 30,000-70,000 miles depending on driving. Squealing wear indicators, grinding (metal on metal, urgent), vibration when braking, pulling to one side, or a soft pedal all need inspection. Brake fluid absorbs moisture and should be replaced about every 2-3 years per manual. Rotors are replaced or resurfaced with pads when thin, scored, or warped. Do not ignore a red brake warning light; check fluid level and parking brake first, then seek service.
+
+## Battery Care and Replacement | car battery life test terminals corrosion replace cca
+Car batteries last about 3-5 years, less in extreme heat. Slow cranking, dim lights, and clicking on start suggest weakness; many stores test batteries free. Clean corrosion with a baking soda and water paste and a wire brush, disconnecting negative first and reconnecting it last. Match group size and cold cranking amps (CCA) to specifications. Short trips undercharge batteries; a maintainer helps cars stored or driven rarely. Recycle old batteries; cores have value.
+
+## Fluids Checklist | fluids coolant transmission brake power steering washer check
+Monthly, check engine oil, coolant level in the reservoir (never open a hot radiator cap), brake fluid, power steering fluid if equipped, and windshield washer fluid. Coolant is typically replaced every 5 years or 100,000 miles for long-life types, per manual. Transmission fluid intervals vary widely, 30,000-100,000 miles; some are sealed units serviced by professionals. Use only specified fluid types; wrong coolant or transmission fluid causes damage. Puddles under the car: green/orange is coolant, red is transmission or power steering, brown/black is oil, clear water is usually AC condensation.
+
+## Cooling System and Overheating | overheating temperature gauge coolant radiator thermostat fan
+If the temperature gauge climbs into red or steam appears, pull over, turn off the engine, and do not open the radiator cap until fully cool, at least 30-45 minutes. Causes include low coolant, leaks, failed thermostat, water pump, fans, or a clogged radiator. Turning the heater to full hot can shed some heat in an emergency while limping to safety. Driving overheated warps heads and destroys engines quickly. Top up with correct coolant mix, typically 50/50 with distilled water, and get leaks pressure-tested.
+
+## Transmission Care | transmission slipping shifting fluid automatic manual clutch
+Automatic warning signs: slipping, harsh or delayed shifts, shuddering, burnt-smelling or dark fluid, and warning lights. Service fluid and filter at manual intervals; flushes on neglected high-mileage transmissions should be discussed with a trusted shop. Manual transmissions need clutch replacement when slipping under load, grinding, or a very high engagement point; clutch life is often 80,000-150,000 miles. Never rest your foot on the clutch pedal. Towing and heat shorten transmission life; auxiliary coolers help.
+
+## Belts and Hoses | serpentine belt timing belt hose crack replace interval
+Serpentine belts drive alternator, AC, and power steering; inspect for cracks, glazing, and fraying, typically replacing every 60,000-100,000 miles. Timing belts, where fitted, are critical: replace at the manual interval, often 60,000-105,000 miles, because failure can destroy interference engines; replace the water pump and tensioners at the same time. Timing chains usually last the engine's life with clean oil. Radiator and heater hoses should feel firm, not spongy, crunchy, or bulging; replace soft or cracked hoses and clamps.
+
+## Air Filters and Spark Plugs | air filter cabin spark plug tune up misfire mileage
+Engine air filters typically last 15,000-30,000 miles; a clogged filter hurts performance and economy. Cabin air filters, behind the glove box, every 15,000-25,000 miles keep AC airflow and air quality up. Spark plugs: copper about 30,000 miles, platinum 60,000, iridium up to 100,000-120,000 miles. Misfires, rough idle, poor economy, and hard starts suggest plugs or ignition coils. Replace plugs with the specified type and gap, torqued correctly into a cool engine.
+
+## Fuel Economy Tips | gas mileage fuel economy save mpg driving habits
+Smooth acceleration, anticipating stops, and steady highway speeds save the most fuel; economy drops sharply above about 60-65 mph. Proper tire pressure, removing roof racks and excess weight, and fixing alignment help. Idling over a minute wastes more than restarting. Combine trips, since cold engines use more fuel. Use the recommended octane; premium in a regular-fuel car gains nothing. Track mileage per tank; a sudden drop signals maintenance needs like filters, plugs, oxygen sensors, or dragging brakes.
+
+## Winter Driving | winter snow ice driving skid traction chains cold start
+Slow down, increase following distance to 8-10 seconds on snow and ice, and brake and steer gently. Winter tires transform grip below 45F, far beyond all-seasons. If skidding, ease off the gas and steer where you want to go; with ABS, press the brake firmly and steer. Clear all snow and ice from windows, lights, roof, and hood. Keep at least half a tank of fuel, and carry a kit: scraper, shovel, sand or kitty litter, blankets, flashlight, jumper cables, phone charger. Bridges freeze first; black ice looks like wet pavement.
+
+## Summer and Heat Driving | summer heat ac coolant tires road trip hot
+Heat kills batteries and stresses cooling systems; test both before summer trips. Check tire pressure cold, since heat raises pressure and old tires blow out more in summer. Air conditioning that blows warm may need refrigerant service, which should include leak detection, not just topping off. Never leave children or pets in parked cars; interiors reach lethal temperatures in minutes. Carry water, shade, and a phone charger. Watch for vapor lock symptoms in older cars and overheating in traffic.
+
+## Buying a Used Car | used car buy inspection history test drive negotiate price
+Research reliability and fair price, get a vehicle history report, and always have an independent mechanic inspect before buying, about 100-200 dollars well spent. Test drive at highway speed, check all electronics, AC, heat, windows, and look for uneven tire wear, rust, fluid leaks, and mismatched paint suggesting accidents. Verify title is clean and matches the VIN and seller ID. Budget for immediate maintenance: fluids, tires, brakes. Private sales are usually as-is; dealers may offer warranties. Walk away from pressure tactics.
+
+## Selling a Car | sell car private trade in value clean title paperwork
+Clean inside and out, fix cheap obvious issues, gather service records, title, and both keys. Price from market guides and comparable listings, slightly above your floor for negotiation. Meet buyers in a public place in daylight, accompany test drives, and accept secure payment like a cashier's check verified at the bank or cash. Complete title transfer and bill of sale per state rules, remove plates if required, and notify your insurer and DMV of the sale to end liability.
+
+## Insurance Claims Basics | car insurance claim accident deductible coverage liability collision
+After an accident: ensure safety, call police for injuries or major damage, exchange information, photograph everything, and avoid admitting fault. Notify your insurer promptly; they guide repairs and rental coverage if purchased. Liability covers damage you cause others; collision covers your car regardless of fault, minus deductible; comprehensive covers theft, weather, and animals. Higher deductibles lower premiums if you can afford them. Keep dashcam footage and medical records if injured. Rates may rise after at-fault claims.
+
+## Accident What To Do | car accident crash steps police exchange insurance photos
+Stop safely, hazards on, check for injuries and call 911 if needed. Move vehicles out of traffic if drivable and safe. Exchange names, contact, license, insurance, and plate numbers; photograph vehicles, damage, scene, signs, and skid marks. Get witness contacts. Do not sign anything or accept roadside cash settlements. Seek medical evaluation even for seemingly minor pain; symptoms can appear later. File a police report as required and notify your insurer the same day.
+
+## Traffic Stop and Tickets | traffic stop police ticket court speed fine license
+Pull over safely, hands visible on the wheel, and be polite and brief; provide license, registration, and insurance when asked. You may decline consent searches and have the right to remain silent beyond identification requirements, which vary by state. Note details afterward. For tickets, options include paying, traffic school to mask points where allowed, or contesting in court; deadlines matter, so calendar them. Repeated violations raise insurance and risk license suspension. A dashcam helps in disputes.
+
+## Registration and Inspection | registration renewal inspection emissions title plates dmv
+Keep registration, inspection, and emissions testing current; deadlines and fees vary by state, often tied to birth month or purchase date. Renew online when possible and keep documents in the car or digitally where accepted. Failed emissions often trace to check-engine codes, gas cap leaks, or sensors; repair and retest within the window. When moving states, transfer title, registration, and license within the required period, commonly 30-60 days. Keep title in a safe place at home, not in the glove box.
+
+## Detailing Basics | detailing wash wax interior clean clay polish shine
+Wash in shade with two buckets (wash and rinse) and a microfiber mitt, top to bottom, wheels last with separate tools. Dry with microfiber to prevent spots. Clay bars remove bonded contamination before polishing or waxing. Wax or sealant every 3-6 months protects paint; ceramic coatings last longer with proper prep. Interior: vacuum, wipe surfaces with appropriate cleaner, condition leather, clean glass inside and out with two towels. Avoid dish soap on paint, which strips wax.
+
+## Windshield and Wipers | windshield wiper blades streaks chip crack repair visibility
+Replace wiper blades every 6-12 months or when streaking, chattering, or leaving bands. Clean blades and glass with alcohol or glass cleaner to extend life. Fill washer fluid with seasonal formula that will not freeze. Small windshield chips can be repaired cheaply if done before they spread; cracks longer than a dollar bill or in the driver's view usually need replacement. Keep defrosters working and clear ice fully before driving; peephole driving is dangerous and illegal in many places.
+
+## Headlights and Bulbs | headlight bulb dim cloudy restore led halogen replace
+Replace headlights in pairs since the other is near failure. Do not touch halogen bulbs with bare fingers; oils shorten life. Cloudy plastic lenses can be restored with polishing kits and UV sealant, improving night visibility greatly. Aim headlights after replacement or suspension work to avoid blinding others. LED retrofits in halogen housings can scatter light illegally; use correct housings. Check all exterior lights monthly, including brake, reverse, and plate lights.
+
+## AC and Heating Problems | car ac not cold heat not working blower defrost fog
+Weak AC: check cabin filter first, then refrigerant level and leaks, compressor clutch, and condenser airflow. No heat: low coolant, stuck thermostat, clogged heater core, or blend door issues. Foggy windows: use defrost with AC on to dehumidify, fresh air mode instead of recirculate, and clean interior glass. Musty AC smell comes from mold on the evaporator; run fan-only before shutdown and consider evaporator cleaner. Refrigerant work requires certified equipment; do not vent it.
+
+## Suspension and Steering | suspension shocks struts alignment steering vibration noise
+Worn shocks and struts cause bouncing, nose-diving when braking, uneven tire wear, and poor handling; many last 50,000-100,000 miles. Clunks over bumps suggest sway bar links, ball joints, or bushings. Pulling or off-center steering wheel after hitting potholes calls for alignment. Power steering whine often means low fluid or air in the system. Vibrations at highway speed usually mean wheel balance; vibration when braking means rotors; vibration under acceleration suggests axles or mounts. Inspect boots for torn CV joints.
+
+## Exhaust and Emissions | exhaust muffler catalytic converter emissions smell leak noise
+Loud exhaust, rattling, or exhaust smell in the cabin needs prompt repair; carbon monoxide is odorless and deadly, so never idle in a closed garage. Catalytic converter theft is common; etching and shields deter it. Rotten-egg smell can indicate converter or fuel issues. Check-engine codes for oxygen sensors and evaporative leaks are common emissions failures; a loose gas cap is the cheapest fix, tightened until it clicks, with codes clearing after several drives.
+
+## Towing and Hauling | towing trailer hitch payload tongue weight load secure
+Know your vehicle's tow rating, payload capacity (door sticker), and tongue weight limit, typically 10-15 percent of trailer weight on the hitch. Use the correct ball size, safety chains crossed, working trailer lights, and a brake controller for heavier trailers. Load heavier items forward of the trailer axle to prevent sway. Increase following distance, brake earlier, and take wider turns. Secure cargo in truck beds with straps, not bungees alone, and never exceed payload including passengers.
+
+## Road Trip Preparation | road trip car check spare kit route rest stops travel
+Before long trips: oil, fluids, tires including spare pressure, brakes, belts, hoses, battery, lights, wipers, and AC. Pack jumper cables or a jump pack, flashlight, basic tools, first aid, water, snacks, phone charger, paper map backup, and emergency contacts. Plan fuel and rest stops every 2-3 hours; drowsy driving is as dangerous as drunk driving. Share your route and ETA. Check weather and road conditions, and keep registration, insurance, and roadside assistance numbers handy.
+
+## Roadside Emergency Kit | emergency kit car roadside breakdown supplies safety
+Keep in every car: jumper cables or lithium jump pack, tire inflator and sealant or spare and tools, flashlight with batteries, reflective triangles or flares, first aid kit, blanket, water, non-perishable snacks, phone charger and power bank, basic tools, duct tape, gloves, paper towels, and a seatbelt cutter/window breaker within reach. In winter add scraper, shovel, sand, hand warmers, and extra clothing. Check kit contents twice a year and replace expired items and dead batteries.
+
+## Electric Vehicle Basics | electric vehicle ev charging battery range home charger
+Home Level 2 charging (240V) adds roughly 25-40 miles of range per hour and covers most daily driving overnight; Level 1 wall outlets add 3-5 miles per hour. DC fast charging is for road trips, fastest between 10-80 percent charge. Cold weather can cut range 20-40 percent; precondition while plugged in. EVs need little maintenance: tires, cabin filter, brake fluid, coolant for battery systems per schedule, and software updates. Tire wear can be faster due to weight and torque; rotate regularly.
+
+## Hybrid Car Basics | hybrid battery mpg maintenance prius regenerative braking
+Hybrids combine a gas engine with electric motors, excelling in city driving with regenerative braking. The hybrid battery typically lasts 8-15 years or 100,000-200,000 miles, often warranted 8 years/100,000 miles or more. Maintenance resembles regular cars with longer brake life from regeneration. Never touch orange high-voltage cables; service requires trained technicians. Fuel economy depends on gentle acceleration and keeping tires properly inflated. A weak 12V auxiliary battery causes many hybrid no-start issues.
+
+## Fuel Types and Octane | octane premium regular diesel ethanol e85 gas grade
+Use the octane your manual requires: regular 87 for most cars, premium 91-93 for high-compression or turbo engines that specify it. Higher octane than required wastes money; lower than required risks knock and reduced performance. Diesel must never go in a gasoline car and vice versa; if it happens, do not start the engine and call for a tow and drain. E85 flex-fuel only in vehicles designed for it. Top Tier gasoline has better detergents. Fill up before the tank runs very low to protect the fuel pump.
+
+## Engine Noises Diagnosis | engine noise knock tick squeal rattle sound diagnose
+Ticking that speeds with RPM can be low oil, lifters, or exhaust leak. Knocking or pinging under load suggests low octane, carbon, or timing issues. Squealing at startup is usually a belt. Grinding when starting points to starter or flywheel. Whining that changes with steering is power steering; whining with speed may be wheel bearings or differential. Hissing suggests vacuum or coolant leaks. Record the sound and note when it occurs to help a mechanic diagnose faster.
+
+## Check Engine Light | check engine light code scanner obd2 diagnose reset
+A steady check engine light means an emissions or engine fault is stored; the car usually can be driven gently to service. Flashing means active misfire; slow down and seek help promptly. Common causes: loose gas cap, oxygen sensors, catalytic converter efficiency, ignition coils, spark plugs, EVAP leaks, mass airflow sensor. An inexpensive OBD2 scanner reads codes, but codes point to systems, not guaranteed parts. Fix the cause rather than clearing codes, especially before emissions tests, where readiness monitors must complete.
+
+## Car Seats and Child Safety | car seat child booster installation latch rear facing safety
+Rear-facing as long as possible, at least until age 2-4 within seat limits, then forward-facing with harness, then booster until seat belt fits properly, usually 4 feet 9 inches and age 8-12. Install tightly with less than 1 inch movement at the belt path, using LATCH or seat belt per manual, not both unless allowed. Chest clip at armpit level, harness snug with no slack pinchable. Never place rear-facing seats in front of active airbags. Check expiration dates and crash history; replace after moderate or severe crashes.
+
+## Defensive Driving | defensive driving following distance hazards scanning distracted
+Keep 3-4 seconds following distance in good conditions, more in rain, snow, or behind large vehicles. Scan far ahead, check mirrors every 5-8 seconds, and anticipate others' mistakes. Avoid distractions: phone away, set navigation before moving, no eating messy food. Assume drivers may run lights and check intersections before proceeding. Manage speed for conditions, not just the limit. Leave an escape path beside you. Fatigue, alcohol, and emotions impair driving; pull over or do not drive.
+
+## Parking Tips | parking parallel hill curb brake ticket garage safety
+Parallel parking: signal, align rear bumpers about 2 feet from the parked car, reverse turning sharply, then straighten as your front clears. On hills, turn wheels toward the curb when facing downhill, away when uphill with a curb, and always set the parking brake. Park away from cart corrals and tight spots to avoid door dings; back in for easier, safer exits. Lock valuables out of sight. Note your parking location in large lots with a photo or app pin.
+
+## Car Buying Financing | auto loan financing apr term down payment credit lease
+Shorter loan terms cost far less interest; aim for 48-60 months maximum and at least 20 percent down on new cars to avoid owing more than the car is worth. Get pre-approved by your bank or credit union before dealer financing, and negotiate total price, not monthly payment. Leasing suits those who want new cars every 3 years and drive limited miles, but builds no equity and has mileage and wear fees. GAP insurance protects when loan balance exceeds value early on.
+
+## Maintenance Records and Resale | service records maintenance log resale value receipts history
+Keep receipts and a simple log of dates, mileage, and services; documented maintenance increases resale value and helps warranty claims. Follow the manufacturer's severe-service schedule if your driving matches it, which for many city drivers it does. Use quality parts and fluids meeting specifications. Address small issues before they cascade: a minor coolant leak ignored becomes an overheated engine. A well-maintained older car is usually cheaper than payments on a new one.
+
+## Tires Buying Guide | buy tires size rating all season winter tread warranty
+Tire size on the sidewall, like 225/65R17, must match or be an approved alternative; load index and speed rating should meet or exceed factory specs. All-season tires suit mild climates, all-weather tires carry the snowflake symbol for real winter grip, dedicated winter tires are best for snow and ice, and summer tires maximize warm grip but are dangerous in cold. Replace tires in sets of four on all-wheel drive, or at least pairs on the same axle. Check manufacture date; tires over 6-10 years old should be replaced regardless of tread.
+
+## Wheel Alignment and Balance | alignment balance vibration pull tire wear camber toe
+Alignment adjusts camber, caster, and toe so tires wear evenly and the car tracks straight; get it checked after suspension work, hitting curbs or potholes, or if the car pulls or the steering wheel is off-center. Balancing distributes weight around the wheel to prevent highway vibration, done when tires are mounted or rotated if needed. Feathered tread edges suggest toe problems; one-sided wear suggests camber. Alignment does not fix worn parts; replace those first.
+
+## Car Odors and Interior Care | car smell odor smoke pet mildew clean interior freshen
+Find and remove the source first: spoiled food, wet carpets, pet accidents. Enzyme cleaners break down organic odors; baking soda sprinkled on carpets overnight absorbs smells before vacuuming. Musty AC odor needs evaporator cleaning and cabin filter replacement. Smoke odor clings to headliners and vents; professional ozone treatment helps but requires airing out. Leather needs conditioner to prevent cracking; vinyl and plastic benefit from UV protectant. Floor mats trap dirt and moisture; wash and dry them fully.
+
+## Keys Fobs and Locks | key fob battery replacement spare key lockout program
+Weak fob range or intermittent locking usually means a dying coin battery, commonly CR2032, replaceable by prying the case gently. Keep a spare key or fob stored safely; programming replacements is cheaper before all keys are lost. Many cars have a hidden mechanical key in the fob for dead batteries. If locked out, roadside assistance or a locksmith is safer than improvised entry that damages seals and paint. Keyless cars can be stolen by relay attacks; store fobs away from doors or in signal-blocking pouches.
+
+## Windshield Washer and Defrost | washer fluid defrost rear window fog ice scrape winter
+Use washer fluid rated below expected temperatures; summer bug formula freezes in winter. Aim washer nozzles with a pin if spray misses the glass. Rear defrosters use electric grid lines; repair kits fix broken lines, and never scrape the inside rear glass with metal. Front defrost works best with AC on, fresh air, and heat. Ice scrapers with brass blades clear ice without scratching; never pour hot water on a frozen windshield, which can crack it.
+
+## Safe Driving in Rain | rain wet roads hydroplane wipers headlights slow
+Slow down, increase following distance, and turn headlights on, which many states require when wipers are in use. Hydroplaning risk rises with speed, worn tires, and standing water; if it happens, ease off the gas, steer straight, and do not brake hard. Avoid cruise control on wet roads. Watch for flooded underpasses; never drive through water of unknown depth, since 12 inches can float many cars. After deep puddles, tap brakes lightly to dry them.
+
+## Motorcycle and Bicycle Sharing Roads | motorcycle bicycle share road blind spot cyclist safety
+Check blind spots carefully for motorcycles and bicycles, especially before turning and changing lanes; their speed and distance are easy to misjudge. Give cyclists at least 3 feet when passing, more at higher speeds, and watch for opening doors and right hooks at intersections. Motorcyclists should wear helmets and protective gear, ride visibly, and assume they are not seen. Both benefit from lights, reflective clothing, and predictable signaling. Intersections are the highest-risk areas for everyone.

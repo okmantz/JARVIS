@@ -4,6 +4,18 @@ A voice-driven personal assistant that runs as a static site. It works without A
 
 **Updating:** upload the changed files over the old ones, keeping the folders, then reload the page twice (or close and reopen the installed app).
 
+## What's built in (no account, no key)
+- **Start instantly.** A new visitor goes straight in. A password can be added later in Profile.
+- **Library.** More than 8,700 facts in `data/knowledge/`, plus 500+ curated links in `data/links.json` (“where can I find …”).
+- **Reasoning** (`js/reason.js`). Percentages, loans, savings, pay, margins, position size, travel and fuel, equations, logic, ordering, sequences, dates, comparisons and follow-ups, with the steps shown.
+- **On-device AI** (Connect, AI brain, “Built into this device”). Qwen3 running in the browser with WebGPU. One download from Hugging Face, then offline. Ollama stays the default and this takes over when it can't be reached.
+- **More lookups** (`js/sources.js`). Synonyms, rhymes, travel guides, VIN and recalls, nutrition, ZIP codes, TV shows, trivia, free books.
+- **Knowledge web.** A zoomable map of everything JARVIS knows; what you teach it shows in gold.
+- **Chess.** Eight levels, drag or tap, undo, hint, restart. Needs your CHESS-COACH app published beside JARVIS.
+
+### Set once for every device
+`config.json` can hold public settings such as `googleClientId`, `bridgeUrl` and `liveRepo`. Never put keys or passwords in it: the file is public.
+
 ## Put it online (GitHub Pages)
 1. Upload everything in this zip to the **root** of `okmantz/JARVIS` (keep the folders). On github.com: *Add file → Upload files*, drag the contents in, commit.
 2. *Settings → Pages → Deploy from a branch → `main` / `(root)`*.

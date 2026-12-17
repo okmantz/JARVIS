@@ -75,6 +75,8 @@ export function gate() {
   applyTheme();
   const account = auth.me();
   if (account?.onboarded) return Promise.resolve(account);
+  // A brand-new visitor goes straight in. An account and password can be added later from Profile.
+  if (!account && !auth.accounts().length) return Promise.resolve(auth.guest());
   return new Promise(resolve => {
     const root = h('div', { class: 'gate' });
     document.body.append(root);
@@ -91,7 +93,8 @@ export function gate() {
         try { await submit(Object.fromEntries(new FormData(e.target))); } catch (x) { error.textContent = x.message; }
         btn.disabled = false;
       } }, h('h1', {}, title), h('p', {}, sub), inputs, error, btn,
-        links.map(([text, to]) => h('button', { type: 'button', class: 'link', onclick: () => { mode = to; show(); } }, text))));
+        links.map(([text, to]) => h('button', { type: 'button', class: 'link', onclick: () => { mode = to; show(); } }, text)),
+        auth.accounts().some(a => a.guest) ? h('button', { type: 'button', class: 'link', onclick: () => { auth.guest(); location.reload(); } }, 'Continue without a password') : null));
     }
     function show() {
       if (mode === 'signup') form('Welcome to JARVIS', 'Your account lives on this device. Nothing is sent to us, because there is no us.',

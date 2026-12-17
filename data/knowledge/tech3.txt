@@ -1,0 +1,1212 @@
+## Excel XLOOKUP Formula | xlookup excel lookup find match return sheets formula
+XLOOKUP(lookup, lookup_range, return_range, if_not_found, match_mode, search_mode) finds a value in any direction and returns a matching row or column, replacing most VLOOKUP and INDEX/MATCH uses. Match_mode -1 finds next smaller, 1 next larger, 2 wildcard; search_mode -1 searches bottom-up for the last match.
+
+## Excel VLOOKUP Exact Match | vlookup excel lookup table false exact formula
+VLOOKUP(lookup, table, column_index, FALSE) searches the first column of a table and returns a value to its right, always use FALSE for exact match unless doing sorted tier lookups. It breaks when columns are inserted and cannot look left, so prefer XLOOKUP when available.
+
+## Excel INDEX MATCH Combo | index match excel lookup two way formula
+INDEX(return_range, MATCH(lookup, lookup_range, 0)) looks up in any direction and survives column inserts better than VLOOKUP. Add a second MATCH for the column to make a two-way matrix lookup by row label and column label.
+
+## Excel SUMIFS Multiple Criteria | sumifs excel sum if criteria conditions formula
+SUMIFS(sum_range, criteria_range1, criteria1, criteria_range2, criteria2) sums only rows meeting all conditions, such as region equals West and date after Jan 1. Use ">="&cell to build dynamic thresholds from another cell.
+
+## Excel COUNTIFS Counting Rows | countifs excel count if criteria conditions formula
+COUNTIFS counts rows meeting every condition, ideal for counting orders by status, rep, and month without a pivot table. Wildcards work in text criteria, so "West*" matches West Coast and Western.
+
+## Excel AVERAGEIFS And MAXIFS | averageifs maxifs minifs excel criteria formula
+AVERAGEIFS, MAXIFS, and MINIFS apply the same multi-criteria logic as SUMIFS to averages and extremes. They return 0 or an error on no matches, so wrap in IFERROR or test with COUNTIFS first.
+
+## Excel IF Nested And IFS | if nested ifs excel condition formula branching
+IF(test, value_if_true, value_if_false) branches on one condition; IFS(test1, result1, test2, result2, TRUE, default) replaces unreadable nested IFs for grading tiers. Order IFS tests from most to least specific because the first true test wins.
+
+## Excel IFERROR And IFNA | iferror ifna excel error na div zero formula
+IFERROR(formula, fallback) catches any error including #DIV/0! and #VALUE!, while IFNA catches only #N/A from failed lookups. Use IFNA around XLOOKUP so real calculation errors still surface instead of being hidden.
+
+## Excel LET Named Variables | let excel variable name formula reuse performance
+LET(name, value, calculation) assigns names inside one formula, so a repeated lookup or range is written once and calculated once. It makes long formulas readable and faster, and names must not collide with cell references like A1.
+
+## Excel LAMBDA Custom Functions | lambda excel custom function reusable formula name manager
+LAMBDA(parameters, calculation) creates a reusable custom function when stored in Name Manager, callable like built-in functions across the workbook. Test it inline first by appending arguments in parentheses, e.g. LAMBDA(x,x*2)(5).
+
+## Excel FILTER Dynamic Array | filter excel dynamic array spill criteria rows formula
+FILTER(array, include, if_empty) spills all rows meeting a condition, such as FILTER(A2:D100, C2:C100="Open"). Combine conditions with multiplication for AND and addition for OR, and the result updates automatically when data changes.
+
+## Excel SORT And SORTBY | sort sortby excel dynamic array order formula
+SORT(array, sort_index, order) spills a sorted copy without touching source data; SORTBY sorts by a separate range or multiple keys. Order 1 is ascending and -1 descending, and it pairs well with FILTER and TAKE for top-N lists.
+
+## Excel UNIQUE Distinct Values | unique excel distinct deduplicate list formula spill
+UNIQUE(range) spills each distinct value once, perfect for building dropdown source lists from messy data. UNIQUE(range, FALSE, TRUE) returns only values occurring exactly once.
+
+## Excel TEXTJOIN Concatenate Lists | textjoin excel join text delimiter ignore empty formula
+TEXTJOIN(", ", TRUE, range) joins many cells with a delimiter, skipping blanks when the second argument is TRUE. It replaces long A1&", "&A2 chains and works on FILTER results for conditional lists.
+
+## Excel TEXT Format Numbers Dates | text excel format date number display formula
+TEXT(value, "yyyy-mm-dd") or TEXT(value, "$#,##0.00") converts a number or date to formatted text for labels and concatenation. The result is text, not a number, so do not use it where further math is needed.
+
+## Excel DATE EDATE EOMONTH | date edate eomonth excel month end formula deadline
+DATE(year, month, day) builds a real date from parts, EDATE(date, months) shifts by whole months, and EOMONTH(date, 0) gives month-end for billing cutoffs. Excel dates are serial numbers, so subtracting two dates gives days between them.
+
+## Excel DATEDIF Age Tenure | datedif excel years months days between age formula
+DATEDIF(start, end, "Y") returns complete years, "YM" leftover months, and "MD" leftover days, useful for age and tenure. It is a hidden Lotus-compatibility function with no autocomplete, and start must be before end.
+
+## Excel NETWORKDAYS Workdays | networkdays excel business days holidays weekdays formula
+NETWORKDAYS(start, end, holidays) counts Monday-Friday days excluding a holiday list, and WORKDAY(start, days, holidays) finds a due date skipping weekends. NETWORKDAYS.INTL allows custom weekends such as Friday-Saturday.
+
+## Excel ROUND ROUNDUP MROUND | round roundup rounddown mround excel decimals formula
+ROUND(number, digits) rounds half away from zero, ROUNDUP always away from zero for billing quantities, and MROUND(number, multiple) rounds to nearest 5 or 0.25. Negative digits round left of the decimal, so ROUND(1234,-2) is 1200.
+
+## Excel INT TRUNC MOD Math | int trunc mod excel integer remainder formula
+INT floors toward negative infinity, TRUNC cuts toward zero, and MOD(number, divisor) returns the remainder for odd/even checks and repeating cycles. MOD(row,2)=0 is the classic alternating-row test in conditional formatting.
+
+## Excel SUMPRODUCT Weighted Math | sumproduct excel weighted average multiply sum formula
+SUMPRODUCT(array1, array2) multiplies paired values and sums them, giving weighted averages and conditional sums without array-entry. SUMPRODUCT((range="West")*amounts) works in old Excel versions lacking SUMIFS logic for OR conditions.
+
+## Excel LEFT RIGHT MID Extract | left right mid excel extract text substring formula
+LEFT(text, n), RIGHT(text, n), and MID(text, start, n) pull characters from text, combined with FIND to extract before or after a delimiter. Numbers extracted this way are text; wrap in VALUE or multiply by 1 to calculate.
+
+## Excel FIND SEARCH Text Position | find search excel position character formula text
+FIND is case-sensitive and SEARCH is not and allows wildcards; both return the position of a substring or #VALUE! if absent. Use IFERROR(FIND(...),0) when testing whether text contains a word.
+
+## Excel SUBSTITUTE REPLACE Clean | substitute replace excel swap text remove formula
+SUBSTITUTE(text, old, new) replaces every occurrence, or one numbered instance, while REPLACE swaps by character position. SUBSTITUTE(text, CHAR(160), " ") fixes non-breaking spaces pasted from web pages that TRIM cannot remove.
+
+## Excel TRIM CLEAN PROPER | trim clean proper excel whitespace capitalize formula
+TRIM removes extra spaces except single spaces between words, CLEAN strips non-printable characters, and PROPER capitalizes each word. Apply TRIM/CLEAN to imported names before lookups, since trailing spaces silently break exact matches.
+
+## Excel LEN And Word Count | len excel length characters count words formula
+LEN(text) counts characters including spaces; word count is LEN(TRIM(text))-LEN(SUBSTITUTE(TRIM(text)," ",""))+1. It is useful for character limits in ads, SMS, and meta descriptions.
+
+## Excel CONCAT Ampersand Joining | concat excel join combine text ampersand formula
+CONCAT(range) joins a whole range and the & operator joins individual pieces, as in A2&" - "&B2. CONCAT ignores no blanks and adds no delimiter, so use TEXTJOIN when separators matter.
+
+## Excel VALUE NUMBERVALUE Convert | value numbervalue excel text to number convert formula
+VALUE("1,234") converts numeric text to a number, and NUMBERVALUE handles locale decimal and thousands separators explicitly. A leading apostrophe or text-formatted cell is the usual reason SUM ignores imported numbers.
+
+## Excel IS Functions Checks | isblank isnumber istext iserror excel check formula
+ISBLANK, ISNUMBER, ISTEXT, ISERROR, and ISNA test cell state inside IF formulas for validation and cleanup. Note ISBLANK returns FALSE for a formula returning "", so test cell="" when that case matters.
+
+## Excel AND OR NOT Logic | and or not excel logic conditions formula boolean
+AND requires all tests true, OR requires any, and NOT flips a result; they combine criteria inside IF and conditional formatting. In array formulas multiplication acts as AND and addition as OR across ranges.
+
+## Excel CHOOSE And SWITCH | choose switch excel select option index formula
+CHOOSE(index, option1, option2) picks by position, handy with WEEKDAY or MONTH numbers, while SWITCH(value, match1, result1, default) replaces chained equality IFs. SWITCH is cleaner for status-code mapping like 1=Open, 2=Closed.
+
+## Excel RANK PERCENTILE Quartile | rank percentile quartile excel ranking distribution formula
+RANK.EQ ranks a value within a list, PERCENTILE.INC(array, 0.9) gives the 90th percentile for SLA targets, and QUARTILE splits data into quarters. Percentiles resist outliers better than averages for response-time reporting.
+
+## Excel STDEV And Variance | stdev variance excel standard deviation spread formula
+STDEV.S estimates spread from a sample and STDEV.P uses the whole population; variance is its square. High standard deviation with a good average means inconsistent performance, key in trading and quality data.
+
+## Excel CORREL And Trendline Math | correl slope intercept forecast excel trend formula
+CORREL measures linear relationship strength from -1 to 1, SLOPE and INTERCEPT give trendline equation parts, and FORECAST.LINEAR projects a value. Correlation does not prove causation and is distorted by outliers.
+
+## Excel PMT Loan Payment | pmt excel loan payment mortgage interest formula finance
+PMT(rate/12, months, -loan_amount) calculates a fixed loan payment; IPMT and PPMT split interest and principal for a given period. Rate must match the period, so annual rate divided by 12 for monthly payments.
+
+## Excel FV PV NPV IRR | fv pv npv irr excel investment return formula finance
+FV and PV project or discount lump sums, NPV discounts a series of cash flows, and IRR finds the return rate where NPV is zero. NPV in Excel assumes end-of-period flows, so add any initial outlay separately undiscounted.
+
+## Excel XNPV XIRR Dated Cash | xnpv xirr excel dates cash flow return formula
+XIRR(values, dates) computes annualized return for irregularly dated cash flows, superior to IRR for real investments with deposits and withdrawals. It needs at least one positive and one negative value and a sensible guess if it fails to converge.
+
+## Excel RATE NPER Loan Solve | rate nper excel solve interest periods loan formula
+RATE(nper, payment, -present_value) solves the interest rate and NPER(rate, payment, -pv) solves how many payments to clear a balance. Signs matter: money received and money paid must have opposite signs or results error.
+
+## Excel RAND RANDBETWEEN Random | rand randbetween excel random number sample formula
+RAND() gives a decimal 0 to 1 and RANDBETWEEN(low, high) a whole number; both recalculate on every edit, so paste-values to freeze a draw. RANDARRAY generates a whole spill of random numbers for simulations.
+
+## Excel SEQUENCE Dynamic Numbers | sequence excel generate numbers series spill formula
+SEQUENCE(rows, columns, start, step) spills a number series, useful for calendars, amortization periods, and chart axes without typing. SEQUENCE(12) paired with EDATE builds a rolling 12-month header row.
+
+## Excel TAKE DROP Rows Columns | take drop excel first last rows dynamic formula
+TAKE(array, rows) returns the first or last rows with negative counts, and DROP removes them; together with SORT they build top-10 leaderboards. CHOOSECOLS and CHOOSEROWS pick specific columns or rows from a spill.
+
+## Excel VSTACK HSTACK Combine | vstack hstack excel stack ranges combine formula
+VSTACK(range1, range2) appends tables vertically and HSTACK joins side by side, great for combining monthly exports before FILTER or UNIQUE. Mismatched widths pad with #N/A, which TOCOL can clean.
+
+## Excel TOCOL TOROW Flatten | tocol torow excel flatten range column formula
+TOCOL(range) flattens a grid into one column and TOROW into one row, with options to ignore blanks and errors. It simplifies UNIQUE, counting, and validation lists built from scattered cells.
+
+## Excel TEXTSPLIT TEXTBEFORE AFTER | textsplit textbefore textafter excel split delimiter formula
+TEXTSPLIT(text, ",") splits delimited text into spilling columns or rows, replacing Text to Columns for live data. TEXTBEFORE and TEXTAFTER extract around a delimiter, with instance numbers for repeated separators.
+
+## Excel REGEX Functions New | regex excel regular expression extract replace test formula
+Newer Excel has REGEXTEST, REGEXEXTRACT, and REGEXREPLACE for pattern matching like extracting order numbers or validating emails. Patterns use standard regex syntax; older versions need helper columns or Power Query instead.
+
+## Excel INDIRECT Dynamic References | indirect excel dynamic reference sheet name formula volatile
+INDIRECT("Sheet"&A1&"!B2") builds a reference from text, enabling dropdown-driven sheet lookups. It is volatile and breaks when sheets rename, so prefer structured references or INDEX over whole columns where possible.
+
+## Excel OFFSET Dynamic Ranges | offset excel dynamic range shift formula volatile
+OFFSET(reference, rows, columns, height, width) returns a shifted, resized range, historically used for rolling last-12-months sums. It is volatile and opaque; INDEX-based ranges or Excel Tables usually replace it.
+
+## Excel SUM Over 3D Sheets | sum 3d excel multiple sheets same cell formula
+SUM(Jan:Dec!B2) adds the same cell across all sheets between Jan and Dec, ideal for identical monthly layouts. Inserting a sheet between the endpoints silently includes it, so keep summary sheets outside the span.
+
+## Excel Structured Table References | excel table structured reference column formula totals row
+Converting data to an Excel Table (Ctrl+T) enables references like Sales[Amount] and Sales[@Region] that auto-expand with new rows. Calculated columns fill down automatically and totals row uses SUBTOTAL to respect filters.
+
+## Excel SUBTOTAL Filtered Sums | subtotal excel filtered visible rows sum count formula
+SUBTOTAL(109, range) sums only visible rows after filtering, unlike SUM which includes hidden rows; codes 101-111 ignore manually hidden rows too. AGGREGATE adds error-ignoring options for ranges containing #DIV/0!.
+
+## Excel Data Validation Dropdowns | data validation excel dropdown list restrict input rule
+Data Validation restricts cells to a list, whole number, date range, or custom formula, with input messages and error alerts. Dependent dropdowns use INDIRECT named ranges or FILTER/UNIQUE spills as the list source.
+
+## Excel Conditional Formatting Rules | conditional formatting excel color scale data bars icon rules
+Conditional formatting highlights cells by value, text, dates, duplicates, or formulas such as =$C2="Overdue" applied across a row. Rule order and Stop If True decide conflicts; too many rules on huge ranges slows the file.
+
+## Excel Named Ranges Manager | named range excel name manager define scope formula
+Named ranges give cells readable names like TaxRate, usable in formulas, validation, and charts, managed via Formulas > Name Manager. Watch scope: workbook names work everywhere, sheet names only locally and can shadow globals.
+
+## Excel Goal Seek Solver WhatIf | goal seek solver excel what if scenario data table
+Goal Seek back-solves one input to hit a target result, Solver optimizes many variables under constraints, and Data Tables sweep one or two inputs across outcomes. Scenario Manager saves named input sets for best/base/worst cases.
+
+## Excel Power Query Transform | power query excel get transform merge append clean data
+Power Query imports and reshapes data with recorded steps—unpivot, split columns, merge queries like joins, append monthly files—then refreshes in one click. It is the right tool for repeatable cleaning instead of manual formulas.
+
+## Excel Power Pivot DAX Measures | power pivot dax excel measure calculate filter model
+Power Pivot builds a data model with relationships between tables and DAX measures like SUMX and CALCULATE for pivot analysis beyond one table. Measures recalculate by filter context, unlike calculated columns computed row by row.
+
+## Excel Array Constants Spill Errors | spill error excel hash spill dynamic array blocked
+A #SPILL! error means a dynamic array result is blocked by content in its spill range; clear the obstruction or move the formula. Reference a whole spill with the # operator, e.g. SUM(A2#), so totals grow automatically.
+
+## Excel Sheet Protection Locking | sheet protection excel lock cells password unlock input
+Cells are locked by default but protection only applies after Review > Protect Sheet; unlock input cells first so users can type only there. Sheet passwords are weak security and easily bypassed, so never rely on them for secrets.
+
+## Excel Print Titles Page Setup | print titles excel repeat rows header footer page setup
+Page Layout > Print Titles repeats header rows on every printed page, and Fit to Page scaling prevents orphan columns. Set print area, orientation, and headers/footers before sharing PDFs so tables do not split awkwardly.
+
+## Excel Freeze Panes Split Views | freeze panes excel lock rows columns scroll view
+Freeze Panes locks header rows and label columns while scrolling large tables; Split divides the window into independently scrolling quadrants. Freeze below and right of the cell you select to lock everything above and left of it.
+
+
+## VS Code Editor Power Features | vscode visual studio code editor microsoft extensions terminal
+Visual Studio Code is a free cross-platform code editor with IntelliSense, integrated terminal, Git, debugging, and a huge extension marketplace. Command Palette (Ctrl+Shift+P) reaches every command; Remote SSH and Dev Containers edit code on other machines as if local.
+
+## JetBrains IDEs IntelliJ PyCharm | jetbrains intellij pycharm webstorm ide refactoring java python
+JetBrains IDEs like IntelliJ IDEA, PyCharm, and WebStorm offer deep language-aware refactoring, indexing, and debugging beyond plain editors. They are subscription software, heavy on RAM, but unmatched for large Java, Python, and Kotlin codebases.
+
+## Cursor AI Code Editor | cursor ai editor coding autocomplete agent vscode fork
+Cursor is an AI-first fork of VS Code with codebase-aware chat, multi-file agent edits, and tab autocomplete that predicts next changes. It imports VS Code settings and extensions; code context sent to models raises privacy questions for proprietary work.
+
+## GitHub Copilot Coding Assistant | github copilot ai autocomplete code assistant pair programmer
+GitHub Copilot suggests line and function completions and chat answers inside editors, trained on public code patterns. It speeds boilerplate and tests but suggestions need review for correctness, licensing, and security flaws.
+
+## Notion Workspace Databases | notion notes wiki database pages team workspace docs
+Notion combines docs, wikis, and relational databases with table, board, calendar, and gallery views in one workspace. It suits team knowledge and light project tracking, but offline mode and large-database performance lag dedicated tools.
+
+## Obsidian Local Markdown Vault | obsidian markdown notes vault graph links local files
+Obsidian stores notes as plain Markdown files in a local vault, with bidirectional links, graph view, canvas, and community plugins. Sync and Publish are paid add-ons; files remain yours and readable without the app.
+
+## Todoist Task Manager GTD | todoist tasks todo list reminders projects labels productivity
+Todoist is a cross-platform task manager with natural-language dates, projects, labels, filters, and recurring tasks. Karma streaks gamify completion; free tier limits projects and reminders compared with paid.
+
+## Things And TickTick Planners | things ticktick task manager planner calendar pomodoro apple
+Things 3 is an Apple-only task manager prized for clean design and Areas/Projects structure, while TickTick adds calendar, habit tracking, and Pomodoro timers cross-platform. TickTick suits all-in-one planning; Things suits minimal friction on iPhone and Mac.
+
+## Slack Team Chat Channels | slack chat channels huddles threads workplace messaging
+Slack organizes workplace chat into channels, threads, and huddles with strong app integrations and search. Free plans limit message history visibility, pushing growing teams to paid tiers.
+
+## Discord Communities Voice Servers | discord server voice chat community gaming channels bots
+Discord provides free text and voice servers with roles, channels, bots, and screen sharing, used by gaming, trading, and study communities. Server boosts unlock quality perks; moderation tools matter as communities grow.
+
+## Microsoft Teams Meetings Chat | microsoft teams meetings chat office 365 collaboration calls
+Microsoft Teams bundles chat, meetings, files, and Office app tabs for organizations on Microsoft 365. It excels in enterprise compliance and calendar integration but feels heavier than Slack or Zoom for small teams.
+
+## Zoom Meetings Webinars Features | zoom video meeting webinar recording breakout rooms calls
+Zoom is known for reliable video meetings, breakout rooms, webinars, cloud recording, and AI summaries. Free meetings cap at 40 minutes with groups; hosts should enable waiting rooms and passcodes against Zoombombing.
+
+## Google Workspace Docs Drive Suite | google workspace docs sheets drive gmail business suite
+Google Workspace combines Gmail, Drive, Docs, Sheets, Slides, Meet, and Calendar with real-time co-editing. Admin console controls users, sharing, and retention; storage pools across the organization on paid plans.
+
+## Microsoft 365 Office Suite Apps | microsoft 365 office word excel powerpoint outlook onedrive
+Microsoft 365 includes Word, Excel, PowerPoint, Outlook, OneDrive, and Teams with desktop apps and cloud co-authoring. Excel and Word remain compatibility standards for finance and legal documents.
+
+## LibreOffice Free Office Suite | libreoffice free office writer calc impress open source
+LibreOffice is a free open-source office suite—Writer, Calc, Impress—reading and writing Microsoft formats offline. Complex Excel macros and formatting may shift, but it avoids subscriptions entirely.
+
+## Figma Interface Design Tool | figma ui ux design prototype collaborate vector browser
+Figma is a browser-based interface design tool with real-time multiplayer editing, components, auto-layout, and clickable prototypes. Dev Mode hands off specs and CSS to engineers; free plans limit files and version history.
+
+## Canva Graphic Design Platform | canva design templates social posts presentations graphics easy
+Canva makes social posts, presentations, flyers, and short videos from templates with drag-and-drop editing and brand kits. It is fast for non-designers, though templates can look generic and print color control is limited.
+
+## Adobe Photoshop Image Editing Pro | photoshop adobe photo edit layers masks retouch design
+Photoshop is the professional raster editor for photo retouching, compositing, and digital painting with layers, masks, and selections. Generative Fill adds AI edits; subscription pricing and steep learning curve are the tradeoffs.
+
+## Adobe Premiere Pro Video Editing | premiere pro adobe video edit timeline color audio
+Premiere Pro is Adobe's timeline video editor with multicam, captions, color tools, and tight After Effects and Audition integration. It needs strong hardware for 4K and charges monthly, unlike one-time editors.
+
+## DaVinci Resolve Color Editing | davinci resolve video edit color grading fusion fairlight free
+DaVinci Resolve combines editing, industry-leading color grading, Fusion effects, and Fairlight audio in one app with a generous free version. Studio unlocks noise reduction, higher resolutions, and collaboration features.
+
+## CapCut Short Video Editor | capcut video editor tiktok reels captions templates mobile
+CapCut is a free mobile and desktop editor popular for TikTok and Reels, with auto-captions, templates, background removal, and trending effects. Watch export settings to avoid watermarks and check commercial music licensing.
+
+## OBS Studio Streaming Recording | obs studio stream record scenes sources twitch youtube
+OBS Studio is free software for livestreaming and recording with scenes, sources, overlays, and filters for Twitch and YouTube. Encoder settings matter: NVENC offloads to GPU, x264 uses CPU for better quality per bitrate.
+
+## Audacity Audio Editor Free | audacity audio edit record podcast noise reduction free
+Audacity is a free multitrack audio editor for podcasts and voiceovers, with noise reduction, normalization, and effects. It is destructive editing by default in older workflows, so keep raw recordings backed up.
+
+## Descript Podcast Video Editor | descript podcast edit transcript overdub filler words video
+Descript edits audio and video by editing the transcript, removing filler words and silences automatically. Studio Sound cleans voice recordings; AI voice cloning features require consent and care.
+
+## Spotify Music Podcasts App | spotify music streaming playlists podcasts discover weekly audio
+Spotify streams music and podcasts with algorithmic playlists like Discover Weekly, collaborative playlists, and offline downloads on Premium. Artists earn per-stream fractions of a cent, and local files need manual import.
+
+## YouTube Creator Studio Analytics | youtube studio analytics creator upload monetization retention
+YouTube Studio manages uploads, titles, thumbnails, analytics, retention graphs, and monetization for creators. Click-through rate and average view duration drive recommendations more than subscriber count.
+
+## Twitch Livestreaming Platform | twitch streaming live gaming chat subscribers bits raids
+Twitch is Amazon's livestreaming platform centered on gaming and IRL, with chat, subscriptions, Bits, and raids between channels. Affiliates and Partners earn revenue shares; discoverability favors already-large channels.
+
+## WordPress Website CMS Platform | wordpress website cms blog plugins themes woocommerce hosting
+WordPress powers a large share of websites with themes, plugins, and WooCommerce for stores, self-hosted or on WordPress.com. Keep core, themes, and plugins updated and backed up, as popularity makes it a top attack target.
+
+## Webflow Visual Website Builder | webflow website builder design cms hosting no code
+Webflow builds production websites visually with real CSS control, CMS collections, and hosting, exporting clean code. It suits designers who think in boxes and classes; ecommerce and membership features are more limited than WordPress.
+
+## Shopify Store Platform Features | shopify ecommerce store products checkout payments apps sell
+Shopify hosts online stores with products, checkout, payments, shipping, and an app store, charging subscription plus transaction fees unless using Shopify Payments. Themes and apps add cost; traffic generation remains the owner's job.
+
+## Stripe Payments Platform APIs | stripe payments checkout billing invoices api developer money
+Stripe processes card payments, subscriptions, invoices, and payouts via APIs and hosted Checkout, typically 2.9% plus 30 cents per US card transaction. Radar screens fraud, and Billing handles recurring dunning and tax integrations.
+
+## PayPal Payments Wallet Business | paypal payments wallet send money checkout business fees
+PayPal lets buyers pay without sharing card details and sellers invoice, accept checkout, and send payouts internationally. Fees, currency conversion spreads, and account holds on unusual activity are common complaints.
+
+## QuickBooks Accounting Software | quickbooks accounting bookkeeping invoices payroll taxes small business
+QuickBooks Online tracks income, expenses, invoices, bank feeds, and payroll for small businesses, with reports accountants recognize. Pricing tiers gate inventory and users; clean chart of accounts setup prevents year-end mess.
+
+## Salesforce CRM Platform | salesforce crm sales cloud pipeline leads enterprise automation
+Salesforce is the enterprise CRM for sales pipelines, service cases, marketing, and custom apps on its platform. It is powerful but expensive and admin-heavy; small teams often overbuy it.
+
+## HubSpot CRM Marketing Hub | hubspot crm marketing sales hub free contacts pipeline
+HubSpot offers a free CRM with marketing, sales, and service hubs, email automation, landing pages, and reporting. Costs climb steeply with contacts and advanced automation tiers.
+
+## Airtable Spreadsheet Database Hybrid | airtable database spreadsheet records views automation tables
+Airtable looks like a spreadsheet but behaves like a relational database with linked records, attachments, views, and automations. It suits content calendars and inventory; record limits push heavy users to paid plans.
+
+## Zapier Make Automation Platforms | zapier make automation workflows integrations triggers actions no code
+Zapier and Make connect apps with triggers and actions—new form submission creates CRM contact and Slack message—without code. Make is more visual and cheaper per operation; Zapier has broader app coverage.
+
+## IFTTT Applets Smart Automation | ifttt applets automation smart home triggers services simple
+IFTTT runs simple if-this-then-that applets between services and smart devices, like logging arrivals or turning lights at sunset. Free tier limits applets; complex multi-step logic belongs in Make or Home Assistant.
+
+## Home Assistant Smart Hub Local | home assistant smart home hub local automation zigbee dashboard
+Home Assistant is open-source home automation running locally on a Raspberry Pi or mini-PC, integrating thousands of devices across brands. Local control keeps working without internet; setup effort exceeds Alexa or Google Home.
+
+## Bitwarden Password Manager Vault | bitwarden password manager vault open source autofill passkeys
+Bitwarden is an open-source password manager with free unlimited devices, autofill, secure notes, and passkey support. Self-hosting is possible; a strong master password and emergency access plan are essential.
+
+## 1Password Families Teams Vaults | 1password password manager family vaults watchtower secret key
+1Password combines a master password with a Secret Key, offering shared family and team vaults, Watchtower breach alerts, and polished apps. It has no free tier, but usability wins over many rivals.
+
+## Proton Mail VPN Privacy Suite | proton mail vpn drive privacy encrypted switzerland suite
+Proton provides end-to-end encrypted email, VPN, Drive, and calendar from Switzerland, with free tiers and open-source apps. Encrypted email only protects content fully between Proton users or with PGP; metadata still exists.
+
+## Signal Private Messenger Safety | signal messenger encrypted private chat disappearing messages safety number
+Signal offers end-to-end encrypted messages, calls, disappearing messages, and sealed sender metadata protection, run by a nonprofit. Verify safety numbers for sensitive contacts and enable registration lock PIN.
+
+## Telegram Channels Groups Bots | telegram messaging channels groups bots cloud chats large
+Telegram supports huge groups, broadcast channels, bots, and cloud-synced chats across devices. Regular chats are not end-to-end encrypted by default; Secret Chats are, but only on one device.
+
+## Firefox Browser Privacy Features | firefox mozilla browser privacy containers tracking protection extensions
+Firefox is Mozilla's independent browser with Enhanced Tracking Protection, container tabs isolating sites, and strong extension support. It uses the Gecko engine, preserving web diversity against Chromium dominance.
+
+## Brave Browser Ad Blocking Rewards | brave browser ad block privacy crypto rewards chromium
+Brave is a Chromium browser blocking ads and trackers by default, with optional BAT rewards and built-in VPN upsells. It is fast and private out of the box; crypto features can be disabled entirely.
+
+## Arc Browser Spaces Sidebar | arc browser spaces sidebar tabs vertical productivity mac windows
+Arc rethinks browsing with vertical tabs, Spaces per context, split view, and a command bar, popular with productivity users. Its maker pivoted to new products, so long-term maintenance is a consideration.
+
+## DuckDuckGo Search Privacy Engine | duckduckgo search engine privacy no tracking bang shortcuts
+DuckDuckGo search avoids personalized tracking and offers !bang shortcuts like !w for Wikipedia and !yt for YouTube. Results blend Bing and other sources; maps and local results trail Google.
+
+## Perplexity AI Answer Engine | perplexity ai search answers citations research engine ask
+Perplexity answers questions with cited sources, follow-ups, and focus modes for academic, writing, or video search. Citations still need checking, as summaries can misread sources.
+
+## ChatGPT OpenAI Assistant Features | chatgpt openai ai assistant chat gpt voice image code
+ChatGPT is OpenAI's assistant for writing, coding, analysis, voice conversation, image generation, and file work, with memory and custom GPTs. Free and paid tiers differ in model access, limits, and tools.
+
+## Claude Anthropic AI Assistant | claude anthropic ai assistant writing coding long context artifacts
+Claude by Anthropic emphasizes careful writing, coding, long-document analysis, and artifacts for interactive outputs. Projects organize knowledge and instructions; usage limits reset on rolling windows.
+
+## Gemini Google AI Assistant | gemini google ai assistant bard workspace integration multimodal
+Gemini is Google's multimodal assistant integrated with Search, Gmail, Docs, and Android, handling text, images, audio, and code. Deep Research compiles cited reports; availability and model names change frequently.
+
+## Microsoft Copilot AI Assistant | copilot microsoft ai assistant windows office bing chat
+Microsoft Copilot embeds AI chat in Windows, Edge, and Microsoft 365 apps to draft documents, summarize meetings, and analyze spreadsheets. Work data protections depend on licensing and tenant settings.
+
+## Midjourney AI Image Generator | midjourney ai image art generate prompt discord web style
+Midjourney generates highly aesthetic images from text prompts via web and Discord, with style references, character consistency, and upscaling. It is subscription-only and less literal with text in images than newer rivals.
+
+## Stable Diffusion Open Image Models | stable diffusion open source image generation local comfyui checkpoints
+Stable Diffusion family models generate images locally for free with tools like ComfyUI and Automatic1111, using checkpoints, LoRAs, and ControlNet for pose and composition control. VRAM and model licensing determine what you can run and sell.
+
+## Runway AI Video Generation | runway ai video generate edit gen clips motion brush
+Runway creates and edits video from text or images with motion controls, camera moves, and background removal tools for filmmakers. Credits burn fast on generation, so storyboard and test at low settings first.
+
+## ElevenLabs AI Voice Cloning | elevenlabs ai voice text to speech clone narration dubbing
+ElevenLabs produces realistic text-to-speech and voice clones in many languages for narration, dubbing, and audiobooks. Cloning requires rights and consent; watermarking and misuse policies apply.
+
+## Whisper OpenAI Transcription Model | whisper openai speech recognition transcription subtitles local model
+Whisper is OpenAI's open speech-recognition model transcribing and translating audio in many languages, runnable locally for privacy. Larger models are more accurate but slower; timestamps enable subtitle generation.
+
+## Docker Desktop Containers Local | docker desktop containers images volumes compose local development
+Docker Desktop runs containers locally on Mac and Windows with a GUI for images, volumes, and Compose stacks. Licensing requires paid plans for larger companies; alternatives include OrbStack and Podman.
+
+## Postman API Testing Client | postman api testing requests collections environments mock monitor
+Postman sends API requests, organizes collections, manages environment variables, and runs automated tests and mocks. Alternatives like Insomnia and Bruno store collections in git-friendly formats.
+
+## Figma FigJam Whiteboard Collaboration | figjam whiteboard brainstorm sticky notes figma workshop remote
+FigJam is Figma's collaborative whiteboard for brainstorming, flowcharts, and workshops with sticky notes, stamps, and timers. It pairs with Figma design files for handoff from idea to interface.
+
+
+## Closures Lexical Scope Deep | closure lexical scope javascript python captured variables function
+A closure is a function bundled with variables from its defining scope, so inner functions remember counters, config, and private state after the outer call returns. Each call creates fresh captured variables, which powers factories, decorators, and event handlers.
+
+## Pure Functions Side Effects | pure function side effects deterministic functional programming immutable
+A pure function returns the same output for the same inputs and changes nothing outside itself, making it easy to test, cache, and parallelize. Push side effects like I/O, randomness, and time to the edges of a program.
+
+## Immutability Persistent Data | immutability immutable data copy update react state programming
+Immutable data is never modified in place; updates create new copies sharing unchanged structure, preventing spooky action at a distance. React state, Redux, and concurrent code rely on it to detect changes by reference.
+
+## Higher Order Functions Map Filter | higher order function map filter reduce callback programming
+Higher-order functions take or return functions: map transforms each item, filter keeps matches, reduce folds a list into one value. They replace manual loops with declarative pipelines in JavaScript, Python, and most modern languages.
+
+## Callback Promise Async Await | callback promise async await asynchronous javascript concurrency
+Callbacks nest into callback hell, Promises chain async results with then/catch, and async/await writes asynchronous code that reads top-to-bottom. Await only pauses that function, not the thread, so other work continues meanwhile.
+
+## Event Loop Call Stack Queue | event loop call stack task queue javascript node browser
+JavaScript runs one call stack; timers, I/O, and promises queue callbacks that the event loop runs when the stack empties. Long synchronous loops block rendering and clicks, so chunk heavy work or use workers.
+
+## Threads Processes Concurrency | thread process concurrency parallelism gil multiprocessing programming
+Processes have separate memory and true parallelism; threads share memory but risk race conditions and need locks. Python's GIL limits CPU-bound threads, so use multiprocessing for computation and threads or asyncio for I/O.
+
+## Race Conditions Deadlocks Locks | race condition deadlock lock mutex semaphore concurrency bug
+A race condition gives different results depending on thread timing, and deadlock is threads each waiting on a lock the other holds. Fix with atomic operations, consistent lock ordering, or message passing instead of shared state.
+
+## Memory Management Garbage Collection | garbage collection memory leak reference counting mark sweep runtime
+Garbage collectors reclaim unreachable objects via reference counting or mark-and-sweep tracing, freeing developers from manual free calls. Leaks still occur through caches, listeners, and closures holding references forever.
+
+## Stack Heap Memory Allocation | stack heap memory allocation local variable object lifetime
+The stack holds function frames and locals with fast automatic cleanup; the heap holds objects living beyond a call, managed by allocation and GC. Deep recursion overflows the stack, while heap growth causes out-of-memory errors.
+
+## Pointers References Dereferencing | pointer reference dereference address c rust borrow memory
+A pointer stores a memory address; dereferencing reads or writes the value there, enabling linked structures and zero-copy access. Null, dangling, and double-free pointers cause crashes and security holes, which Rust's borrow checker prevents at compile time.
+
+## Generics Type Parameters Templates | generics type parameter template list string reusable type safety
+Generics write one algorithm for many types—List<String>, List<int>—with compile-time type checking instead of casts. Java erases them at runtime, C++ templates generate code per type, and Rust monomorphizes similarly.
+
+## Type Inference Hindley Milner | type inference var let compiler deduce types typescript rust
+Type inference deduces variable types from initializers and usage, so var count = 0 is an int without annotation. It keeps static safety with less noise; annotate public APIs and ambiguous cases for readers.
+
+## Null Safety Option Maybe Types | null safety option maybe optional nullable kotlin swift rust
+Option/Maybe types force handling the absent case explicitly instead of crashing on null, Tony Hoare's billion-dollar mistake. Kotlin, Swift, Rust, and TypeScript strict mode make nullability part of the type.
+
+## Pattern Matching Switch Expressions | pattern matching switch destructuring match rust scala exhaustive
+Pattern matching branches on shape and values at once, destructuring objects and enums while the compiler checks exhaustiveness. Adding a new enum variant then flags every unhandled site, preventing silent bugs.
+
+## Algebraic Data Types Enums | algebraic data type enum sum product sealed class variant
+Algebraic data types combine product types (structs with fields) and sum types (enums with variants carrying data), modeling states like Loading, Success(data), Error(message). Illegal states become unrepresentable instead of flag combinations.
+
+## Dependency Injection Inversion | dependency injection inversion control container testable constructor
+Dependency injection passes collaborators into a class instead of constructing them inside, inverting control to the caller or a container. It makes swapping databases, clocks, and mocks in tests trivial and reveals hidden coupling.
+
+## SOLID Principles Design | solid principles single responsibility open closed liskov interface segregation
+SOLID guides object design: single responsibility, open for extension closed for modification, Liskov substitution, interface segregation, dependency inversion. Apply pragmatically—over-abstracting simple code creates more complexity than it removes.
+
+## Design Patterns Singleton Factory Observer | design patterns singleton factory observer strategy gang of four
+Classic patterns name recurring solutions: Singleton one instance, Factory creates objects, Observer notifies subscribers, Strategy swaps algorithms. Patterns are vocabulary, not goals; modern languages absorb many as built-in features.
+
+## MVC MVP MVVM Architecture | mvc mvvm mvp architecture model view controller pattern app
+MVC separates model data, view display, and controller input; MVVM binds views to view-models for reactive UIs in SwiftUI, Vue, and Android. The goal is testable logic independent of rendering details.
+
+## Layered Clean Architecture | clean architecture layered hexagonal ports adapters domain boundaries
+Clean and hexagonal architectures put business rules at the center, with databases, web, and UI as replaceable adapters at the edges. Dependencies point inward, so frameworks can change without rewriting the domain.
+
+## Microservices Vs Monolith Tradeoffs | microservices monolith architecture services deploy scale complexity
+A monolith is one deployable unit, simpler to build, test, and transact; microservices split by business capability for independent scaling and teams. Microservices add network failure, distributed data, and observability costs—earn them with scale.
+
+## Event Driven Architecture Queues | event driven architecture message queue pub sub kafka async
+Event-driven systems publish facts like OrderPlaced to queues or streams; consumers react independently and asynchronously. It decouples services and absorbs spikes, but ordering, duplicates, and eventual consistency must be designed for.
+
+## CQRS Event Sourcing Patterns | cqrs event sourcing command query read model append only
+CQRS separates write commands from read queries with optimized models for each; event sourcing stores every change as an immutable event log to rebuild state. Powerful for audit trails, overkill for simple CRUD apps.
+
+## Idempotency Keys Safe Retries | idempotency key retry duplicate payment safe request api
+An idempotency key lets clients safely retry a request—especially payments—because the server recognizes the key and returns the original result instead of charging twice. Store keys with results for at least 24 hours.
+
+## Caching Strategies TTL Invalidation | caching ttl invalidation cache aside write through stampede
+Cache-aside reads check cache then database and populate on miss; TTLs bound staleness, and invalidation on write keeps data fresh. Phil Karlton's line holds: cache invalidation is one of the two hard problems, so design expiry first.
+
+## Database Transactions Isolation Levels | transaction isolation read committed repeatable serializable phantom
+Isolation levels trade consistency for concurrency: read committed prevents dirty reads, repeatable read prevents changed rows, serializable prevents phantom rows too. Higher isolation causes more blocking and serialization failures to retry.
+
+## Index B Tree Hash Bitmap Types | btree hash index database lookup range query structure
+B-tree indexes support equality, ranges, and sorting for most queries; hash indexes only equality; bitmap indexes suit low-cardinality analytics columns. Every index speeds reads but slows writes and consumes storage.
+
+## Query Planner Explain Analyze | explain analyze query planner execution plan seq scan index
+EXPLAIN shows the database plan—sequential scan versus index scan, join type, estimated rows—and EXPLAIN ANALYZE runs it with real timings. Mismatched estimates point to stale statistics needing ANALYZE or better indexes.
+
+## N Plus One Query Problem | n plus one query orm eager loading lazy fetch performance
+The N+1 problem runs one query for a list then one per item for related data, turning 100 orders into 101 queries. Fix with eager loading joins, IN-batch fetching, or DataLoader in GraphQL.
+
+## Connection Pooling Exhaustion Tuning | connection pool exhaustion max connections timeout database app
+Each database connection costs memory and a process, so apps pool and reuse a bounded set; exhaustion queues requests until timeouts cascade. Pool size relates to CPU cores and query time, not user count.
+
+## Regular Expressions Anchors Groups | regex regular expression anchor group quantifier greedy pattern
+Regex patterns match text with character classes, quantifiers like + and {2,4}, anchors ^ $, and capture groups for extraction. Greedy quantifiers over-match; use lazy *? and test against edge cases, watching catastrophic backtracking on nested patterns.
+
+## String Encoding Unicode UTF8 | unicode utf8 encoding ascii code point grapheme emoji bytes
+Unicode assigns code points to characters; UTF-8 encodes them in 1-4 bytes, backward compatible with ASCII and dominant on the web. Emoji sequences and accented letters can be multiple code points, so length counts mislead.
+
+## Floating Point Precision Errors | floating point precision 0.1 binary decimal rounding money
+Binary floating point cannot represent 0.1 exactly, so 0.1+0.2 prints 0.30000000000000004. Use decimal types or integer cents for money, and compare floats with an epsilon tolerance, never equality.
+
+## Integer Overflow Wraparound Bugs | integer overflow wraparound signed unsigned bounds bug security
+Fixed-width integers wrap past their maximum—signed 32-bit 2,147,483,647 plus one becomes negative—causing crashes and security bugs. Use 64-bit, checked arithmetic, or big integers where values can grow.
+
+## Bitwise Operations Flags Masks | bitwise and or xor shift mask flags permissions bits
+Bitwise AND, OR, XOR, and shifts manipulate individual bits for flags, permissions, and compact protocols; mask = 1<<n tests or sets bit n. XOR swaps and toggles, and shifts multiply or divide by powers of two.
+
+## Recursion Tail Call Optimization | tail recursion call optimization stack trampoline iteration convert
+Tail recursion makes the recursive call the final action, letting some compilers reuse the stack frame for constant memory. JavaScript engines mostly skip it and Python never does, so convert deep recursion to loops there.
+
+## Memoization Dynamic Programming Cache | memoization cache function results dynamic programming fibonacci overlap
+Memoization caches function results by arguments, turning exponential recursion like naive Fibonacci into linear time. It works only for pure functions with repeatable inputs and bounded argument space.
+
+## Graph Traversal BFS DFS Dijkstra | bfs dfs dijkstra graph traversal shortest path visited
+Breadth-first search explores level by level for shortest unweighted paths; depth-first dives deep for connectivity and topological sorts; Dijkstra adds a priority queue for weighted shortest paths. A* adds heuristics to guide search toward the goal.
+
+## Sorting Stability Quicksort Timsort | sorting stable quicksort mergesort timsort pivot worst case
+Stable sorts preserve original order of equal keys, important for multi-key sorting; Timsort in Python and Java exploits existing runs, while quicksort averages O(n log n) but degrades with bad pivots. Built-in sorts beat hand-rolled ones almost always.
+
+## Hashing Collision Load Factor Resize | hashing collision load factor chaining open addressing resize table
+Hash tables map keys to buckets; collisions resolve by chaining or open addressing, and resizing at load factor around 0.7 keeps operations near O(1). Good hash functions spread keys evenly and resist adversarial inputs.
+
+## Binary Search Off By One Invariants | binary search invariant low high mid overflow sorted bounds
+Binary search halves a sorted range each step for O(log n), but boundary conditions cause classic off-by-one infinite loops. Maintain the invariant that the answer lies in [low, high) and use low + (high-low)/2 against overflow.
+
+## Heaps Priority Queues Top K | heap priority queue min max top k scheduling dijkstra
+A binary heap gives O(log n) insert and extract-min/max, powering priority queues, schedulers, and top-K problems with a size-K heap. Heaps are arrays with parent-child index math, no pointers needed.
+
+## Tries Prefix Trees Autocomplete | trie prefix tree autocomplete dictionary word search structure
+A trie stores strings by shared prefixes, making prefix search and autocomplete O(length) regardless of dictionary size. It powers spell-checkers, IP routing tables, and search suggestions, at higher memory cost.
+
+## Union Find Disjoint Sets | union find disjoint set path compression rank connectivity kruskal
+Union-find tracks disjoint groups with near-constant union and find via path compression and union by rank. It detects cycles in Kruskal's algorithm and answers connectivity in networks and grids.
+
+## Backtracking Constraint Search Pruning | backtracking search pruning sudoku n queens constraint recursion
+Backtracking builds solutions incrementally, abandoning branches that violate constraints, solving Sudoku, N-queens, and scheduling puzzles. Ordering choices and pruning early decide whether it finishes in milliseconds or hours.
+
+## Finite State Machines Design | finite state machine states transitions parser workflow status
+A state machine defines states and allowed transitions—order placed, paid, shipped, delivered—rejecting illegal jumps by construction. It models parsers, protocols, UI flows, and game AI cleanly with transition tables.
+
+## Compiler Lexer Parser AST Codegen | compiler lexer parser ast semantic code generation interpreter
+Compilers lex source into tokens, parse into an abstract syntax tree, check semantics and types, optimize, and generate machine or byte code. Interpreters walk the AST or bytecode directly, trading speed for portability.
+
+## Garbage First Mark Compact Collectors | garbage collector generational young old pause g1 zgc jvm
+Generational collectors assume most objects die young, collecting the young generation frequently and old rarely, minimizing pauses. Modern JVM collectors like G1 and ZGC target millisecond pauses on huge heaps.
+
+## Just In Time JIT Compilation | jit just in time compilation hotspot bytecode v8 jvm warmup
+JIT compilers translate hot bytecode to native code at runtime using observed types and branches, approaching compiled speed after warmup. It explains why benchmarks need warmup runs and why cold starts favor ahead-of-time compilation.
+
+## WebAssembly Wasm Runtime Sandbox | webassembly wasm browser near native sandbox rust go compile
+WebAssembly is a portable binary format running near-native speed in browsers and servers, sandboxed from the host. Rust, C++, and Go compile to it for games, codecs, and plugins; WASI extends it beyond the browser.
+
+
+## REST Resource Naming URLs | rest api resource naming urls nouns plural endpoints design
+REST URLs name resources as plural nouns—/users/42/orders—while HTTP verbs carry the action, avoiding /getUser or /deleteOrder endpoints. Nested paths show ownership; query parameters handle filtering, sorting, and pagination.
+
+## HTTP Headers Content Negotiation | http headers accept content type negotiation json language cache
+Content-Type declares the body's format and Accept states what the client wants, enabling JSON, XML, or language variants from one URL. Other key headers: Authorization, Cache-Control, ETag, and User-Agent.
+
+## HTTP Caching ETag LastModified | http caching etag last modified 304 revalidate browser cdn
+ETag and Last-Modified validators let clients revalidate cached responses; unchanged resources return 304 Not Modified with no body. Cache-Control max-age, private, and no-store directives control where and how long copies live.
+
+## HTTP Cookies Attributes Secure HttpOnly | cookie secure httponly samesite attributes session security flags
+Secure cookies travel only over HTTPS, HttpOnly blocks JavaScript access against XSS theft, and SameSite=Lax or Strict limits cross-site sending against CSRF. Set Path, Domain, and expiry narrowly to reduce exposure.
+
+## CORS Preflight OPTIONS Requests | cors preflight options access control allow origin browser api
+Browsers send an OPTIONS preflight before cross-origin requests with custom headers or non-simple methods; the server replies with Access-Control-Allow-Origin and allowed methods and headers. CORS is browser-enforced, so curl and servers ignore it.
+
+## OAuth Authorization Code PKCE Flow | oauth authorization code pkce flow redirect token exchange security
+The authorization code flow redirects users to log in at the provider, returns a short-lived code, and exchanges it server-side for tokens; PKCE adds a code verifier so intercepted codes are useless. It is the standard for web and mobile sign-in.
+
+## OAuth Scopes Consent Permissions | oauth scopes permissions consent read write access token limits
+Scopes limit what an access token may do, like read:email versus repo write, shown on the consent screen. Request least privilege; broad scopes increase breach damage and scare users away.
+
+## OpenID Connect ID Tokens | openid connect oidc id token identity login oauth authentication
+OpenID Connect layers identity on OAuth: an ID token (JWT) proves who logged in, while access tokens authorize API calls. Validate issuer, audience, expiry, and signature, and never use access tokens as identity proof.
+
+## JWT Structure Claims Validation | jwt header payload signature claims exp iss aud validation
+A JWT has base64 header, payload claims, and signature; anyone can read the payload, so never store secrets in it. Servers must verify signature, expiry, issuer, and audience, and pin allowed algorithms against alg confusion.
+
+## Refresh Token Rotation Theft | refresh token rotation reuse detection revoke session security
+Refresh tokens obtain new access tokens without re-login; rotation issues a new refresh token each use and invalidates the old. Reuse of an old token signals theft and should revoke the whole token family.
+
+## API Keys Vs Bearer Tokens | api key bearer token difference server client authentication secrets
+API keys identify a project or server and suit server-to-server calls; bearer tokens represent a user session with expiry and scopes. Keys in browser or mobile code are public by definition—restrict by referrer, IP, and quota.
+
+## Rate Limit Headers RetryAfter | rate limit headers retry after 429 quota backoff api client
+Well-behaved APIs return 429 with Retry-After and X-RateLimit remaining and reset headers so clients back off politely. Clients should use exponential backoff with jitter instead of hammering retries.
+
+## Webhook Signature Verification HMAC | webhook signature hmac verify stripe secret replay timestamp
+Verify webhook signatures by computing HMAC-SHA256 of the raw body with the shared secret and comparing in constant time, before parsing JSON. Check timestamps to reject replayed old events and handle duplicates idempotently.
+
+## Webhook Delivery Retries DeadLetter | webhook retries delivery failure dead letter queue endpoint down
+Providers retry failed webhooks with backoff for hours or days, so receivers must be idempotent and return 200 quickly, processing async. Log events to a dead-letter store for replay after outages.
+
+## GraphQL Schema Resolvers N1 | graphql schema resolver query mutation subscription dataloader
+GraphQL schemas define types and fields; resolvers fetch each field, risking N+1 queries solved by DataLoader batching. Clients request exact fields, avoiding over-fetching, but caching and rate limiting get harder than REST.
+
+## GraphQL Introspection Security Limits | graphql introspection depth limit complexity disable production security
+Introspection exposes the whole schema to tooling and attackers; disable it in production for private APIs. Depth and complexity limits plus persisted queries stop abusive nested queries.
+
+## gRPC Protocol Buffers Streaming | grpc protobuf streaming bidirectional http2 services contracts
+gRPC uses Protocol Buffers schemas and HTTP/2 for fast binary RPC with unary, server-streaming, client-streaming, and bidirectional modes. It suits internal microservices; browsers need gRPC-Web translation.
+
+## WebSocket Handshake Heartbeat Reconnect | websocket handshake ping pong heartbeat reconnect realtime socket
+WebSockets upgrade an HTTP connection to full-duplex messaging; ping/pong heartbeats detect dead peers behind proxies. Clients need reconnect with backoff and resync logic, since missed messages are not replayed automatically.
+
+## Server Sent Events SSE Streaming | server sent events sse event stream one way push browser
+Server-Sent Events stream one-way updates over plain HTTP with automatic browser reconnection and last-event-id resume. They fit feeds, notifications, and AI token streaming where client-to-server messages are unnecessary.
+
+## Long Polling Vs WebSockets Choice | long polling websocket polling realtime updates tradeoffs choice
+Long polling holds requests open until data arrives, working through restrictive proxies with simple HTTP. WebSockets win for high-frequency two-way traffic; SSE wins for server push; plain polling suffices for minute-level updates.
+
+## API Pagination Cursor Offset Keyset | pagination cursor offset keyset api pages stable large data
+Offset pagination skips rows and drifts when data changes; cursor or keyset pagination resumes after a stable sort key like created_at plus id. Cursors scale to millions of rows and stay consistent during inserts.
+
+## API Filtering Sorting Query Params | api filtering sorting query parameters fields search design
+Consistent query conventions—?status=open&sort=-created_at&fields=id,name—let clients filter, sort, and trim payloads predictably. Whitelist sortable and filterable fields to prevent expensive or leaking queries.
+
+## HATEOAS Hypermedia Links APIs | hateoas hypermedia links rest discoverable api responses controls
+HATEOAS responses include links to next actions, like cancel or pay, so clients navigate by relation names instead of hardcoding URLs. It is the least-adopted REST constraint but shines in long-lived public APIs.
+
+## API Versioning URL Header Sunset | api versioning url header deprecation sunset breaking changes
+Version in the URL (/v2/) is explicit and cache-friendly; header versioning keeps URLs clean but hides state. Publish deprecation timelines with Sunset headers and never break fields silently within a version.
+
+## OpenAPI Spec Code Generation | openapi swagger specification generate client server docs contract
+OpenAPI YAML describes paths, parameters, schemas, and security, generating docs, client SDKs, server stubs, and contract tests from one source. Keeping the spec as source of truth prevents docs drifting from reality.
+
+## JSON Schema Validation Payloads | json schema validation types required properties api input ajv
+JSON Schema declares types, required fields, patterns, and ranges for payloads, validated at the API boundary before business logic. Reject unknown properties where strictness matters and return field-level errors.
+
+## Content Types Multipart Form Data | multipart form data file upload boundary content type http
+Multipart/form-data encodes file uploads and mixed fields with boundary separators, while application/json suits structured data and x-www-form-urlencoded simple forms. Large files should use resumable or presigned direct-to-storage uploads.
+
+## Presigned URLs Direct Uploads | presigned url s3 direct upload download temporary signed storage
+Presigned URLs grant temporary upload or download access to object storage without exposing credentials, letting clients transfer files directly to S3. Set short expiry, content-length limits, and exact keys to prevent abuse.
+
+## HTTP2 Multiplexing HTTP3 QUIC | http2 multiplexing http3 quic udp streams head of line blocking
+HTTP/2 multiplexes many streams over one TCP connection with header compression; HTTP/3 runs on QUIC over UDP so packet loss blocks only one stream. Both require TLS in practice and cut page load latency.
+
+## TLS Handshake Certificate Chain Verify | tls handshake certificate chain sni alpn encryption negotiation
+TLS negotiates cipher suites, verifies the server certificate chain to a trusted root, checks hostname and expiry, and derives session keys via ephemeral Diffie-Hellman for forward secrecy. SNI selects the right certificate per domain; ALPN picks HTTP/2 or HTTP/3.
+
+## DNS Over HTTPS DoH DoT | dns over https doh dot encrypted resolver privacy cloudflare
+DNS over HTTPS and DNS over TLS encrypt lookups that were traditionally plaintext, hiding visited domains from network observers. They shift trust to the resolver provider and can bypass local filtering policies.
+
+## CDN Cache Purge Edge Rules | cdn cache purge edge ttl stale while revalidate cloudflare rules
+CDNs cache content at edge locations near users; purge APIs and short TTLs with stale-while-revalidate balance freshness and speed. Cache keys must vary on language or auth state to avoid serving private pages publicly.
+
+## Load Balancer Algorithms Health Checks | load balancer round robin least connections health check sticky sessions
+Load balancers spread traffic by round robin, least connections, or consistent hashing, removing unhealthy servers via health checks. Sticky sessions pin users to a server; stateless apps with shared session stores scale better.
+
+## Reverse Proxy Nginx Caddy Roles | reverse proxy nginx caddy tls termination routing compression cache
+Reverse proxies like Nginx and Caddy terminate TLS, route by host and path, compress, cache, and rate-limit in front of app servers. Caddy automates HTTPS certificates; Nginx offers deep tuning and modules.
+
+## Message Queues Kafka RabbitMQ SQS | message queue kafka rabbitmq sqs pub sub ordering delivery
+RabbitMQ routes messages with exchanges and acknowledgements; Kafka is a durable partitioned log consumers replay; SQS is managed AWS queuing with visibility timeouts. Choose by ordering, replay, and operational appetite.
+
+## Background Jobs Workers Cron Queues | background jobs worker queue cron sidekiq celery scheduled tasks
+Background job systems move slow work—email, reports, image processing—off request paths into workers with retries and scheduling. Cron triggers periodic jobs; idempotent handlers survive duplicate execution.
+
+## API Gateway Auth Throttling Routing | api gateway kong aws routing authentication throttling aggregation
+API gateways centralize authentication, rate limiting, routing, request transformation, and metrics for many backend services. They simplify clients but become critical infrastructure needing redundancy.
+
+## Service Discovery Consul DNS Internal | service discovery consul etcd dns internal services registry health
+Service discovery registers instances with health status so callers find live endpoints as containers scale and move, via DNS or APIs like Consul. Kubernetes Services provide this natively inside clusters.
+
+## Distributed Tracing OpenTelemetry Spans | distributed tracing opentelemetry spans trace id jaeger observability
+Distributed tracing follows one request across services with trace and span IDs, timing each hop to find latency culprits. OpenTelemetry standardizes instrumentation for traces, metrics, and logs across vendors.
+
+## Structured Logging Correlation IDs | structured logging json correlation id log levels observability search
+Structured JSON logs with timestamp, level, service, and correlation ID are searchable and alertable, unlike free-text lines. Never log passwords, tokens, or full card numbers; sample debug logs in production.
+
+
+## GPT Model Family Generations | gpt openai model generations chatgpt reasoning multimodal capabilities
+OpenAI's GPT family progressed from text completion to multimodal assistants with vision, voice, tool use, and reasoning variants that think longer before answering. Bigger and reasoning models cost more per token and suit hard tasks; mini models suit volume.
+
+## Claude Model Tiers Opus Sonnet Haiku | claude opus sonnet haiku anthropic tiers speed intelligence cost
+Anthropic tiers Claude as Haiku for fast cheap tasks, Sonnet as the balanced workhorse for coding and analysis, and Opus for deepest reasoning. Pick by task difficulty to control latency and API spend.
+
+## Gemini Models Flash Pro Ultra | gemini flash pro google models multimodal context window speed
+Google's Gemini Flash models prioritize speed and cost with huge context windows, while Pro models handle complex reasoning, coding, and multimodal analysis. Native audio, image, and video understanding suit media-heavy workflows.
+
+## Llama Open Weight Models Meta | llama meta open weights models local run license sizes
+Meta's Llama models are downloadable open-weight LLMs from small phone-sized to frontier-scale, runnable locally or on your servers. The community license restricts very large commercial deployments; quantization enables consumer GPUs.
+
+## Mistral Models European Open | mistral ai models mixtral open weights european api le chat
+Mistral AI offers efficient open-weight models like Mistral and Mixtral mixture-of-experts plus hosted APIs and Le Chat assistant. Apache licensing on many releases makes commercial self-hosting straightforward.
+
+## DeepSeek Reasoning Open Models | deepseek reasoning model open weights r1 math coding china
+DeepSeek released strong open-weight reasoning and coding models trained efficiently, popular for local deployment and cheap APIs. Data and hosting jurisdiction matter for sensitive workloads; self-hosting avoids sending data abroad.
+
+## Qwen Alibaba Multilingual Models | qwen alibaba models multilingual coding open weights sizes
+Alibaba's Qwen family spans tiny to huge open models strong in multilingual text, coding, and math, with vision and audio variants. They are frequent bases for fine-tunes and local inference.
+
+## Mixture Of Experts MoE Architecture | mixture of experts moe sparse routing parameters active compute
+Mixture-of-experts models route each token to a few specialist sub-networks, so total parameters are huge but active compute per token stays modest. They deliver frontier quality at lower inference cost, with higher memory needs.
+
+## Reasoning Models Chain Of Thought Compute | reasoning model chain of thought thinking tokens test time compute
+Reasoning models generate long internal chains of thought before answering, trading latency and tokens for accuracy on math, code, and planning. They still hallucinate and overthink simple questions, so route easy tasks to standard models.
+
+## Multimodal Models Vision Audio Video | multimodal model vision audio video image understanding ai input
+Multimodal models accept images, audio, video, and documents alongside text, enabling screenshot debugging, chart reading, and voice conversation. Resolution and frame sampling limit detail, so crop to the relevant region.
+
+## Context Window Long Document Use | context window long documents tokens needle retrieval lost middle
+Long context windows hold whole codebases or books, but models attend unevenly—details in the middle get lost, the lost-in-the-middle effect. Put key instructions at start and end, and summarize or retrieve for very large corpora.
+
+## RAG Chunking Embedding Retrieval Pipeline | rag chunking embeddings retrieval vector search grounding documents
+RAG splits documents into chunks, embeds them into vectors, retrieves nearest chunks per question, and feeds them to the model with citations. Chunk size, overlap, metadata filters, and reranking decide answer quality more than model choice.
+
+## Vector Search Cosine Similarity ANN | vector search cosine similarity approximate nearest neighbor hnsw index
+Embeddings place similar meanings near each other; cosine similarity measures angle between vectors, and HNSW indexes find approximate nearest neighbors fast at scale. Normalize vectors and match embedding model between indexing and querying.
+
+## Fine Tuning SFT LoRA Adapters | fine tuning sft lora adapter training dataset style behavior
+Supervised fine-tuning trains a model on example input-output pairs to lock in style, format, or domain behavior; LoRA trains small adapter matrices cheaply. It teaches behavior, not reliable new facts—use RAG for knowledge.
+
+## RLHF DPO Preference Alignment Training | rlhf dpo preference alignment human feedback reward model training
+RLHF trains a reward model from human rankings then optimizes the model toward preferred answers; DPO does it directly from preference pairs more simply. Alignment improves helpfulness and safety but can cause sycophancy and refusals.
+
+## AI Agents Tool Use Function Calling | ai agent tool use function calling planning loop actions api
+Tool-using agents let models call functions—search, code execution, APIs—observe results, and iterate toward a goal. Guardrails, spending limits, and human approval for irreversible actions prevent runaway loops and costly mistakes.
+
+## MCP Model Context Protocol Servers | mcp model context protocol servers tools anthropic integrations
+Model Context Protocol standardizes how AI apps connect to tools and data sources, so one MCP server works across Claude, editors, and agents. Treat third-party servers as code with your credentials: vet permissions carefully.
+
+## Prompt Injection Attack Defense AI | prompt injection attack jailbreak untrusted content defense llm security
+Prompt injection hides instructions in webpages, documents, or emails that the model then follows against the user. Defenses: treat retrieved content as data, least-privilege tools, confirmation for sensitive actions, and output filtering.
+
+## System Prompts Roles Instructions Hierarchy | system prompt roles instructions developer user hierarchy model behavior
+Chat models follow a hierarchy: system instructions outrank developer, which outrank user, which outrank tool content. Put durable persona, constraints, and output formats in system prompts; user prompts carry the task.
+
+## Few Shot Examples Prompt Patterns | few shot examples prompt pattern demonstration format classification
+Few-shot prompting shows several input-output examples so the model copies format, tone, and labeling rules without training. Choose diverse, correct examples covering edge cases; order can bias results.
+
+## Structured Outputs JSON Mode Schemas | structured outputs json mode schema function calling parse reliable
+Structured output modes constrain models to valid JSON matching a schema, essential for pipelines, extraction, and tool arguments. Validate anyway, keep schemas simple, and handle refusals or truncated outputs.
+
+## AI Code Generation Copilot Workflows | ai code generation workflow tests review diff small changes
+Effective AI coding works in small diffs with tests: describe the change, let the model edit, run tests, review like a junior's pull request. Give repo context and conventions; never merge unreviewed generated code handling auth or money.
+
+## Image Generation Diffusion Steps CFG | diffusion image generation steps cfg sampler seed prompt negative
+Diffusion image models denoise random noise into pictures guided by prompts; steps trade speed for detail, CFG scales prompt adherence, and seeds reproduce results. Negative prompts and aspect ratios shape composition in local tools.
+
+## ControlNet Pose Depth Guidance Images | controlnet pose depth canny guidance stable diffusion control
+ControlNet conditions image generation on pose skeletons, depth maps, edges, or segmentation, preserving layout while changing style. It enables consistent characters, product mockups, and architectural renders.
+
+## LoRA Image Style Character Training | lora image training style character trigger word dataset captions
+Image LoRAs train small adapters on 10-50 captioned images to reproduce a style, character, or product in Stable Diffusion. Over-training burns in backgrounds; use regularization images and modest weights at inference.
+
+## AI Video Generation Text To Video Models | ai video generation text to video sora veo runway clips physics
+Text-to-video models generate short clips from prompts or images, improving in physics, consistency, and length each generation. Costs per second are high; plan shots, generate variations, and edit traditionally.
+
+## Voice Cloning TTS Quality Consent | voice cloning text to speech consent watermark impersonation ethics
+Modern TTS clones a voice from seconds of audio with natural prosody in many languages. Legit uses need consent and disclosure; family code words and callback verification defeat voice-clone scams.
+
+## Speech To Text Diarization Subtitles | speech to text diarization speaker labels subtitles transcription accuracy
+Transcription services add speaker diarization, timestamps, punctuation, and custom vocabulary for names and jargon. Accuracy drops with crosstalk, accents, and noise; a good microphone beats model upgrades.
+
+## OCR Document AI Extraction Invoices | ocr document ai extraction invoices receipts tables forms parse
+Document AI combines OCR with layout understanding to extract fields and tables from invoices, receipts, and forms into structured data. Validate totals and dates, and keep human review for financial records.
+
+## AI Search Deep Research Agents | deep research ai agent browsing citations report investigation synthesis
+Deep research agents plan sub-questions, browse many sources, and synthesize cited reports over minutes. They accelerate literature reviews and market scans but can cite weak sources, so spot-check key claims.
+
+## Local LLM Inference Ollama LMStudio | local llm ollama lm studio run models offline privacy gpu
+Ollama and LM Studio run open models locally with simple downloads and chat UIs, keeping data private and costs at electricity. Model size must fit RAM or VRAM; quantized 7-14B models suit most laptops.
+
+## Quantization Formats GGUF AWQ GPTQ | quantization gguf awq gptq int4 int8 model size quality tradeoff
+Quantization compresses model weights to 4 or 8 bits, shrinking memory roughly 4x from FP16 with small quality loss at Q4_K_M and above. GGUF serves CPU and Apple Silicon; AWQ and GPTQ target NVIDIA GPUs.
+
+## GPU VRAM Model Size Calculator Rule | vram model size billion parameters gigabytes rule thumb inference
+Rough rule: FP16 needs about 2GB per billion parameters, INT8 about 1GB, INT4 about 0.5GB, plus context and overhead. A 14B model at Q4 fits in roughly 8-10GB, suiting many consumer GPUs.
+
+## AI Hallucination Verification Workflow | hallucination verify citations sources fact check ai answers workflow
+Verify AI claims by asking for sources, opening them, cross-checking numbers in primary documents, and testing code. Fluent confidence correlates poorly with truth, especially for citations, dates, and niche facts.
+
+## AI Bias Fairness Dataset Audits | ai bias fairness dataset audit discrimination model outcomes testing
+Models inherit biases from training data and objectives, skewing hiring, lending, and image generation. Audit outcomes by group, balance datasets, and keep humans accountable for consequential decisions.
+
+## AI Copyright Training Data Licensing | ai copyright training data licensing fair use output ownership law
+Training on copyrighted works and ownership of AI outputs remain legally contested across jurisdictions, with lawsuits ongoing. Commercial users should check provider indemnification, licenses, and disclosure rules for generated media.
+
+## Synthetic Media Watermarking C2PA Provenance | watermark c2pa provenance synthetic media authenticity credentials detection
+C2PA content credentials cryptographically sign media origin and edits; invisible watermarks like SynthID mark AI outputs. Detection tools are unreliable alone—provenance and source verification beat guessing.
+
+## AI Automation Workflow n8n Agents | n8n automation workflow ai nodes integrations self host zapier alternative
+n8n is a node-based automation platform, self-hostable, connecting APIs, databases, and AI models into workflows with code steps. It suits technical users wanting control without per-task pricing.
+
+## Embeddings Models Choosing Dimensions | embedding model dimensions choose multilingual retrieval cost api
+Embedding models differ in dimensions, language coverage, context length, and cost; larger vectors store more nuance but cost storage and search time. Benchmark on your own queries before committing an index.
+
+## Token Pricing Cost Estimation APIs | token pricing api cost input output estimate budget llm usage
+API pricing charges per million input and output tokens, with output usually several times pricier and cached inputs discounted. Estimate cost from average prompt and answer lengths before launching features to users.
+
+
+## Scenario Bank Text Fraud Alert Fake | bank text fraud alert scam smishing verify number call back
+A text claiming fraud with a link is likely smishing; never tap it—call the number on your card or open the bank app directly. Real banks rarely ask for full card numbers, PINs, or codes by text.
+
+## Scenario CEO Email Wire Transfer Fraud | ceo fraud wire transfer business email compromise bec verify callback
+Urgent CEO emails requesting secret wire transfers or gift cards are business email compromise, often from lookalike domains. Verify by phone on a known number and require dual approval for payments above a threshold.
+
+## Scenario MFA Fatigue Push Bombing | mfa fatigue push bombing authenticator approve attack number matching
+Attackers with a stolen password spam MFA push approvals hoping you tap approve to stop them. Deny unexpected prompts, report them, change the password, and enable number matching or hardware keys.
+
+## Scenario SIM Swap Phone Number Hijack | sim swap hijack phone number port fraud carrier pin protect
+In a SIM swap, criminals port your number to their SIM to intercept bank codes. Set a carrier port-out PIN, use authenticator apps or passkeys instead of SMS, and act fast if service suddenly dies.
+
+## Scenario QR Code Parking Meter Scam | qr code scam parking quishing fake sticker payment fraud
+Fake QR stickers on parking meters and menus lead to lookalike payment sites harvesting cards. Check for sticker tampering, prefer official apps, and verify the domain before paying.
+
+## Scenario Tech Support Popup Scam | tech support scam popup microsoft call remote access fraud
+Popups claiming virus infection with a phone number are scams; Microsoft and Apple never demand calls or gift-card payment. Close the tab with Task Manager if needed, never grant remote access, and run a real scan.
+
+## Scenario Crypto Investment Pig Butchering | pig butchering crypto investment scam romance whatsapp returns fake
+Pig butchering builds trust over weeks, shows fake trading profits, then demands fees to withdraw. Guaranteed returns, pressure to move off-platform, and withdrawal fees are definitive red flags.
+
+## Scenario Romance Scam Money Requests | romance scam dating money emergency military overseas fraud
+Romance scammers use stolen photos, avoid video calls, and invent emergencies needing wire, crypto, or gift cards. Reverse-image-search profile photos and never send money to someone unmet in person.
+
+## Scenario Job Offer Check Deposit Scam | job scam fake check deposit equipment purchase overpayment fraud
+Fake employers send checks for equipment and ask you to forward part to a vendor; the check bounces and you owe the bank. Legitimate employers never require buying gear with personal funds from a mailed check.
+
+## Scenario Rental Listing Deposit Scam | rental scam listing deposit landlord abroad zillow fake house
+Scammers copy real listings, price below market, and demand deposits before viewing because the owner is abroad. Tour in person, verify ownership records, and never wire deposits sight unseen.
+
+## Scenario Package Delivery Text Scam | package delivery text scam usps fedex fee link smishing
+Delivery texts demanding small redelivery fees steal card details on fake carrier sites. Track packages only via the carrier site you navigate to yourself with the real tracking number.
+
+## Scenario Grandparent Emergency Voice Clone | grandparent scam voice clone emergency bail money family code
+AI voice clones impersonate grandchildren in emergencies asking for bail or hospital money via wire or gift cards. Establish a family code word and call the person back on their known number.
+
+## Scenario Account Takeover Recovery Steps | account takeover hacked recovery secure email change passwords sessions
+After a takeover, secure email first, then reset passwords from a clean device, revoke sessions, re-enable MFA, and check forwarding rules attackers add. Notify contacts, review financial accounts, and preserve evidence.
+
+## Scenario Ransomware Note First Response | ransomware note response isolate disconnect backup negotiate decrypt
+On finding a ransomware note, disconnect from network immediately, photograph the note, do not pay or delete files, and call IT or law enforcement. Restore from offline backups after confirming the entry point is closed.
+
+## Scenario Lost Phone Remote Lock Wipe | lost phone find my lock wipe erase stolen iphone android steps
+Use Find My iPhone or Find My Device to lock, display a callback number, and erase as last resort; suspend the carrier line and change key passwords. Erasing stops location tracking, so lock first while searching.
+
+## Scenario Public WiFi Banking Safety | public wifi banking safety vpn https evil twin hotspot risk
+Modern HTTPS protects banking on public Wi-Fi, but evil-twin hotspots and fake portals still phish credentials. Prefer mobile data or a trusted VPN for sensitive tasks and verify network names with staff.
+
+## Scenario Password Reuse Credential Stuffing | credential stuffing password reuse breach bots unique passwords manager
+Attackers replay breached email-password pairs across sites automatically; one reused password cascades into banking and email. Unique passwords per site plus MFA or passkeys neutralize stuffing.
+
+## Scenario Breach Notification What To Do | data breach notification letter credit freeze monitoring steps response
+After a breach notice, change that password and any reused ones, enable MFA, place free credit freezes at Equifax, Experian, and TransUnion, and watch statements. Enroll in offered monitoring but freezes prevent new-account fraud better.
+
+## Scenario Insider Data Exfiltration Signs | insider threat data exfiltration usb cloud upload monitoring dlp
+Warning signs include mass downloads before resignation, personal cloud uploads, and access outside job scope. Data loss prevention tools, least privilege, and prompt access revocation at exit limit damage.
+
+## Scenario Supply Chain Software Compromise | supply chain attack software update compromised vendor dependency security
+Supply chain attacks poison trusted updates or libraries, as in SolarWinds and npm compromises, infecting thousands downstream. Pin dependencies, verify signatures and checksums, and monitor vendor advisories.
+
+## Scenario Zero Day Exploit Patch Urgency | zero day exploit vulnerability patch emergency update mitigation exposure
+A zero-day is exploited before a patch exists; mitigate by disabling the feature, restricting access, and patching the moment fixes ship. Internet-facing systems get emergency change priority over routine schedules.
+
+## Scenario Phishing Attachment Macro Malware | phishing attachment macro enable content word excel malware invoice
+Malicious Office attachments urge enabling macros to view invoices, launching malware downloaders. Modern Office blocks internet macros by default; verify unexpected attachments with the sender by another channel.
+
+## Scenario Watering Hole Website Compromise | watering hole attack compromised website industry target drive by
+Watering-hole attacks compromise sites a target group frequents, exploiting browsers or prompting fake updates. Keep browsers patched, use content blockers, and treat unexpected update prompts as hostile.
+
+## Scenario Evil Maid Physical Access Tamper | evil maid physical access laptop tamper encryption secure boot protect
+Physical access to an unattended laptop risks tampered bootloaders and keyloggers; full-disk encryption with a strong pre-boot passphrase and Secure Boot mitigate. Travel with devices in hand luggage and inspect ports.
+
+## Scenario Bluetooth Tracking AirTag Stalking | airtag tracking stalking unknown tracker alert iphone android safety
+Phones alert to unknown AirTags or trackers moving with you; use the alert to play a sound, locate, and disable by removing the battery. If unsafe, go to a public place or police rather than home.
+
+## Scenario Smart Camera Hacked Privacy | smart camera hacked privacy password default iot webcam secure
+Compromised cameras often use default or reused passwords and outdated firmware. Change credentials, enable MFA, update firmware, segment IoT on a guest network, and cover indoor cameras when unused.
+
+## Scenario Kids Online Grooming Sextortion | sextortion grooming kids online safety report ncmec help teens
+Sextortion targets teens with fake peers who solicit images then blackmail; stop contact, do not pay, preserve evidence, and report to platform, police, and NCMEC CyberTipline. Reassure the child it is a crime against them, not their shame.
+
+## Scenario Identity Theft Tax Refund Fraud | identity theft tax refund fraud irs pin freeze report recovery
+Tax identity theft files a fake return for your refund; respond to IRS letters, file Form 14039, get an IP PIN, and freeze credit. E-file early each year to beat fraudsters to your SSN.
+
+## Scenario Deepfake Video Call Finance Scam | deepfake video call finance scam cfo transfer verification callback
+Deepfake video calls have impersonated executives to authorize multimillion transfers with multiple fake participants. Require callback verification and dual authorization for payments regardless of who appears on screen.
+
+## Scenario Password Manager Vault Compromise | password manager compromise master password breach rotate critical accounts
+If a vault is compromised, change the master password, rotate banking, email, and work credentials first, and reissue MFA seeds. Strong unique master passwords and hardware-key MFA make vault breaches far less likely.
+
+## Troubleshoot Phone Won't Charge Cable Port | phone wont charge cable port lint wireless charging fix battery
+Try a known-good cable and brick, clean lint from the port with a wooden toothpick powered off, and test wireless charging to isolate port versus battery. Swollen batteries, heat, or liquid warnings mean stop and seek repair.
+
+## Troubleshoot iPhone Face ID Not Working | face id not working iphone true depth camera reset attention fix
+Clean the TrueDepth camera area, remove obstructing cases or screen protectors, confirm Face ID is on for unlock, and reset Face ID in Settings. Water damage or a cracked sensor area needs Apple repair; passcode still works.
+
+## Troubleshoot Android Apps Keep Crashing | android apps crashing webview cache update play services fix
+Clear the crashing app's cache, update the app and Android System WebView, restart, then clear app data or reinstall if needed. Mass crashes after an update often trace to WebView or Play Services.
+
+## Troubleshoot Laptop Battery Swollen Bulging | swollen battery laptop bulging trackpad fire risk disposal replace
+A bulging case, lifted trackpad, or rocking laptop signals a swollen lithium battery—stop using and charging it, keep it away from flammables, and get professional replacement. Never puncture or mail a swollen battery.
+
+## Troubleshoot PC Random Restarts Shutdowns | pc random restart shutdown overheating psu ram event viewer fix
+Check temperatures, reseat RAM, test memory, inspect Event Viewer critical errors, and suspect an aging power supply under load. Disable automatic restart to see blue-screen codes instead of silent reboots.
+
+## Troubleshoot Monitor Flickering Lines Artifacts | monitor flickering lines artifacts cable refresh rate gpu driver fix
+Swap the cable and port, lower refresh rate, update or roll back GPU drivers, and test another display to isolate panel versus graphics card. Artifacts in BIOS or screenshots point to GPU; only on one monitor points to panel or cable.
+
+## Troubleshoot Headphones One Side Silent | headphones one side not working balance jack bluetooth reset fix
+Check balance settings, clean the jack, test another device, and reset Bluetooth pairing; wired buds often fail at the plug strain relief. Mono audio settings in accessibility can also mask a dead channel.
+
+## Troubleshoot Smart TV Apps Won't Load | smart tv apps wont load cache update network dns reset fix
+Power-cycle by unplugging 60 seconds, update TV firmware and apps, clear app cache where available, and test wired ethernet. Old smart TVs lose app support; a streaming stick restores current apps cheaply.
+
+## Troubleshoot Router Internet Light Red | router red light no internet modem isp outage reboot signal fix
+Reboot modem then router waiting between, check coax or fiber connections and ISP outage maps, and connect directly to the modem to isolate. Persistent red light with good cabling means ISP line or provisioning fault.
+
+## Troubleshoot Printer Paper Jam Ghost Jobs | printer paper jam ghost print jobs spooler clear queue fix
+Cancel all jobs, stop the print spooler and clear its folder on Windows, remove jammed paper in the feed direction, and check for torn scraps on rollers. Ghost jobs usually come from another device on the network still queued.
+
+## Troubleshoot Scanner Not Detected Computer | scanner not detected driver twain wia network scan fix
+Confirm power and USB or network connection, install the maker's full driver package, and try the OS scan app to isolate software. Network scanners need the computer and scanner on the same subnet without VPN interference.
+
+## Troubleshoot External Drive Not Showing | external hard drive not showing disk management initialize letter fix
+Check Disk Management or Disk Utility for the drive, try another cable, port, and computer, and assign a drive letter if missing. Never initialize a drive with data you need—that erases partition information.
+
+## Troubleshoot USB Device Not Recognized | usb device not recognized descriptor failed driver power fix windows
+Try other ports and cables, uninstall the unknown device in Device Manager and rescan, and disable USB selective suspend for flaky peripherals. Front-panel ports and unpowered hubs cause undervoltage failures.
+
+## Troubleshoot Webcam Image Blurry Dark | webcam blurry dark lighting focus privacy cover clean lens fix
+Clean the lens, remove protective film, face a window or lamp rather than sitting backlit, and check focus and exposure settings in the camera app. Virtual background effects and beauty filters soften image quality.
+
+## Troubleshoot Echo Feedback On Calls | echo feedback video call speakers microphone loop headphones fix
+Echo comes from speakers feeding the microphone; headphones fix it instantly, and muting when not speaking helps groups. Disable duplicate audio devices and enable echo cancellation in the meeting app.
+
+## Troubleshoot Bluetooth Audio Stuttering Lag | bluetooth audio stuttering lag interference codec distance fix headphones
+Move the source closer, remove obstructions and USB 3 interference, forget and re-pair, and update firmware on both ends. Video lip-sync lag improves with low-latency codecs like aptX LL or LE Audio where supported.
+
+## Troubleshoot GPS Location Wrong Phone | gps location wrong inaccurate maps compass calibration permissions fix
+Enable precise location permission, toggle location services, calibrate compass with figure-eights, and step outdoors away from buildings and metal. VPNs and IP-based location confuse some apps despite good GPS.
+
+## Troubleshoot Email Not Sending Stuck Outbox | email not sending stuck outbox smtp attachment size server fix
+Large attachments, wrong SMTP settings, or a stuck message block the outbox; delete or move the stuck mail, verify outgoing server and port 587 with authentication. Check provider status and whether the account hit sending limits.
+
+## Troubleshoot Cloud Sync Conflicts Duplicates | cloud sync conflict duplicate files onedrive dropbox icloud resolve
+Sync conflicts create conflicted copies when two devices edit offline; compare timestamps, merge manually, and let one device finish syncing before editing elsewhere. Pause sync during huge reorganizations to avoid storms.
+
+## Troubleshoot Game Stuttering Frame Drops | game stuttering fps drops shader compile thermal ram vram fix
+Update GPU drivers, watch temperatures and VRAM usage, close overlays and browsers, and lower texture or shadow settings first. Shader compilation stutters fade after first runs; inconsistent frame times matter more than average FPS.
+
+## Troubleshoot Console Overheating Shutdown | console overheating ps5 xbox shutdown ventilation dust cleaning fix
+Give consoles open airflow, clean vents and fan intakes, keep them off carpet and out of closed cabinets, and rebuild database or clear cache if crashes persist. Repeated thermal shutdowns after cleaning suggest dried thermal paste or fan failure.
+
+## Troubleshoot Smartwatch Battery Sync Issues | smartwatch battery drain sync notifications bluetooth reset pairing fix
+Restart watch and phone, update both, check notification permissions, and unpair-repair as last resort to rebuild sync. Always-on display, continuous SpO2, and weak phone signal are top battery drains.
+
+## Troubleshoot Earbuds Case Not Charging | earbuds case not charging contacts reset one bud silent fix
+Clean charging contacts with dry cotton swab, reseat buds, try another cable, and reset the case per maker instructions. One silent bud often needs re-pairing after fully charging both.
+
+## Troubleshoot Car Bluetooth Calls Dropping | car bluetooth disconnect calls phone update forget pair infotainment fix
+Delete the pairing on both phone and car, re-pair, update phone OS and car firmware, and disable battery optimization for Bluetooth services on Android. Conflicts arise when two phones compete for the car.
+
+## Troubleshoot Home WiFi Dead Zones Rooms | wifi dead zone rooms mesh node placement wired backhaul fix
+Map weak rooms, move the router centrally and high, add mesh nodes halfway to dead zones, and prefer wired backhaul between nodes. Mirrors, aquariums, and masonry block signal; 2.4GHz reaches farther than 5 or 6GHz.
+
+## Troubleshoot Slow File Transfers Network | slow file transfer nas network gigabit smb cable speed fix
+Verify gigabit link speed on both ends, use wired connections, test with a large single file, and check NAS disk health and SMB version. Wi-Fi, powerline adapters, and USB 2 enclosures are usual bottlenecks.
+
+## Troubleshoot Frozen Unresponsive Tablet | tablet frozen unresponsive force restart buttons battery drain fix
+Force restart with the maker's button combo—often power plus volume up for 10-20 seconds—then update OS and remove misbehaving apps. A tablet frozen at the logo after updates may need recovery mode restore.
+
+## Troubleshoot Keyboard Typing Wrong Characters | keyboard wrong characters layout language numlock stuck keys fix
+Wrong symbols usually mean a switched layout—check the language indicator and Windows key plus space—or NumLock on compact laptops. Stuck modifiers from accessibility Sticky Keys cause shortcuts instead of letters.
+
+## Troubleshoot Display Colors Washed Out HDR | display washed out colors hdr calibration rgb range monitor settings fix
+Match output dynamic range full versus limited between GPU and monitor, disable HDR for SDR desktop if colors wash out, and calibrate brightness and gamma. Wrong color profile assignments tint whites pink or green.
+
+## Troubleshoot App Notifications Not Arriving | notifications not arriving do not disturb battery optimization permissions fix
+Check per-app notification permission, Do Not Disturb or Focus schedules, battery optimization exemptions on Android, and background refresh on iPhone. Aggressive OEM battery savers kill messaging apps until whitelisted.
+
+
+## Matter Thread Smart Home Standard | matter thread smart home standard interoperability apple google amazon
+Matter is the cross-brand smart-home protocol backed by Apple, Google, Amazon, and Samsung, running over Wi-Fi, Ethernet, and low-power Thread mesh. Multi-admin lets one device join several ecosystems; a Thread border router connects Thread devices to the home network.
+
+## Zigbee Z-Wave Protocols Compared | zigbee zwave protocol mesh hub sensors frequency range compare
+Zigbee (2.4GHz) powers cheap sensors and bulbs from IKEA, Philips Hue, and Aqara; Z-Wave (sub-GHz) penetrates walls better with stricter certification and pricier devices. Both mesh through mains-powered nodes and need a hub or coordinator.
+
+## Smart Bulbs Vs Smart Switches Choice | smart bulb smart switch dimmer choice wiring neutral wire lighting
+Smart bulbs give color and per-lamp control but die when the wall switch is off; smart switches keep normal bulbs and guest-friendly control but need neutral wires in many homes. Switches suit ceiling lights, bulbs suit lamps and accents.
+
+## Smart Thermostat Learning Schedules | smart thermostat nest ecobee learning schedule sensors hvac savings
+Smart thermostats like Nest and Ecobee learn schedules, use occupancy and room sensors, and report energy use; Ecobee's remote sensors fix hot and cold rooms. Check HVAC compatibility—C-wire or power adapter—before buying.
+
+## Video Doorbell Wired Battery Types | video doorbell ring nest wired battery chime transformer subscription
+Wired doorbells record continuously with pre-roll and ring existing chimes; battery models install anywhere but wake on motion and need recharging. Subscriptions gate history and smart alerts on Ring and Nest; local-storage brands avoid fees.
+
+## Smart Lock Keypad Fingerprint Types | smart lock keypad fingerprint auto lock codes guest access door
+Smart locks add keypads, fingerprints, auto-lock, and temporary guest codes; retrofit models keep existing deadbolts, full replacements look cleaner. Keep a physical key or battery backup method for dead-battery lockouts.
+
+## Smart Security Cameras Local Cloud | security camera local storage cloud subscription rtsp poe wired wireless
+Wired PoE cameras record reliably to a local NVR without subscriptions or Wi-Fi congestion; battery Wi-Fi cams install easily but miss events and need charging. RTSP and ONVIF support free you from vendor apps.
+
+## Leak Sensors Water Shutoff Valves | leak sensor water shutoff valve flood prevention insurance smart home
+Puck leak sensors under sinks and water heaters alert phones early; motorized shutoff valves on the main line stop floods automatically. Insurers sometimes discount premiums for monitored water protection.
+
+## Smart Smoke CO Detectors Alerts | smart smoke detector carbon monoxide nest protect alerts phone expiry
+Smart smoke and CO alarms send phone alerts, announce the room and hazard, and self-test sensors, but still expire after about 10 years. Interconnected hardwired units alarm house-wide, required by many codes.
+
+## Presence Sensors mmWave Occupancy | presence sensor mmwave occupancy still detection automation lights rooms
+mmWave presence sensors detect still occupants by radar, unlike PIR motion sensors that miss a person reading on a couch. They enable lights and HVAC that follow real occupancy, with zones to ignore fans and pets.
+
+## Smart Plugs Energy Monitoring Uses | smart plug energy monitoring outlet schedule appliance power meter
+Smart plugs switch lamps and appliances remotely, schedule routines, and meter energy to find phantom loads and failing appliances. Respect wattage ratings—space heaters and AC units need heavy-duty rated plugs.
+
+## Robot Vacuum Mapping Mop Docks | robot vacuum lidar mapping mop dock self empty roborock roomba
+Lidar robot vacuums map rooms, vacuum in rows, avoid obstacles, and self-empty into docks; combo models mop with spinning pads and dock washing. Maintenance means filters, brushes, and emptying dirty water despite automation claims.
+
+## Smart Garage Door Openers Retrofit | smart garage door opener myq ratgdo retrofit alerts close remote
+Smart garage controllers add phone control, left-open alerts, and auto-close schedules; Chamberlain myQ restricts third-party integrations, while ratgdo restores local control. Photo-eye sensors and battery backup remain safety essentials.
+
+## Smart Blinds Shades Motorized Retrofit | smart blinds shades motorized lutron ikea retrofit sunrise automation
+Motorized shades automate sunrise wake-ups, glare control, and privacy; Lutron Serena is premium and quiet, IKEA FYRTUR budget Zigbee, and retrofit motors turn existing blinds. Measure precisely—shades are often custom and non-returnable.
+
+## Whole Home Audio Sonos AirPlay2 | sonos whole home audio speakers airplay chromecast multiroom sync
+Sonos, AirPlay 2, and Chromecast audio group speakers room by room with synchronized playback and streaming service integration. Wired Ethernet or strong Wi-Fi prevents dropouts; soundbars anchor TV rooms.
+
+## Smart TV Platforms Roku Google Apple | smart tv platform roku google tv apple tv fire tv interface ads
+Roku is simple and neutral, Google TV recommends heavily, Apple TV is fast, private, and pricey, and Fire TV pushes Amazon content. A streaming box upgrades an old TV and isolates ads from the panel.
+
+## Voice Assistant Routines Scenes Design | voice assistant routines scenes alexa google homekit automation triggers
+Routines chain actions on triggers—time, phrase, sensor, location—like Good Night locking doors, arming alarms, and dimming lights. Scenes set groups of devices to states; name them naturally for voice recall.
+
+## HomeKit Secure Video Apple Ecosystem | homekit secure video apple icloud camera hub homepod automation
+HomeKit Secure Video analyzes camera footage on a Home hub and stores encrypted clips in iCloud, avoiding vendor clouds. It requires Apple TV or HomePod as hub and compatible cameras, with limited model choice.
+
+## Alexa Echo Devices Hub Features | alexa echo show dot hub zigbee matter routines skills amazon
+Echo speakers and displays run Alexa, control smart homes, and newer models include Zigbee, Matter, and Thread hub radios. Skills extend abilities; voice purchasing and drop-in need household privacy settings review.
+
+## Google Nest Hub Displays Assistant | google nest hub display assistant routines cameras photos home control
+Nest Hub displays show cameras, timers, recipes, and home controls with Google Assistant and Matter hub functions. Sleep sensing on some models tracks bedside movement and snoring without wearables.
+
+## Smart Irrigation Controllers Weather | smart irrigation controller rachio weather skip zones sprinklers water saving
+Smart sprinkler controllers like Rachio skip watering for rain, adjust by soil and plant type per zone, and alert on broken heads via flow sensors. They save water and prevent fines during restrictions.
+
+## Smart Home Network Segmentation IoT | iot vlan guest network segmentation smart home security isolate devices
+Put IoT devices on a guest SSID or VLAN so a hacked bulb cannot reach laptops and NAS, while allowing only needed hub traffic. Change default passwords, disable UPnP, and update firmware routinely.
+
+## Energy Monitoring Home Panels Sense | home energy monitor sense emporia panel circuits electricity usage
+Panel energy monitors clamp current transformers on mains and circuits, identifying appliances and tracking solar production in apps. Emporia Vue is budget-friendly; Sense uses machine learning device detection with mixed accuracy.
+
+## Smart Appliances Fridge Washer Value | smart appliances refrigerator washer oven app alerts diagnostics value
+Connected appliances send cycle-complete alerts, diagnostics, and remote preheat; leak and filter reminders add real value. Screens on fridges age poorly, and basic reliability beats smart features in buying decisions.
+
+## Universal Remotes Harmony SofaBaton | universal remote harmony sofabaton activities infrared hub home theater
+Activity-based universal remotes power and switch TV, receiver, and streamer with one button via IR blaster hubs. Logitech Harmony is discontinued; SofaBaton and SwitchBot Hub fill the gap with app setup.
+
+## Resistors Color Codes Wattage Tolerance | resistor color code ohms tolerance wattage electronics component reading
+Resistors limit current, valued in ohms with color bands for digits, multiplier, and tolerance—gold 5%, brown 1%. Choose wattage above dissipated power P=I²R with margin, or they overheat and drift.
+
+## Capacitors Types Electrolytic Ceramic | capacitor electrolytic ceramic tantalum capacitance voltage polarity esr
+Capacitors store charge, smoothing power supplies and coupling signals; electrolytics are polarized and age by drying out, ceramics are stable and nonpolar. Voltage rating must exceed circuit voltage, and bulging tops signal failure.
+
+## Inductors Coils Magnetic Storage | inductor coil henry magnetic field buck converter choke electronics
+Inductors resist current changes, storing energy magnetically for filters, buck converters, and RF tuning. Saturation current and DC resistance matter; exceeding saturation collapses inductance and spikes current.
+
+## Diodes Rectifiers LEDs Zener Schottky | diode rectifier led zener schottky forward voltage electronics
+Diodes conduct one way: rectifiers convert AC to DC, LEDs emit light needing current-limiting resistors, Zeners regulate voltage in reverse breakdown, and Schottkys drop less voltage for efficiency. Observe polarity markings.
+
+## Transistors MOSFET BJT Switching Amplifying | transistor mosfet bjt switch amplifier gate base electronics control
+Transistors switch and amplify: BJTs are current-controlled, MOSFETs voltage-controlled with very low on-resistance for power switching. Logic-level MOSFETs fully turn on from 3.3 or 5V microcontroller pins.
+
+## Integrated Circuits OpAmps Timers Logic | integrated circuit opamp 555 timer logic gates chip packages
+ICs package transistors into functions—op-amps amplify analog signals, 555 timers oscillate and delay, logic gates compute. Check pinouts, supply rails, and ESD handling before powering.
+
+## Microcontrollers Arduino ESP32 RaspberryPi Pico | microcontroller arduino esp32 pico gpio pwm adc projects boards
+Microcontrollers run one program directly on hardware with GPIO, PWM, ADC, and interrupts; Arduino suits beginners, ESP32 adds Wi-Fi and Bluetooth, Pico is cheap and fast. They boot instantly unlike Linux single-board computers.
+
+## Raspberry Pi Single Board Computer Uses | raspberry pi single board computer linux gpio projects server media
+Raspberry Pi is a credit-card Linux computer for servers, media centers, retro gaming, and GPIO projects. Models differ in RAM and ports; use quality power supplies and SSDs to avoid SD-card corruption.
+
+## Sensors Temperature Humidity Pressure IMU | sensors temperature humidity pressure imu accelerometer gyroscope electronics
+Common sensors measure temperature and humidity (DHT, BME280), pressure, light, distance, and motion via accelerometer-gyroscope IMUs. I2C and SPI buses connect them; calibration and placement decide accuracy.
+
+## Motors DC Stepper Servo Control | motor dc stepper servo driver pwm steps torque robotics electronics
+DC motors spin fast with PWM speed control, steppers move precise increments for 3D printers and CNC, and servos hold commanded angles for steering and arms. Drivers like TB6612 and TMC2209 handle current motors need.
+
+## Batteries 18650 LiPo Voltage Safety | 18650 lipo battery voltage capacity discharge c rating safety charging
+18650 lithium cells power flashlights, laptops, and packs at 3.7V nominal; LiPo packs rate discharge in C multiples of capacity. Charge with proper lithium chargers, never below about 3V per cell, and store at partial charge.
+
+## Power Supplies Bench Linear Switching | bench power supply linear switching ripple current limit electronics lab
+Bench supplies provide adjustable voltage with current limiting to test circuits safely; linear types are quiet but hot, switchers efficient with some ripple. Set current limit before connecting unknown boards.
+
+## Multimeter Measuring Voltage Continuity Current | multimeter measure voltage continuity resistance current probe safety
+A multimeter measures voltage in parallel, resistance and continuity unpowered, and current in series—wrong jack placement blows fuses. CAT ratings indicate safety for mains work; auto-ranging simplifies reading.
+
+## Oscilloscope Waveforms Probing Basics | oscilloscope waveform probe bandwidth trigger signal electronics debug
+Oscilloscopes plot voltage over time, revealing noise, PWM, clock signals, and glitches multimeters miss. Bandwidth should exceed signal frequency several times; compensate probes and mind ground-lead inductance.
+
+## Soldering Iron Technique Joints Flux | soldering iron technique flux joint temperature tinning electronics repair
+Good solder joints need clean surfaces, flux, enough heat to flow shiny fillets, and no movement while cooling. Lead-free solder needs higher temperatures; a temperature-controlled iron and brass wool cleaner transform results.
+
+## PCB Design Layers Traces Ground Planes | pcb design layers trace width ground plane vias kicad fabrication
+PCB design in KiCad routes traces sized for current, uses ground planes for noise control, and places decoupling capacitors near chips. Fabrication houses like JLCPCB and PCBWay make boards cheaply from Gerber files.
+
+## Breadboards Prototyping Jumper Wires | breadboard prototyping jumper wires circuits rails electronics beginner
+Solderless breadboards connect component leads through spring clips in rows with power rails, ideal for prototyping circuits quickly. Loose contacts cause flaky behavior; keep wiring tidy and check rail splits.
+
+## Voltage Regulators Buck Boost LDO | voltage regulator buck boost ldo efficiency dropout power conversion
+Linear regulators and LDOs drop voltage as heat with clean output; buck converters step down efficiently, boost step up, and buck-boost do both. Efficiency matters for battery projects, noise matters for audio and RF.
+
+## Relays Solid State Switching Loads | relay module solid state switch mains isolation coil driver electronics
+Relays switch mains loads with mechanical contacts isolated from control circuits, needing flyback diodes on coils; solid-state relays switch silently without wear but leak small currents and need heatsinks. Match contact ratings to load type.
+
+## Antennas Gain SWR Radio Basics | antenna gain swr dipole yagi radio reception transmission basics
+Antennas convert signals to radio waves; gain focuses energy directionally, dipoles are simple omnidirectional references, and SWR measures match to the transmitter. Height and clear surroundings beat amplifier power for reception.
+
+## Amplifiers Audio Classes AB D Efficiency | amplifier class ab class d audio efficiency heat sound quality
+Class AB amplifiers are linear, warm, and clean; Class D switches rapidly for high efficiency and compact power, now excellent in modern designs. Speaker sensitivity matters more than wattage for loudness.
+
+## DAC ADC Conversion Resolution Sampling | dac adc converter resolution bits sampling rate audio signal
+ADCs digitize analog signals and DACs reconstruct them; bit depth sets dynamic range and sample rate must exceed twice the highest frequency per Nyquist. Anti-alias filters prevent false frequencies folding into recordings.
+
+## Logic Levels 3V3 5V Level Shifting | logic level 3.3v 5v level shifter i2c uart electronics compatibility
+Mixing 3.3V and 5V logic can damage inputs or fail thresholds; level shifters translate I2C, UART, and SPI safely. Many 5V inputs accept 3.3V as high, but 3.3V chips rarely tolerate 5V.
+
+## ESD Static Damage Handling Components | esd static discharge damage handling wrist strap electronics safety
+Electrostatic discharge silently damages MOSFETs, ICs, and boards, causing immediate or latent failures. Use wrist straps, mats, and antistatic bags, and touch grounded metal before handling components.
+
+## Connectors JST XT60 Dupont Terminals | connectors jst xt60 dupont terminal crimp electronics wiring types
+Connector choice matters: XT60 handles high battery current, JST-PH suits small batteries, Dupont jumpers prototype, and screw terminals handle solid wire. Crimped connections outlast soldered wire joints under vibration.
+
+
+## FDM 3D Printing Filament Types PLA PETG | fdm 3d printing filament pla petg abs tpu materials temperature
+FDM printers melt filament layer by layer: PLA is easy and stiff but softens in heat, PETG tougher and weather-resistant, ABS strong but warps and fumes, TPU flexible for gaskets and cases. Enclosures and ventilation suit ABS and ASA.
+
+## Resin SLA Printing Detail Safety | resin sla 3d printing detail curing wash ipa safety gloves
+Resin printers cure liquid photopolymer with UV for miniature-level detail, requiring washing in isopropyl alcohol, UV post-curing, gloves, and ventilation. Resin is toxic uncured; dispose of contaminated waste properly, never down drains.
+
+## 3D Printer Bed Leveling Adhesion Warping | bed leveling adhesion warping first layer brim glue 3d print fix
+First-layer adhesion decides print success: level or auto-probe the bed, set Z offset for slight squish, clean with isopropyl, and use brims for warp-prone parts. Drafts and cold rooms lift ABS and large PLA corners.
+
+## Slicer Settings Infill Walls Supports | slicer settings infill walls supports layer height cura prusaslicer strength
+Slicers convert models to G-code; wall count and top/bottom layers drive strength more than infill percentage, 15-25% gyroid infill suffices most parts, and supports enable overhangs beyond about 45 degrees. Layer height trades speed against surface smoothness.
+
+## Drone Types Quadcopter FPV Camera Drones | drone quadcopter fpv camera dji types racing cinematic beginner
+Camera drones like DJI Mini and Mavic stabilize footage with gimbals and GPS; FPV drones fly manually through goggles for racing and freestyle acrobatics. Sub-250g models face fewer registration rules in many countries.
+
+## Drone Regulations FAA Registration RemoteID | drone regulations faa registration remote id part 107 rules flying
+US recreational flyers register drones over 250g, pass TRUST, follow airspace authorizations via LAANC, and most drones need Remote ID broadcasting. Commercial work requires Part 107 certification; never fly over people or near airports without authorization.
+
+## Drone Batteries LiPo Care Flight Time | drone battery lipo care storage charge flight time swelling safety
+Drone LiPo batteries deliver 20-40 minute flights and degrade if stored full; storage-charge to about 60% for weeks idle, keep them warm in cold weather, and retire swollen packs. Never leave charging batteries unattended.
+
+## Robot Arms Degrees Of Freedom Kinematics | robot arm degrees of freedom kinematics joints gripper reach payload
+Robot arms move through joints—degrees of freedom—with forward and inverse kinematics computing angles to reach positions. Payload, reach, and repeatability spec industrial arms; hobby servos suit light desktop arms.
+
+## ROS Robot Operating System Framework | ros robot operating system nodes topics slam navigation framework
+ROS and ROS 2 provide nodes, topics, services, and packages for SLAM, navigation, and manipulation so robot software composes from reusable parts. Gazebo simulates robots before hardware risks damage.
+
+## SLAM Mapping Localization Robots Vacuums | slam mapping localization lidar visual odometry robot navigation
+SLAM builds a map while tracking position within it, using lidar or cameras plus wheel odometry, enabling vacuums and warehouse robots to navigate. Featureless hallways and glass challenge visual systems.
+
+## PID Control Tuning Loops Robotics | pid control tuning proportional integral derivative loop stability robotics
+PID controllers correct error with proportional response, integral eliminating steady offset, and derivative damping overshoot, tuning everything from drone flight to thermostat and motor speed. Tune P first, add D for oscillation, I last.
+
+## Servos Steppers Robot Actuator Choice | servo stepper actuator robot torque feedback encoder position control
+Servos give closed-loop position with built-in feedback for arms and steering; steppers give open-loop precise increments for printers and CNC, losing steps if overloaded. Encoders and current sensing add reliability to both.
+
+## Computer Vision Object Detection YOLO | object detection yolo computer vision bounding box inference edge ai
+YOLO-family detectors locate and classify objects in one pass, fast enough for real-time edge devices like Jetson and Raspberry Pi accelerators. Training data quality and lighting diversity decide field accuracy.
+
+## Arduino Robot Car Kits Learning | arduino robot car kit motors ultrasonic line following learn robotics
+Robot car kits combine Arduino, motor drivers, ultrasonic sensors, and line followers to teach embedded programming through obstacle avoidance and maze solving. They are the standard first robotics project before ROS.
+
+## LEGO Spike Mindstorms Robotics Education | lego spike mindstorms robotics education motors sensors coding kids
+LEGO SPIKE Prime teaches robotics with motors, sensors, and block or Python coding in classrooms and FIRST LEGO League. Quick building and durable parts suit ages 10 plus; Mindstorms is discontinued.
+
+## CNC Machines Routers Mills GCode | cnc router mill gcode spindle feeds speeds carving machining
+CNC routers carve wood, plastic, and soft metal following G-code toolpaths from CAM software; feeds, speeds, and bit choice decide finish and tool life. Dust collection and hearing protection are mandatory shop gear.
+
+## Laser Cutters Engravers Diode CO2 Safety | laser cutter engraver diode co2 materials safety ventilation fire
+Diode lasers engrave wood and leather cheaply; CO2 lasers cut acrylic and thicker stock faster; fiber lasers mark metal. Never cut PVC—it releases chlorine gas—and never leave lasers unattended due to fire risk.
+
+## 3D Scanning Photogrammetry Models | 3d scanning photogrammetry lidar models mesh reconstruction capture objects
+Photogrammetry builds 3D models from many overlapping photos; phone lidar and structured-light scanners capture objects and rooms directly. Matte, textured surfaces scan best; shiny and transparent objects need scanning spray.
+
+## Quadcopter Flight Controller Betaflight Tuning | betaflight flight controller quadcopter pid rates filters fpv tuning
+Betaflight firmware stabilizes FPV quads with gyro filtering, PID loops, and rates shaping stick response. Blackbox logs diagnose oscillations; change one setting at a time and test in open space.
+
+## Humanoid Warehouse Robots Automation | humanoid robot warehouse automation amr cobot logistics future work
+Warehouse AMRs navigate autonomously moving shelves and totes, cobots work beside people with force-limited arms, and humanoids pilot general tasks. Economics favor specialized robots until humanoid cost and reliability mature.
+
+## Windows Snap Layouts Virtual Desktops | windows snap layouts virtual desktops multitasking window management features
+Windows 11 Snap Layouts tile windows into grids from the maximize button or Win+Z, and virtual desktops separate work, trading, and personal contexts with Win+Tab. Snap groups remember app sets when redocking monitors.
+
+## Windows File Explorer Tabs Quick Access | windows file explorer tabs quick access search preview features files
+File Explorer tabs organize folders in one window, Quick Access pins frequent locations, and preview pane shows documents without opening. Enable file extensions and hidden items in View for safer file handling.
+
+## Windows Defender SmartScreen Protection | windows defender smartscreen antivirus ransomware protection controlled folder
+Microsoft Defender provides real-time antivirus, SmartScreen warns on unrecognized downloads, and Controlled Folder Access blocks ransomware from documents. Keep tamper protection on and review protection history after alerts.
+
+## Windows PowerToys Utilities Suite | powertoys windows utilities fancy zones power rename awake run
+Microsoft PowerToys adds FancyZones window layouts, PowerRename bulk renaming, Awake keep-awake, Text Extractor OCR, and Run launcher. It is free, open source, and the first install on new Windows PCs for power users.
+
+## Windows Subsystem Linux WSL2 Dev | wsl2 windows subsystem linux ubuntu terminal development docker integration
+WSL2 runs real Linux distributions inside Windows with fast file access, GPU support, and VS Code integration for development. Store projects in the Linux filesystem for speed; systemd support enables services.
+
+## Windows Clipboard History Voice Typing | windows clipboard history win v voice typing dictation features
+Win+V opens clipboard history with pinned snippets syncing across devices, and Win+H voice typing dictates into any text field. Disable cloud clipboard if sensitive data should stay local.
+
+## macOS Stage Manager Mission Control Spaces | macos stage manager mission control spaces windows organize mac
+Mission Control shows all windows and Spaces desktops; Stage Manager groups app windows into side stacks for focused multitasking. Hot corners and trackpad gestures make switching fast once learned.
+
+## macOS Finder Tags Smart Folders Search | macos finder tags smart folders spotlight search organize files mac
+Finder tags color-code files across folders, Smart Folders save live searches by criteria, and Spotlight finds content inside documents instantly. Column view and Quick Look with spacebar speed file triage.
+
+## macOS Continuity Handoff AirDrop Universal | macos continuity handoff airdrop universal clipboard iphone mac features
+Continuity lets Mac and iPhone share clipboard, hand off apps and calls, AirDrop files, use iPhone as webcam, and unlock with Apple Watch. Same Apple ID with Wi-Fi and Bluetooth on is required.
+
+## macOS Time Machine APFS Snapshots Backup | time machine apfs snapshots backup mac restore external drive
+Time Machine backs up hourly to external or network drives with APFS snapshots for fast local rollback before updates. Encrypt backup disks and test restoring a file; untested backups often fail when needed.
+
+## iOS Focus Modes Notification Summary | ios focus modes do not disturb notification summary filters iphone
+Focus modes filter notifications and home screens by context—Work, Sleep, Driving—with allowed people and apps per mode and automatic schedules. Notification Summary batches non-urgent alerts at chosen times.
+
+## iOS Shortcuts Automation App Workflows | ios shortcuts automation app workflows triggers actions iphone productivity
+Shortcuts chains actions across apps, triggered manually, by time, location, or NFC tags—logging water, texting ETA, controlling home scenes. Personal automations can run without confirmation for many triggers.
+
+## iOS Lock Screen Widgets Live Activities | ios lock screen widgets live activities dynamic island iphone features
+iOS lock screens carry widgets and Live Activities for timers, deliveries, sports, and rides, mirrored in Dynamic Island on supported iPhones. Focus modes can switch lock screens automatically.
+
+## iOS Privacy App Tracking Transparency | ios app tracking transparency privacy report permissions location accuracy
+App Tracking Transparency forces apps to ask before tracking across other apps, and Privacy Report shows sensor and network access. Limit precise location and photo access to selected items per app.
+
+## Android Material You Widgets AtGlance | android material you widgets glance themed icons personalization pixel
+Material You themes Android colors from wallpaper, with resizable widgets, themed icons, and At a Glance info on Pixel home screens. Long-press widgets and quick settings tiles to customize layout.
+
+## Android Quick Settings Tiles Customization | android quick settings tiles edit flashlight wallet controls panel
+Android Quick Settings tiles toggle Wi-Fi, flashlight, wallet, and device controls; edit mode reorders and adds tiles like QR scanner and screen record. Two swipes reveal brightness and full tile grid.
+
+## Android Split Screen PictureInPicture Multitask | android split screen picture in picture multitasking apps floating windows
+Android split-screen runs two apps stacked for reference while writing; picture-in-picture floats video and maps over other apps. Samsung DeX and tablets add desktop-style floating windows.
+
+## Android Nearby Share Quick Share Files | android quick share nearby share files transfer windows chromebook
+Quick Share sends photos, files, and links between Android, Chromebook, and Windows devices over Bluetooth and Wi-Fi Direct without cables. Visibility settings control who can discover your device.
+
+## Android Digital Wellbeing Focus Bedtime | android digital wellbeing focus mode bedtime app timers grayscale
+Digital Wellbeing tracks app time, sets timers, pauses distracting apps in Focus mode, and grayscales the screen at bedtime. Wind Down schedules reduce late-night scrolling automatically.
+
+## ChromeOS Shelf Launcher Linux Android Apps | chromeos shelf launcher linux android apps chromebook features updates
+ChromeOS runs web apps, Android apps, and a Linux container for development, with automatic updates and verified boot for security. The shelf pins apps; everything-key launcher searches files, settings, and web.

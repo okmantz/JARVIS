@@ -237,7 +237,7 @@ const chessSkills = {
   chess_new: async ({ side, level }) => {
     const { reply: first } = await chess.newGame(side, level);
     ui.go?.('chess');
-    return reply(`New game. You have ${side === 'b' ? 'Black' : 'White'}, ${chess.saved().level} level.${first ? ` I open with ${chess.say(first)}.` : ' Your move.'}`, board());
+    return reply(`New game. You have ${side === 'b' ? 'Black' : 'White'}, level ${chess.saved().level}, ${chess.levelOf(chess.saved().level).name}.${first ? ` I open with ${chess.say(first)}.` : ' Your move.'}`, board());
   },
   chess_move: ({ move }) => chessMove(move),
   chess_undo: async () => reply(await chess.undo() ? 'Took it back.' : 'There is nothing to take back.', board()),

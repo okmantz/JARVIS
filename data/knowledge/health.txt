@@ -1,18 +1,167 @@
-## Sleep basics | sleep better cannot sleep insomnia tired
-Most adults need 7 to 9 hours. Keep the same wake time daily, get morning light, stop caffeine about 8 hours before bed, keep the room cool and dark, and get up for a while if you cannot sleep. Persistent trouble is worth raising with a doctor.
-## Water intake | how much water drink hydration
-Needs vary with size, activity and heat. A practical check is pale yellow urine. Drink with meals and more when exercising or hot.
-## Starting to exercise | workout plan beginner start exercising gym
-A solid week for a beginner: two or three full body strength sessions (squat, push, pull, hinge, carry) and about 150 minutes of easy to moderate cardio such as brisk walking. Add a little weight or a rep each week. Check with a doctor first if you have a health condition.
-## Minor burn | burn first aid
-Cool under running water for about 20 minutes, remove rings or tight items, cover loosely. No ice or butter. Get medical care for large, deep, facial, hand or genital burns, or electrical or chemical ones.
-## Cuts and bleeding | cut bleeding first aid wound stitches
-Press firmly with clean cloth for 10 minutes without peeking. Rinse with water and cover. Get care if it will not stop, gapes, is deep, or came from a bite or rusty object.
-## Stroke warning signs | stroke signs face arm speech
-Remember FAST: face drooping, arm weakness, speech trouble, time to call 911. Note when symptoms started.
-## Heart attack warning signs | chest pain heart attack symptoms
-Chest pressure or pain, pain in the arm, jaw or back, shortness of breath, cold sweat or nausea. Call 911 immediately and do not drive yourself.
-## Choking | choking heimlich
-If they cannot speak or cough, give abdominal thrusts just above the navel, pulling in and up, alternating with back blows. Call 911. Start CPR if they become unresponsive.
-## Fever | fever temperature adult sick
-For adults a fever is 100.4°F (38°C) or higher. Rest and fluids help. Seek care for a fever of 103°F or above, one lasting more than three days, or with stiff neck, confusion or trouble breathing.
+## Sleep Basics | sleep hours insomnia routine hygiene tired rest
+Adults generally need 7-9 hours of sleep; teens 8-10, school-age children 9-12. Keep consistent sleep and wake times, a cool dark quiet bedroom around 65F, and screens and bright light low in the last hour. Avoid caffeine after early afternoon, alcohol as a sleep aid, and heavy meals before bed. Morning daylight and daytime exercise improve night sleep. Seek care for loud snoring with breathing pauses, severe insomnia over 3 weeks, or excessive daytime sleepiness, which may indicate sleep apnea or other disorders.
+
+## Exercise Guidelines | exercise workout minutes cardio strength weekly fitness activity
+General adult guidelines: 150-300 minutes per week of moderate aerobic activity like brisk walking, or 75-150 minutes vigorous, plus muscle-strengthening on 2 or more days. Start low and progress about 10 percent per week to avoid injury. Any movement beats none; breaking sitting every 30-60 minutes helps. Warm up 5 minutes, cool down and stretch after. Chest pain, severe breathlessness, dizziness, or palpitations during exercise warrant stopping and medical evaluation. Consult a clinician before vigorous programs if you have heart disease or major risk factors.
+
+## Strength Training Basics | strength weights resistance muscle form progressive overload
+Train major muscle groups 2-3 times weekly with compound moves: squat, hinge, push, pull, carry. Start with weights allowing 8-15 controlled reps with good form, 1-3 sets, resting 1-3 minutes between sets. Progressive overload means gradually adding weight, reps, or sets over weeks. Protein around 1.2-1.6 grams per kilogram body weight supports muscle building for active people. Soreness 24-72 hours after new exercise is normal; sharp joint pain is not. Sleep and rest days are when adaptation happens.
+
+## Cardio and Heart Health | cardio heart aerobic blood pressure cholesterol walking run
+Regular aerobic exercise lowers blood pressure, improves cholesterol and blood sugar, and reduces heart disease risk. Brisk walking 30 minutes most days is a strong foundation. Know your numbers: blood pressure ideally below 120/80, and discuss cholesterol, blood sugar, and smoking cessation with a clinician. Chest pressure, pain radiating to arm or jaw, shortness of breath, sweating, or nausea can signal a heart attack; call emergency services immediately rather than driving yourself. CPR and AED training saves lives.
+
+## Nutrition Basics | nutrition balanced diet plate vegetables protein whole grains
+Build meals around vegetables and fruits (half the plate), whole grains or starchy vegetables (quarter), and protein (quarter), plus healthy fats. Aim for fiber about 25-38 grams daily from beans, whole grains, fruits, and vegetables. Limit added sugar, sodium (ideally under 2,300 mg daily), ultra-processed foods, and sugary drinks. Protein needs are roughly 0.8 grams per kilogram body weight minimum for adults, higher for athletes and older adults. Variety across the week covers micronutrients better than supplements for most people.
+
+## Hydration | hydration water drink thirst dehydration electrolytes urine
+Drink to thirst for most daily activity; pale yellow urine suggests good hydration, dark yellow suggests drinking more. Needs rise with heat, exercise, fever, vomiting, or diarrhea. During prolonged sweating over an hour, electrolytes and some sodium help. Signs of dehydration include thirst, dry mouth, headache, dizziness, and low urine output; severe dehydration with confusion, rapid heartbeat, or no urination needs urgent care. Overhydration is rare but possible with excessive water during endurance events. Alcohol and caffeine in moderation do not dehydrate as much as once believed.
+
+## Weight Management | weight loss calories deficit sustainable habits bmi health
+Sustainable weight loss is usually 0.5-1 pound per week from a modest calorie deficit, high-protein and high-fiber meals, regular activity, sleep, and self-monitoring. Liquid calories, large portions, and frequent snacking are common hidden sources. Strength training preserves muscle during loss. Crash diets usually fail and can harm health. Talk to a clinician about medical options if weight affects health; BMI is a screening tool, not a full measure of fitness or worth. Focus on behaviors and health markers, not only the scale.
+
+## First Aid Kit | first aid kit supplies bandages emergency home car
+Stock adhesive bandages, gauze, tape, antiseptic wipes, antibiotic ointment, tweezers, scissors, elastic bandage, instant cold pack, pain relievers, antihistamine, hydrocortisone cream, gloves, CPR mask, and a first aid guide. Include personal medications, emergency contacts, and copies of insurance cards. Keep kits at home and in the car, check expiration dates twice a year, and restock after use. Taking a certified first aid and CPR course is the most valuable item of all.
+
+## CPR and AED Overview | cpr aed cardiac arrest chest compressions emergency
+If an adult collapses, is unresponsive, and not breathing normally: call emergency services, send someone for an AED, and start hard, fast chest compressions in the center of the chest, 100-120 per minute, about 2 inches deep, letting the chest recoil fully. Hands-only CPR is appropriate for untrained rescuers with adults. Turn on the AED and follow its voice prompts; it will not shock unless needed. Continue until help arrives or the person recovers. Formal training is strongly recommended; this overview does not replace it.
+
+## Choking Response | choking heimlich abdominal thrusts airway blocked cough
+If someone can cough forcefully, encourage coughing and monitor. If they cannot breathe, speak, or cough effectively, call emergency services and give cycles of 5 back blows and 5 abdominal thrusts (Heimlich) for adults and children over 1 year. For infants under 1, use 5 back blows and 5 chest thrusts, never abdominal thrusts. If the person becomes unresponsive, begin CPR. After successful relief, medical evaluation is advised, especially if thrusts were used or breathing remains difficult.
+
+## Bleeding Control | bleeding cut wound pressure tourniquet blood loss
+Apply firm direct pressure with clean cloth or gauze for at least 10-15 minutes without peeking. Elevate the limb if possible. If blood soaks through, add more material on top rather than removing the first layer. For life-threatening limb bleeding not controlled by pressure, a tourniquet placed 2-3 inches above the wound, tightened until bleeding stops, can save life; note the time. Call emergency services for spurting blood, deep wounds, embedded objects (do not remove), or signs of shock: pale, clammy, rapid pulse, confusion.
+
+## Burns Treatment | burn scald hot water cool blister first aid severity
+Cool thermal burns under cool (not cold) running water for 10-20 minutes as soon as possible. Remove jewelry and tight clothing before swelling, but do not peel stuck clothing or break blisters. Cover loosely with sterile non-stick dressing or clean cloth. Do not apply butter, oils, or toothpaste. Seek urgent care for burns larger than the palm, on face, hands, feet, joints, or genitals, white or charred skin, electrical or chemical burns, or signs of infection. Pain relief and tetanus status matter.
+
+## Sprains and Strains | sprain ankle strain rice rest ice compression elevation
+For minor sprains and strains, remember protection, rest 24-48 hours, ice 15-20 minutes several times daily with a barrier, compression wrap snug not tight, and elevation above heart level. Gentle movement after the first day or two aids recovery for mild injuries. Seek care if you cannot bear weight, there is deformity, numbness, severe swelling or bruising, pain over bone, or no improvement in a few days. Return to sport gradually; ankle braces or taping reduce re-injury risk.
+
+## Fever Management | fever temperature thermometer acetaminophen ibuprofen sick
+Fever is generally 100.4F (38C) or higher and is a symptom, not a disease. Rest, fluids, and light clothing help; acetaminophen or ibuprofen can reduce discomfort when used as directed, considering other medications and conditions. Seek urgent care for fever with stiff neck, rash that does not blanch, difficulty breathing, confusion, dehydration, or fever over 103F in adults. Infants under 3 months with rectal temperature 100.4F or higher need immediate medical evaluation. Never give aspirin to children or teens with viral illness due to Reye syndrome risk.
+
+## Cold and Flu Care | cold flu cough congestion rest fluids antiviral sick
+Colds and flu are viral; antibiotics do not help unless a bacterial complication develops. Rest, fluids, saline spray, honey for cough in adults and children over 1 year, and over-the-counter symptom relief as directed. Flu often starts abruptly with fever, body aches, and fatigue; antivirals work best within 48 hours for high-risk patients. Seek care for trouble breathing, chest pain, confusion, dehydration, fever improving then returning worse, or symptoms beyond 10 days. Annual flu vaccination reduces severity and spread.
+
+## Allergies and Anaphylaxis | allergy anaphylaxis epipen antihistamine reaction emergency
+Mild allergies cause sneezing, itching, hives, and watery eyes; antihistamines and avoiding triggers help. Anaphylaxis is life-threatening: difficulty breathing, swelling of lips or tongue, throat tightness, widespread hives, vomiting, dizziness, or collapse. Use epinephrine auto-injector immediately into the outer thigh, call emergency services, and lie the person down with legs elevated unless breathing is easier sitting. A second dose may be given in 5-15 minutes if symptoms persist. Always seek emergency care after epinephrine.
+
+## Asthma Basics | asthma inhaler wheeze trigger action plan breathing
+Asthma causes wheezing, coughing, chest tightness, and shortness of breath, triggered by allergens, cold air, exercise, smoke, or infections. Reliever inhalers open airways quickly; controller inhalers taken daily reduce inflammation and attacks. Everyone with asthma should have a written action plan and check inhaler technique with a clinician or pharmacist. Seek emergency care for severe breathlessness, inability to speak full sentences, lips turning blue, or reliever not helping. Spacer devices improve inhaler delivery, especially for children.
+
+## Diabetes Awareness | diabetes blood sugar glucose symptoms screening management
+Type 2 diabetes often develops silently; risk rises with age, family history, excess weight, and inactivity. Symptoms can include increased thirst and urination, fatigue, blurred vision, slow-healing sores, and frequent infections. Screening with fasting glucose or A1C is recommended for many adults starting around age 35 or earlier with risk factors. Management combines nutrition, activity, weight management, medications, and monitoring as advised by clinicians. Very high or low blood sugar with confusion, vomiting, or rapid breathing needs urgent care.
+
+## Blood Pressure | blood pressure hypertension cuff measurement sodium heart
+High blood pressure usually has no symptoms, so regular measurement matters. Proper technique: seated, back supported, feet flat, arm at heart level, correct cuff size, no caffeine or exercise 30 minutes prior, rest 5 minutes, take two readings. Categories: normal under 120/80, elevated 120-129 systolic, stage 1 hypertension 130-139 or 80-89, stage 2 at or above 140/90. Reduce sodium, maintain healthy weight, exercise, limit alcohol, and take prescribed medication consistently. Readings over 180/120 with chest pain, breathlessness, or neurological symptoms are an emergency.
+
+## Mental Health Basics | mental health stress anxiety depression coping support therapy
+Stress, anxiety, and low mood are common and treatable. Foundations help: sleep, exercise, daylight, social connection, limiting alcohol, and structured routines. Therapy approaches like CBT teach practical skills; medication helps many people when prescribed and monitored. Seek professional help if symptoms persist over two weeks, impair work or relationships, or include panic attacks. If you or someone else may act on thoughts of self-harm, contact emergency services or a crisis line immediately: in the US call or text 988. Asking directly about suicide does not plant the idea and can open the door to help.
+
+## Stress Management | stress relax breathing meditation burnout cope calm
+Slow breathing calms the nervous system: inhale 4 counts, exhale 6 counts for a few minutes, or box breathing 4-4-4-4. Regular exercise, nature, social time, hobbies, and limiting news and phone scrolling reduce stress load. Break overwhelming tasks into next small steps, and protect sleep and days off. Chronic stress contributes to headaches, digestive issues, high blood pressure, and weakened immunity. Persistent burnout, irritability, or physical symptoms deserve medical and mental health attention.
+
+## Posture and Back Pain | posture back pain desk ergonomics lift spine core
+Most back pain improves within a few weeks with staying active, heat or ice, gentle movement, and avoiding bed rest beyond a day or two. Lift with legs, keep loads close, avoid twisting while lifting. Desk ergonomics: screen at eye level, feet flat, elbows near 90 degrees, stand and move every 30-60 minutes. Core and hip strengthening supports the spine. Seek urgent care for back pain with leg weakness, numbness in the saddle area, bladder or bowel changes, fever, trauma, or unexplained weight loss.
+
+## Eye Care | eyes vision screen strain glasses sunglasses exam dry
+Follow the 20-20-20 rule for screen strain: every 20 minutes look 20 feet away for 20 seconds. Blink often, adjust lighting to reduce glare, and keep screens about an arm's length away. Wear sunglasses blocking 99-100 percent of UVA and UVB. Regular eye exams detect glaucoma, cataracts, and diabetic eye disease before symptoms. Sudden vision loss, flashes with many new floaters, a curtain over vision, eye injury, or chemical splash needs urgent care; flush chemicals with water for at least 15 minutes.
+
+## Dental Care | teeth dentist brush floss cavity gum fluoride toothache
+Brush twice daily for 2 minutes with fluoride toothpaste, spit do not rinse heavily, and clean between teeth daily with floss or interdental brushes. Replace brushes every 3-4 months. Limit sugary and acidic drinks and frequent snacking; water after meals helps. Dental checkups typically every 6-12 months catch cavities and gum disease early. Tooth pain, swelling, fever, or a knocked-out permanent tooth needs urgent dental care; handle a knocked-out tooth by the crown, keep it in milk, and get to a dentist within an hour if possible.
+
+## Skin Care and Sun Protection | skin sunscreen spf sunburn mole dermatologist uv
+Use broad-spectrum sunscreen SPF 30 or higher, about a shot-glass amount for the body, reapplied every 2 hours and after swimming or sweating. Seek shade midday, wear hats and protective clothing, and never use tanning beds. Watch moles with ABCDE: asymmetry, border irregularity, color variation, diameter over 6mm, evolving change; new, bleeding, or non-healing spots need dermatology review. Gentle cleansing, moisturizer, and not over-exfoliating suit most skin. Acne care takes 6-8 weeks to judge.
+
+## Vaccines General | vaccine immunization flu covid tetanus schedule immunity
+Vaccines train the immune system to prevent serious disease. Common adult vaccines include annual influenza, COVID-19 as recommended, Tdap or Td boosters every 10 years, RSV and pneumococcal for older or high-risk adults, shingles (RZV) from age 50, and HPV through age 26 routinely and up to 45 by shared decision. Children follow a schedule protecting against measles, polio, pertussis, and more. Keep records and discuss timing, pregnancy, immune conditions, and travel vaccines with a clinician or pharmacist.
+
+## Preventive Screenings | screening cancer colonoscopy mammogram pap smear checkup
+Screening recommendations vary by age, sex, and risk: colorectal cancer screening generally starts at 45, mammograms commonly from 40-50, cervical screening with Pap and HPV tests from 21, lung cancer screening for heavy smoking histories, and abdominal aortic aneurysm screening for some men who smoked. Blood pressure, cholesterol, diabetes, depression, and vision and hearing checks round out prevention. Ask your clinician which screenings apply to you and keep a personal health record with dates and results.
+
+## Medication Safety | medication dosage label interactions pharmacy prescription safe storage
+Take medications exactly as directed; use the measuring device provided for liquids, not kitchen spoons. Keep an updated medication list including over-the-counter drugs, vitamins, and supplements, and show it at every appointment and pharmacy. Check interactions, especially with alcohol, sedatives, and duplicate acetaminophen in combination products, which can damage the liver. Store medicines locked away from children, not in humid bathrooms. Dispose of unused drugs through take-back programs. Never share prescriptions.
+
+## Pain Relief Basics | pain ibuprofen acetaminophen nsaids dosage inflammation ache
+Acetaminophen reduces pain and fever but not inflammation; adults generally should not exceed 3,000-4,000 mg daily from all sources, lower with liver disease or alcohol use. NSAIDs like ibuprofen and naproxen reduce inflammation but can irritate the stomach and affect kidneys and blood pressure, especially with long use or in older adults. Take NSAIDs with food and the lowest effective dose for the shortest time. Topical diclofenac, heat, ice, rest, and physical therapy help many musculoskeletal pains. Seek care for severe, worsening, or unexplained pain.
+
+## Digestive Health | digestion constipation diarrhea reflux fiber gut stomach
+Fiber, fluids, activity, and regular meals support bowel health. Constipation: increase fiber gradually, hydrate, move daily, and do not strain; seek care for blood in stool, severe pain, vomiting, or changes lasting weeks. Diarrhea: replace fluids and electrolytes, eat bland foods as tolerated; urgent care for dehydration, blood, high fever, or duration over 2 days in adults, sooner for children. Reflux improves with smaller meals, not lying down for 2-3 hours after eating, weight management, and avoiding triggers; trouble swallowing or weight loss needs evaluation.
+
+## Headaches and Migraine | headache migraine aura nausea triggers relief warning
+Tension headaches feel like a band; migraines often throb on one side with nausea and light sensitivity, sometimes with aura. Regular sleep, meals, hydration, caffeine consistency, and trigger tracking help prevention. Early treatment works better for migraine; rest in a dark quiet room. Seek emergency care for sudden worst-ever headache, headache with weakness, speech change, vision loss, fever and stiff neck, head injury, or a new pattern after age 50. Frequent headaches over 15 days a month deserve medical review.
+
+## Sleep Apnea and Snoring | snoring sleep apnea cpap tired morning headache
+Loud snoring, witnessed breathing pauses, gasping, morning headaches, and daytime sleepiness suggest sleep apnea, which raises risk of hypertension, heart disease, and accidents. Diagnosis uses home or lab sleep studies; CPAP is the most effective treatment for moderate to severe cases, with mask fitting and humidification improving comfort. Weight management, side sleeping, treating nasal congestion, and avoiding alcohol before bed help milder cases. Untreated apnea makes driving dangerous; seek evaluation promptly.
+
+## Pregnancy Health Basics | pregnancy prenatal folic acid obstetric care warning signs
+Prenatal care early and regularly monitors parent and baby. Folic acid 400-800 micrograms daily before conception and in early pregnancy reduces neural tube defects. Avoid alcohol, smoking, and certain medications and foods like unpasteurized dairy and high-mercury fish; discuss all medications and supplements with the clinician. Seek urgent care for vaginal bleeding, severe abdominal pain, reduced fetal movement, severe headache, vision changes, swelling with high blood pressure, leaking fluid, or contractions before 37 weeks. This is general information, not personal medical advice.
+
+## Child Health Basics | child fever vaccine pediatric development safety growth
+Children need regular pediatric visits for growth, development, vaccines, vision, hearing, and dental health. Fever in infants under 3 months at or above 100.4F rectally needs immediate evaluation. Keep medicines, cleaning products, button batteries, and magnets locked away; use car seats correctly; supervise water and playgrounds. Encourage active play, reading, consistent sleep, and limited recreational screen time. Trust parental instinct: lethargy, difficulty breathing, dehydration signs like no tears or few wet diapers, or a rash that does not blanch warrants urgent care.
+
+## Aging and Longevity | aging longevity healthy habits brain bone balance fall
+Habits with strong evidence: regular exercise including strength and balance training, Mediterranean-style eating, not smoking, moderate or no alcohol, sleep, social engagement, cognitive activity, and managing blood pressure, cholesterol, diabetes, hearing, and vision. Calcium, vitamin D, and resistance exercise protect bones; discuss bone density testing with a clinician. Balance training and home safety prevent falls. Keep vaccinations current, including flu, COVID, shingles, RSV, and pneumococcal as recommended. Purpose and connection matter as much as biomarkers.
+
+## Brain Health and Memory | brain memory cognition dementia focus learning mental
+Exercise, sleep, Mediterranean diet, blood pressure control, hearing aids when needed, social and mental engagement, and treating depression support brain health. Normal aging slows recall of names; concerning signs include getting lost in familiar places, repeating questions, difficulty with familiar tasks, and personality change. Sudden confusion is a medical emergency, often from infection, medication, or stroke. Learn new skills, read, play music or games, and limit alcohol. Discuss memory concerns early; some causes are reversible.
+
+## Stroke Recognition FAST | stroke fast face arm speech time emergency clot
+Use FAST: Face drooping on one side, Arm weakness or drift, Speech difficulty or slurred, Time to call emergency services immediately. Other signs: sudden numbness, vision trouble, severe headache, dizziness, or loss of balance. Note the time symptoms started; clot-busting treatment is time-critical within hours. Do not give aspirin until a clinician rules out bleeding. Transient symptoms that resolve (TIA) still need same-day urgent evaluation because stroke risk is high afterward.
+
+## Heart Attack Recognition | heart attack chest pain pressure arm jaw sweating emergency
+Warning signs include chest pressure, squeezing, or pain lasting over a few minutes or coming and going, pain in arm, back, neck, jaw, or stomach, shortness of breath, cold sweat, nausea, and lightheadedness. Women and people with diabetes may have subtler symptoms like fatigue or indigestion. Call emergency services immediately; chew aspirin if advised by dispatcher and not allergic. Do not drive yourself. Early treatment saves heart muscle and lives.
+
+## When to Seek Urgent Care | urgent care emergency red flags symptoms doctor hospital
+Call emergency services for chest pain or pressure, difficulty breathing, stroke signs, severe bleeding, head injury with vomiting or confusion, severe allergic reaction, suicidal intent, or sudden severe pain. Urgent care suits sprains, minor cuts needing stitches, ear and sinus infections, urinary symptoms, rashes, and moderate fever. Primary care handles chronic disease, prevention, and non-urgent concerns. Trust your instincts: rapidly worsening symptoms, dehydration, or feeling something is seriously wrong deserve prompt evaluation.
+
+## Telehealth and Doctor Visits | doctor appointment telehealth prepare questions symptoms records
+Prepare for visits with a list of symptoms and timeline, medications and supplements, allergies, past conditions and surgeries, family history, and your top questions. Bring insurance card, ID, and records or test results. Telehealth works well for follow-ups, mental health, rashes with photos, and medication reviews; in-person is better for exams, procedures, and urgent symptoms. Ask about diagnosis, treatment options, side effects, warning signs, and follow-up timing. Patient portals let you message, refill, and view results.
+
+## Health Insurance Basics | health insurance deductible copay premium network claim coverage
+Premiums are monthly costs; deductibles are what you pay before insurance shares costs; copays are fixed visit fees; coinsurance is a percentage; out-of-pocket maximum caps your yearly spending. In-network providers cost far less than out-of-network. Preventive care is often covered without cost-sharing. Prior authorization may be required for procedures and some drugs. Review explanation of benefits statements for errors, and appeal denials with clinician support. Open enrollment is the main time to change plans, with special enrollment after life events.
+
+## Nutrition Labels Reading | nutrition label serving size sodium sugar ingredients food
+Start with serving size and servings per container; numbers apply per serving. Check calories, then limit sodium, added sugars, and saturated fat; seek fiber, protein, potassium, calcium, iron, and vitamin D. Percent daily value: 5 percent is low, 20 percent is high. Ingredients list in descending order by weight; watch for multiple sugar names. Front-of-package claims like natural or multigrain do not guarantee healthfulness. Compare similar products per serving or per 100 grams.
+
+## Vitamins and Supplements | vitamins supplements deficiency vitamin d b12 iron caution
+Most people get nutrients from a varied diet; supplements help specific gaps like vitamin D in low-sun regions, B12 for vegans and some older adults, folate in pregnancy, and iron when deficient. More is not better: excess vitamin A, iron, and some others cause harm. Supplements are not regulated like drugs for purity and potency; choose third-party tested brands and tell clinicians what you take because interactions occur. Blood tests guide treatment of deficiencies better than guessing.
+
+## Gut and Probiotics | gut microbiome probiotics fermented fiber digestion bacteria
+A diverse, fiber-rich diet with vegetables, beans, whole grains, nuts, and fermented foods like yogurt, kefir, kimchi, and sauerkraut supports gut microbes. Probiotic supplements may help some conditions like antibiotic-associated diarrhea, but effects are strain-specific and modest for general wellness. Unnecessary antibiotics disrupt gut flora; take them only when prescribed and finish as directed. Persistent bloating, pain, blood in stool, or bowel changes need medical evaluation rather than self-treating with cleanses, which lack evidence.
+
+## Hydration for Exercise | exercise hydration electrolytes sweat sodium performance heat
+Drink about 16-20 ounces of water 2-3 hours before exercise and 8 ounces shortly before, then sip to thirst during, roughly 4-8 ounces every 15-20 minutes in heat. Weigh before and after long sessions; drink about 16-24 ounces per pound lost, with sodium and food. Electrolyte drinks help sessions over an hour or heavy sweating. Heat illness signs: cramps, nausea, headache, dizziness, confusion, hot dry skin; stop, cool rapidly, and seek emergency care for confusion or collapse.
+
+## Flexibility and Mobility | stretching flexibility mobility warm up range motion joints
+Warm muscles stretch more safely; do dynamic movements before exercise and static stretches after or in separate sessions, holding 20-30 seconds without bouncing. Aim to stretch major groups 2-3 times weekly, especially hips, hamstrings, calves, chest, and shoulders. Mobility work for ankles, hips, thoracic spine, and shoulders improves form and reduces injury risk. Yoga and tai chi combine mobility, balance, and stress relief. Stretching should feel like tension, never sharp pain.
+
+## Balance and Fall Prevention | balance falls stability tai chi strength home safety elderly
+Balance improves with practice: heel-to-toe walking, single-leg stands near support, tai chi, and leg strength training. Review medications that cause dizziness, check vision and hearing, wear firm low-heeled shoes, and keep homes lit with clear pathways and grab bars in bathrooms. Vitamin D deficiency and foot problems contribute to falls. After any fall, tell a clinician, especially with head injury, blood thinners, or inability to get up. Hip protectors and personal alarms help high-risk individuals.
+
+## Sexual Health Basics | sexual health contraception sti testing consent protection
+Consistent correct condom use greatly reduces pregnancy and sexually transmitted infection risk. Contraceptive options include pills, patches, rings, injections, implants, IUDs, and permanent methods, with different effectiveness and side effects; a clinician helps choose. Many STIs have no symptoms; regular testing is recommended for sexually active people with new or multiple partners, and partners should be informed and treated. Vaccines prevent HPV and hepatitis B. Consent must be clear, ongoing, and freely given; pain, bleeding, or discharge warrants medical care.
+
+## Substance Use and Recovery | alcohol smoking vaping addiction quit recovery help
+No amount of smoking is safe; quitting at any age improves health within weeks to years, and counseling plus nicotine replacement or medications double success rates. Alcohol guidelines suggest limits, and less is better; binge drinking carries injury and health risks. Vaping is not harmless, especially for youth and pregnancy. Addiction is a treatable medical condition, not a moral failure; primary care, counseling, peer support, and medications help. Overdose signs like slow breathing, pinpoint pupils, and unresponsiveness need naloxone and emergency services.
+
+## Environmental Health | air quality pollen heat cold pollution allergens home toxins
+Check air quality index on smoky or high-pollen days; sensitive groups should limit outdoor exertion and use indoor filtration. Heat waves: hydrate, seek air conditioning, check on elderly neighbors, never leave anyone in parked cars. Cold: dress in layers, protect extremities, watch for frostbite (numb, pale skin) and hypothermia (shivering, confusion). Test homes for radon, especially in basements, and mitigate if levels are high. Use carbon monoxide alarms, ventilate when using chemicals, and store hazardous products safely.
+
+## First Aid for Eye and Dental Injuries | eye injury tooth knocked out chemical splash flush care
+Chemical in eye: flush with clean lukewarm water for at least 15 minutes, remove contact lenses, seek urgent care. Object embedded in eye: do not remove or press, shield loosely, emergency care. Knocked-out permanent tooth: hold by crown, rinse briefly if dirty, reinsert if possible or store in milk, see a dentist within 30-60 minutes for best chance. Bitten tongue or lip bleeding usually stops with pressure and cold; deep cuts may need stitches. Facial swelling with fever is urgent.
+
+## Poisoning Response | poison ingestion child chemicals call poison control emergency
+Call Poison Control (in the US, 1-800-222-1222) or emergency services immediately for suspected poisoning; do not induce vomiting unless instructed. Keep the container to identify the substance. For skin exposure, remove contaminated clothing and wash with soap and water; for eyes, flush 15 minutes. Carbon monoxide poisoning causes headache, dizziness, nausea, and confusion; leave the building and call emergency services. Store chemicals, medicines, and laundry pods locked and in original containers, never in food or drink bottles.
+
+## Heat and Cold Illness | heat exhaustion heat stroke frostbite hypothermia temperature
+Heat exhaustion: heavy sweating, weakness, nausea, headache, cool clammy skin; move to shade, loosen clothing, cool with wet cloths, sip water. Heat stroke is an emergency: high body temperature, confusion, hot red skin, rapid pulse; cool rapidly with cold water immersion if possible and call emergency services. Frostbite: numb, pale, waxy skin; warm in 100-105F water, do not rub, seek care. Hypothermia: shivering, confusion, slurred speech; warm gradually, remove wet clothing, emergency care.
+
+## Insect Bites and Stings | bee sting tick bite mosquito remove reaction lyme
+Bee sting: scrape out the stinger promptly, wash, ice, antihistamine for itching; watch for allergic reaction. Ticks: grasp close to skin with fine tweezers, pull upward steadily, clean area, note date; watch for rash or fever in following weeks and seek care for bullseye rash or flu-like symptoms. Mosquito bites: anti-itch cream and avoid scratching to prevent infection. Spider bites are usually minor; severe pain, spreading redness, or systemic symptoms need evaluation. Prevention includes repellent, long sleeves, and tick checks after woods or grass.
+
+## Animal Bites and Rabies | dog bite animal rabies wound wash tetanus seek care
+Wash animal bites thoroughly with soap and running water for several minutes, apply pressure to stop bleeding, cover with clean dressing, and seek medical care the same day. Rabies risk assessment, tetanus boosters, and antibiotics may be needed, especially for puncture wounds, hand bites, and bites from bats, raccoons, skunks, or unknown animals. Do not try to capture wild animals; contact animal control. Keep pets vaccinated and supervised, and teach children not to approach unfamiliar animals.
+
+## Recovery and Rehabilitation | recovery rehab physical therapy injury healing return activity
+Healing tissues need progressive loading, not complete rest beyond the acute phase. Physical therapy restores strength, mobility, and confidence after injuries and surgeries; home exercises between visits drive progress. Sleep, protein, and not smoking accelerate healing. Pain during rehab up to mild levels can be acceptable, but sharp, worsening, or next-day flare pain means adjust. Return to work and sport in graded steps with clinician or therapist guidance, and address fear of re-injury, which is common and treatable.

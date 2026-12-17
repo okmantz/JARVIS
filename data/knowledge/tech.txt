@@ -1,16 +1,227 @@
-## Slow computer | computer slow laptop speed up
-Restart, close heavy startup programs, keep at least 15 percent of the disk free, update the system, run the built-in security scan and check which process is using memory or CPU. More RAM or an SSD helps old machines most.
-## Wi-Fi problems | wifi internet not working slow router
-Restart the router and modem (unplug 30 seconds), move closer, forget and rejoin the network, try another device to find which side is broken, then update router firmware. Use a wired cable to test your line speed.
-## Phone battery | phone battery drains fast
-Check battery usage in settings, lower brightness, limit background refresh and location for heavy apps, update the phone, and replace the battery if health is well below 80 percent.
-## Password safety | password manager two factor security hacked
-Use a password manager, a unique password for every site and two-factor authentication, preferably an app or passkey. If an account is breached, change its password, sign out other sessions and check recovery email and phone.
-## GitHub Pages | github pages publish website host
-In the repository open Settings, then Pages, choose the branch and folder and save. The site appears at username.github.io/repository within a few minutes. Hard refresh if you see the old version.
-## Running local AI | ollama local model offline ai free
-Install Ollama from ollama.com, run a model such as “ollama pull llama3.2”, then pick Ollama under Connections. It runs on your computer and nothing leaves it.
-## APIs | what is an api key webhook
-An API lets one program ask another for data or actions. A key identifies you, so keep it private. A webhook is the reverse: a service calls your address when something happens.
-## What AI language models are | what is ai llm machine learning
-A language model predicts text from patterns learned in training. It can draft, summarise and reason usefully but can state wrong things confidently, so check facts that matter.
+## Wi-Fi No Internet Fix | wifi internet wireless router offline no connection
+Restart modem then router: unplug both 30 seconds, plug modem first, wait 2 minutes for lights solid, then router. Check if only one device fails (forget network and rejoin) or all fail (ISP outage, check provider app).
+
+## Wi-Fi Slow Speed Fix | wifi slow internet speed lag buffering wireless
+Test at speedtest.net wired vs wireless; wired much faster means Wi-Fi issue, both slow means ISP/plan. Place router central, elevated, away from metal, microwaves, and fish tanks; 5GHz is faster but shorter range than 2.4GHz.
+
+## Router Placement and Channels | router wifi placement channel interference signal
+Center router in home, high on shelf, antennas vertical, not in cabinet or basement corner. 2.4GHz use only channels 1, 6, or 11 to avoid overlap; 5GHz auto usually fine.
+
+## Password Manager Basics | password manager vault bitwarden 1password strong passwords
+Use a manager like Bitwarden (free) or 1Password so every account gets a unique 16+ character random password. You memorize one strong master passphrase, e.g. four random words plus number, never reused elsewhere.
+
+## Two-Factor Authentication 2FA | 2fa two factor authentication authenticator code mfa
+2FA adds a second proof beyond password: app code, security key, or SMS. Prefer authenticator apps (Authy, Google/Microsoft Authenticator) or passkeys over SMS, which can be SIM-swapped. Codes rotate every 30 seconds and must match device time.
+
+## Passkeys Explained | passkey passwordless login face id fingerprint webauthn
+Passkeys replace passwords with cryptographic key pairs stored on your device, unlocked by Face ID, fingerprint, or PIN. They are phishing-resistant because they only work on the real site domain.
+
+## Phishing Scam Detection | phishing scam email fake link fraud security
+Check sender domain letter by letter; urgent threats, gift-card payment, and login links are classic phishing. Hover or long-press links to see real URL before tapping, and go to sites via bookmark/app instead.
+
+## Backup Rule 3-2-1 | backup copies external drive cloud restore data loss
+Keep 3 copies of important files, on 2 different media, with 1 offsite/cloud. Example: laptop, external SSD at home, and Backblaze/iCloud/Google Drive. Ransomware and theft defeat a single local backup, so cloud versioning matters.
+
+## Cloud Storage Compared | cloud storage drive icloud google drive dropbox onedrive
+iCloud fits Apple devices, Google Drive fits Android/Gmail (15GB free shared), OneDrive fits Windows/Office (5GB free), Dropbox syncs reliably across all. Sync is not backup: deleting or corrupting a file syncs everywhere, though version history (30 days typical) can undo it.
+
+## Phone Battery Health | phone battery iphone android charging health drain
+Lithium batteries age fastest with heat and sitting at 100%; enable optimized charging to cap at 80-90% overnight if available. Fast charging is safe but generates heat, so remove thick case if phone gets hot.
+
+## Phone Storage Full Fix | phone storage full iphone android photos space cleanup
+Check Settings > Storage to see top users; photos, videos, messages attachments, and offline downloads dominate. Offload unused apps (keeps data), clear streaming downloads, delete duplicate bursts and screenshots.
+
+## Computer Slow Fix | computer slow pc mac lag freeze performance cleanup
+Restart first, then check Task Manager (Ctrl+Shift+Esc) or Activity Monitor for CPU/RAM hogs. Keep at least 15% disk free; SSD upgrade and 16GB RAM are biggest old-PC speedups. Disable startup apps you do not need and uninstall bloatware/antivirus trials.
+
+## SSD vs HDD Storage | ssd hdd hard drive nvme storage speed upgrade
+SSDs have no moving parts and are 5-20x faster than spinning HDDs for boot and app launches. NVMe SSDs reach 3,500-7,000 MB/s vs SATA SSD ~550 MB/s vs HDD ~120 MB/s. Use SSD for OS/apps, large HDD or cloud for cheap bulk archives.
+
+## RAM Explained | ram memory computer upgrade multitasking gb
+RAM is short-term workspace; more RAM lets more apps/tabs stay open without swapping to disk. 8GB is minimum, 16GB is sweet spot for most, 32GB for video editing, VMs, or local AI models. Closing tabs helps when RAM is full; Chrome tabs can use 100-500MB each.
+
+## CPU and GPU Basics | cpu gpu processor graphics chip cores performance
+CPU handles general logic, GPU handles parallel graphics/AI math. More cores help multitasking/rendering; higher single-core speed helps everyday responsiveness and many games.
+
+## Browser Cache Cookies Clear | browser cache cookies clear chrome safari history
+Cache stores images/files for speed; clearing fixes stale pages and login loops but logs you out if cookies also cleared. Chrome: Ctrl+Shift+Delete; Safari: Settings > Privacy > Clear History. Try incognito/private window first to test if extension or cache is culprit.
+
+## Browser Extensions Safety | browser extension addon chrome plugin security permissions
+Extensions can read every page you visit, so install few, from official store, with many users and recent updates. Remove coupon, PDF, and shopping extensions you do not recognize. Check permissions: 'read and change all data on all websites' is high risk.
+
+## AI LLM Basics | ai llm large language model chatgpt claude tokens context
+LLMs predict next tokens (roughly 0.75 words each) based on training, they do not look up facts unless given search/tools. Context window is how much text they can consider at once, from 8k to 1M+ tokens depending on model.
+
+## Prompting AI Effectively | prompt prompting ai chatgpt instructions examples
+Give role, task, context, format, and constraints: 'You are X, do Y for Z audience, in table, under 200 words.' Provide examples of desired output (few-shot) for style/format tasks. Ask step-by-step reasoning for math/logic and ask it to list assumptions.
+
+## Ollama Local Models Setup | ollama local llm offline ai model run llama
+Install from ollama.com, then run: ollama pull llama3.1:8b and ollama run llama3.1:8b in terminal. Models run fully offline/private after download; 8B model needs ~5GB disk and 8GB+ RAM, 70B needs 40GB+. API serves at http://localhost:11434, e.g.
+
+## Local AI Hardware Guide | local ai gpu vram ollama model size ram
+Rule: model parameters x 0.6GB roughly equals Q4 quantized size; 7B~4GB, 13B~8GB, 34B~20GB, 70B~40GB. If model fits in GPU VRAM it runs fast (20-80 tokens/sec); spilling to system RAM/CPU drops to 2-10 tok/sec. Apple Silicon unified memory is excellent for local models.
+
+## AI Image Generation Basics | ai image generation midjourney dalle stable diffusion prompt
+Describe subject, style, lighting, composition, and aspect ratio; specifics beat adjectives. Diffusion models struggle with hands, text, and exact counts, so generate several and pick best. Negative prompts (where supported) exclude blur, watermark, extra fingers.
+
+## APIs Explained | api rest json endpoint http developer integration
+An API lets software talk to software via HTTP requests to endpoints, usually returning JSON data. GET reads, POST creates, PUT/PATCH updates, DELETE removes. API keys authenticate you and must stay secret, never in public code or GitHub.
+
+## API Keys Security | api key secret token security leak github env
+Treat API keys like passwords: store in environment variables or .env file excluded by .gitignore. If a key leaks to GitHub, revoke/rotate it immediately; bots scan public repos within minutes. Use least-privilege keys scoped to only needed permissions.
+
+## Git Basics Commands | git version control commit push pull clone repository
+git clone URL copies repo; git status shows changes; git add . stages; git commit -m 'msg' saves snapshot; git push uploads, git pull downloads. Commit small, often, with messages explaining why. .gitignore lists files never to commit, like .env, node_modules, and build output. git log shows history, git diff shows unstaged changes.
+
+## Git Branching Workflow | git branch merge pull request github feature
+Create branch: git checkout -b feature-name, work and commit there, push, open pull request on GitHub for review, then merge to main. Branches isolate risky work so main stays deployable. Pull latest main before branching to reduce merge conflicts.
+
+## Git Merge Conflicts Fix | git merge conflict resolve rebase error
+Conflict means same lines changed in both branches; Git marks <<<<<<<, =======, >>>>>>> sections. Edit file to final desired version, remove markers, git add file, then git commit to finish merge. Run tests after resolving.
+
+## GitHub Issues and PRs | github issue pull request review open source contribute
+Issues track bugs/features with labels and assignees; pull requests propose code changes linked to issues. Good PR: small scope, clear title, what/why, screenshots for UI, tests passing. Reviewers comment inline; author pushes fixes to same branch.
+
+## HTML Basics | html webpage tags elements structure semantic
+HTML structures content with tags: h1 headings, p paragraphs, a href links, img src alt images, ul/li lists, div containers. Semantic tags header, nav, main, article, footer help accessibility and SEO.
+
+## CSS Basics Layout | css style layout flexbox grid responsive design
+CSS selects elements and sets properties: color, font-size, margin (outside space), padding (inside space). Flexbox lays out one dimension (row/column) with justify-content and align-items; Grid handles two dimensions.
+
+## JavaScript Basics | javascript js variables functions dom events web
+JavaScript adds interactivity: const/let variables, functions, arrays, objects, if/loops, and DOM manipulation via document.querySelector. addEventListener responds to clicks/inputs; fetch() calls APIs and returns promises handled with async/await. Console.log and browser DevTools (F12) debug errors. === compares strictly; == coerces types and causes bugs, avoid it.
+
+## Python Basics Syntax | python code variables functions print beginner programming
+Python uses indentation for blocks, no semicolons/braces. Variables: name = 'Owen', age = 30; print(f'{name} is {age}') uses f-strings. Lists [1,2,3], dicts {'key': 'value'}, for loops iterate, def defines functions.
+
+## Python Virtual Environments | python venv virtual environment pip packages dependencies
+Create isolated env per project: python -m venv .venv, activate with source .venv/bin/activate (Mac/Linux) or .venv\Scripts\activate (Windows). Then pip install packages without polluting system Python.
+
+## Python Data and Files | python csv json file read write pandas data
+Open files safely: with open('file.txt') as f: data = f.read(). json.load/dump handles JSON; csv module or pandas read_csv handles spreadsheets. pandas DataFrames filter with df[df['col'] > 10] and summarize with df.describe(). Always specify encoding='utf-8' for text.
+
+## Spreadsheet Formulas Core | spreadsheet excel sheets formula sum average if vlookup
+Formulas start with = : =SUM(A1:A10), =AVERAGE, =COUNT, =MAX/MIN. =IF(A1>10,'Yes','No') for logic; =IFERROR(formula,'') hides errors. XLOOKUP/VLOOKUP finds values in another table; INDEX+MATCH is flexible alternative. $ locks references when copying: $A$1 absolute, A$1 row-locked.
+
+## Spreadsheet Pivot Tables | pivot table excel sheets summarize data analysis group
+Pivot tables summarize large data by grouping rows and aggregating values (sum, count, average) without formulas. Drag fields to Rows, Columns, Values, Filters; refresh after source data changes. Clean data first: one header row, no blank rows, consistent types.
+
+## Spreadsheet Data Cleaning | spreadsheet clean data duplicates trim text excel sheets
+Remove duplicates via Data > Remove Duplicates; TRIM removes extra spaces, UPPER/LOWER/PROPER fix case. Text-to-Columns splits combined fields; CONCAT/TEXTJOIN merges them. Dates stored as text break sorting; use DATEVALUE or format cells properly.
+
+## Cybersecurity Home Basics | cybersecurity security antivirus firewall update protection home
+Enable automatic updates on OS, browser, phone, and router; most attacks exploit known patched holes. Use unique passwords + 2FA, built-in antivirus (Windows Defender is enough for most), and firewall on. Back up offline/cloud against ransomware.
+
+## Ransomware Protection | ransomware malware virus encrypt files attack recovery
+Ransomware encrypts files and demands crypto payment; paying rarely guarantees recovery and funds criminals. Prevention: updates, 2FA, email caution, least-privilege accounts, and offline/versioned backups disconnected from PC.
+
+## VPN Explained | vpn virtual private network privacy public wifi security
+VPN encrypts traffic between device and VPN server, hiding it from local Wi-Fi/ISP and masking IP location. Useful on public Wi-Fi and for region-locked content; it does not make you anonymous or stop phishing/malware.
+
+## Privacy Settings Essentials | privacy tracking settings location ads data permissions
+Audit app permissions: location, microphone, camera, contacts only when needed; set location to 'while using' or approximate. Turn off ad personalization and app tracking (iPhone: Ask App Not to Track).
+
+## Smart Home Setup Basics | smart home alexa google home lights thermostat automation
+Pick one ecosystem (Alexa, Google Home, Apple HomeKit/Matter) before buying devices. Matter/Thread devices cross work across platforms and respond faster than Wi-Fi-only. Put IoT gadgets on guest/separate Wi-Fi network if router supports it.
+
+## Smart Speaker Voice Commands | alexa google assistant siri voice commands routines smart
+Set routines: 'Good morning' triggers lights, weather, calendar, news in sequence. Name devices by room+type ('kitchen lights') for reliable voice control. Link calendar, music, and smart devices in companion app first.
+
+## Printer Not Printing Fix | printer printing stuck queue offline paper jam fix
+Check power, paper, ink/toner, and that correct printer is selected, not 'Save as PDF.' Clear stuck queue: cancel all documents, restart printer and computer. Wireless printers drop off Wi-Fi after router changes; reconnect via printer panel and reserve its IP in router.
+
+## Bluetooth Pairing Fix | bluetooth pairing headphones connect wireless fix
+Put device in pairing mode (often hold power 5+ seconds until light flashes), then select in Bluetooth settings within a few feet. If it will not connect, forget/remove device on phone and re-pair fresh.
+
+## File Formats Guide | file format pdf jpg png mp4 docx zip extension
+PDF preserves layout for sharing/printing; DOCX editable Word; XLSX spreadsheets; CSV plain data tables. JPG small photos, PNG sharp graphics/transparency, HEIC iPhone photos (convert for compatibility), GIF short loops.
+
+## Image File Size and Quality | image photo jpg png resize compress quality resolution
+Higher resolution = larger file; web images rarely need over 1920px wide or 500KB. JPG quality 80% looks near-identical at fraction of size. PNG for screenshots/logos/text, JPG for photos.
+
+## PDF Tips Edit Merge Sign | pdf edit merge split sign compress document
+Merge/split/compress free at ilovepdf.com or via Mac Preview / Windows Print to PDF. Sign PDFs in Adobe Acrobat Reader, Apple Markup, or DocuSign; typed signature is legally valid for most US documents.
+
+## Keyboard Shortcuts Universal | keyboard shortcuts copy paste undo windows mac hotkeys
+Ctrl/Cmd+C copy, V paste, X cut, Z undo, Shift+Z/Ctrl+Y redo, A select all, F find, S save, P print. Alt+Tab / Cmd+Tab switches apps; Ctrl+Shift+Esc Task Manager; Win+D show desktop. Ctrl+Shift+V pastes without formatting in many apps.
+
+## Windows Shortcuts and Tips | windows pc shortcuts settings task manager snipping
+Win+E File Explorer, Win+I Settings, Win+L lock, Win+V clipboard history (enable first), Win+. emoji panel. Right-click Start gives Device Manager, Disk Management, Terminal. Windows Update optional drivers fix many hardware glitches.
+
+## Mac Shortcuts and Tips | mac macos shortcuts spotlight finder apple tips
+Cmd+Space Spotlight searches apps/files/calculations; Cmd+Tab switch apps, Cmd+Q quit, Cmd+W close window. Finder Cmd+Shift+G go to folder; Spacebar Quick Look previews files. Time Machine to external drive is effortless full backup.
+
+## iPhone Tips Hidden Features | iphone ios tips tricks settings apple phone
+Long-press spacebar to move cursor precisely; swipe keyboard to type; back-tap in Accessibility triggers screenshot/flashlight. Focus modes silence notifications by schedule/location; share focus status with contacts.
+
+## Android Tips Hidden Features | android phone tips google settings tricks
+Long-press app icons for shortcuts; split-screen via recent apps menu for two apps at once. Digital Wellbeing shows screen time and sets app timers/bedtime mode. Google Lens identifies objects, translates signs, copies text from photos.
+
+## Email Management System | email inbox gmail organize filters unsubscribe productivity
+Use filters/rules to auto-label receipts, newsletters, alerts; unsubscribe ruthlessly from marketing. Search operators: from:, subject:, has:attachment, older_than:1y, larger:10M to find space hogs. Archive done mail instead of deleting; snooze until needed.
+
+## Video Call Quality Fix | zoom video call webcam microphone meeting quality fix
+Wired ethernet or 5GHz near router beats weak Wi-Fi; close downloads/cloud sync during calls. Camera at eye level, light facing you not behind, plain background. Headphones prevent echo; mute when not speaking; test mic in app settings before meeting.
+
+## Streaming TV Buffering Fix | streaming tv netflix buffering roku fire stick smart tv
+Restart streaming device and router; wired ethernet to TV is most reliable. 4K needs 25 Mbps sustained per stream; lower quality setting if plan is slower. Clear app cache (Fire TV/Android TV) and update apps/firmware.
+
+## Data Usage and Hotspot | data usage hotspot mobile tethering gigabytes plan
+HD video ~3GB/hour, 4K ~7-10GB/hour, music ~100MB/hour, Zoom ~1-1.5GB/hour. Phone hotspot counts against separate cap on many plans and drains battery fast; plug in while tethering. Download maps/music/shows on Wi-Fi before travel.
+
+## E-SIM and Travel Phone | esim travel international roaming phone sim abroad
+eSIM lets you add carrier plan digitally without physical SIM; most phones since iPhone XS/Pixel 3 support it. For travel, buy data eSIM (Airalo, Holafly) before departure, keep home line for calls/texts/2FA. Turn off data roaming on home line to avoid $10+/day charges.
+
+## Charging Cables USB-C Guide | usb c cable charging charger watt pd fast charge
+USB-C is connector shape; speed/power vary wildly by cable. USB Power Delivery (PD) fast charges phones/laptops; 20W suits phones, 65W+ laptops. Look for rated wattage printed on cable; cheap unrated cables charge slowly and can overheat.
+
+## Computer Ports Explained | ports usb hdmi displayport ethernet thunderbolt monitor
+HDMI carries video+audio to TVs/monitors; DisplayPort similar, better for high-refresh PC monitors. USB-A legacy, USB-C modern reversible, Thunderbolt (USB-C shape) fastest data/docks. Ethernet RJ45 wired networking beats Wi-Fi for stability/speed.
+
+## Monitor Setup Ergonomics | monitor display screen resolution refresh rate desk setup
+1080p fine at 24in, 1440p ideal 27in, 4K sharp 27-32in for text/photo work. Top of screen at eye level, arm's length away, reduce neck strain. Second monitor boosts productivity for reference+work; vertical monitor suits code/documents.
+
+## Home Network Security | home network router security wpa3 guest network iot
+Change default router admin password, enable WPA3 (or WPA2-AES minimum), disable WPS and remote management. Update router firmware; replace routers over 6-7 years old that no longer get patches. Guest network isolates visitors and smart devices from computers/NAS.
+
+## Malware Signs and Removal | malware virus infected computer popups slow removal scan
+Signs: pop-ups outside browser, changed homepage/search, unknown programs, fans roaring idle, friends get spam from you. Run full scan with Windows Defender Offline or Malwarebytes free; remove suspicious browser extensions.
+
+## Online Shopping Safety | online shopping scam store fraud credit card safety
+Shop known retailers or verify new stores: real address, reviews off-site, prices too good = scam. Pay by credit card (fraud protection) never wire, gift card, Zelle, or crypto to strangers. Check URL spelling; fake Amazon/Walmart ads flood social media.
+
+## Social Media Privacy Safety | social media privacy facebook instagram settings safety
+Set profiles private, limit past posts audience, review tagged photo approvals. Do not post vacation dates, home address, kids school, or boarding pass barcodes. Scammers clone profiles to ask friends for money; verify via separate channel.
+
+## AI Chatbot Privacy Risks | ai privacy chatgpt data training confidential information
+Do not paste passwords, financial account numbers, medical records, or employer secrets into consumer AI chatbots. Chats may be reviewed or used for training unless you opt out in settings / use enterprise plan. Local models via Ollama keep data fully on device.
+
+## Deepfake and Voice Scam Defense | deepfake voice scam ai clone fraud family code word
+AI can clone a voice from seconds of audio; scammers fake family emergencies demanding urgent money. Set a family code word only relatives know and verify via callback to known number. Video deepfakes exist but glitch around ears, hands, blinking.
+
+## Spreadsheet to Chart Basics | chart graph excel sheets visualize data bar line
+Select data including headers, Insert > Chart; bar charts compare categories, line charts show trends over time, pie only for parts of whole under 6 slices. Title chart, label axes with units, sort bars descending for readability.
+
+## Coding Learning Path | learn coding programming beginner roadmap developer career
+Start one language deeply: Python for data/automation/AI, JavaScript for web. Build projects, not just tutorials: automate a chore, make a website, clone a small app. Learn Git, command line, and debugging early; they are daily tools.
+
+## Command Line Terminal Basics | terminal command line shell bash cli commands folder
+pwd shows current folder, ls lists files, cd folder moves, cd .. goes up, mkdir creates folder, rm deletes (careful, no trash). Tab autocompletes names, up-arrow recalls history, Ctrl+C stops running command. Paths: ~ home, / root, . current, .. parent.
+
+## Website Hosting Basics | website hosting domain dns deploy netlify vercel publish
+Domain is address (registrar: Cloudflare, Namecheap ~$10-15/year), hosting is server storing files. Static sites deploy free on Netlify, Vercel, GitHub Pages with drag-drop or Git push. DNS records point domain to host; changes take minutes to 24 hours.
+
+## SEO Basics Small Business | seo google search ranking keywords local business website
+Google ranks relevance, authority, speed, mobile-friendliness. Target specific phrases customers search, one topic per page, clear title/headings. Google Business Profile drives local map results; keep hours/photos/reviews updated.
+
+## Automation Tools Zapier Make | automation zapier make workflow integrate apps no code
+Zapier/Make connect apps: trigger in one (new form, email, sale) runs actions in others (spreadsheet row, Slack message, CRM entry). Start with repetitive copy-paste tasks done weekly. Test with sample data, add filters/conditions, monitor error logs.
+
+## Note Taking Apps Compared | notes notion obsidian evernote apple notes organize knowledge
+Apple Notes/Google Keep for quick capture; Notion for databases/projects/wikis; Obsidian for local markdown files you own forever with linking. Best system is one you actually open daily; capture fast, organize weekly.
+
+## Password Reset Account Recovery | account recovery locked out password reset forgot login
+Use forgot-password flow via email/phone on file; check spam for reset links, they expire in 15-60 minutes. Recovery codes saved at 2FA setup bypass lost authenticator. Keep recovery email/phone current on Google/Apple/bank accounts before crisis.
+
+## Software Updates Importance | software update patch upgrade ios windows security install
+Updates patch security holes actively exploited within days of disclosure; delay increases risk. Enable auto-update for OS, browser, apps; restart when prompted to finish install. Major upgrades: back up first, plug in power, allow 30-60 minutes.

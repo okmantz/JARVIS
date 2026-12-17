@@ -1,20 +1,209 @@
-## Safe cooking temperatures | meat temperature chicken done pork beef fish internal thermometer
-Cook to these internal temperatures: chicken and turkey 165°F (74°C), ground beef and pork 160°F (71°C), whole cuts of beef, pork and lamb 145°F (63°C) then rest 3 minutes, fish 145°F (63°C). Use a thermometer in the thickest part.
-## How long leftovers last | leftovers fridge days food safe keep spoil
-Most cooked leftovers keep 3 to 4 days in a fridge at 40°F (4°C) or colder, and 2 to 3 months frozen for best quality. Refrigerate within 2 hours of cooking. Reheat to 165°F. If in doubt, throw it out.
-## Thawing frozen meat | thaw defrost frozen chicken safely
-Thaw in the fridge (about a day per 5 pounds), in cold water changed every 30 minutes, or in the microwave and cook immediately. Do not thaw on the counter.
-## Cooking rice | how to cook rice water ratio
-White rice: rinse, then 1 cup rice to about 1.75 cups water and a pinch of salt. Boil, cover, lowest heat 18 minutes, rest 10. Brown rice needs about 2 cups water and 40 to 45 minutes.
-## Cooking pasta | how to cook pasta boil al dente
-Use a large pot of well salted water at a rolling boil. Stir in the first minute. Taste a minute before the box time. Keep a cup of pasta water to loosen the sauce.
-## Boiling eggs | hard boiled soft boiled eggs minutes
-Lower eggs into boiling water and simmer: 6 minutes for jammy, 8 for medium, 10 to 12 for hard. Then ice water for 5 minutes so they peel easily.
-## Ingredient substitutes | substitute out of egg butter milk buttermilk baking powder
-One egg: quarter cup applesauce or mashed banana in baking. Buttermilk: 1 cup milk plus 1 tablespoon lemon juice or vinegar. Butter: about three quarters as much oil. Baking powder, 1 teaspoon: quarter teaspoon baking soda plus half teaspoon cream of tartar.
-## Kitchen measurements | cups tablespoons teaspoons grams ounces conversion
-3 teaspoons make 1 tablespoon. 16 tablespoons make 1 cup. 1 cup is 8 fluid ounces or about 237 millilitres. 1 ounce is 28 grams. 1 pound is 454 grams. A stick of butter is half a cup or 113 grams.
-## Quick dinner formula | easy quick dinner idea what to make few ingredients
-Pick one protein (eggs, chicken thigh, beans, ground meat), one vegetable, one base (rice, pasta, tortillas, potatoes) and one sauce (garlic butter, salsa, soy and honey, pesto). Most combinations are done in 30 minutes on one sheet pan or skillet.
-## Pan searing | how to sear steak cast iron doneness
-Pat meat dry, salt it, heat the pan until the oil just shimmers, and leave it alone until a crust forms. A 1 inch steak is about 4 minutes a side for medium rare (130 to 135°F before resting). Rest 5 minutes.
+## Meat Internal Temperatures | steak chicken pork done temperature thermometer safe
+Use an instant-read thermometer in the thickest part, away from bone. USDA minimums: poultry 165F, ground meats 160F, pork and whole beef/lamb cuts 145F with a 3-minute rest, fish 145F or until opaque and flaky. Steak doneness: rare 125F, medium-rare 135F, medium 145F, medium-well 155F, well done 165F, pulling 5F early because carryover cooking raises temperature while resting. Rest large roasts 15-30 minutes and steaks 5-10 minutes before slicing against the grain.
+
+## Oven Temperature Conversions | oven fahrenheit celsius gas mark convert degrees
+Common conversions: 300F = 150C = Gas Mark 2; 325F = 165C = Gas 3; 350F = 175C = Gas 4; 375F = 190C = Gas 5; 400F = 205C = Gas 6; 425F = 220C = Gas 7; 450F = 230C = Gas 8; 475F = 245C = Gas 9; 500F = 260C = Gas 10. Formula: Celsius = (Fahrenheit - 32) x 5/9. For convection/fan ovens, reduce temperature by 25F (about 15C) or shorten time by roughly 25 percent. Preheat fully, usually 15-20 minutes, and use an oven thermometer because many ovens run 25F off.
+
+## Egg Cooking Times | boiled egg soft hard fry scramble poach minutes
+For boiled eggs, start in cold water, bring to a boil, remove from heat, cover: soft 4-6 minutes, jammy 7-8 minutes, hard 10-12 minutes, then ice bath 5 minutes for easy peeling. Scrambled eggs cook low and slow, stirring, and come off heat while still slightly glossy because they keep cooking. Poached eggs simmer in barely bubbling water with a splash of vinegar for 3-4 minutes. Fried eggs: sunny-side up 2-3 minutes covered, over-easy flip 30 seconds, over-medium 1 minute, over-hard 2 minutes.
+
+## Perfect Rice Ratios | rice water ratio cook fluffy white brown jasmine basmati
+Rinse white rice until water runs mostly clear. Ratios rice to water by volume: long-grain white 1 to 1.5, jasmine 1 to 1.25, basmati 1 to 1.5, short-grain/sushi 1 to 1.1, brown rice 1 to 2, wild rice 1 to 3. Simmer covered on lowest heat: white 18 minutes, brown 45 minutes, then rest off heat 10 minutes without lifting the lid, and fluff with a fork. Add a pinch of salt per cup and optionally a teaspoon of butter or oil.
+
+## Pasta Cooking | pasta boil salt al dente sauce water reserve
+Use 4-6 quarts water per pound of pasta with 1-2 tablespoons salt; it should taste like the sea. Cook 1-2 minutes less than package time for al dente, tasting a piece. Reserve 1 cup starchy pasta water before draining; it emulsifies sauces and helps them cling. Never rinse pasta unless making cold salad, and never add oil to the water, which prevents sauce sticking. Finish pasta in the sauce pan for the last 1-2 minutes with splashes of pasta water.
+
+## Knife Skills and Grip | knife grip claw sharpen cut chop dice safety
+Grip the blade pinch-style: thumb and forefinger pinching the blade just ahead of the handle, other fingers wrapped around the handle. Curl guide-hand fingertips into a claw, knuckles forward, so the flat of the blade rides your knuckles. A sharp knife is safer than a dull one; hone on a steel before use and sharpen on a whetstone or sharpener when it slips on tomato skin. Cut sizes: mince under 1/8 inch, small dice 1/4 inch, medium dice 1/2 inch, large dice 3/4 inch, julienne 1/8 by 1/8 by 2 inches, chiffonade is thin ribbons of leafy herbs.
+
+## Seasoning and Salt | salt season bland taste flavor balance acid
+Salt early and in layers: salt meat at least 40 minutes ahead or right before cooking, and salt pasta and blanching water generously. If food tastes flat, it usually needs salt first, then acid (lemon, vinegar), then fat, then heat or sweetness. Kosher salt is less dense than table salt: 1 teaspoon table salt equals about 1.5 teaspoons Morton kosher or 2 teaspoons Diamond Crystal. Taste at every stage, and finish dishes with flaky salt, fresh herbs, or a squeeze of citrus.
+
+## Baking Substitutions | substitute buttermilk baking powder soda eggs butter swap
+Buttermilk substitute: 1 cup milk plus 1 tablespoon lemon juice or vinegar, rest 5-10 minutes. Baking powder substitute: 1 teaspoon equals 1/4 teaspoon baking soda plus 1/2 teaspoon cream of tartar. One egg substitutes: 1/4 cup applesauce, mashed banana, or yogurt, or 1 tablespoon ground flax plus 3 tablespoons water rested 10 minutes. Butter to oil: use 3/4 the amount of oil. Brown sugar: 1 cup white sugar plus 1 tablespoon molasses. Cake flour: 1 cup all-purpose minus 2 tablespoons, plus 2 tablespoons cornstarch.
+
+## Bread Basics | bread yeast dough rise proof knead loaf crust
+Basic loaf ratio: 500g bread flour, 350g water (70 percent hydration), 10g salt, 7g instant yeast. Knead 8-10 minutes until smooth and elastic, or use stretch-and-folds every 30 minutes. First rise 1-2 hours until doubled; proof shaped loaf 45-60 minutes until it springs back slowly when poked. Bake at 450F, ideally in a Dutch oven with lid on 20 minutes then off 20-25 minutes, until internal temperature reaches 200-210F. Cool at least 1 hour before slicing or the crumb turns gummy.
+
+## Yeast Facts | yeast active dry instant proof rise temperature kill
+Instant yeast can mix directly with flour; active dry should be proofed in warm water 100-110F with a pinch of sugar for 5-10 minutes until foamy. Water above 130F kills yeast; cold dough rises slowly, which improves flavor. One packet is 2.25 teaspoons (7g) and leavens about 500g flour. Salt slows yeast, so keep them from direct concentrated contact when mixing. Store yeast sealed in the freezer for up to a year or more; test old yeast by proofing.
+
+## Food Storage Safety | fridge leftovers how long keep expire danger zone
+Keep fridge at or below 40F and freezer at 0F. The danger zone is 40-140F; refrigerate perishables within 2 hours, or 1 hour if above 90F. Leftovers keep 3-4 days refrigerated; cooked meat 3-4 days; raw ground meat and poultry 1-2 days; raw steaks and chops 3-5 days. Freeze leftovers up to 3-4 months for quality. When in doubt, throw it out: reheating does not destroy all toxins, and smell is not a reliable safety test.
+
+## Fridge Organization | fridge organize shelf raw meat temperature zones
+Coldest zone is the back of the bottom shelf; door shelves are warmest, so keep milk and eggs inside, not in the door. Store raw meat and seafood on the bottom shelf in leak-proof containers to prevent drips onto other food. Keep ready-to-eat foods above raw foods. Herbs last longer stems-down in a jar of water covered loosely; berries keep best unwashed in a ventilated container lined with paper towel. Label leftovers with date and eat oldest first.
+
+## Freezing Guide | freeze thaw defrost meat vegetables blanch
+Freeze in flat, labeled, air-removed portions; most cooked dishes keep quality 2-3 months, raw meat 4-12 months depending on cut. Blanch vegetables 2-3 minutes in boiling water, then ice bath, before freezing to preserve color and texture. Thaw safely in the fridge (24 hours per 5 pounds), in cold water changed every 30 minutes, or in the microwave cooking immediately after. Never thaw on the counter. Refreezing thawed raw meat without cooking it first is not recommended.
+
+## Marinades and Brines | marinade brine tenderize salt sugar acid time
+A basic brine is 1/4 cup kosher salt and 1/4 cup sugar per quart of water; chicken pieces 1-4 hours, pork chops 2-6 hours, whole turkey 12-24 hours. Marinades flavor the surface only, penetrating a few millimeters, so 30 minutes to 4 hours is enough; acidic marinades over 12 hours make meat mushy. Dry brining (salting uncovered in fridge 12-24 hours) seasons deeply and dries skin for crisping. Pat marinated meat dry before searing for better browning.
+
+## Searing and Browning | sear crust maillard pan hot steak brown
+Browning (Maillard reaction) needs a dry surface and high heat above 300F. Pat meat dry, salt, preheat a heavy pan until oil just shimmers or lightly smokes, and do not crowd, which steams instead of sears. Leave food undisturbed until it releases naturally, 2-4 minutes per side for steak. Deglaze the browned fond with wine, stock, or water for instant pan sauce. Finish thick cuts in a 400F oven or by flipping frequently for even cooking.
+
+## Sauce Basics | sauce roux bechamel veloute pan sauce thicken
+Roux is equal parts fat and flour by weight, cooked 1-2 minutes for white, longer for darker, nuttier flavor. Bechamel: 2 tablespoons butter, 2 tablespoons flour, 1 cup milk per cup of medium sauce, whisking constantly. Pan sauce: sear meat, remove, saute shallot, deglaze with 1/2 cup wine or stock, reduce by half, swirl in cold butter off heat. Fix thin sauce with a cornstarch slurry (1 tablespoon cornstarch plus 1 tablespoon cold water per cup) simmered 1 minute. Fix lumpy sauce by whisking hard or blending.
+
+## Vinaigrette Ratio | salad dressing vinaigrette oil vinegar ratio emulsion
+Classic vinaigrette is 3 parts oil to 1 part vinegar, plus salt, pepper, and 1 teaspoon Dijon mustard per 1/2 cup to emulsify. Whisk vinegar, mustard, salt, and minced shallot first, then drizzle oil while whisking. Variations: lemon juice for vinegar, honey for sweetness, garlic, herbs, or a spoon of mayo or yogurt for creamy dressing. Dress greens just before serving and toss with hands or tongs until lightly coated, not swimming. Keeps refrigerated about 1 week; re-whisk before use.
+
+## Soup Building | soup stock broth simmer flavor base mirepoix
+Start with mirepoix: 2 parts onion, 1 part carrot, 1 part celery, sweated in fat 8-10 minutes. Add garlic and spices for 30-60 seconds, then liquid: stock gives more flavor than water, about 6-8 cups for a pot. Simmer, do not boil hard, 30-45 minutes for vegetable soups, longer for beans and tough meats. Finish with acid, fresh herbs, or a drizzle of olive oil. Puree part of the soup and stir back for body without cream. Salt at the end, since reduction concentrates it.
+
+## Stock Making | stock bones simmer homemade chicken vegetable
+Cover bones or a chicken carcass with cold water, add onion, carrot, celery, bay, peppercorns, and parsley stems; avoid cruciferous vegetables which turn bitter. Simmer gently, never boil, skimming foam: chicken 2-4 hours, beef 6-8 hours, vegetable 45-60 minutes. Strain, cool quickly in an ice bath, refrigerate; fat solidifies on top for easy removal. Keeps 4 days refrigerated or 6 months frozen, including in ice cube trays for small amounts. Do not salt stock; season the final dish.
+
+## Roasting Vegetables | roast vegetables oven crispy sheet pan temperature
+Roast most vegetables at 425F on a preheated sheet pan, cut uniform, tossed with 1-2 tablespoons oil per pound and salt, spread in a single layer with space. Times: broccoli and cauliflower 20-25 minutes, carrots and potatoes 30-45 minutes, Brussels sprouts halved 25-30 minutes, asparagus 10-15 minutes, onions 30-40 minutes. Flip once halfway. Finish with lemon, vinegar, herbs, or parmesan. Crowding or low temperature causes steaming and sogginess.
+
+## Grilling Basics | grill barbecue charcoal gas direct indirect zones
+Set up two zones: hot direct heat for searing, cooler indirect for finishing. Preheat gas grill 10-15 minutes on high; charcoal is ready when coals are ash-gray, about 20-30 minutes. Oil grates, season food, and flip steaks and burgers only once or twice. Chicken and thick cuts finish over indirect heat to temperature. Rest grilled meat 5-10 minutes. Clean grates with a brush while hot, and keep a spray bottle for flare-ups, moving food to the cool zone instead.
+
+## Slow Cooker Rules | slow cooker crockpot low high convert time safety
+Low is about 200F and high about 300F; 1 hour on high roughly equals 2-2.5 hours on low. Fill the cooker half to three-quarters full for even cooking. Do not put frozen meat in a slow cooker; thaw first for food safety. Dairy, fresh herbs, and tender vegetables go in during the last 30 minutes. Resist lifting the lid; each peek adds 15-20 minutes. Tough cuts like chuck, pork shoulder, and short ribs excel; lean chicken breast dries out past 4 hours on low.
+
+## Air Fryer Guide | air fryer crispy temperature time shake basket
+Air fryers are small convection ovens; preheat 3-5 minutes, do not overcrowd, and shake or flip halfway. Typical settings: fries 400F for 15-20 minutes, chicken wings 400F for 20-25 minutes, chicken breast 375F for 16-20 minutes, salmon 400F for 8-10 minutes, frozen foods reduce package oven temperature by 25F and time by about 20 percent. A light spray of oil improves browning. Pat foods dry and bread with panko for maximum crispness.
+
+## Baking Science | baking powder soda leavening cream butter measure flour
+Baking soda needs acid (buttermilk, lemon, brown sugar, yogurt) to activate; baking powder contains its own acid and activates with liquid and heat. Measure flour by spooning into the cup and leveling, or weigh: 1 cup all-purpose flour is about 120-125g. Creaming butter and sugar beats in air for lift; room-temperature eggs and butter emulsify better. Overmixing after adding flour develops gluten and makes cakes and muffins tough; mix until just combined. Altitude above 3,000 feet often needs less leavening and more liquid.
+
+## Cake and Cookie Fixes | cookies spread flat cake sink dry bake fail fix
+Cookies spread too much: chill dough 30-60 minutes, use cooler butter, or add 2 tablespoons flour. Cakes sink: underbaked, too much leavening, or oven opened early; test with a toothpick and slight spring-back. Dry cake: overbaked or too much flour; brush layers with simple syrup. Tough muffins: overmixed. Pale crust: oven too cool or pan too light; dark pans brown faster. Soggy pie bottom: preheat a sheet pan, blind-bake crust, and bake on the lowest rack.
+
+## Measuring Conversions | cups grams tablespoons convert measure volume weight
+Volume: 3 teaspoons = 1 tablespoon; 16 tablespoons = 1 cup; 2 cups = 1 pint; 4 cups = 1 quart; 1 cup = 237 ml; 1 tablespoon = 15 ml; 1 teaspoon = 5 ml. Weights: 1 ounce = 28g; 1 pound = 454g; 1 cup butter = 227g (2 sticks); 1 cup granulated sugar = 200g; 1 cup flour = 120-125g; 1 cup water or milk = 240g; 1 cup honey = 340g. A kitchen scale is the single best upgrade for consistent baking.
+
+## Coffee Brewing | coffee brew ratio french press pour over grind water
+Golden ratio is 1:15 to 1:17 coffee to water by weight, about 2 tablespoons (10g) ground coffee per 6 ounces water. Water temperature 195-205F, just off the boil. French press: coarse grind, steep 4 minutes, press slowly. Pour-over: medium grind, bloom with double the coffee weight in water for 30-45 seconds, then pour in spirals, total 3-4 minutes. Espresso: 18g in, 36g out in 25-30 seconds is a common starting point. Fresh beans within a month of roast and grinding just before brewing matter most.
+
+## Tea Brewing | tea steep green black herbal temperature time
+Black tea: 212F water, steep 3-5 minutes. Green tea: 160-180F, 1-3 minutes; hotter or longer makes it bitter. White tea: 170-185F, 2-4 minutes. Oolong: 185-205F, 2-5 minutes, often multiple steeps. Herbal: boiling water, 5-7 minutes. Use about 1 teaspoon loose leaf or one bag per 8 ounces, and cover while steeping. Squeeze tea bags gently or not at all to avoid excess tannins.
+
+## Meal Prep System | meal prep batch cook weekly plan containers portions
+Pick 2 proteins, 2 grains or starches, and 3-4 vegetables, cooked in one 2-hour session, then mix and match with different sauces to avoid boredom. Cook grains and roast vegetables first while proteins marinate. Portion into clear containers, label with date, eat within 3-4 days or freeze. Sauces and dressings stored separately keep food from getting soggy. Prep ingredients (washed greens, chopped onions, cooked rice) if full meals feel monotonous.
+
+## Grocery Shopping Smart | grocery list budget shop store perimeter unit price
+Plan meals, list by store section, and shop the perimeter for fresh foods, center aisles for staples. Compare unit price per ounce or pound on shelf tags. Store brands are often identical quality for staples. Buy proteins on sale and freeze in portions. Avoid shopping hungry, which increases impulse buys. Seasonal produce is cheaper and better; frozen vegetables are nutritionally comparable and reduce waste. Keep a running pantry list and check it before shopping to avoid duplicates.
+
+## Pantry Staples | pantry staples essentials stock basics shelf stable
+Core pantry: rice, pasta, oats, flour, sugar, baking powder and soda, oils, vinegar, soy sauce, canned tomatoes, canned beans, tuna, peanut butter, honey, stock or bouillon, salt, pepper, garlic powder, onion powder, paprika, cumin, chili powder, Italian seasoning, cinnamon. Fridge staples: eggs, butter, milk, cheese, yogurt, lemons, garlic, onions, potatoes, carrots. With these plus any protein and vegetable, dozens of meals are possible without a store trip.
+
+## Herb and Spice Guide | herbs spices fresh dried substitute storage flavor
+Substitute dried herbs for fresh at 1 teaspoon dried per 1 tablespoon fresh, added earlier in cooking; fresh herbs go in at the end. Tender herbs (basil, cilantro, parsley, dill) are finishing herbs; woody herbs (rosemary, thyme, oregano, sage) withstand long cooking. Whole spices keep 2-3 years, ground 1-2 years; store away from heat and light. Toast whole spices in a dry pan 30-60 seconds to wake them up. Bloom ground spices in hot oil for 30 seconds before adding liquids.
+
+## Garlic and Onion Prep | garlic peel mince onion chop tears storage
+Smash garlic cloves with the flat of a knife to loosen skins; mince with a pinch of salt to make a paste. Garlic burns fast and turns bitter, so add it after onions soften, cooking 30-60 seconds. To reduce onion tears, chill the onion, use a sharp knife, and cut the root end last. One medium onion is about 1.5 cups chopped; one garlic clove is about 1 teaspoon minced, and 1/8 teaspoon garlic powder substitutes per clove in a pinch.
+
+## Fish Cooking | fish salmon fillet cook flaky skin crispy time
+Cook fish to 145F or until it flakes and is opaque; a good rule is 8-10 minutes per inch of thickness at 450F, or pan-sear skin-on fillets skin-side down 6-8 minutes undisturbed for crispy skin, then flip 1 minute. Pat fish very dry and salt 15 minutes ahead. Salmon is often best at 125-130F medium-rare if quality is high. Frozen fish can cook from frozen, adding about 50 percent time. Lemon, herbs, and brown butter finish almost any fish.
+
+## Chicken Whole Roast | roast chicken whole bird truss temperature crispy skin
+Dry-brine a whole chicken with 1 tablespoon kosher salt, uncovered in the fridge 12-24 hours for seasoned meat and crisp skin. Roast at 425F for about 20 minutes per pound, until thigh reads 165F and juices run clear. Spatchcocking (removing backbone, flattening) cuts time to 40-50 minutes and cooks evenly. Rest 15 minutes before carving. Save the carcass for stock. Trussing is optional; tucking wing tips under prevents burning.
+
+## Ground Meat Handling | ground beef burger meatballs browning drain safety
+Cook ground beef, pork, and turkey to 160F, ground poultry to 165F, because surface bacteria mix throughout. Brown in a hot uncrowded pan, breaking into chunks and leaving undisturbed to develop crust before stirring. Drain excess fat, leaving a tablespoon for flavor. Burgers: form patties wider than the bun with a thumb dimple in the center to prevent puffing, salt just before grilling, flip once. Meatballs stay tender with breadcrumbs soaked in milk (panade) and gentle mixing.
+
+## Beans and Lentils | beans lentils dried cook soak time protein
+Dried beans: soak 8-12 hours or quick-soak (boil 2 minutes, rest 1 hour), then simmer 1-2 hours until tender; salt during cooking is fine and seasons them. One cup dried beans yields about 2.5-3 cups cooked. Lentils need no soak: red lentils 15-20 minutes and dissolve into soups, green/brown 25-35 minutes holding shape. Canned beans: rinse to cut sodium by about 40 percent. Acidic ingredients like tomatoes slow bean softening, so add after beans are tender.
+
+## Stir Fry Technique | stir fry wok high heat velvet sauce order
+Prep everything before heating the wok; stir-frying takes 5-8 minutes total. Cook protein first in batches over highest heat, remove, then hard vegetables, then aromatics (garlic, ginger, chili) 30 seconds, return protein with sauce. Velvet chicken or beef by marinating slices with 1 teaspoon cornstarch, 1 teaspoon soy, and 1 teaspoon oil per pound for silky texture. Sauce ratio: 3 tablespoons soy, 1 tablespoon sugar or honey, 1 tablespoon rice vinegar, 1 teaspoon sesame oil, 1 teaspoon cornstarch. Serve immediately over rice.
+
+## Breakfast Eggs Benedict and More | hollandaise brunch pancakes waffles bacon sausage
+Hollandaise: whisk 3 egg yolks with 1 tablespoon lemon juice over gentle heat, drizzle in 1/2 cup warm melted butter, season; keep warm, not hot, or it scrambles. Pancakes: rest batter 10 minutes, cook on medium until bubbles pop on surface, flip once; lumpy batter is correct. Bacon: start in a cold pan or bake at 400F for 15-20 minutes for flat, even strips. Sausage patties cook to 160F. Hash browns crisp best from squeezed-dry shredded potatoes in hot fat, undisturbed 5 minutes per side.
+
+## Smoothies and Juicing | smoothie blend ratio frozen fruit protein greens
+A balanced smoothie: 1 cup liquid (milk, yogurt, juice, water), 1.5 cups frozen fruit, a handful of greens, and protein like Greek yogurt, protein powder, or nut butter. Frozen fruit gives thickness without ice dilution. Add liquid first, then soft ingredients, then frozen, blending 60-90 seconds. Banana, mango, and avocado add creaminess; lemon or ginger brightens. Drink soon after blending for best texture and nutrients.
+
+## Desserts Basics | dessert chocolate melt temper whipped cream meringue
+Melt chocolate gently in a double boiler or microwave in 20-second bursts, stirring; a drop of water makes it seize, fixed with a spoon of hot cream or oil. Whipped cream: cold cream, cold bowl, beat to soft peaks with 1-2 tablespoons sugar and vanilla per cup. Meringue: room-temperature egg whites, a pinch of cream of tartar, add sugar gradually, beat to glossy stiff peaks; any yolk or grease prevents whipping. Chill cookie dough and pie crusts before baking for better texture.
+
+## Pizza at Home | pizza dough sauce cheese oven stone bake
+Dough: 500g bread flour, 325g water, 10g salt, 5g instant yeast, olive oil; rise 1-2 hours or cold-ferment 24-72 hours for best flavor. Preheat oven as hot as it goes, 500-550F, with a stone or steel for 45-60 minutes. Stretch dough by hand, never rolling pin, keeping a puffy rim. Sauce thinly, use low-moisture mozzarella, and do not overload toppings. Bake 6-10 minutes until crust blisters. A cast-iron skillet pizza works great in a regular oven.
+
+## Mexican Cooking Basics | mexican tacos salsa guacamole tortilla rice beans
+Warm corn tortillas on a dry hot skillet 30 seconds per side or over a gas flame, keeping wrapped in a towel. Guacamole: ripe avocados, lime, salt, onion, cilantro, jalapeno; mash chunky, serve soon. Fresh salsa: tomatoes, onion, cilantro, jalapeno, lime, salt, rested 15 minutes. Taco meat seasoning per pound: 1 tablespoon chili powder, 1 teaspoon cumin, 1 teaspoon paprika, 1/2 teaspoon each garlic powder, onion powder, oregano, salt. Mexican rice: toast rice in oil, add tomato blended with onion and garlic, then stock.
+
+## Asian Cooking Basics | asian soy ginger sesame rice noodle umami
+Pantry core: soy sauce, rice vinegar, sesame oil (finishing, not frying), fish sauce, oyster sauce, chili crisp or sriracha, ginger, garlic, scallions, cornstarch. Day-old rice makes the best fried rice because grains are dry and separate. Noodles: cook just shy of done, rinse if stir-frying later, toss with a little oil. Umami boosters: mushrooms, miso, parmesan, tomato paste, anchovy, seaweed. Balance salty, sweet, sour, and heat in every sauce, tasting as you go.
+
+## Italian Cooking Basics | italian tomato sauce garlic olive oil basil parmesan
+Simple tomato sauce: olive oil, sliced garlic warmed gently, canned San Marzano tomatoes crushed by hand, salt, simmer 20-30 minutes, torn basil at the end. Carbonara has no cream: egg yolks, pecorino, guanciale or pancetta, black pepper, pasta water, tossed off heat. Risotto: toast arborio rice, add hot stock a ladle at a time stirring, 18-20 minutes, finish with butter and parmesan (mantecatura). Good olive oil, real parmigiano, and not overcooking pasta carry most dishes.
+
+## Food Allergies and Cross Contact | allergy gluten dairy nut cross contamination safe cooking
+Major allergens include milk, egg, fish, shellfish, tree nuts, peanut, wheat, soy, and sesame. Prevent cross-contact with washed hands, clean surfaces and utensils, separate cutting boards, and cooking allergen-free food first. Read labels every time; formulations change. Gluten-free baking needs xanthan gum or blends for structure; 1:1 gluten-free flour blends substitute cup for cup in most recipes. When cooking for someone with allergies, ask about severity and never guess with ingredients.
+
+## Kitchen Safety | kitchen safety burns cuts fire grease knife storage
+Turn pot handles inward, use dry oven mitts (wet towels conduct steam burns), and announce hot pans when moving. Grease fire: never water; cover with a lid or baking sheet, turn off heat, use baking soda or a Class K extinguisher if trained, and evacuate and call emergency services if it spreads. Keep knives sharp, cut away from the body, and store in a block or magnetic strip, never loose in a drawer or sink. Clean spills immediately to prevent slips. Keep raw meat separate from produce.
+
+## Cast Iron Care | cast iron skillet season clean rust restore
+Seasoning is polymerized oil: rub a thin layer of neutral oil over clean dry iron, bake upside down at 450F for 1 hour, cool in oven; repeat 2-3 times for new or stripped pans. Daily care: wash with hot water and a brush, a little soap is fine, dry on the stove, wipe with a drop of oil. Rust: scrub with steel wool and vinegar, dry, re-season. Preheat cast iron gradually for even heat. Acidic foods cooked briefly are fine in well-seasoned pans.
+
+## Nonstick and Stainless Pans | nonstick stainless pan cookware heat oil smoke point
+Nonstick: medium heat maximum, no metal utensils, hand wash, replace when coating scratches or flakes; overheating empty nonstick releases fumes. Stainless steel: preheat pan, add oil, food will stick then release when browned; deglaze for sauces. Cooking oils by smoke point: avocado about 520F, refined canola/grapeseed about 400-450F, extra virgin olive oil about 375-405F, butter about 350F (clarified butter/ghee about 485F). Match oil to cooking temperature.
+
+## Portion and Serving Sizes | portions serving size how much per person party quantities
+Per person estimates: boneless meat 1/2 pound raw (6-8 ounces cooked), bone-in meat 3/4-1 pound, fish 6-8 ounces, pasta 2 ounces dry as a main or 4 ounces for big appetites, rice 1/4 cup dry, potatoes 1/2 pound, vegetables 1/2 pound, salad greens 2 cups, soup 1.5 cups as a main. For parties, plan 1 pound total food per adult plus drinks, and about 12-15 appetizer bites per person if no meal follows. Kids eat roughly half adult portions.
+
+## Cooking for a Crowd | crowd party buffet quantities keep warm timing
+Choose dishes that hold well: braises, chili, lasagna, pulled pork, grain salads. Keep hot food above 140F in slow cookers or chafing dishes, cold food below 40F on ice, and do not leave perishables out over 2 hours. Cook in batches rather than overcrowding pans. Write a timeline working backward from serving time, and set the table and drinks station the day before. Ask guests about allergies in advance and label dishes.
+
+## Knife Cuts for Even Cooking | cut size even cook mirepoix brunoise batonnet
+Uniform cuts cook evenly: the smaller the cut, the faster it cooks and the more surface browns. Dice onions by horizontal and vertical cuts keeping the root intact, then slice across. Carrots and potatoes for roasting do best at 1-inch chunks. Garlic sliced thin flavors gently; minced or pasted is strongest. Herbs bruise under a dull knife, turning black; use a sharp blade and a slicing motion. A bench scraper moves chopped food safely and cleans the board.
+
+## Flavor Pairings | flavor pairing combinations taste match ingredients
+Classic pairings: tomato-basil-mozzarella, apple-cinnamon, lemon-herb-chicken, beef-mushroom-red wine, pork-apple-sage, salmon-dill-lemon, chocolate-coffee, peanut-chili-lime, corn-bacon, potato-rosemary, carrot-ginger, strawberry-balsamic. Balance rich with acid, sweet with salt, spicy with fat or sweetness, bitter with fat. A small amount of sugar tames tomato acidity; a pinch of salt makes desserts taste more chocolatey and caramel deeper. Taste and adjust in small increments.
+
+## Umami and Depth | umami savory depth msg mushrooms parmesan flavor boost
+Umami is the fifth taste, from glutamates in mushrooms, aged cheese, tomatoes, soy sauce, fish sauce, miso, seaweed, and cured meats. Browning meat and vegetables, reducing sauces, and adding a parmesan rind to soups all build depth. MSG is a safe, effective flavor enhancer used at about 1/2 teaspoon per pound of food or pot of soup. A splash of fish sauce or soy in stews and chili adds savoriness without tasting fishy or Asian when used lightly.
+
+## Reducing Food Waste | food waste leftovers scraps use up storage compost
+Plan meals around what needs using first, keep an eat-first bin in the fridge, and freeze bread, herbs in oil, stock scraps, and leftover rice for fried rice. Vegetable scraps (onion ends, carrot peels, celery, herb stems) freeze for stock. Stale bread becomes croutons, breadcrumbs, or bread pudding. Overripe fruit goes into smoothies, banana bread, or compote. Cook once, eat twice: roast chicken becomes soup, tacos, or salad. Compost what cannot be used.
+
+## Date Labels Explained | expiration date best by use by sell by food label
+Sell-by is for stores, best-by is peak quality, use-by is the manufacturer's last recommended date for quality; none are federal safety dates except infant formula. Most shelf-stable foods are safe past best-by if packaging is intact, though flavor and texture decline. Eggs often keep 3-5 weeks refrigerated past pack date. Trust storage conditions and signs of spoilage (mold, slime, off odors) over dates for produce and leftovers, but be strict with deli meats, soft cheeses, and seafood.
+
+## Canning and Preserving Basics | canning jam pickle preserve water bath safety botulism
+High-acid foods (jams, pickles, most fruits, tomatoes with added acid) can be water-bath canned; low-acid foods (vegetables, meats, soups) require a pressure canner to prevent botulism. Always follow tested recipes from sources like the USDA or Ball, including processing times adjusted for altitude, headspace, and jar size. Quick refrigerator pickles keep weeks without canning. Ferments like sauerkraut and kimchi need salt ratios around 2 percent by weight and to stay submerged. Never improvise canning recipes.
+
+## Fermentation Basics | ferment sauerkraut kimchi sourdough kombucha starter
+Lacto-fermentation uses salt and time: vegetables submerged in 2-3 percent salt brine ferment at room temperature 1-4 weeks, developing tangy flavor and probiotics. Sourdough starter: equal parts flour and water fed daily, ready when it doubles in 4-8 hours and smells pleasantly tangy. Keep ferments submerged to prevent mold; kahm yeast (white film) is harmless, fuzzy colored mold means discard. Refrigeration slows fermentation once flavor is right. Clean, not sterile, equipment is sufficient.
+
+## Smoking Meat Basics | smoke brisket ribs barbecue low slow wood temperature
+Smoke low and slow at 225-275F with clean, thin blue smoke. Ribs 3-2-1 method: 3 hours smoked, 2 hours wrapped in foil, 1 hour unwrapped with sauce, at 225F. Pork shoulder cooks to 203F and rests an hour; brisket to probe-tender around 200-205F, often 10-14 hours, wrapped at the stall around 165F. Wood: hickory and oak strong, apple and cherry mild and sweet, mesquite very strong. Rest smoked meats wrapped in a cooler at least 30-60 minutes.
+
+## Sous Vide Basics | sous vide water bath circulator temperature time steak
+Sous vide cooks sealed food in a precise water bath: steak medium-rare 129-135F for 1-4 hours, chicken breast 145-150F for 1-2 hours (pasteurizes with time), pork chops 135-140F, salmon 115-125F. Season, seal in a zip bag with water displacement or vacuum sealer, submerge fully. Finish with a fast, hot sear 45-60 seconds per side after patting very dry. Do not cook below 126.1F for long periods due to bacteria, and chill leftovers rapidly in ice water.
+
+## Pressure Cooker Instant Pot | instant pot pressure cooker convert time release
+Pressure cooking cuts times roughly to one-third: dried beans 25-35 minutes no soak, chuck roast 60-75 minutes, chicken thighs 10-12 minutes, white rice 4 minutes with 10-minute natural release, hard eggs 5 minutes pressure, 5 natural release, 5 ice bath. Natural release for meats and foamy foods, quick release for vegetables and seafood. Minimum liquid is usually 1 cup. Saute and brown first for flavor; deglaze fully to avoid burn warnings. Never fill past two-thirds, half for beans and grains.
+
+## Microwave Cooking Tips | microwave reheat steam defrost power level even
+Use reduced power (50-70 percent) for reheating dense foods evenly and defrosting without cooking edges. Cover with a damp paper towel to steam and prevent splatter; stir or rotate halfway. Arrange food in a ring with thick parts outward. Rest microwaved food 1-2 minutes for temperature to equalize, especially baby food and leftovers, which should reach 165F. Never microwave metal, sealed containers, whole eggs in shell, or reheated rice more than once.
+
+## Cocktail and Drink Basics | cocktail drink ratio shake stir simple syrup garnish
+Balance spirits, sweet, and sour: a classic sour is 2 ounces spirit, 3/4 ounce citrus, 3/4 ounce simple syrup (1:1 sugar and water). Shake drinks with citrus, egg, or cream; stir spirit-forward drinks like martinis and Manhattans 30 seconds with ice. Dilution from ice is an ingredient; use fresh large cubes. Salt rims, expressed citrus oils, and fresh garnishes elevate simple drinks. Batch cocktails without ice, adding about 20 percent water for dilution, and chill.
+
+## Wine and Food Pairing | wine pairing red white food match tannin acid
+Match weight: light wines with light foods, bold wines with rich foods. Acid cuts fat (Sauvignon Blanc with goat cheese, Champagne with fried food), tannin loves protein and fat (Cabernet with steak), sweetness tames spice (off-dry Riesling with Thai). Regional pairings work: Italian wine with Italian food. Serve reds slightly cool, 60-68F, whites 45-55F. If in doubt, sparkling wine, dry rose, and Pinot Noir pair with almost everything.
+
+## Budget Cooking | cheap meals budget save money beans eggs frozen
+Cheapest nutritious staples: dried beans and lentils, eggs, oats, rice, potatoes, cabbage, carrots, onions, frozen vegetables, whole chicken, pork shoulder, ground turkey on sale. Cook from scratch, use leftovers deliberately, and build meals around a small amount of meat for flavor rather than the centerpiece. Soups, stews, stir-fries, frittatas, and grain bowls stretch ingredients. Unit pricing, store brands, and a stocked pantry prevent expensive emergency takeout.
+
+## Healthy Cooking Swaps | healthy swap lighter nutrition reduce calories fat
+Swap Greek yogurt for sour cream or mayo in dressings and dips, olive oil for butter in sautes, cauliflower rice or half-and-half with regular rice, whole-grain bread and pasta for refined, air-frying or roasting for deep-frying. Add vegetables to bulk dishes: grated zucchini or mushrooms into meat sauces, spinach into eggs and soups. Season boldly with herbs, spices, citrus, and vinegar so less salt and fat still tastes great. Portion protein palm-sized, vegetables half the plate.
+
+## Cooking for Kids | kids picky eater meals family friendly snacks
+Serve new foods alongside familiar favorites in small portions, without pressure; repeated neutral exposure works over time. Deconstructed meals (taco bar, pasta with sauce on side) give kids control. Involve kids in washing, stirring, and assembling to increase willingness to taste. Keep regular meal and snack times, limit grazing and juice, and offer water and milk. Cut grapes, hot dogs, and cherry tomatoes lengthwise for children under 4 to prevent choking.
+
+## Holiday Cooking Timeline | holiday thanksgiving christmas dinner timeline turkey plan
+For a big meal, write the menu, assign oven space and timing, and prep 2-3 days ahead: desserts, casseroles assembled, vegetables chopped, turkey dry-brining. Thaw turkey in fridge 24 hours per 4-5 pounds. Roast turkey at 325F about 13-15 minutes per pound unstuffed, to 165F in the thigh, resting 30 minutes while sides reheat. Use slow cookers and stovetop for sides to free the oven. Accept help and keep appetizers simple so the cook enjoys the day too.
+
+## Troubleshooting Common Failures | fix too salty spicy burnt sauce broken rescue
+Too salty: dilute with unsalted liquid, add potato chunks to soup, or balance with acid, fat, or a little sugar. Too spicy: add dairy, coconut milk, sugar, or more of the base ingredients. Broken sauce or mayo: whisk in a spoon of warm water or a fresh egg yolk slowly. Burnt bottom: transfer food to a new pot without scraping. Overcooked vegetables: puree into soup. Bland soup: salt, acid, herbs, and a drizzle of good oil at the end fixes most pots.
+
+## Flavor Building Order | layer flavor bloom spices deglaze finish taste adjust
+Build flavor in order: fat, aromatics (onion, celery, carrot), garlic and spices bloomed briefly, tomato paste cooked until dark, deglaze with wine or stock scraping fond, main ingredients and liquid, simmer, then finish with acid, fresh herbs, and good olive oil or butter. Each layer seasoned lightly. This sequence is the difference between flat home cooking and restaurant depth. Taste before serving and adjust salt and acid last, since both dull during cooking.

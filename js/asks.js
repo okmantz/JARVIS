@@ -82,7 +82,7 @@ const RULES = [
   ['bible_read', /^([1-3]? ?[a-z]+(?: of solomon)? \d{1,3}:\d{1,3}(?:-\d{1,3})?)$/i, m => isRef(m[1]) ? { ref: m[1].toLowerCase() } : null],
 
   /* ----- chess ----- */
-  ['chess_new', /^(?:(?:let'?s|i want to|can we) )?(?:play|start|new)(?: a)?(?: new)?(?: game of)? chess(?: game)?(?: (?:as|with) (white|black))?(?:.*?\b(easy|medium|hard|max|beginner)\b.*)?$/i, m => ({ side: (m[1] || 'white')[0].toLowerCase(), level: (m[2] || '').toLowerCase() })],
+  ['chess_new', /^(?:(?:let'?s|i want to|can we) )?(?:play|start|new)(?: a)?(?: new)?(?: game of)? chess(?: game)?(?: (?:as|with) (white|black))?(?:.*?\b(easy|medium|hard|max|beginner|level [1-8])\b.*)?$/i, m => ({ side: (m[1] || 'white')[0].toLowerCase(), level: (m[2] || '').toLowerCase().replace('level ', '') })],
   ['chess_puzzle', /^(?:(?:give me|show me|let'?s do) )?(?:a |another |next )?(?:chess )?(?:puzzle|tactic)s?(?: on chess)?$/i],
   ['chess_analyze', /^(?:analy[sz]e|review|evaluate|check) (?:this |the |my )?(?:chess )?(position|game|board)$|^analy[sz]e (?:this )?(?:fen|pgn)[: ]\s*([\s\S]+)$|^(?:chess )?analysis$/i, m => ({ input: m[2] || '' })],
   ['chess_analyze', /^(?:analy[sz]e\s+)?((?:[pnbrqk1-8]+\/){7}[pnbrqk1-8]+ [wb] \S+ \S+(?: \d+ \d+)?)$/i, m => ({ input: m[1] })],

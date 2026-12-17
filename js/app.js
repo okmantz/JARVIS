@@ -16,6 +16,7 @@ import * as apps from './apps.js';
 import * as ledger from './ledger.js';
 import * as jobs from './jobs.js';
 import { gate, avatar } from './account.js';
+import { autoSetup, renewGoogle } from './autosetup.js';
 import { applyTheme } from './theme.js';
 import { suggestions, took, dismiss } from './suggest.js';
 import { draftReplies } from './power.js';
@@ -27,6 +28,7 @@ import * as hands from './hands.js';
 import * as screen from './screen.js';
 import { chime } from './voices.js';
 import * as screens from './screens.js';
+import { chessView } from './chessView.js';
 import * as calendarView from './calendarView.js';
 import * as library from './library.js';
 import * as guide from './guide.js';
@@ -37,15 +39,24 @@ import { readPage } from './research.js';
 
 // Nothing below runs until someone is signed in and has answered the short questionnaire.
 const account = await gate();
-if (!state.settings.name) { state.settings.name = account.username; save(true); }
+if (!state.settings.name && !account.guest) { state.settings.name = account.username; save(true); }
+await autoSetup();
 applyTheme();
 
 const $ = s => document.querySelector(s);
 const VIEWS = ['home', 'apps', 'ventures', 'memory', 'autopilot', 'profile', 'calendar', 'tasks', 'trackers', 'documents', 'tables', 'research', 'connect', 'remote', 'settings', 'live', 'alerts', 'chess', 'languages', 'bible', 'setup', 'outputs', 'knowledge'];
-const GROUPS = { plan: [['calendar', 'Schedule'], ['tasks', 'Tasks'], ['trackers', 'Trackers']], library: [['outputs', 'Outputs'], ['documents', 'Docs'], ['tables', 'Tables'], ['research', 'Research']],
-  live: [['live', 'Live'], ['alerts', 'Alerts']], study: [['knowledge', 'Knowledge'], ['chess', 'Chess'], ['languages', 'Languages'], ['bible', 'Bible']], wire: [['connect', 'Connections'], ['setup', 'Setup']] };
+// Related screens share one page with tabs. The bar, the More menu and the tabs are all built from this.
+const GROUPS = {
+  plan: [['calendar', 'Schedule'], ['tasks', 'Tasks'], ['trackers', 'Trackers']],
+  library: [['outputs', 'Outputs'], ['documents', 'Docs'], ['tables', 'Tables'], ['research', 'Research'], ['memory', 'Memory']],
+  live: [['live', 'Live'], ['alerts', 'Alerts']],
+  study: [['knowledge', 'Knowledge'], ['chess', 'Chess'], ['languages', 'Languages'], ['bible', 'Bible']],
+  work: [['apps', 'Apps'], ['ventures', 'Businesses'], ['autopilot', 'Autopilot']],
+  wire: [['setup', 'Setup'], ['connect', 'Connections'], ['remote', 'Computer']],
+  you: [['settings', 'Settings'], ['profile', 'Profile']],
+};
 const groupOf = v => Object.keys(GROUPS).find(g => GROUPS[g].some(([id]) => id === v));
-let current = 'home', busy = 0, progressText = '', queue = Promise.resolve(), audio, lastGroup = { plan: 'calendar', library: 'outputs', live: 'live', study: 'knowledge', wire: 'connect' };
+let current = 'home', busy = 0, progressText = '', queue = Promise.resolve(), audio, lastGroup = Object.fromEntries(Object.entries(GROUPS).map(([g, tabs]) => [g, tabs[0][0]]));
 const params = new URLSearchParams(location.search);
 if (params.has('widget')) document.body.classList.add('mini');
 
@@ -154,7 +165,8 @@ function bubble(m) {
   if (m.cards?.length) { el.classList.add('wide'); el.append(h('div', { class: 'results' }, m.cards.map(c => cardEl(c, cardActions)))); }
   const actions = [];
   for (const l of m.links || []) {
-    if (l.cmd) actions.push(h('button', { class: 'small', onclick: () => { if (l.learn) learn.alias(l.learn, l.cmd); if (l.cmd === 'share my screen') shareScreen(); else command(l.cmd); } }, l.name));
+    if (l.say) actions.push(h('button', { class: 'small', onclick: e => { e.currentTarget.replaceWith(h('strong', {}, l.say)); } }, l.name));
+    else if (l.cmd) actions.push(h('button', { class: 'small', onclick: () => { if (l.learn) learn.alias(l.learn, l.cmd); if (l.cmd === 'share my screen') shareScreen(); else command(l.cmd); } }, l.name));
     else if (l.act === 'video') actions.push(h('button', { class: 'small primary', onclick: () => $('#file').click() }, l.name));
     else if (l.view) actions.push(h('button', { class: 'small', onclick: () => go(l.view, l.id) }, l.name));
     else if (l.act === 'widget') actions.push(h('button', { class: 'small primary', onclick: float }, l.name));
@@ -268,7 +280,7 @@ function home() {
 function prefill(text) { go('home'); const i = $('#input'); i.value = text; i.focus(); typed(); }
 const approve = a => { state.approvals = state.approvals.filter(x => x !== a); save(true); go('home'); command(a.command); };
 const env = { command, toast, askNotify, refresh: () => render(), checkAI, float, go, sheet, confirmBox, approve, render: () => { chromeAvatar(); applyTheme(); render(); } };
-const extraViews = { calendar: calendarView.calendar, outputs: library.outputs, knowledge: library.knowledge, live: screens.live, alerts: screens.alertsView, research: screens.research, chess: screens.chessView, languages: screens.languages, bible: screens.bibleView, setup: screens.setup, apps: pages.appsView, ventures: pages.venturesView, memory: pages.memoryView, autopilot: pages.autopilotView, profile: pages.profile };
+const extraViews = { calendar: calendarView.calendar, outputs: library.outputs, knowledge: library.knowledge, live: screens.live, alerts: screens.alertsView, research: screens.research, chess: chessView, languages: screens.languages, bible: screens.bibleView, setup: screens.setup, apps: pages.appsView, ventures: pages.venturesView, memory: pages.memoryView, autopilot: pages.autopilotView, profile: pages.profile };
 function segmented(group) {
   return h('div', { class: 'segmented', role: 'tablist' }, GROUPS[group].map(([id, label]) => h('button', { role: 'tab', 'aria-selected': String(id === current), onclick: () => go(id) }, label)));
 }
@@ -281,10 +293,12 @@ function render() {
   v.scrollTop = scroll;
   document.body.dataset.view = current;
   drawChat(); statusLine();
+  const tab = { wire: 'connect', you: 'settings' }[group] || group;
   for (const b of $('#nav').children) {
-    const on = b.dataset.view === current || b.dataset.view === group || (b.dataset.view === 'connect' && group === 'wire') || (b.dataset.view === 'more' && ['connect', 'setup', 'remote', 'settings', 'ventures', 'memory', 'autopilot', 'profile', 'documents', 'tables', 'research', 'live', 'alerts', 'chess', 'languages', 'bible', 'outputs', 'knowledge'].includes(current));
+    const on = b.dataset.view === current || b.dataset.view === tab || (b.dataset.view === 'more' && ['live', 'study', 'work', 'wire', 'you'].includes(group));
     on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   }
+  $('.segmented [aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 function go(view, id) {
   if (view.startsWith('apps:')) { const app = view.slice(5); if (!apps.show(app)) toast(`Open ${apps.APPS[app].name} from the Apps screen.`); return; }
@@ -358,10 +372,18 @@ function palette() {
     if (/ $|\$|  /.test(x)) { go('home'); const i = $('#input'); i.value = x; i.focus(); const at = x.includes('  ') ? x.indexOf('  ') + 1 : x.includes('$') ? x.indexOf('$') + 1 : x.length; i.setSelectionRange(at, at); typed(); }
     else if (x === 'share my screen') { go('home'); shareScreen(); } else { go('home'); command(x.replace('’', "'")); } } }, x.trim().replace(/\s+/g, ' ') + (/ $|\$|  /.test(x) ? ' …' : ''))))]));
 }
+// One tile per page, not one per tab, in three plain sections.
+const MORE = [
+  ['Everyday', [['plan', 'plan', 'Plan', 'Schedule, tasks, trackers'], ['library', 'library', 'Library', 'Outputs, docs, tables, research, memory'], ['live', 'live', 'Live', 'News, markets, scores, alerts'], ['study', 'study', 'Study', 'Knowledge, chess, languages, Bible']]],
+  ['Work', [['work', 'apps', 'Apps & business', 'Apps, businesses, autopilot']]],
+  ['System', [['wire', 'connect', 'Connect', 'Setup, accounts, your computer'], ['you', 'settings', 'Settings', 'Look, voice, your profile']]],
+];
 function moreSheet() {
-  const item = (name, label, run) => h('button', { onclick: () => { $('#dialog').close(); run(); } }, icon(name), h('span', {}, label));
-  sheet('More', h('div', { class: 'grid' }, item('live', 'Live', () => go('live')), item('bell', 'Alerts', () => go('alerts')), item('library', 'Outputs', () => go('outputs')), item('study', 'Knowledge', () => go('knowledge')), item('study', 'Chess', () => go('chess')), item('study', 'Languages', () => go('languages')), item('study', 'Bible', () => go('bible')), item('library', 'Research', () => go('research')), item('connect', 'Connect', () => go('connect')), item('check', 'Setup', () => go('setup')), item('library', 'Library', () => go('library')), item('plus', 'Businesses', () => go('ventures')), item('library', 'Memory', () => go('memory')), item('wake', 'Autopilot', () => go('autopilot')), item('home', 'Profile', () => go('profile')), item('connect', 'Connect apps', () => go('connect')), item('remote', 'Remote desktop', () => go('remote')), item('settings', 'Settings', () => go('settings')),
-    item('command', 'Commands', palette), item('float', 'Floating widget', float), item('wake', 'Wake word', toggleWake)));
+  const tile = (name, label, sub, run) => h('button', { onclick: () => { $('#dialog').close(); run(); } }, icon(name), h('span', {}, h('strong', {}, label), h('small', {}, sub)));
+  sheet('More', h('div', { class: 'menu' },
+    MORE.map(([title, items]) => h('section', {}, h('h4', {}, title), h('div', {}, items.map(([g, ic, label, sub]) => tile(ic, label, sub, () => go(g)))))),
+    h('section', {}, h('h4', {}, 'Quick actions'), h('div', {}, tile('command', 'Commands', 'Everything you can say', palette), tile('float', 'Floating widget', 'Keep Jarvis on top', float),
+      tile('wake', 'Wake word', state.settings.wake ? 'On: say “Jarvis”' : 'Off: tap to turn on', toggleWake)))));
 }
 function toggleWake() {
   if (!voice.canListen) return toast('This browser has no speech recognition. Try Chrome, Edge, or Safari.');
@@ -419,7 +441,7 @@ voice.init({
   voices: () => { if (current === 'settings') render(); },
 });
 
-const NAV = [['home', 'home', 'Home'], ['plan', 'plan', 'Plan'], ['mic', 'mic', 'Talk'], ['apps', 'apps', 'Apps'], ['library', 'library', 'Library'], ['live', 'live', 'Live'], ['study', 'study', 'Study'], ['connect', 'connect', 'Connect'], ['remote', 'remote', 'Remote'], ['settings', 'settings', 'Settings'], ['more', 'more', 'More']];
+const NAV = [['home', 'home', 'Home'], ['plan', 'plan', 'Plan'], ['mic', 'mic', 'Talk'], ['library', 'library', 'Library'], ['live', 'live', 'Live'], ['study', 'study', 'Study'], ['work', 'apps', 'Work'], ['connect', 'connect', 'Connect'], ['settings', 'settings', 'Settings'], ['more', 'more', 'More']];
 $('#nav').append(...NAV.map(([id, ic, label]) => h('button', { 'data-view': id, class: `nav-${id}${id === 'mic' ? ' mic' : ''}`, 'aria-label': id === 'mic' ? 'Talk to Jarvis' : label,
   onclick: () => id === 'mic' ? talk() : id === 'more' ? moreSheet() : go(id) }, icon(ic), h('span', {}, label))));
 for (const [sel, name] of [['#attach', 'plus'], ['#composer .mic', 'mic'], ['#composer .send', 'send'], ['#wake-btn', 'wake'], ['#float-btn', 'float'], ['#palette-btn', 'command']]) $(sel).append(icon(name));
@@ -463,6 +485,7 @@ async function pairFromLink() {
 const signedIn = google.finishRedirect();
 if (signedIn) toast(signedIn === true ? 'Google connected.' : signedIn);
 await pairFromLink();
+if (!signedIn) renewGoogle();
 go(location.hash.slice(1) || 'home'); if (!$('#view').firstChild) go('home');
 chrome(); drawTimers(); checkAI();
 if (state.settings.wake) voice.setWake(true);
@@ -506,4 +529,5 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 
 /* ---------- Help and the first-run walkthrough ---------- */
 $('#help-btn').onclick = () => guide.help(env);
-if (!state.settings.guided && !params.has('widget')) guide.walkthrough(env);
+// No pop-up to get through on the first visit: just a pointer to the tour.
+if (!state.settings.guided && !params.has('widget')) { state.settings.guided = true; save(true); toast('Ready to go. Just type or tap to talk. The ? button has a one-minute tour.', 9000); }

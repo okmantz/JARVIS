@@ -35,13 +35,36 @@ export async function signup({ username, email, password }) {
   const first = !accounts().length, salt = random(16), recovery = random(8).toUpperCase().match(/.{4}/g).join('-');
   const a = { id: 'u' + random(6), username, email, salt, hash: await hash(password, salt), recovery: await hash(recovery, salt), created: Date.now(), avatar: '', uses: [], onboarded: false };
   write([...accounts(), a]);
-  if (first) { // whatever was already in this browser belongs to the first account
-    for (const [from, to] of [['jarvis.v1', dataKey(a.id)], ['jarvis.v1.secrets', `${dataKey(a.id)}.secrets`]]) {
-      const v = get(from); if (v != null) { set(to, v); set(from, null); }
-    }
-  }
+  adopt(a.id, first);
   set(SESSION, a.id);
   return { account: a, recovery };
+}
+/** Start using JARVIS straight away. No name, email or password until you want one. */
+export function guest() {
+  const existing = accounts().find(a => a.guest);
+  if (existing) { set(SESSION, existing.id); return existing; }
+  const a = { id: 'u' + random(6), username: 'You', email: '', guest: true, created: Date.now(), avatar: '', uses: [], onboarded: true };
+  adopt(a.id, !accounts().length);
+  write([...accounts(), a]); set(SESSION, a.id);
+  return a;
+}
+/** Turns the no-password profile into a real account, keeping everything in it. */
+export async function claim({ username, email, password }) {
+  const a = me();
+  if (!a?.guest) throw new Error('This account already has a password.');
+  username = clean(username); email = clean(email).toLowerCase();
+  checkNames(username, email, a.id);
+  if (password.length < 6) throw new Error('Use a password with at least 6 characters.');
+  const salt = random(16), recovery = random(8).toUpperCase().match(/.{4}/g).join('-');
+  update({ guest: false, username, email, salt, hash: await hash(password, salt), recovery: await hash(recovery, salt) }, a.id);
+  return { recovery };
+}
+/** Whatever was already in this browser belongs to the first account. */
+function adopt(id, first) {
+  if (!first) return;
+  for (const [from, to] of [['jarvis.v1', dataKey(id)], ['jarvis.v1.secrets', `${dataKey(id)}.secrets`]]) {
+    const v = get(from); if (v != null) { set(to, v); set(from, null); }
+  }
 }
 const findBy = who => { const w = clean(who).toLowerCase(); return accounts().find(a => a.email === w || a.username.toLowerCase() === w); };
 export async function login(who, password) {

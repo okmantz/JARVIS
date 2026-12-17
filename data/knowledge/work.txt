@@ -1,22 +1,158 @@
-## Writing a professional email | email write professional subject
-Put the point or request in the first line, one topic per email, short paragraphs, a clear ask with a date, and a subject that says what it is about.
-## Resume tips | resume cv job application
-One or two pages, tailored to the posting. Lead each bullet with a verb and a result with a number where you have one. Use standard headings so scanners can read it.
-## Interview preparation | job interview questions prepare answer
-Research the company, prepare five stories in situation, action, result form, have two questions to ask, and follow up with thanks the same day.
-## Asking for a raise | raise salary negotiate promotion
-Bring evidence of results and market pay, ask for a specific number at a good time, then stop talking. If the answer is no, ask what would make it yes and by when.
-## Difficult conversations | conflict difficult conversation feedback boundary
-Describe the specific behaviour, its effect, and what you want instead. Listen, find the shared goal and agree a next step. Do it privately and soon.
-## Running a meeting | meeting agenda run effective minutes
-Set the outcome and agenda beforehand, invite only who is needed, finish with decisions, owners and dates, and send them the same day.
-## Productivity | productivity focus procrastination time management
-Pick the three things that matter today, block time for the hardest first, silence notifications, and work in 25 to 50 minute stretches. To beat procrastination, commit to just two minutes.
-## Decision making | decide decision choose between options
-Write the options, what matters and how much, and what would make you wrong. Reversible choices should be made fast; irreversible ones deserve a night's sleep.
-## Studying effectively | study exam memorize learn faster
-Test yourself instead of rereading, space sessions over days, mix problem types, explain it aloud in plain words, and sleep before the exam.
-## Essay structure | essay write thesis outline paragraph
-Open with a thesis that takes a position, give each paragraph one point with evidence and why it matters, answer the best counterargument, and end with what follows.
-## Fiction craft | story novel plot character writing
-Give a character something they want, something in the way and a cost for failing. Scenes should change something. Draft first; revise structure before sentences.
+## Job Search Strategy | job search find jobs applications strategy career
+Target 20-30 companies that fit skills, pay, and location; apply to fresh postings within 48 hours, tailor resume keywords, and pursue referrals in parallel. Track every application, contact, and follow-up date in a spreadsheet. Volume plus targeting beats random mass applying.
+
+## Resume Structure | resume cv format sections experience skills
+One page under 10 years experience, two maximum after. Header with contact and LinkedIn, summary of 2-3 lines, experience with quantified bullets, skills, education. Use standard headings and fonts so applicant tracking systems parse it correctly. Save as PDF unless asked otherwise.
+
+## Resume Bullets Quantified | resume bullets achievements numbers results star
+Start bullets with strong verbs and add numbers: Increased email conversion 32% by rewriting onboarding sequence for 40,000 subscribers. Show scope, action, result. Mirror truthful keywords from the posting; never invent titles, dates, degrees, or metrics.
+
+## ATS Keywords | ats applicant tracking keywords resume screening
+Applicant tracking systems search resumes for posting keywords: tools, certifications, and skills. Include exact phrases you genuinely have in skills and experience sections. Avoid tables, graphics, headers with critical info, and unusual section names that break parsing.
+
+## Cover Letter Formula | cover letter application letter write hiring
+Four short paragraphs: role and hook, proof you match top requirements with numbers, why this company, call to action. Address a named person if findable. Customize at least the middle; generic letters signal low effort. Keep under 350 words.
+
+## LinkedIn Profile | linkedin profile headline about networking jobs
+Headline: role, specialty, outcome, not just job title. About section in first person with proof and keywords. Add featured work, recommendations, and a clear photo. Recruiters search keywords, so name tools and industries you want.
+
+## Referrals Networking | referral networking informational interview contacts
+Referrals multiply interview odds. Ask contacts for 15-minute informational chats, learn team needs, then ask who else to talk to and whether they would refer. Make it easy: send resume, job link, and 3 bullet fit points they can forward.
+
+## Interview Preparation | interview prepare questions research company practice
+Research company, product, customers, competitors, and recent news. Prepare 6-8 stories covering leadership, conflict, failure, success, and teamwork using STAR. Practice aloud, prepare thoughtful questions, and plan logistics the day before.
+
+## STAR Method | star method interview story situation task action result
+STAR: Situation context in one sentence, Task your responsibility, Action steps you took, Result quantified outcome and lesson. Keep answers 90 seconds to 2 minutes. End by tying the skill to the role you want.
+
+## Common Interview Questions | interview questions tell me about yourself why us
+Tell me about yourself: present role, past proof, why this next step, in 60-90 seconds. Why us: specific product, market, or team reason plus your fit. Weakness: real, non-core, with system you use to manage it and evidence of improvement.
+
+## Salary Negotiation | salary negotiation offer pay raise counteroffer
+Research market range on Levels.fyi, Glassdoor, and postings with pay bands. Let them name first when possible, negotiate total compensation including bonus, equity, PTO, remote days, and review timing. Counter with evidence and enthusiasm, get final offer in writing.
+
+## Negotiating A Raise | raise promotion performance review manager pay
+Build a brag file of wins, metrics, and expanded scope all year. Ask in review cycle with market data and business impact, not personal expenses. If money is frozen, negotiate title, scope, bonus, training, or a dated re-review with targets.
+
+## Evaluating Job Offer | job offer evaluate benefits total compensation decision
+Compare base, bonus reliability, equity value and vesting, health premiums and deductible, 401k match, PTO, commute, manager quality, growth, and job security. A higher salary with a bad manager or 90-minute commute often loses. Talk to future teammates if allowed.
+
+## Remote Work Productivity | remote work from home productivity focus routine
+Set start and shutdown rituals, dress for work, dedicated workspace, and visible calendar blocks. Over-communicate status in writing since managers cannot see effort. Protect deep work mornings and batch messages. Ergonomic chair and monitor pay for themselves.
+
+## Productivity Deep Work | deep work focus concentration distractions cal Newport
+Deep work is cognitively demanding work without distraction in 60-90 minute blocks. Silence notifications, close tabs, define the single outcome, and track hours weekly. Shallow work expands to fill the day unless scheduled after deep blocks.
+
+## Time Blocking Calendar | time blocking calendar schedule plan day priorities
+Plan tomorrow tonight: top 3 outcomes, block time for each, include buffers and admin. If it is not on the calendar it is a wish. Review Friday what slipped and why, then adjust estimates; most people underestimate tasks by 30-50%.
+
+## Eisenhower Matrix | eisenhower matrix urgent important prioritize tasks
+Sort tasks urgent/important: do now, schedule important not urgent, delegate urgent not important, delete neither. Careers grow in quadrant two: learning, relationships, health, strategy. Protect quadrant two before inbox fills the day.
+
+## Pomodoro Technique | pomodoro timer focus 25 minutes breaks study
+Work 25 minutes, break 5, repeat four times then longer break. Adjust to 50/10 for complex work. The timer creates urgency and a finish line. Track completed sessions to estimate future work honestly.
+
+## Meeting Effectiveness | meetings agenda notes decisions action items efficient
+Every meeting needs purpose, agenda, owner, and decision or output. Send pre-reads, start on time, capture decisions and action items with owners and dates, end early when done. Default 25 or 50 minutes to leave transition time. Cancel recurring meetings with no output.
+
+## Email Writing Professional | email writing professional clear subject concise
+Subject states action or topic; first line gives the ask or conclusion; short paragraphs and bullets; one clear next step with deadline. Reread for tone before sending anything emotional. Use BLUF: bottom line up front, details after.
+
+## Difficult Conversations Work | difficult conversation feedback conflict coworker manager
+Prepare facts, impact, and desired outcome; describe behavior not character. Use I statements, listen fully, agree next steps and check-in date. Document agreements by email after. Address issues early while small and specific.
+
+## Giving Feedback | feedback constructive praise criticism sbi model
+Use SBI: Situation, Behavior, Impact, then ask their view and agree change. Be specific, timely, private for criticism, public for praise. Feedback about work product lands better than about personality. Follow up when improvement happens.
+
+## Managing Up | managing up boss manager communication expectations
+Learn your manager goals, pressures, and preferred update style. Send brief weekly updates: wins, priorities, blockers, decisions needed. Bring problems with options and a recommendation. No surprises on deadlines or bad news.
+
+## Study Techniques Evidence | study learn memory spaced repetition active recall
+Active recall (testing yourself) and spaced repetition beat rereading and highlighting. Use flashcards like Anki, practice problems, teach-back, and interleaving topics. Study in focused sessions with sleep between; cramming fades fast.
+
+## Note Taking Systems | notes note taking zettelkasten second brain organize
+Capture in one inbox, process weekly into projects, areas, resources, archive (PARA method). Write notes in your own words with links between ideas. A system you review beats a perfect system you abandon. Searchable text beats beautiful folders.
+
+## Writing Clear Prose | writing clear prose edit sentences style plain english
+Write short sentences, active voice, concrete nouns and verbs. Cut filler, nominalizations, and throat-clearing openings. Read aloud to catch clunk. One idea per paragraph, topic sentence first. Clarity is kindness to the reader.
+
+## Editing Process | editing revise draft proofread manuscript improve
+Edit in passes: structure and argument, paragraphs, sentences, then proofread. Rest the draft overnight between passes. Print or change font to see errors. Cut 10% on revision; almost every draft improves shorter.
+
+## Presentations That Land | presentation slides public speaking pitch deck audience
+One message per slide, headline as assertion not topic, large visuals, minimal text. Open with problem or story, build to recommendation, end with clear ask. Rehearse aloud three times and prepare for the five hardest questions.
+
+## Public Speaking Nerves | public speaking anxiety stage fright present confident
+Nerves are normal; preparation and reps reduce them. Slow down, breathe out before starting, look at friendly faces, and remember audience wants you to succeed. Record practice to fix filler words and pacing. Toastmasters gives cheap weekly reps.
+
+## Networking Events | networking events meet people conversation follow up
+Prepare a 20-second intro: who you help, how, and what you are looking for. Ask open questions, listen, exchange contacts, and follow up within 24 hours referencing the conversation. Aim for 3 real conversations, not 30 cards.
+
+## Career Switching | career change switch industry transferable skills pivot
+Map transferable skills to target role language, fill gaps with projects or certifications, and build proof portfolio. Use bridge roles that combine old and new fields. Expect a possible pay dip; save runway and test with freelance or volunteer work first.
+
+## Certifications Value | certification credential course license career worth
+Certifications help when employers filter by them: cloud, security, project management, trades, healthcare. Check job postings for frequency before paying. A portfolio of real work often beats a certificate alone. Beware expensive programs with no hiring demand.
+
+## Freelance To Full Time | freelance contract convert full time hire rate
+Contractors convert by solving visible problems, documenting wins, and building internal allies. Negotiate salary knowing contractor rate includes taxes and benefits you will gain. Keep other clients until signed offer, not verbal promise.
+
+## Workplace Communication Tools | slack teams messages async communication etiquette
+Use threads, clear channel names, and status updates; move complex or emotional topics to calls. Write async messages with context and deadline so others can answer without meetings. Respect focus time and time zones; schedule send outside hours.
+
+## Documentation At Work | documentation sop wiki process write guide team
+Document decisions, processes, and how-tos where the team searches, with owner and review date. Screenshots and examples beat long prose. Good docs reduce interruptions and make onboarding and vacations possible.
+
+## Project Management Basics | project management plan timeline scope risks stakeholders
+Define scope, deliverables, milestones, owners, dependencies, and risks before starting. Weekly status: done, next, blocked. Scope creep gets priced or scheduled, never silently absorbed. A simple board (to do, doing, done) beats complex tools for small teams.
+
+## Agile Scrum Basics | agile scrum sprint standup backlog kanban
+Scrum runs 1-4 week sprints with planning, daily standup, review, retrospective. Kanban visualizes flow and limits work in progress. The point is fast feedback and finishing, not ceremonies. Limit WIP to finish faster.
+
+## Data Skills Office | excel sheets data pivot table vlookup analysis
+Core office data skills: sort, filter, pivot tables, XLOOKUP or VLOOKUP, SUMIFS, conditional formatting, charts, and cleaning duplicates. Learn keyboard shortcuts. Most business questions are group-by and trend questions a pivot answers in minutes.
+
+## AI At Work | ai work chatgpt copilot productivity draft research
+Use AI to draft, summarize, brainstorm, outline, and transform formats; verify facts, numbers, and citations yourself. Never paste confidential client or company data into unapproved tools. Skill is asking well and editing critically, not accepting first output.
+
+## Burnout Prevention | burnout stress overwork recovery energy health work
+Burnout signs: exhaustion, cynicism, falling performance. Recovery needs sleep, workload change, control, and meaning, not just a weekend off. Talk to manager early with specifics, use PTO fully, exercise, and seek medical help if symptoms persist.
+
+## Work Life Boundaries | boundaries work life balance overtime say no
+Define work hours, notification settings, and response expectations; communicate them kindly and consistently. Saying no to low-value work protects yes for priorities. Leaders model boundaries; if yours does not, judge culture honestly.
+
+## Performance Reviews | performance review self assessment goals accomplishments
+Keep a running wins file with metrics, praise, and scope growth. Self-assessment should mirror manager priorities and include next-level evidence. Ask what exceeding looks like in writing and check progress quarterly, not yearly.
+
+## Promotion Readiness | promotion advance career level scope visibility sponsor
+Promotion usually requires already performing at next level, visible impact, and a sponsor who advocates in rooms you are not in. Ask manager for gap list and timeline. Visibility through demos, docs, and cross-team work matters as much as effort.
+
+## Layoff Preparation | layoff job loss severance unemployment prepare
+Keep resume updated, emergency fund, network warm, and copies of non-confidential work samples and contacts. If laid off: file unemployment promptly, review severance and non-compete with care, negotiate timeline and references, and treat job search as the job.
+
+## Unemployment Benefits | unemployment benefits claim state eligibility filing
+Unemployment is state-run, based on prior wages, requiring able, available, and actively seeking work. File immediately after job loss; waiting weeks may apply. Report part-time earnings honestly. Rules and duration vary by state; check your state workforce site.
+
+## Union And Labor Rights | union labor rights organizing workplace protections
+US workers generally may discuss wages and organize; retaliation for protected concerted activity is illegal under the NLRA for most private employees. Wage theft, safety hazards, and discrimination have agency complaint routes: DOL, OSHA, EEOC. Document everything with dates.
+
+## Workplace Harassment | harassment discrimination hostile workplace report hr
+Harassment based on protected traits that is severe or pervasive may be illegal. Document incidents, save messages, report through policy channels, and consider EEOC deadlines which can be 180-300 days. A lawyer consultation is often free or low cost.
+
+## Teaching And Training Others | teaching training explain mentor coach learn
+Teach by assessing starting point, chunking concepts, worked examples, guided practice, then independent practice with feedback. Check understanding with questions, not nods. Mentoring works best with regular cadence and specific goals.
+
+## Learning New Software | learn software tools tutorials practice workflow shortcuts
+Learn by doing a real project, not watching hours of tutorials. Master the 20% of features used 80% of time, learn 10 keyboard shortcuts, and keep a cheat sheet. Official docs plus one good course beats random videos.
+
+## Portfolio Building | portfolio work samples case studies show proof
+A portfolio shows problem, process, result, and your specific role for 3-6 best pieces. Host it simply, make contact obvious, and tailor order to target job. Quality and relevance beat quantity; remove weak early work.
+
+## Personal Brand Career | personal brand reputation visibility expert content career
+Personal brand is reputation at scale: consistent helpful content, speaking, and community presence in your field. Share lessons and work publicly where allowed. It compounds into inbound offers, but never violate employer confidentiality.
+
+## Second Income Skills | side income skills evenings weekends extra money
+Best side income reuses job skills: consulting, freelancing, tutoring, trades, content. Check employment contract for moonlighting and conflict rules. Price to make it worth evenings; a side hustle under $25/hour rarely beats rest or promotion focus.
+
+## Retirement From Career | retire transition encore career part time phased
+Phased retirement, consulting, mentoring, or part-time work can ease income and identity transition. Plan healthcare before Medicare at 65, Social Security timing, and purpose beyond work. Test retirement lifestyle with a long vacation or sabbatical first.

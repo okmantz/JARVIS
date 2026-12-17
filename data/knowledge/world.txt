@@ -1,20 +1,242 @@
-## Unit conversions | convert miles kilometers pounds kilograms fahrenheit celsius
-1 mile is 1.609 km. 1 kg is 2.205 lb. 1 inch is 2.54 cm. Celsius is (Fahrenheit minus 32) times five ninths. 1 gallon is 3.785 litres.
-## Time zones | time zone utc eastern central pacific spain
-US Eastern is UTC minus 5 in winter and minus 4 in summer; Central is one hour behind Eastern, Pacific three. Mainland Spain is UTC plus 1 in winter and plus 2 in summer.
-## Percentages | percent percentage increase discount tip
-Percent of a number: multiply by the percent and divide by 100. Percent change: new minus old, divided by old. A 20 percent tip is one tenth doubled.
-## Area and volume | area volume formula circle rectangle triangle
-Rectangle: length times width. Triangle: half base times height. Circle: pi times radius squared, circumference two pi r. Box volume: length times width times height.
-## Photosynthesis | photosynthesis plants light energy
-Plants use light to turn carbon dioxide and water into glucose and oxygen, mainly in chloroplasts.
-## The water cycle | water cycle evaporation rain
-Water evaporates, condenses into clouds, falls as precipitation, then runs off or soaks into the ground and returns to seas and air.
-## Why the sky is blue | sky blue color sunset
-Air molecules scatter short blue wavelengths more than long red ones. At sunset light crosses more air, so the blue scatters away and reds remain.
-## The solar system | planets solar system order sun
-In order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.
-## Packing for a trip | packing list travel trip
-Documents, cards, phone and charger, medicines in your carry-on, clothes for about a week with layers, toiletries, and copies of your passport. Check the forecast and entry rules.
-## Flying tips | flight airport passport visa international
-Check passport validity (many countries want six months), visa or entry authorisation rules on the official government site, arrive two hours early for domestic and three for international, and keep essentials in your carry-on.
+## Speed of Light and Relativity | light speed einstein relativity time dilation
+Light in vacuum travels 299,792 km/s, about 186,282 mi/s; nothing with mass reaches it. Einstein E=mc^2 links mass and energy, and moving clocks tick slower while lengths contract near light speed.
+
+## Newton's Laws of Motion | newton force inertia acceleration physics laws
+First law: objects keep velocity unless a net force acts. Second: F=ma, force equals mass times acceleration in newtons; third: every action has an equal opposite reaction.
+
+## Gravity and Orbits | gravity orbit weight fall planet attraction
+Gravity attracts masses; near Earth acceleration g is 9.8 m/s^2, so weight in newtons equals mass in kg times 9.8. Orbit is continual falling around a planet while moving sideways fast enough to miss it.
+
+## Energy Work and Power | energy joules watts power work kinetic potential
+Energy is measured in joules; kinetic energy is 1/2 mv^2 and gravitational potential is mgh. Power is energy per time in watts, 1 W = 1 J/s, and 1 horsepower is about 746 W.
+
+## Electricity Voltage Current Resistance | volts amps ohms electricity circuit power
+Voltage pushes charge, current in amperes is charge flow, resistance in ohms opposes it: V=IR. Electrical power P=VI, so a 120 V, 10 A load uses 1,200 W.
+
+## Waves Sound and Light Spectrum | waves frequency wavelength sound pitch color spectrum
+Wave speed equals frequency times wavelength, v=f lambda. Sound travels about 343 m/s in air at 20C and needs a medium; visible light is roughly 380-750 nm, between ultraviolet and infrared.
+
+## Heat and Thermodynamics | heat temperature entropy thermodynamics conduction radiation
+Heat flows from hot to cold by conduction, convection, and radiation. Absolute zero is 0 K = -273.15C, where thermal motion is minimal.
+
+## Atoms and Periodic Table | atom proton neutron electron element periodic table
+Atoms have protons and neutrons in the nucleus and electrons around it; proton count defines the element. Hydrogen is 1, carbon 6, oxygen 8, iron 26, gold 79.
+
+## Chemical Bonds Acids and pH | bond molecule acid base ph chemistry reaction
+Covalent bonds share electrons, ionic bonds transfer them, as sodium and chlorine form table salt NaCl. pH below 7 is acidic, 7 neutral, above 7 basic; each pH unit is a tenfold change in hydrogen-ion concentration.
+
+## Moles and Chemical Reactions | mole avogadro stoichiometry chemistry grams reaction
+One mole is 6.022e23 particles, Avogadro's number. Molar mass in g/mol lets you convert grams to moles; water H2O is about 18 g/mol, CO2 is 44.
+
+## States of Matter and Gas Laws | solid liquid gas pressure volume temperature boil freeze
+Solids keep shape, liquids keep volume, gases expand to fill containers. Ideal gas law PV=nRT links pressure, volume, moles, and kelvin temperature.
+
+## Cells DNA and Genetics | cell dna gene chromosome heredity protein
+Cells are life's basic unit; mitochondria make most ATP energy, ribosomes build proteins. DNA is a double helix of A-T and C-G base pairs; genes are DNA segments coding proteins.
+
+## Evolution and Natural Selection | evolution darwin species adaptation fossil selection
+Evolution is change in inherited traits over generations, driven by mutation, selection, drift, and gene flow. Natural selection favors traits raising survival and reproduction in a given environment.
+
+## Human Body Systems | body heart lungs brain blood organs health anatomy
+The heart pumps about 5 L of blood per minute at rest; adult blood volume is near 5 L. Lungs exchange oxygen for carbon dioxide in alveoli, kidneys filter blood and make urine, and the liver processes nutrients and toxins.
+
+## Photosynthesis and Ecosystems | plants photosynthesis oxygen carbon food chain ecosystem
+Photosynthesis: 6CO2 + 6H2O + light -> C6H12O6 + 6O2, storing energy in sugar. Respiration reverses it, releasing energy.
+
+## Solar System Planets | planets solar system mars jupiter saturn earth sun
+Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Jupiter is largest, about 11 Earth diameters; Saturn is famous for icy rings.
+
+## Stars Black Holes and Universe | star black hole galaxy universe big bang cosmos
+Stars fuse hydrogen into helium; the Sun is a G-type star about 4.6 billion years old. A black hole's event horizon is where escape velocity exceeds light speed.
+
+## Moon Phases Eclipses and Tides | moon phases eclipse tide lunar solar full new
+Moon phases cycle every 29.5 days: new, crescent, quarter, gibbous, full. Solar eclipses occur at new moon, lunar eclipses at full moon, when Sun-Earth-Moon align.
+
+## Earth Geology and Plate Tectonics | geology plates earthquake volcano continent crust rock
+Earth's crust is broken into tectonic plates moving centimeters per year, causing earthquakes, volcanoes, and mountains at boundaries. Layers are crust, mantle, outer liquid core, inner solid core.
+
+## Continents Oceans and Largest Countries | continents oceans countries largest russia canada china
+Seven continents: Africa, Antarctica, Asia, Europe, North America, Oceania/Australia, South America. Pacific is the largest ocean, covering about one-third of Earth; largest countries are Russia, Canada, US, China, Brazil.
+
+## Maps Latitude and Longitude | map latitude longitude equator coordinates gps direction
+Latitude measures north-south from equator 0 degrees to poles 90 degrees; longitude measures east-west from Greenwich prime meridian. One degree latitude is about 111 km/69 mi.
+
+## United States Geography | america states capitals regions rivers mountains usa
+The US has 50 states; Alaska is largest, Rhode Island smallest, California most populous. Washington DC is the capital, on the Potomac between Maryland and Virginia.
+
+## World Rivers Mountains and Deserts | river mountain desert nile everest sahara amazon
+Longest rivers: Nile about 6,650 km and Amazon about 6,400 km, Amazon carrying most water. Everest is highest at 8,849 m/29,032 ft; Sahara is largest hot desert, Antarctica largest desert overall.
+
+## Europe Capitals and Geography | europe capitals paris london berlin rome madrid countries
+Capitals: France Paris, Germany Berlin, Italy Rome, Spain Madrid, Portugal Lisbon, Netherlands Amsterdam, UK London, Ireland Dublin. The Alps cross central Europe; Danube flows through 10 countries to the Black Sea.
+
+## Spain Geography and Cities | spain madrid barcelona valencia andalusia regions geography
+Spain is on the Iberian Peninsula with Portugal, capital Madrid in the center, Barcelona in Catalonia northeast, Valencia east, Seville in Andalusia south. It has 17 autonomous communities plus Ceuta and Melilla.
+
+## Ancient Civilizations Timeline | ancient egypt greece rome mesopotamia history civilization
+Writing arose in Mesopotamia and Egypt around 3400-3200 BCE; pyramids of Giza were built about 2580-2510 BCE. Classical Greece peaked in 5th century BCE, Alexander died 323 BCE.
+
+## Renaissance to Industrial Revolution | renaissance printing industrial revolution history invention steam
+Printing press with movable type spread in Europe after Gutenberg about 1440, cutting book costs sharply. Scientific revolution figures include Copernicus, Galileo, Newton; Industrial Revolution began in Britain late 1700s with steam, coal, factories, railways.
+
+## World Wars Timeline | world war one two hitler pearl harbor dday history
+World War I ran 1914-1918, triggered by Franz Ferdinand's assassination, ending with Germany's defeat. World War II ran 1939-1945; US entered after Pearl Harbor Dec 7, 1941, D-Day Normandy was June 6, 1944.
+
+## United States History Landmarks | american history independence civil war declaration lincoln
+Declaration of Independence July 4, 1776; Constitution ratified 1788, Bill of Rights 1791. Civil War 1861-1865 ended slavery; Emancipation Proclamation 1863, 13th Amendment 1865.
+
+## Cold War Space Race and Internet | cold war soviet space race internet computer history
+Cold War US-USSR rivalry lasted about 1947-1991, with Cuban Missile Crisis 1962 and Berlin Wall 1961-1989. Sputnik launched 1957, Yuri Gagarin orbited 1961, Apollo 11 landed 1969.
+
+## Famous Inventors and Discoveries | inventor invention edison tesla curie discovery science history
+Marie Curie pioneered radioactivity and won Nobels in physics and chemistry. Edison commercialized electric light systems; Tesla advanced alternating current motors.
+
+## US Constitution and Amendments | constitution amendments rights bill freedom speech guns
+The Constitution has 7 articles and 27 amendments. First Amendment protects speech, religion, press, assembly, petition; Second covers arms; Fourth bans unreasonable searches; Fifth includes due process and self-incrimination.
+
+## US Government Branches | congress president supreme court government branches senate house
+Legislative Congress makes laws: House 435 members, 2-year terms; Senate 100, 6-year terms, 2 per state. Executive President serves 4 years, max two elected terms, commands military and can veto bills; Supreme Court has 9 justices with life terms reviewing constitutionality.
+
+## Elections and Electoral College | election vote electoral college president campaign primary
+Presidential elections are every 4 years on the Tuesday after first Monday in November. Electoral College has 538 votes, 270 to win; each state gets House seats plus 2 senators.
+
+## Courts Law and Due Process | court law judge jury trial lawsuit legal rights
+Criminal cases are government versus defendant and require proof beyond reasonable doubt; civil cases use preponderance of evidence. Miranda rights cover silence and an attorney during custodial interrogation.
+
+## Supply Demand and Markets | supply demand price market competition monopoly economics
+Demand usually falls as price rises; supply usually rises as price rises, and equilibrium is where they cross. Shortages push prices up, surpluses push them down.
+
+## GDP Inflation and Unemployment | gdp inflation unemployment recession economy growth prices
+GDP is total value of final goods and services produced in a country in a period. Inflation is general price rise, often measured by CPI; central banks often target about 2 percent yearly.
+
+## Interest Stocks and Bonds | interest stocks bonds investing compound return risk
+Compound interest grows as principal times (1+r)^t; Rule of 72 estimates doubling years as 72 divided by percent rate. Stocks are ownership shares, bonds are loans paying interest.
+
+## Budget Debt and Credit Score | budget debt credit score loan mortgage money finance
+A simple budget tracks income minus fixed bills, variable spending, debt payments, and savings. Credit scores in the US commonly run 300-850; payment history and utilization matter most.
+
+## Trade Currency and Exchange Rates | trade currency exchange dollar euro import export tariff
+Imports are bought from abroad, exports sold abroad; trade deficit means imports exceed exports. Exchange rate is price of one currency in another, for example EUR/USD near 1.05 means 1 euro buys 1.05 dollars.
+
+## Weather Fronts Pressure and Storms | weather front pressure rain forecast storm clouds wind
+High pressure usually brings fair weather, low pressure clouds and precipitation. Cold fronts bring abrupt cooling and possible thunderstorms; warm fronts bring gradual rain.
+
+## Climate Seasons and Greenhouse Effect | climate seasons greenhouse carbon warming earth tilt
+Seasons come from Earth's 23.5 degree axial tilt, not distance from the Sun. Greenhouse gases like CO2 and methane trap infrared heat; preindustrial CO2 was about 280 ppm, now over 420 ppm.
+
+## Hurricanes Tornadoes and Safety | hurricane tornado earthquake flood safety disaster storm
+Hurricanes form over warm oceans, categories 1-5 by wind, 74 mph minimum; storm surge is often deadliest. Tornadoes are rated EF0-EF5; shelter in interior room away from windows.
+
+## Clouds and Water Cycle | clouds rain evaporation condensation precipitation water cycle
+Water cycle: evaporation, condensation into clouds, precipitation, collection and runoff. Cumulus are puffy fair-weather or storm-building clouds, stratus are sheets, cirrus are high ice wisps.
+
+## Temperature Conversions | fahrenheit celsius kelvin temperature convert degrees weather
+Celsius to Fahrenheit: F = C x 9/5 + 32; Fahrenheit to Celsius: C = (F-32) x 5/9. Key points: 0C=32F freezing, 20C=68F room, 37C=98.6F body, 100C=212F boiling.
+
+## Length Mass and Volume Conversions | convert miles kilometers pounds kilograms liters gallons units
+1 mile = 1.609 km, 1 km = 0.621 mi, 1 inch = 2.54 cm, 1 foot = 30.48 cm, 1 yard = 0.914 m. 1 kg = 2.205 lb, 1 lb = 454 g, 1 oz = 28.35 g; 1 US gallon = 3.785 L, 1 L = 1.057 qt.
+
+## Time Zones Speed and Fuel | time zone utc speed mph kmh fuel mpg conversion
+Earth rotates 360 degrees in 24 hours, about 15 degrees per hour of time zone. Chicago Central is UTC-6 standard, UTC-5 daylight; Madrid is UTC+1/+2, usually 7 hours ahead of Chicago; 60 mph = 96.6 km/h.
+
+## Cooking Measurements | cooking cups tablespoons teaspoons oven temperature recipe kitchen
+1 cup = 16 tablespoons = 48 teaspoons = 8 fl oz = 237 ml. 1 tablespoon = 3 teaspoons = 15 ml; 1 stick butter = 1/2 cup = 113 g; oven 350F=177C, 400F=204C, 450F=232C.
+
+## Algebra and Quadratic Formula | algebra equation solve quadratic formula x variable math
+Solve linear equations by inverse operations, keeping both sides balanced: 2x+6=14 gives x=4. Slope-intercept line is y=mx+b; quadratic ax^2+bx+c=0 gives x=[-b +/- sqrt(b^2-4ac)]/(2a).
+
+## Geometry Area Volume and Pythagoras | geometry area volume triangle circle pythagorean math
+Triangle area = 1/2 base x height; rectangle length x width; circle area pi r^2, circumference 2 pi r. Box volume length x width x height; sphere 4/3 pi r^3; right triangles obey Pythagoras a^2+b^2=c^2.
+
+## Trigonometry and Pi | trigonometry sine cosine tangent angle pi radians triangle
+For right triangles sin=opposite/hypotenuse, cos=adjacent/hypotenuse, tan=opposite/adjacent, remembered SOH-CAH-TOA. Pi is about 3.14159, circumference divided by diameter.
+
+## Statistics and Probability | statistics probability mean median mode average chance odds
+Mean is sum divided by count, median is middle value, mode is most frequent, range is max minus min. Probability runs 0 to 1; independent events multiply, for example two heads = 1/2 x 1/2 = 1/4.
+
+## Percentages Ratios and Fractions | percent ratio fraction proportion discount tip math calculate
+Percent means per hundred: 25 percent of 80 is 0.25 x 80 = 20. Percent change = (new-old)/old x 100; ratios simplify like fractions, 6:9=2:3, and proportions solve by cross-multiplication.
+
+## Calculus Basics | calculus derivative integral slope limit rate change math
+Derivative is instantaneous rate of change, slope of tangent line; derivative of x^n is n x^(n-1). Integral accumulates area under a curve and reverses differentiation.
+
+## Spanish Essential Phrases | spanish hola gracias por favor espanol phrases speak travel
+Hola hello, buenos dias good morning, gracias thank you, por favor please, perdon excuse me, donde esta where is, cuanto cuesta how much, la cuenta the check. Si yes, no no, no entiendo I do not understand, habla ingles do you speak English.
+
+## Spanish Grammar Basics | spanish grammar verbs ser estar conjugation gender articles
+Spanish nouns are masculine el/un or feminine la/una, adjectives usually agree and follow nouns. Ser is identity/origin, estar is location/temporary state: soy de Chicago, estoy cansado; present -ar endings yo -o, tu -as, el -a.
+
+## French German Italian Basics | french german italian bonjour danke grazie language phrases
+French: bonjour hello, merci thank you, s'il vous plait please, ou sont les toilettes where is bathroom. German: guten Tag hello, danke thank you, bitte please, wo ist where is; Italian: ciao hello/bye, grazie thank you, per favore please, dove where.
+
+## World Languages and Alphabets | languages mandarin english hindi arabic alphabet characters speak
+Most spoken by total speakers: English, Mandarin Chinese, Hindi, Spanish, French, Arabic. Spanish, French, Italian, Portuguese are Romance languages from Latin; English and German are Germanic. Mandarin uses characters and tones, Arabic script reads right to left, Russian uses Cyrillic.
+
+## Spain Visa and Residency Move | spain visa residency move expat non lucrative digital nomad
+For Owen's Spain move around 2030, non-EU citizens usually need a visa before residence: non-lucrative visa forbids work and requires passive income/savings about 400 percent IPREM yearly plus dependents. Digital nomad visa requires remote foreign income and qualifications; work visas need Spanish employer sponsorship.
+
+## Spain Cost Healthcare and Taxes | spain cost living healthcare tax rent madrid valencia expat
+Spain is generally cheaper than major US cities, with Valencia, Alicante, Granada, Seville often below Madrid/Barcelona rents. Public healthcare is high quality for legal residents/workers; private insurance often required for non-lucrative visa.
+
+## Spain Transport and Driving | spain train ave metro driving license transport travel cities
+Spain has excellent AVE high-speed trains, Madrid-Barcelona about 2.5 hours, Madrid-Valencia about 1h40, booked cheaper early via Renfe. Metro systems serve Madrid, Barcelona, Valencia, Bilbao, Seville.
+
+## Europe Travel Schengen and Money | europe schengen visa euro travel train passport border
+Schengen Area allows border-free travel among most EU plus Iceland, Norway, Switzerland, Liechtenstein. Non-EU visitors commonly get 90 days in any 180-day period across Schengen, not per country; euro is main currency and cards are widely accepted.
+
+## Europe Etiquette and Practical Tips | europe etiquette tipping plugs voltage water travel customs
+Most of Europe uses 230 V, type C/F plugs in Spain/France/Germany, type G in UK/Ireland; US 120 V devices need dual-voltage or converter. Tipping is modest: round up or 5-10 percent for good service, not US-style 20 percent.
+
+## Chess Rules and Moves | chess rules king queen rook bishop knight pawn checkmate
+Chess is 8x8, White moves first; goal checkmate, trapping king under attack with no legal escape. Queen moves rook plus bishop lines, knight jumps in L shape 2+1, pawns move forward, capture diagonally, promote on last rank.
+
+## Chess Notation Ratings and Time | chess notation elo rating blitz rapid classical fide moves
+Algebraic notation names squares a1-h8: Nf3 knight to f3, exd5 pawn captures d5, O-O kingside castle, + check, # mate. Elo/FIDE ratings: beginner under 1200, club 1400-1800, master 2200+, grandmaster 2500+.
+
+## Chess Openings for White | chess openings white italian london queen gambit e4 d4
+Italian Game 1.e4 e5 2.Nf3 Nc6 3.Bc4 attacks f7 and develops quickly. Queen's Gambit 1.d4 d5 2.c4 offers pawn for center control; London System 1.d4, Bf4, e3, Nf3 is solid and low-theory.
+
+## Chess Defenses for Black | chess defense black sicilian french caro kann kings indian
+Sicilian Defense 1.e4 c5 fights for d4 and creates imbalance, most popular at high level. French 1.e4 e6, Caro-Kann 1.e4 c6 are solid; Scandinavian 1.e4 d5 is direct.
+
+## Chess Tactics and Endgames | chess tactics fork pin skewer endgame king pawn checkmate
+Tactics: fork attacks two pieces, pin immobilizes against king/queen, skewer forces valuable piece to move exposing one behind, discovered attack uncovers a line piece. King and queen mate vs lone king by boxing to edge; king and rook mate by cutting ranks/files.
+
+## Music Theory Notes Scales Chords | music notes scale chord key piano guitar theory octave
+Western music has 12 semitones per octave: C C# D D# E F F# G G# A A# B. Major scale pattern whole-whole-half-whole-whole-whole-half; C major has no sharps/flats; triads are root-third-fifth.
+
+## Music Genres and History | music genres jazz rock classical hip hop blues history artists
+Classical eras: Baroque Bach/Handel, Classical Mozart/Haydn, Romantic Beethoven/Chopin. Jazz grew from blues and ragtime in New Orleans; rock from blues, country, R&B in 1950s; hip hop began in Bronx 1970s.
+
+## Film Terms and Genres | movies film genre director cinematography editing screenplay cinema
+Genres include drama, comedy, thriller, horror, sci-fi, western, noir, documentary. Cinematography is camera/lighting, mise-en-scene is staging, montage is editing sequence.
+
+## Famous Films and Directors | famous movies films director hitchcock kubrick spielberg cinema classics
+Citizen Kane 1941 Orson Welles, Casablanca 1942, Seven Samurai 1954 Kurosawa, 2001 A Space Odyssey 1968 Kubrick. Godfather 1972 Coppola, Star Wars 1977 Lucas, Pulp Fiction 1994 Tarantino.
+
+## Classic Books and Literature | books classic literature novel austen dickens tolstoy reading
+Pride and Prejudice Jane Austen 1813, Moby-Dick Herman Melville 1851, Great Expectations Dickens 1861, War and Peace Tolstoy 1869. Ulysses Joyce 1922, Great Gatsby Fitzgerald 1925, To Kill a Mockingbird Harper Lee 1960, One Hundred Years of Solitude Garcia Marquez 1967.
+
+## Shakespeare and Poetry Forms | shakespeare poetry sonnet haiku hamlet plays verse rhyme
+Shakespeare wrote Hamlet, Macbeth, Othello, King Lear, Romeo and Juliet, A Midsummer Night's Dream. Sonnet is 14 lines, often iambic pentameter 10 syllables per line.
+
+## Story Structure and Writing | writing story plot character novel query manuscript fiction craft
+Story needs protagonist desire, obstacle, stakes, change. Reverse chronology, second person, unreliable narrator are narrative devices; show don't tell means dramatize through action/detail.
+
+## Soccer Football Rules | soccer football rules world cup goals offside fifa
+Soccer is 11 vs 11, two 45-minute halves, goal counts when whole ball crosses line between posts. Offside: attacker cannot be nearer goal than ball and second-last opponent when pass is played, with exceptions.
+
+## American Football Rules | american football nfl touchdown field goal downs rules scoring
+Teams have 4 downs to gain 10 yards; touchdown 6 points, extra point kick 1, two-point conversion 2, field goal 3, safety 2. Game is four 15-minute quarters in NFL/college, field 100 yards plus end zones.
+
+## Basketball Rules and Scoring | basketball nba rules points three pointer fouls court
+Basketball is 5 vs 5; field goals 2 points, beyond arc 3, free throws 1. NBA games 4 quarters of 12 minutes, shot clock 24 seconds, players foul out at 6 personal fouls.
+
+## Baseball Rules and Innings | baseball mlb rules innings strikes outs home run diamond
+Baseball has 9 innings, 3 outs per half-inning, 3 strikes is strikeout, 4 balls is walk. Runs score by circling first, second, third, home; home run clears outfield fence fair.
+
+## Tennis and Golf Scoring | tennis golf scoring sets birdie par grand slam rules
+Tennis scoring per game 15-30-40-game, deuce needs win by 2; sets usually first to 6 games win by 2, tiebreak at 6-6. Grand Slams: Australian Open, French Open clay, Wimbledon grass, US Open; golf par is expected strokes, birdie one under, bogey one over.
+
+## Olympics and World Sports | olympics medals sports summer winter records athletes games
+Modern Olympics began Athens 1896; Summer and Winter Games alternate every 2 years, each held every 4. Gold, silver, bronze medals; marathon is 42.195 km/26.2 mi.

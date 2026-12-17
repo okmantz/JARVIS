@@ -1,10 +1,134 @@
-## Freight broker role | freight broker shipper carrier logistics
-A broker arranges transport between shippers and motor carriers without hauling the freight. US brokers need FMCSA operating authority, a 75,000 dollar surety bond or trust, and process agents on file.
-## Vetting a carrier | carrier vetting mc number insurance fraud double brokering
-Verify MC and DOT numbers on FMCSA SAFER, confirm insurance with the agent directly, check safety data and authority age, call the number on file rather than the one in the email, and confirm equipment and driver details before release.
-## Rate confirmation and BOL | rate con bill of lading pod detention
-The rate confirmation is the broker and carrier agreement on price, lane, times and accessorials. The bill of lading is the receipt and contract of carriage. The signed proof of delivery releases payment. Record detention in and out times.
-## Lane pricing | rate per mile spot contract quote lane
-Price from recent comparable spot rates, fuel, deadhead, market tightness, equipment type and urgency. Quote the all-in rate, note accessorials separately and give the quote an expiry.
-## Prospecting shippers | shipper prospecting cold call freight sales
-Target manufacturers and distributors with regular lanes. Ask what moves, how often, from where, what goes wrong and who decides. Follow up consistently; most first loads come after several touches.
+## Freight Broker Basics | freight broker brokerage logistics shipper carrier middleman
+A freight broker connects shippers needing capacity with carriers who have trucks, earning the spread between shipper rate and carrier pay. Brokers need FMCSA authority, a $75,000 surety bond, and contracts with both sides. Brokers do not own trucks and are not liable as carriers if paperwork is correct.
+
+## FTL Full Truckload | ftl full truckload dedicated truck shipping
+Full truckload means one shipment fills or exclusively uses a trailer, typically 10+ pallets or 15,000+ pounds, moving point to point without terminal handling. Faster and less damage than LTL. Standard dry van holds 26 pallets and about 42,000-45,000 pounds legal payload.
+
+## LTL Less Than Truckload | ltl less than truckload partial freight class
+LTL combines small shipments through terminal networks, priced by weight, freight class, distance, and accessorials. Transit is slower with more handling and damage risk. Accurate dimensions and class prevent reweigh and reclass charges. Best under roughly 6 pallets or 10,000 pounds.
+
+## Dry Van Equipment | dry van trailer 53 foot standard equipment
+A 53-foot dry van is the standard enclosed trailer: about 52.5 feet inside, 8.2 feet wide, 9 feet tall, 26 standard pallets. Used for boxed, palletized, non-perishable freight. Confirm food-grade, clean, odor-free, and no holes when food or paper loads require it.
+
+## Reefer Equipment | reefer refrigerated trailer temperature produce frozen
+Reefer trailers control temperature from about -20F to 70F for produce, meat, dairy, pharma, and frozen goods. Confirm set point, continuous versus start-stop, pulp temperature, and pre-cool before loading. Reefer rates run higher and detention disputes are common at grocery warehouses.
+
+## Flatbed Equipment | flatbed step deck rgn open deck securement tarps
+Flatbeds haul steel, lumber, machinery, and building materials needing side or crane loading. Step decks add height clearance; RGNs detach for heavy equipment. Confirm tarps, chains, straps, coil racks, and securement responsibility; driver assist and tarp pay should be in the rate confirmation.
+
+## DAT Load Board | dat load board post truck search capacity rates
+DAT is the largest US load board for posting loads and searching trucks, with rate tools like RateView showing lane averages. Post clear equipment, weight, commodity, pickup window, and contact. Search trucks by origin radius and call fast; good capacity disappears in minutes.
+
+## Posting Loads Well | post load dat description details attract carriers
+Good posts state exact city, equipment, weight, commodity, pickup and delivery windows, stops, and special requirements, with a realistic rate or call for rate. Vague posts get junk calls. Refresh posts, remove covered loads promptly, and answer calls fast to build carrier trust.
+
+## Covering A Load | cover load book carrier dispatch confirm truck
+Covering means finding and booking a carrier at a rate protecting margin while meeting service. Work trusted carriers first, then DAT trucks, then post and call out. Verify authority, insurance, safety rating, and equipment before sending rate confirmation.
+
+## Rate Confirmation | rate confirmation ratecon contract carrier agreement load
+The rate confirmation is the binding deal: lane, dates, equipment, commodity, weight, rate, accessorials, and terms. Both parties sign before dispatch. Any change (detention, extra stop, reweigh) needs written amendment to get paid without dispute.
+
+## Bill Of Lading BOL | bol bill lading shipping document proof pickup
+The BOL lists shipper, consignee, commodity, piece count, weight, and terms; driver signs at pickup and delivery. It is the receipt and contract of carriage. Note exceptions like damaged or short freight on the BOL before signing, or claims get hard.
+
+## Proof Of Delivery POD | pod proof delivery signed bol payment invoice
+Signed POD proves delivery and triggers carrier payment and shipper invoicing. Get clean signed copy with date, time, printed name, and any exceptions noted. Missing POD delays payment; upload immediately after delivery.
+
+## Carrier Vetting | carrier vetting authority insurance safety fmcsa check
+Check MC authority active, insurance certificates (auto liability commonly $1 million, cargo $100,000+), safety scores, out-of-service rates, and fraud signals on FMCSA SAFER and tools like Carrier411 or Highway. Confirm phone and email match records to avoid double-brokering scams.
+
+## Double Brokering Fraud | double brokering fraud scam carrier identity theft
+Double brokering is a carrier re-selling your load to another carrier, often with stolen identity, risking non-payment and hostage freight. Red flags: new authority, mismatched emails, reluctance to share driver info, too-cheap rate. Verify driver, truck, and trailer at pickup against booking.
+
+## Lane Pricing | lane rate pricing per mile market freight cost
+Lane rates depend on distance, origin/destination balance, equipment, season, fuel, and urgency. Price per mile falls as distance rises; short hauls need higher per-mile minimums. Check DAT RateView spot and contract averages, then adjust for day of week and lead time.
+
+## Spot Vs Contract Rates | spot contract rates market cycle tender routing guide
+Contract rates are pre-negotiated for recurring lanes with tender commitments; spot is one-off market price. In tight capacity spot exceeds contract and routing guides fail; in loose markets spot undercuts contract. Brokers live in the spread and service gap.
+
+## Fuel Surcharge | fuel surcharge fsc diesel index rate adjustment
+Fuel surcharge adjusts linehaul for diesel prices, often indexed weekly to DOE national average with a base price and per-mile table. Confirm whether quoted rate is all-in or linehaul plus FSC. Owner-operators watch FSC closely when diesel spikes.
+
+## Detention Pay | detention waiting time warehouse delay pay driver
+Detention pays carrier for waiting beyond free time, commonly 2 hours free then $50-75 per hour, documented by in/out times on BOL and GPS. Agree terms in rate confirmation before dispatch. Shippers dispute detention without timestamps, so collect them every time.
+
+## Lumper Fees | lumper fee unloading grocery warehouse driver unload
+Lumpers are third-party unloaders at grocery and food warehouses; fees run $50-300+ depending on load. Confirm who pays, get receipt, and add to invoice as accessorial. Drivers should not pay cash without authorization and documentation.
+
+## Accessorial Charges | accessorials extra charges stopover layover tonu
+Accessorials are extras beyond linehaul: detention, lumper, extra stops, layover, driver assist, liftgate, inside delivery, storage, and TONU (truck ordered not used). Price and document each in writing before or as incurred; surprise accessorials kill shipper trust.
+
+## TONU And Layover | tonu truck ordered not used layover cancelled load
+TONU compensates a carrier dispatched to a cancelled load, often $150-300. Layover pays when a driver is held overnight by shipper or receiver delay, often $150-250 per day. Both need written agreement and proof of dispatch and arrival.
+
+## Dispatch Workflow | dispatch workflow check calls tracking updates broker day
+Daily broker workflow: confirm pickups, check-call drivers for location and ETA, update shippers before they ask, solve delays, verify delivery and POD, invoice. Proactive updates prevent most escalations. Log every touch in the TMS with timestamps.
+
+## Check Calls And Tracking | tracking gps check call location eta visibility
+Use ELD/GPS integrations (MacroPoint, project44, FourKites) plus driver check calls at pickup, mid-transit, and delivery. Visibility reduces check-call labor and proves detention. Shippers increasingly require tracking as a condition of freight.
+
+## Negotiating Carrier Rates | negotiate carrier rate haggle counter offer broker
+Know lane market before calling; anchor with a fair number, trade flexibility (pickup window, quick pay, future loads) instead of only dollars. Confirm all-in rate, accessorials, and payment terms before hanging up. Squeezing last $50 can cost service and repeat capacity.
+
+## Negotiating Shipper Rates | shipper rate quote sell freight margin customer
+Quote with market data, service plan, and risk: capacity, equipment, timing, accessorial exposure. Sell reliability and communication, not cheapest price. Protect margin for failures; one recovery truck can erase ten loads of spread.
+
+## Margin And Spread | margin spread profit per load broker gross
+Gross margin per load is shipper rate minus carrier pay and accessorials; percentage margin is spread divided by shipper rate. Healthy brokerage often targets 15-25% on spot, thinner on contract. Track margin by customer, lane, and rep to find leaks.
+
+## Covering Hard Lanes | hard lane rural capacity shortage produce season peak
+Hard lanes: rural origins, Florida and Northeast inbound imbalance, produce season, holiday peaks, Friday pickups. Book early, widen pickup radius, offer round-trip or reload help, and price honestly. Deadhead miles are real cost carriers must recover.
+
+## Deadhead And Repositioning | deadhead empty miles reposition backhaul carrier
+Deadhead is empty driving to pickup or after delivery; carriers price it into rates. Backhaul freight returning toward home pays less than headhaul into demand areas. Understanding truck balance by region predicts rates better than distance alone.
+
+## Hours Of Service | hours service hos eld driver log 11 14 rule
+US property drivers: max 11 hours driving after 10 off, within 14-hour duty window, 30-minute break after 8 driving hours, 60/70 hours in 7/8 days, logged by ELD. Plan transit with HOS reality; demanding illegal runs destroys carrier relationships and safety.
+
+## Weight Limits Scales | weight limit gross 80000 axle scale overweight permit
+Standard US truck gross limit is 80,000 pounds, with axle limits 12,000 steer, 34,000 tandem. Overweight risks fines, rework, and refused loads. Confirm commodity weight, pallet count, and scale tickets; sliding tandems redistribute axle weight.
+
+## Hazmat Freight | hazmat hazardous materials placard endorsement shipping
+Hazmat needs proper classification, packaging, labels, placards, shipping papers, and driver endorsement. Brokers must disclose hazmat class and UN number before booking. Fines for violations are steep; never misdeclare to save money.
+
+## Temperature And Food Safety | food safety fsma reefer washout sanitary transport
+Food loads may require washouts, sanitary trailers, temperature records, and FSMA compliance. Confirm prior load restrictions (chemicals, allergens), seal numbers, and continuous temperature monitoring. Broken seals or temp excursions must be reported before unloading.
+
+## Claims Cargo Damage | cargo claim damage shortage liability insurance file
+Cargo claims need BOL, POD with exceptions, photos, invoice value, and claim filed within carrier time limits, often 9 months. Carmack Amendment governs carrier liability for interstate freight. Mitigate by selling salvage and documenting condition at delivery.
+
+## Payment Terms Quick Pay | quick pay factoring payment terms carrier 30 days
+Carriers often wait 30 days; quick pay (1-3 days for 1.5-3% fee) and factoring help cash flow and attract capacity. Shippers paying brokers in 30-45 days while brokers pay carriers faster creates working-capital need. Credit checks on shippers prevent bad debt.
+
+## Shipper Credit Risk | shipper credit bad debt collections broker risk
+Brokers owe carriers even if shippers do not pay, so check shipper credit, set limits, and watch slow-pay drift. D&B reports, references, and payment history matter. Stop hauling for non-payers early; hope is not a collections strategy.
+
+## TMS Systems | tms transportation management system software workflow
+A TMS manages loads, carriers, documents, tracking, invoicing, and reporting. Large brokerages use McLeod, MercuryGate, or custom systems; small brokers start with spreadsheets plus DAT and accounting software. Data hygiene in TMS drives every report.
+
+## Sales Prospecting Shippers | prospecting shipper sales cold call freight customers
+Prospect manufacturers, distributors, food companies, and 3PL overflow. Lead with a specific lane, capacity, or problem you solve, not generic check-ins. Multi-touch cadence: call, email, LinkedIn, value content. One good shipper can feed a desk for years.
+
+## Broker Sales Calls | broker sales call script shipper discovery objections
+Discovery: lanes, volume, equipment, service failures, current providers, decision process, payment terms. Quote a test lane, over-communicate first loads, then expand. Reliability on load one sells load fifty.
+
+## Seasonality Freight | seasonality peak produce holiday freight demand cycles
+Freight peaks: produce season spring-summer, retail peak August-October, holiday crunch November-December, month and quarter ends. January-February often soft. Capacity tightens Fridays and before holidays; book early and price risk.
+
+## Intermodal And Drayage | intermodal rail drayage port container chassis
+Intermodal moves containers by rail long-haul with truck drayage at both ends; cheaper, slower, capacity-constrained. Drayage needs port credentials, chassis, appointments, and per-diem and demurrage management. Good for steady, non-urgent freight on rail lanes.
+
+## Expedite And Team Service | expedite team drivers hot shot urgent freight
+Expedited freight uses team drivers or dedicated sprinter/hotshot trucks for urgent loads at premium rates. Teams can cover about 1,000 miles per day legally. Confirm true urgency; many hot loads are planning failures priced accordingly.
+
+## Cross Border Mexico Canada | cross border mexico canada customs border freight
+Cross-border loads need customs brokers, entry paperwork, and often trailer interchange at border. Canada requires PARS/PAPS; Mexico often transloads in Laredo. Delays, inspections, and security risks require experienced carriers and clear Incoterms.
+
+## Incoterms Basics | incoterms fob exw ddp shipping terms responsibility
+Incoterms define who pays freight, insurance, duties, and where risk transfers: EXW buyer handles almost all, DDP seller delivers duty paid, FOB named point transfers risk. Domestic BOL terms like collect versus prepaid similarly decide who pays carrier.
+
+## Broker Compliance Records | broker compliance records bond bmc84 fmcsa authority
+Brokers must maintain FMCSA authority, $75,000 BMC-84 bond or trust, process agents (BOC-3), and records of transactions for 3 years. Keep carrier agreements, insurance certs, and rate confirmations organized for audits and claims.
+
+## TQL Style Brokerage Day | tql brokerage workflow sales operations loads desk day
+Large brokerage desks split sales (shipper relationships and quoting) and operations/carrier sales (covering and tracking). Day rhythm: morning load board and check calls, midday covering and prospecting, afternoon pickups and next-day planning. Speed, call volume, and follow-up discipline separate top reps.

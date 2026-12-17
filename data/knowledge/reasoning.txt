@@ -1,0 +1,599 @@
+## Percent Of A Number Steps | percent of number calculate percentage how much is
+Convert percent to decimal by dividing by 100, then multiply by the number, so 20 percent of 150 equals 0.20 times 150 equals 30. For mental math find 10 percent by moving decimal one place left, then double for 20 percent or halve for 5 percent. Check that result is smaller than whole when percent is under 100.
+
+## Percent Change Steps | percent change increase decrease difference calculate
+Subtract old from new, divide by old, then multiply by 100, so going from 80 to 100 is 20 divided by 80 equals 25 percent increase. Positive means increase and negative means decrease. Never divide by the new value unless question specifically asks share of new total.
+
+## Percent Increase Shortcut | increase by percent add percent markup grow
+Multiply original by 1 plus percent as decimal, so increase 200 by 15 percent equals 200 times 1.15 equals 230. For decrease multiply by 1 minus decimal. This one step avoids calculating increase then adding separately.
+
+## Percent Decrease Shortcut | decrease by percent discount reduce less percent off
+Multiply original by 1 minus percent as decimal, so 80 reduced by 25 percent equals 80 times 0.75 equals 60. A 50 percent decrease halves value and a 10 percent decrease leaves 90 percent. Reverse check by dividing result by multiplier to return to original.
+
+## Reverse Percent Find Original | reverse percent original price before discount tax
+Divide final amount by multiplier used, so if price after 20 percent discount is 64, original equals 64 divided by 0.80 equals 80. If total including 8 percent tax is 108, pretax equals 108 divided by 1.08 equals 100. Do not simply add same percent back because base changed.
+
+## Tip And Split Bill Steps | tip calculate gratuity split bill restaurant percent
+Find 10 percent by moving decimal left, double for 20 percent or add half of 10 percent for 15 percent, so on 60 dollars tip is 9 dollars at 15 percent or 12 dollars at 20 percent. Add tip to bill then divide by number of people for split. Round up slightly for service and simple division.
+
+## Sales Tax Total Steps | sales tax calculate total with tax checkout
+Multiply price by tax rate as decimal for tax amount, then add to price, or multiply price by 1 plus rate in one step. Example 50 dollars at 8.25 percent tax equals 50 times 1.0825 equals 54.13 dollars rounded. Apply tax after discounts unless store or law says otherwise.
+
+## Discount Price Steps | discount sale price percent off coupon calculate
+Multiply price by percent off as decimal for savings, subtract from price, or multiply by 1 minus rate directly. Example 120 dollars at 30 percent off equals 120 times 0.70 equals 84 dollars, saving 36 dollars. For stacked discounts multiply multipliers, so 20 percent then 10 percent off equals 0.80 times 0.90 equals 0.72, a 28 percent total discount not 30.
+
+## Simple Interest Formula Steps | simple interest formula principal rate time loan
+Interest equals principal times annual rate as decimal times years, written I equals P times r times t. Example 1000 dollars at 5 percent for 3 years earns 1000 times 0.05 times 3 equals 150 dollars, total 1150 dollars. For months divide months by 12 to get years.
+
+## Compound Growth Formula Steps | compound growth formula future value interest yearly monthly
+Future value equals principal times 1 plus rate per period raised to number of periods. Example 1000 dollars at 7 percent yearly for 10 years equals 1000 times 1.07 to power 10, about 1967 dollars. For monthly compounding divide annual rate by 12 and multiply years by 12 for periods.
+
+## Rule Of Seventy Two Steps | rule of 72 doubling time interest growth estimate
+Divide 72 by annual percent return to estimate years to double money, so 8 percent doubles in about 9 years and 6 percent in about 12 years. Reverse it by dividing 72 by years to estimate return needed to double. It is an approximation best for rates roughly 4 to 15 percent.
+
+## Loan Payment Formula Steps | loan payment formula monthly payment amortize calculate
+Monthly payment equals principal times r times 1 plus r to power n, divided by 1 plus r to power n minus 1, where r is annual rate divided by 12 and n is total months. Example 10000 dollars at 6 percent for 60 months gives r 0.005 and payment about 193 dollars. Total interest equals payment times n minus principal.
+
+## Mortgage Payment Estimate Steps | mortgage payment calculate principal interest house loan
+Use loan formula with monthly rate and 360 payments for 30 years or 180 for 15 years, then add taxes, insurance, PMI and HOA separately. Example 300000 dollars at 6.5 percent for 30 years is about 1896 dollars principal and interest monthly. Rough shortcut at 6 to 7 percent is about 600 to 665 dollars per 100000 borrowed on 30 year term.
+
+## Mortgage Affordability Twenty Eight Rule | mortgage affordability 28 36 rule house budget income
+Keep housing payment including principal, interest, taxes and insurance at or below 28 percent of gross monthly income, and all debts at or below 36 percent. Example 8000 dollars gross monthly allows about 2240 dollars housing and 2880 dollars total debt payments. Lenders may allow more but budget safety uses lower number.
+
+## Credit Card Payoff Time Steps | credit card payoff months interest minimum payment debt
+Each month interest equals balance times APR divided by 12, principal paid equals payment minus interest, then subtract principal from balance and repeat. Example 5000 dollars at 24 percent APR paying 200 dollars monthly takes about 32 months and about 1370 dollars interest if no new charges. Paying only minimum stretches payoff and cost sharply, so fix payment amount above minimum.
+
+## Hourly To Salary Conversion | hourly to salary annual pay convert wage
+Multiply hourly wage by hours per week by 52 weeks, so 25 dollars hourly at 40 hours equals 25 times 40 times 52 equals 52000 dollars yearly before tax. Shortcut for full time is hourly times 2080. Subtract unpaid time off weeks if not paid.
+
+## Salary To Hourly Conversion | salary to hourly convert annual pay wage rate
+Divide annual salary by hours per week times 52, so 60000 dollars at 40 hours weekly equals 60000 divided by 2080 equals about 28.85 dollars hourly. If working 50 hours weekly divide by 2600 instead, giving about 23.08 dollars. Use actual hours for honest comparison.
+
+## Overtime Pay Calculation | overtime pay time and half calculate hours
+Overtime rate is usually 1.5 times regular hourly rate for hours over 40 in a week under US federal rule for nonexempt workers. Example 20 dollars hourly gives 30 dollars overtime, so 45 hours pays 40 times 20 plus 5 times 30 equals 950 dollars. Check state law and employer policy for daily overtime or double time.
+
+## Unit Price Comparison Steps | unit price compare per ounce per pound cheaper
+Divide price by quantity in same units, so 6 dollars for 24 ounces equals 0.25 dollars per ounce versus 5 dollars for 16 ounces equals 0.3125 per ounce, making larger cheaper per unit. Compare usable amount, waste, storage and expiration before buying bulk. Lower unit price only saves if you use it.
+
+## Miles Kilometers Conversion Steps | miles to kilometers km convert distance
+Multiply miles by 1.609 to get kilometers and multiply kilometers by 0.621 to get miles. Mental shortcut miles times 1.6, so 60 mph is about 96 km per hour and 100 km is about 62 miles. For rough estimate add 60 percent to miles.
+
+## Pounds Kilograms Conversion Steps | pounds to kilograms kg lbs convert weight
+Multiply pounds by 0.454 to get kilograms and multiply kilograms by 2.205 to get pounds. Mental shortcut divide pounds by 2.2, so 154 pounds is about 70 kilograms. Example 80 kilograms times 2.205 equals about 176 pounds.
+
+## Fahrenheit Celsius Conversion Steps | fahrenheit celsius temperature convert degrees
+Celsius equals Fahrenheit minus 32 times 5 divided by 9, and Fahrenheit equals Celsius times 9 divided by 5 plus 32. Anchors are 32F equals 0C, 68F equals 20C, 98.6F equals 37C, and 212F equals 100C. Mental estimate Celsius times 2 plus 30 approximates Fahrenheit for weather.
+
+## Cups Grams Kitchen Conversion | cups grams flour sugar butter convert baking
+One cup all purpose flour is about 120 grams, granulated sugar about 200 grams, butter 227 grams or 2 sticks, water or milk 240 grams, and cocoa about 85 to 100 grams. One tablespoon equals 3 teaspoons and 15 milliliters, one cup equals 16 tablespoons or 240 milliliters. Weigh flour for accuracy because scooping can add 20 percent extra.
+
+## Recipe Scaling Steps | scale recipe double half servings multiply ingredients
+Divide desired servings by original servings to get scale factor, then multiply every ingredient by that factor. Example recipe for 4 scaled to 6 uses factor 1.5, so 2 cups flour becomes 3 cups and 1 teaspoon salt becomes 1.5 teaspoons. Keep pan size and depth similar or adjust time and check doneness early.
+
+## Cooking Time Scaling Rule | cooking time scale larger smaller roast baking time adjust
+Time does not scale linearly with weight because thickness matters most, so doubling thickness can roughly quadruple center heating time. For larger roasts keep temperature same, start checking 20 to 30 minutes before estimated finish, and use thermometer target. For smaller portions reduce time 20 to 40 percent and check early.
+
+## Date Difference Counting Steps | days between dates difference calculate how many days
+Count remaining days in start month, add full months between, then add day number in end month, adjusting February to 29 days in leap years divisible by 4 except century rules. Example January 20 to March 5 non leap is 11 days left in January plus 28 in February plus 5 equals 44 days later. Inclusive count adds 1 if both start and end days count.
+
+## Add Days To Date Steps | add days date deadline due date calculate
+Add days in chunks to end of month first, then subtract whole month lengths until remainder lands inside a month. Example January 20 plus 45 days uses 11 days to January 31 leaving 34, February 28 leaves 6, landing March 6. State weekday separately only after verifying calendar.
+
+## Age Calculation Steps | age calculate years old birthday date
+Subtract birth year from current year, then subtract 1 if birthday has not occurred yet this year. Example born June 15 1990, on June 14 2026 age is 35, on June 15 it becomes 36. For exact months count full months since last birthday.
+
+## Time Zone Conversion Steps | time zone convert eastern central pacific utc meeting
+Find offset difference then add or subtract hours, remembering US Eastern is 1 hour ahead of Central, 2 ahead of Mountain, and 3 ahead of Pacific. Example 3 PM Eastern equals 2 PM Central, 1 PM Mountain, 12 PM Pacific. Check daylight saving dates because Arizona and some regions do not shift same way.
+
+## Speed Distance Time Triangle | speed distance time formula mph travel calculate
+Distance equals speed times time, speed equals distance divided by time, and time equals distance divided by speed. Example 180 miles at 60 mph takes 3 hours, plus stops and traffic buffer. Convert minutes to hours by dividing by 60 before multiplying.
+
+## Fuel Cost Trip Formula | fuel cost trip gas mileage calculate road trip
+Gallons needed equals miles divided by miles per gallon, then cost equals gallons times price per gallon. Example 600 miles at 30 mpg uses 20 gallons, at 3.50 dollars per gallon costs 70 dollars one way. Double for round trip and add 10 percent buffer for detours and idling.
+
+## MPG Calculation Steps | mpg miles per gallon fuel economy calculate
+Fill tank, record odometer, drive, refill to full, then divide miles driven by gallons added. Example 320 miles using 10 gallons equals 32 mpg. Repeat over several tanks and average because one fill level varies.
+
+## Area Rectangle Circle Steps | area rectangle circle square feet calculate paint flooring
+Rectangle area equals length times width, triangle equals base times height divided by 2, and circle equals 3.14 times radius squared. Example 12 by 10 foot room is 120 square feet, circle radius 5 feet is about 78.5 square feet. Add 10 percent waste for flooring or paint coverage.
+
+## Volume Box Cylinder Steps | volume box cylinder cubic feet gallons calculate
+Box volume equals length times width times height, cylinder equals 3.14 times radius squared times height. One cubic foot holds about 7.48 gallons, so 10 cubic feet is about 74.8 gallons. Keep all measurements in same unit before multiplying.
+
+## Pythagorean Distance Steps | pythagorean theorem hypotenuse right triangle diagonal
+Hypotenuse squared equals a squared plus b squared, so hypotenuse equals square root of sum. Example legs 3 and 4 give hypotenuse 5, legs 6 and 8 give 10. Use for diagonal of rectangle, ladder length, or straight line distance on grid.
+
+## Average Median Mode Steps | average median mode mean middle most common
+Mean equals sum divided by count, median is middle value after sorting, and mode is most frequent value. Example 2, 4, 4, 10 has mean 5, median 4, mode 4. Median resists outliers better than mean for income and home prices.
+
+## Weighted Average Steps | weighted average grade gpa calculate weights
+Multiply each value by its weight, add products, then divide by total weight. Example grade 90 weighted 40 percent and 80 weighted 60 percent equals 36 plus 48 equals 84. Weights must sum to 100 percent or divide by actual total weight.
+
+## Ratio Scaling Steps | ratio scale proportion parts mix calculate
+Add ratio parts for total, divide total amount by total parts for one part, then multiply each ratio number by one part. Example 2 to 3 mix in 500 milliliters has 5 parts, one part 100, so use 200 and 300 milliliters. Simplify ratio first by dividing both sides by common factor.
+
+## Proportion Cross Multiply Steps | proportion cross multiply solve ratio equation
+Set fractions equal, cross multiply, then divide to isolate unknown, so x over 6 equals 4 over 8 gives 8x equals 24 and x equals 3. Keep units aligned on both sides. Check by simplifying both fractions to same value.
+
+## Break Even Point Formula | break even units fixed cost contribution margin business
+Break even units equals fixed costs divided by price minus variable cost per unit. Example fixed costs 10000 dollars, price 50 dollars, variable cost 30 dollars gives contribution 20 dollars and break even 500 units. Above that each unit adds contribution toward profit before taxes.
+
+## Profit Margin Markup Steps | profit margin markup difference calculate price cost
+Margin equals profit divided by selling price, markup equals profit divided by cost. Example buy 60 sell 100 profit 40 gives margin 40 percent and markup about 66.7 percent. To price for target margin divide cost by 1 minus margin, so 60 divided by 0.60 equals 100.
+
+## Position Size Risk Formula Steps | position size risk per trade shares contracts calculate
+Shares equals dollars risked divided by entry minus stop distance per share, so risk 300 dollars with 2 dollar stop equals 150 shares. Futures contracts equals dollars risked divided by stop points times dollars per point, rounding down. Cap risk at preset percent of account and never round up beyond limit.
+
+## Risk Reward Calculation Steps | risk reward ratio target stop trade calculate r
+Reward distance divided by risk distance gives ratio, so entry 100 stop 98 target 106 risks 2 to make 6, a 3 to 1 ratio. In R terms loss is minus 1R and win is plus 3R before costs. Include commissions, spread and slippage for real ratio.
+
+## Expected Value Calculation Steps | expected value ev probability win loss decision calculate
+Multiply each outcome by its probability and add results, so 40 percent chance win 300 and 60 percent chance lose 100 gives 120 minus 60 equals plus 60 dollars expected value. Positive EV over many trials is favorable but single outcome can still lose. Use honest probabilities not hoped probabilities.
+
+## Break Even Win Rate Steps | break even win rate needed trading gambling formula
+Break even win rate equals average loss divided by average win plus average loss. Example win 600 lose 300 needs 300 divided by 900 equals 33.3 percent wins before costs. If win equals loss you need over 50 percent after costs to profit.
+
+## Pros Cons Weighted Decision | pros cons list weighted decision choose option
+List pros and cons for each option, assign each item weight 1 to 5 for importance, add pros and subtract cons. Choose highest score but first veto any option violating hard constraints like safety, law, budget or deadline. If scores tie choose reversible option with lower downside.
+
+## Ten Ten Ten Decision Rule | 10 10 10 rule decision minutes months years perspective
+Ask how choice feels in 10 minutes, 10 months, and 10 years, then weigh long term answer heaviest for major decisions. This counters impulse and embarrassment that fade quickly. Write answers briefly before deciding when emotions run high.
+
+## Reversible Irreversible Decision Test | reversible irreversible decision one way door risk
+Classify decision as easily reversible, costly to reverse, or irreversible, then match speed to reversibility. Decide reversible choices fast with 70 percent information and test, slow down irreversible choices for research and second opinion. Never rush irreversible under time pressure invented by seller.
+
+## Two Way Door Decision | two way door one way door amazon decision speed
+Two way doors can be undone so walk through quickly, learn, and return if wrong, while one way doors need careful analysis before entry. Examples two way are trial subscription or draft, one way are surgery, signing long lease, or deleting only backup. Ask what undo cost actually is.
+
+## Pre Mortem Decision Check | pre mortem imagine failure risks plan prevention
+Imagine it is one year later and plan failed badly, list most likely causes, then add prevention or early warning for top three. This surfaces risks people hide during optimistic planning. Assign owner and check date for each prevention step.
+
+## Second Order Effects Check | second order effects consequences then what decision
+Ask first effect, then what happens because of that, then who reacts and how incentives change. Example cutting price raises volume but may overload support and train customers to wait for discounts. Plan for second effect before launching first action.
+
+## Opportunity Cost Decision Steps | opportunity cost trade off alternative forgone choose
+Name best alternative you give up, estimate its value in money, time or energy, and compare to chosen option net benefit. Example spending 10 hours saving 100 dollars costs time worth more if hourly value exceeds 10 dollars. Every yes is a no to something else.
+
+## Sunk Cost Decision Rule | sunk cost fallacy quit continue invested already spent
+Ignore money and time already spent that cannot be recovered, compare only future costs versus future benefits from today. Ask if you would start this today knowing current facts, if no then quit or change. Continuing only to justify past spending compounds loss.
+
+## Satisficing Good Enough Rule | satisficing good enough decision stop searching criteria
+Set minimum acceptable criteria before searching, pick first option meeting all must haves, then stop. Use for low stakes reversible choices like hotel under budget near venue with good reviews. Save maximizing effort for high stakes irreversible choices.
+
+## Decision Matrix Scoring Steps | decision matrix score criteria weights compare options
+List options as rows and criteria as columns, weight criteria summing to 100 percent, score each 1 to 5, multiply and add. Example cost 40 percent, quality 40 percent, speed 20 percent prevents one flashy feature dominating. Sensitivity check by changing top weight slightly to see if winner flips.
+
+## Pairwise Comparison Ranking | pairwise compare rank priorities two at a time
+Compare items two at a time asking which matters more, tally wins, then sort by wins to rank list. Works well for 5 to 10 priorities when rating all at once feels vague. Break ties by deadline or downside if delayed.
+
+## Elimination By Criteria Steps | elimination criteria filter options must have dealbreaker
+Define must haves and dealbreakers first, eliminate any option failing one, then compare survivors on nice to haves. Example apartment must be under budget, allow lease term, and commute under 30 minutes before judging finishes. This prevents attractive but unworkable options winning.
+
+## Base Rate Decision Check | base rate outside view probability how often usually
+Ask how often this outcome happens in similar cases before judging your specific case. Example most new restaurants fail within years, most cold emails get no reply, so plan numbers around base rate then adjust for real advantages. Ignoring base rate causes overconfidence.
+
+## Outside View Forecasting Steps | outside view forecast estimate reference class timeline
+Find similar past projects, note actual time and cost distribution, use median or 80th percentile as forecast, then adjust only for proven differences. Inside view plans assume everything goes right. Add buffer based on how often similar work overran.
+
+## Reference Class Forecast | reference class forecasting similar projects estimate budget
+Collect 5 to 10 comparable completed cases, record planned versus actual, apply average overrun factor to new estimate. Example similar projects took 1.4 times estimate, so 10 week plan forecasts 14 weeks. Update class after each completion.
+
+## Five Whys Root Cause Steps | five whys root cause problem why repeatedly
+State problem, ask why it happened, then ask why about that answer five times until reaching process or system cause you can fix. Example late shipment because label wrong because address copied manually because no verification step. Fix deepest controllable cause and verify problem stops.
+
+## Fishbone Cause Categories | fishbone ishikawa diagram causes people process equipment
+Brainstorm causes under people, process, equipment, materials, environment and measurement, then test most likely branches with data. Use when problem has many possible causes and team guesses randomly. Circle causes you can verify this week first.
+
+## Pareto Eighty Twenty Prioritize | pareto 80 20 principle vital few focus results
+Find roughly 20 percent of causes, customers, tasks or bugs producing 80 percent of results or problems, fix or focus those first. Sort items by impact descending and cumulative percent to find vital few. Re measure after fixing because next bottleneck shifts.
+
+## Eisenhower Urgent Important Sort | eisenhower urgent important matrix prioritize tasks quadrants
+Sort tasks urgent and important do now, important not urgent schedule, urgent not important delegate or batch, neither delete. Protect scheduled important work daily before inbox urgency consumes day. If everything feels urgent, deadlines or planning system needs fixing.
+
+## MoSCoW Prioritization Steps | moscow must should could wont prioritize scope project
+Label features Must have for launch, Should have if possible, Could have nice extra, and Wont have this time explicitly. Protect Must list small enough to finish, move Should and Could when time slips. Wont list prevents scope creep arguments later.
+
+## ICE Score Prioritization | ice score impact confidence ease prioritize ideas
+Score Impact, Confidence and Ease each 1 to 10, multiply for ICE score, rank highest first. Example impact 8 confidence 6 ease 7 equals 336. Use for experiments and growth ideas, then validate top idea with smallest test.
+
+## RICE Score Prioritization | rice score reach impact confidence effort prioritize product
+RICE equals Reach times Impact times Confidence divided by Effort, using people per period for reach and person months for effort. Example reach 1000 impact 2 confidence 0.8 effort 2 equals 800. Compare only within same time period and team.
+
+## Cost Benefit Analysis Steps | cost benefit analysis compare costs benefits money time
+List all costs and benefits over same time period, convert to dollars where possible, subtract total cost from total benefit and divide benefit by cost for ratio. Include time, maintenance, risk and opportunity cost not just purchase price. Choose if net benefit positive and better than alternatives.
+
+## SWOT Analysis Steps | swot strengths weaknesses opportunities threats strategy
+List internal Strengths and Weaknesses you control, external Opportunities and Threats you do not, with evidence for each. Then match strengths to opportunities and plan defense where weakness meets threat. Keep each quadrant to top 3 to 5 specific items.
+
+## Force Field Analysis Steps | force field analysis driving restraining forces change
+List forces pushing toward change and forces resisting it, score strength 1 to 5, then weaken top restraining force rather than only pushing harder. Example adoption blocked by training time, so shorten training instead of more promotion. Re score after intervention.
+
+## Trip Planning Backward Steps | plan trip itinerary backward flights hotel budget steps
+Set dates and total budget, book transport and lodging first, then anchor must do activities, leave one flexible block daily, and plan airport arrival 2 hours domestic or 3 hours international before flight. Check passport validity, entry rules, weather, and offline maps before departure. Pack by day outfits plus one spare.
+
+## Event Planning Backward Timeline | plan event party timeline backward checklist guests venue
+Start from event date, work backward booking venue and vendors 4 to 8 weeks out for small events, invitations 3 weeks, food count 1 week, setup day before or morning of. Budget per guest times guest count plus 15 percent contingency. Assign one owner for food, music, photos and cleanup.
+
+## Project Planning Work Breakdown | project plan work breakdown tasks milestones dependencies
+Define done outcome, break into deliverables, break deliverables into tasks under 1 day each, sequence dependencies, assign owner and date, add buffer 20 to 30 percent. Track percent complete by deliverables finished not hours spent. Review blockers weekly and replan early.
+
+## Budget Planning Fifty Thirty Twenty | 50 30 20 budget needs wants savings rule plan
+Allocate after tax income roughly 50 percent needs, 30 percent wants, 20 percent savings and extra debt payoff. Example 4000 dollars monthly gives 2000 needs, 1200 wants, 800 savings. If needs exceed 50 percent cut wants first and raise income or housing changes long term.
+
+## Weekly Budget Check Steps | weekly budget check spending review money plan
+Once weekly list balances, upcoming bills before next payday, spending by category versus plan, then move money intentionally before weekend. Takes 15 minutes and prevents overdraft surprises. Adjust one category only if overspent, not whole budget in guilt.
+
+## Grocery List Planning Steps | grocery list plan meals store sections avoid waste
+Plan meals, check pantry fridge freezer, list only missing ingredients grouped produce, meat, dairy, dry, frozen, household. Estimate cost and set limit before store, eat before shopping, stick to list except marked swaps. Cross off as you shop to avoid duplicates.
+
+## Meal Plan Week Steps | meal plan week dinners prep ingredients schedule
+Pick 4 to 5 dinners reusing proteins and produce, assign busy nights easiest meal, plan leftovers one night, list prep tasks Sunday under 90 minutes. Example roast chicken Monday becomes soup Wednesday and tacos Friday. Keep one freezer backup meal for plan failure.
+
+## Packing List System Steps | packing list travel clothes toiletries documents system
+List documents, money, phone charger, medicines in carry on first, then outfits per day plus one spare, toiletries, weather layer, and return bag for dirty clothes. Lay out items, check off as packed, weigh bag against airline limit. Photograph packed valuables and documents backup securely.
+
+## Moving Day Timeline Steps | moving day timeline movers boxes utilities checklist plan
+Two weeks out confirm movers, address change, utilities start stop dates, and pack nonessentials labeled by room. Day before pack essentials box with chargers, toiletries, snacks, tools, documents and first night bedding. Moving day photograph meter readings, walk old place for items, lock windows, leave keys as agreed.
+
+## House Cleaning Rotation Plan | cleaning rotation schedule rooms daily weekly monthly plan
+Daily 10 minutes dishes, counters, laundry basket, trash; weekly bathrooms, floors, mirrors, sheets; monthly fridge, oven, vents, baseboards. Rotate one deep zone per week so whole home cycles monthly without marathon. Set timer and stop when timer ends to keep habit sustainable.
+
+## Study Session Plan Steps | study plan session recall practice schedule exam
+Study in 25 to 50 minute blocks, first recall from memory, then practice problems, then review errors and write summary without notes. Space sessions over days instead of cramming, sleep before test, simulate test conditions once. Track weak topics and allocate next session to weakest.
+
+## Workout Week Planning Steps | workout plan week strength cardio rest schedule fitness
+Plan 2 to 4 strength sessions covering push, pull, legs, core, plus 150 minutes moderate cardio weekly for general adult health, with rest days between hard same muscle work. Progress by adding small weight or reps when form stays clean. Schedule sessions like appointments and prepare clothes night before.
+
+## Goal Backward Planning Steps | goal backward plan milestones deadline reverse engineer
+Write specific measurable goal and date, list final milestone, then prior milestones backward to first action this week under 30 minutes. Example save 6000 in 12 months needs 500 monthly, automate transfer payday. Review monthly and adjust tactic not goal at first obstacle.
+
+## Habit Stacking Plan Steps | habit stacking after routine cue new habit build
+Attach tiny new habit to existing cue using formula after I do current habit, I will do new habit for 2 minutes. Example after morning coffee, write 3 priorities; after brushing teeth at night, lay out workout clothes. Make cue obvious, action easy, reward immediate.
+
+## Morning Launch Checklist Steps | morning checklist routine launch day priorities prepare
+Check calendar, weather, top 3 priorities, keys wallet phone, water, food plan, and one message that unblocks someone. Spend 10 minutes planning saves hour of reacting. Lay out clothes and bag night before for frictionless start.
+
+## Evening Shutdown Checklist Steps | evening shutdown checklist tomorrow plan close day
+Review today wins and unfinished items, capture loose tasks, choose tomorrow top 3, check first calendar event, prepare clothes bag and lunch. Close tabs and write shutdown note so brain stops rehearsing overnight. Keep ritual under 15 minutes same time nightly.
+
+## Before Leaving Home Check | leaving home check keys wallet phone lock stove
+Touch check phone, wallet, keys, then visual check stove off, candles out, windows closed, doors locked, pets safe, thermostat set. Say checklist aloud when rushed because rushing causes misses. Keep launch pad by door for essentials.
+
+## Car Trip Safety Check Steps | road trip car check tires fluids lights spare safety
+Check tire pressure including spare, oil, coolant, washer fluid, lights, brakes feel, fuel, registration, insurance, phone charger, water and emergency kit. Plan fuel stops before quarter tank in remote areas and rest break every 2 hours. Share route and arrival estimate with someone.
+
+## Emergency Kit Checklist Steps | emergency kit checklist disaster supplies water food go bag
+Store water 1 gallon per person per day for 3 days, shelf stable food 3 days, flashlight, batteries, first aid, medicines, copies documents, cash small bills, phone power bank, whistle, dust masks, local map. Check expiration every 6 months and rotate food water. Keep go bag accessible not buried.
+
+## Document Checklist For Applications | documents application checklist id proof income references prepare
+Gather government ID, proof address, income documents, bank statements if requested, references with contact info, and copies in one folder named by application and date. Check every form field, signature, date and fee before submitting, save confirmation number screenshot. Never send originals unless explicitly required.
+
+## Professional Email Template Steps | professional email template subject greeting body closing write
+Subject states action and topic, greeting uses correct name, first sentence states purpose, middle gives needed facts in short paragraphs or numbered points, close states exact next step and deadline. Example subject Action needed approve invoice by Friday. Proofread names, numbers, attachments and recipient before send.
+
+## Follow Up Email Template | follow up email template reminder bump polite check in
+Subject Re original topic, sentence one friendly reference to last message and date, sentence two restate ask in one line, sentence three give easy reply option or deadline. Example Just floating this up, could you confirm Tuesday 2 PM or suggest another time. Send after reasonable wait, usually 3 to 5 business days.
+
+## Apology Template Four Parts | apology template sorry responsibility repair prevention say
+Name specific action, take responsibility without excuses, acknowledge impact, state repair and prevention step. Example I missed deadline, that delayed your launch, I am sorry, I will send draft today and add calendar buffer next time. Do not say sorry if you felt, say sorry I did.
+
+## Thank You Note Template | thank you note template gratitude specific appreciation write
+Thank person for specific action, name impact it had, add one sincere detail, close warmly without asking favor. Example Thank you for reviewing draft Tuesday, your notes made argument clearer and saved me hours. Send within 24 to 48 hours while fresh.
+
+## Request Extension Template | request extension deadline template ask more time professional
+State original deadline, brief honest reason, progress already done, exact new date requested, and plan to meet it. Example I have completed research and outline, need until Thursday 5 PM to finish analysis properly. Ask before deadline passes, not after.
+
+## Decline Politely Template | decline politely template say no invitation offer gracious
+Thank them, give clear no early, brief reason if appropriate, offer alternative or future door only if genuine. Example Thank you for thinking of me, I cannot take this on this month due current commitments, I wish project well. Vague maybe creates follow ups and resentment.
+
+## Negotiation Opening Template | negotiation opening template anchor offer interests propose
+State shared goal, your proposal with rationale tied to market or value, then pause and listen. Example Based on scope and comparable rates, I propose 5000 dollars with delivery June 1, how does that work on your side. Anchor with justified number not random extreme.
+
+## Counteroffer Template Steps | counteroffer template respond offer salary price negotiate
+Thank them, affirm interest, state gap with evidence, propose specific counter, trade concessions rather than giving free. Example I am excited about role, market range and my experience point to 75000, if you can meet that I can accept by Friday. Get final terms in writing.
+
+## Complaint Email Template | complaint email template problem resolution refund request write
+State order or account, date, what went wrong with facts, impact, exact resolution requested, and deadline for reply. Attach receipts photos and keep tone firm polite without threats first message. Example Order 123 arrived damaged May 2, please refund 84 dollars or reship by May 9.
+
+## Meeting Agenda Template Steps | meeting agenda template purpose topics owner time decide
+Title purpose in one sentence, list topics with owner and minutes, attach pre reading, end with decisions needed and next steps. Example Purpose decide launch date, 10 minutes risks, 10 minutes budget, 5 minutes owner assignments. Cancel meeting if no decision or discussion needed.
+
+## Meeting Notes Template Steps | meeting notes template decisions actions owners dates record
+Record date attendees, decisions made, action items with owner and due date, open questions, and next meeting. Send within same day while memory fresh and ask corrections. Notes without owners and dates are wishes not actions.
+
+## Project Update Template Steps | project update template status progress risks next steps report
+Use headings Done since last update, In progress, Blocked or risks, Next milestones with dates, Decisions needed. Lead with overall status green yellow red and one sentence why. Keep to facts numbers dates not activity theater.
+
+## Daily Plan Template Steps | daily plan template top three schedule time block today
+Write top 3 outcomes, fixed appointments, time blocks for deep work, errands batched, and shutdown time. Example Top outcome send proposal, block 9 to 11 draft, calls 1 to 2, review 4 30. If day breaks protect top outcome first.
+
+## Weekly Review Template Steps | weekly review template reflect plan next week priorities
+Review calendar and completed work, capture loose tasks, check goals and money, clear inbox to decisions, choose next week top 3 and schedule them. Takes 30 to 60 minutes same time weekly. Note one lesson and one thing to stop doing.
+
+## Decision Log Template Steps | decision log template record choice rationale review date
+Record date, decision, options considered, criteria, rationale, owner, expected result, and review date. Example Chose vendor A for cost and support, review after 90 days against response time. Log prevents relitigating and teaches calibration.
+
+## Pros Cons List Template | pros cons template list advantages disadvantages compare write
+Two columns Pros and Cons, each item short fact plus weight 1 to 5, total each side, note dealbreakers separately at top. Example Pro saves 200 monthly weight 5, Con commute plus 30 minutes weight 3. Decide after sleeping on close calls.
+
+## Comparison Table Template Steps | comparison table template options criteria price features decide
+Rows are criteria that matter, columns are options, fill same unit facts, highlight best per row, weight important rows. Include total cost over 1 to 3 years, warranty, support, and exit cost. Empty cells mean research needed not zero.
+
+## Interview Answer STAR Steps | star interview answer situation task action result example
+Situation set context in 2 sentences, Task state your responsibility, Action detail steps you personally took, Result quantify outcome and lesson. Keep total 90 seconds to 2 minutes. Prepare 6 stories covering conflict, failure, leadership, deadline, customer, improvement.
+
+## Elevator Pitch Template Steps | elevator pitch template introduce yourself 30 seconds who help
+Formula I help specific audience achieve outcome through method, proof point, current ask or next step. Example I help small retailers cut stockouts using simple forecasting, last client reduced waste 18 percent, I am looking for two pilot stores. Practice aloud under 30 seconds.
+
+## Introduction Email Template | introduction email template introduce two people connect both
+Subject Intro Name and Name, one sentence why each relevant to other, specific reason to connect, hand off with suggested next step, then step back. Ask permission before introducing busy people. Example Maya runs ops at X, Jon builds scheduling tools, you both mentioned shift gaps.
+
+## Reschedule Message Template | reschedule message template move meeting new time apologize
+Apologize briefly, state need to move, offer 2 to 3 specific alternative times with timezone, confirm who sends updated invite. Example Sorry I must move Thursday 2 PM Central, does Friday 10 AM or Monday 1 PM Central work. Offer alternatives in same message to avoid ping pong.
+
+## Late Delivery Apology Template | late delivery apology template delay shipment customer update
+Acknowledge delay, give updated date if known, explain cause briefly without blaming, state remedy or compensation, give tracking or contact. Example Your order is delayed to Friday due carrier backlog, shipping refunded, tracking updates here. Notify before customer asks.
+
+## Price Quote Template Steps | price quote template estimate scope terms validity send
+State scope included and excluded, price breakdown, timeline, payment terms, quote validity date, and acceptance next step. Example Website redesign 4500 dollars, 50 percent deposit, delivery 4 weeks, valid 14 days. Written quote prevents scope and price disputes.
+
+## Plan Outline Template Steps | plan outline template goal steps timeline resources risks write
+Headings Goal, Why, Steps in order, Owner, Timeline, Resources cost, Risks and backup, Success measure. Example Goal launch by June 1, success 100 signups first month. One page plan beats long document nobody reads.
+
+## Feedback SBI Template Steps | feedback sbi situation behavior impact give constructive
+Situation name when where, Behavior describe observable action not character, Impact state effect, then request or question. Example In Monday meeting when report arrived late, team could not decide budget, can we get draft Friday. Give soon, private for corrective, specific always.
+
+## Device Won't Turn On Tree | device wont turn on no power troubleshoot fix steps
+Check outlet with known working device, cable seated, power switch, battery charge 30 minutes, then hold power 10 to 20 seconds reset. Try different cable charger and remove accessories or case blocking button. If burning smell swelling or heat stop using and seek repair.
+
+## Phone Won't Charge Tree | phone wont charge charging port cable battery fix
+Try different cable and wall adapter, clean port gently with dry soft brush power off, remove case, restart phone, check charging icon and percent after 15 minutes. Wireless charge test separates port fault from battery fault. Swollen battery or hot phone stop charging seek service.
+
+## Computer Won't Boot Tree | computer wont boot black screen startup fix troubleshoot
+Check power cable outlet monitor input brightness, disconnect USB devices, hold power 15 seconds unplugged laptop battery if removable, then power on listen beeps fans lights. Try safe mode or recovery if logo appears, check boot drive in BIOS only if comfortable. Repeated clicking drive backup data seek help.
+
+## No Internet Connection Tree | no internet connection offline modem router fix steps
+Check other devices, if all offline restart modem wait 2 minutes then router wait 2 minutes, check cables and provider outage, if one device offline toggle WiFi airplane mode forget and rejoin network. Test wired connection to separate WiFi from provider fault. Record lights before calling provider.
+
+## WiFi Connected No Internet Tree | wifi connected no internet limited connection fix dns
+Forget network and reconnect, restart router, try another device, disable VPN, set DNS automatic, check date time correct, then provider outage test with modem direct wired. If only one website fails try different browser and check site status. Factory reset router only last with settings recorded.
+
+## Printer Won't Print Tree | printer wont print queue offline paper jam fix
+Check power paper ink toner, clear jam gently, cancel stuck queue, set correct default printer, restart printer and computer, reconnect WiFi or USB, print test page from printer menu. If test page works problem is computer driver or network, if not problem is printer hardware supplies.
+
+## Car Won't Start Tree | car wont start engine crank battery starter fuel fix
+Note sound, no crank or click suggests battery starter connection, crank no start suggests fuel spark sensor, check fuel gauge gear in park or neutral clutch, lights dim, jump start safely if battery suspect. Do not keep cranking over 10 seconds repeatedly. Call roadside if smell fuel smoke or repeated failure.
+
+## Car Clicks No Crank Tree | car clicks wont crank battery terminal starter diagnose
+Rapid clicks usually low battery or corroded loose terminals, single loud click may starter fault, check terminal tightness corrosion with engine off, jump start, test battery voltage about 12.6 volts charged resting. If jump works get battery charging system tested same day. Do not touch terminals with metal jewelry.
+
+## Water Leak Finding Tree | water leak find source drip pipe roof shutoff fix
+Shut off water if active flooding, dry area, check supply lines valves toilet tank water heater under sinks, use paper towel to trace highest wet point because water runs down. Photograph meter movement with all fixtures off to confirm hidden leak. Call plumber for inside wall, main line, or sewage.
+
+## Toilet Running Tree | toilet running constantly flapper fill valve fix water
+Remove tank lid, check flapper seals flush hole, chain not too tight or tangled, water level below overflow tube, float moves freely. Replace worn flapper first cheapest common cause, adjust fill valve level mark. Dye in tank appearing in bowl without flush confirms flapper leak.
+
+## Drain Slow Clog Tree | drain slow clogged sink shower hair plunger fix
+Remove stopper and visible hair debris, try plunger with overflow sealed, then drain snake, flush hot water, avoid mixing chemical cleaners. If multiple drains back up or sewage smell main line problem call plumber. Garbage disposal clog power off before reaching tools never hand inside.
+
+## Fridge Not Cold Tree | fridge not cold warm refrigerator coils door seal fix
+Check thermostat setting, door seals close fully, vents not blocked by food, condenser coils clean, fan running, allow 24 hours after loading warm food. Freezer cold but fridge warm suggests airflow damper fan issue. Food above 40F for over 2 hours perishables discard safety.
+
+## Washer Won't Drain Tree | washer wont drain standing water pump filter hose fix
+Pause power off, check drain hose kink height, clean pump filter with towels bucket ready, check lid switch door lock, run drain spin empty. Coins socks often block pump filter. If humming no drain or burning smell unplug call service.
+
+## Oven Not Heating Tree | oven not heating element igniter temperature fix troubleshoot
+Check breaker, gas supply if gas, clock timer not delay start, bake element glow or igniter glow, test broil versus bake to isolate element. Electric element blister break visible replace power off. Gas smell leave ventilate call utility emergency do not ignite.
+
+## AC Not Cooling Tree | ac not cooling warm air filter thermostat condenser fix
+Check thermostat cool mode set below room temp, replace clogged filter, vents open, outdoor unit running clear debris 2 feet, breaker on, condensate drain not clogged. Ice on lines turn system off fan on thaw call technician. Refrigerant work requires licensed pro.
+
+## Furnace Not Heating Tree | furnace not heating cold air filter thermostat igniter fix
+Check thermostat heat set above room, filter clean, vents open, breaker switch on, gas valve open, pilot or igniter, reset once per manual. Carbon monoxide alarm or gas smell leave call emergency utility. Repeated lockout codes record for technician.
+
+## Lights Flicker Tree | lights flicker house electrical loose bulb breaker diagnose
+Test tighten bulb power off cool, swap known good bulb, note if one fixture room or whole house, check dimmer compatibility LED. Whole house flicker, buzzing panel, burning smell or hot outlet call electrician urgently and stop using circuit. Do not ignore arcing signs.
+
+## Outlet No Power Tree | outlet no power gfci breaker reset dead receptacle fix
+Test outlet with lamp, press GFCI reset in kitchen bathroom garage nearby, check breaker tripped reset fully off then on, test other outlets same circuit. If breaker trips again unplug loads find fault do not keep resetting. Scorch marks buzzing call electrician.
+
+## App Crashes Tree | app crashes closes freezes phone computer fix update
+Force close reopen, restart device, update app and operating system, clear cache not data first, free storage at least 10 percent, disable VPN or extensions test, reinstall last after backup login info. Note exact error and steps before crash for support.
+
+## Bluetooth Won't Connect Tree | bluetooth wont connect pair headphones device fix
+Charge device, turn Bluetooth off on other paired devices, forget device, put in pairing mode per manual, keep within 3 feet, restart both, update firmware. Remove old pairings if limit reached. Interference from USB 3 hubs and microwaves test closer.
+
+## TV No Signal Tree | tv no signal hdmi input source black screen fix
+Confirm correct HDMI input, reseat cable both ends, try different HDMI port cable, power cycle source device and TV unplug 60 seconds, test another source. If menu shows but source black problem is source or cable not panel. Check resolution output setting on console box.
+
+## Remote Not Working Tree | remote not working batteries ir sensor pairing fix
+Replace batteries correct direction, clean contacts, point at sensor unobstructed, test phone camera sees IR blink for infrared remotes, re pair Bluetooth remote per manual close to device. Universal remote may need code re enter after battery change.
+
+## Mic Not Working Tree | microphone not working muted permission input device fix
+Check physical mute switch, correct input device selected in app and system, permission allowed, headset plug fully seated, test recorder app, restart app, try another mic. Speak 6 inches from mic gain not maxed. Echo usually speakers feeding mic use headphones.
+
+## Camera Not Working Tree | camera not working webcam black permission privacy shutter fix
+Remove lens cover privacy shutter, allow app camera permission, close other apps using camera, select correct camera in settings, restart app device, update driver, test built in camera app. If built in works problem is app permission settings.
+
+## Battery Drains Fast Tree | battery drains fast phone laptop usage background fix
+Check battery usage list top app, screen brightness timeout, weak signal searching, location background refresh, update apps OS, restart, calibrate by full charge observe. Battery health below 80 percent capacity often replacement time. Sudden drain with heat swelling stop use service.
+
+## Compare Two Options Framework | compare two options decide framework criteria total cost risk
+Define decision and deadline, must haves, criteria weights, score facts, total cost over time, downside worst case, reversibility, then choose and set review date. If close choose option preserving future options. Do not compare one option best case to other worst case.
+
+## Compare Products Spec Sheet | compare products specs features price warranty buy decide
+Compare same specs units, total cost including accessories subscriptions consumables, warranty support return policy, size weight compatibility, reviews for failure patterns not just stars. Ignore features you will not use weekly. Best value is lowest cost meeting must haves reliably.
+
+## Rent Versus Buy Math Steps | rent vs buy math house compare cost years breakeven
+Compare rent over expected years versus mortgage interest taxes insurance maintenance closing costs minus equity and appreciation uncertain. Buying often needs stay 5 years plus to offset transaction costs roughly 8 to 10 percent round trip. Include opportunity cost down payment and flexibility value.
+
+## Buy Versus Lease Steps | buy vs lease car compare total cost miles years
+Total lease cost equals upfront plus payments plus fees excess miles wear, total buy cost equals payments interest maintenance minus resale value. Lease suits low miles want new car warranty, buy suits long keep high miles. Compare same term miles and down payment.
+
+## Repair Versus Replace Rule | repair vs replace appliance car 50 percent rule decide
+If repair cost exceeds 50 percent replacement cost and item over half expected life, lean replace, especially repeated failures. Factor downtime energy efficiency warranty safety parts availability. Get second quote for expensive repairs before deciding.
+
+## Hire Versus DIY Steps | hire vs diy do yourself time skill tools risk cost
+Estimate DIY hours times your hourly value plus tools materials mistake risk, compare pro quote warranty speed safety. Hire electrical gas roof structural permit work beyond skill. DIY good for reversible cosmetic learnable tasks with time buffer.
+
+## New Versus Used Buying Check | new vs used buy check condition warranty depreciation decide
+Used saves depreciation but check condition history remaining warranty repair reserve inspection return policy. New buys warranty latest safety features financing deals peace mind. Total cost per year expected use decides not sticker alone.
+
+## Subscription Versus Buy Once | subscription vs buy once software cost years break even
+Multiply subscription monthly by months expected use add price increases, compare one time price plus upgrades support limits. Example 10 monthly equals 360 over 3 years versus 199 once. Cancel unused subscriptions quarterly audit.
+
+## Question Clarify Before Answering | clarify question ambiguous ask scope deadline format answer
+Restate question, identify missing who what when constraints, ask one clarifying question if answer changes materially, otherwise state assumption and answer. Example Do you mean cheapest overall or fastest delivery. Clarifying prevents confident wrong answer.
+
+## Answer Unknown Question Pattern | dont know answer unknown say check verify honest pattern
+Say I do not know, state what is known related, suggest reliable source or test to find out, offer to check. Never invent citation number date or quote. Confidence label high medium low helps listener calibrate.
+
+## Explain Like Beginner Pattern | explain beginner simple analogy example steps teach concept
+Start one sentence plain definition, give everyday analogy, concrete example, then steps or parts, end recap and check question. Avoid jargon or define each term first use. Example interest is rent paid for borrowing money.
+
+## Summarize Long Text Pattern | summarize text main points brief condense article document
+Read headings first last paragraphs, identify main claim, 3 to 5 supporting points, evidence numbers, conclusion action. Write summary in own words 10 to 20 percent original length unless asked shorter. Separate author opinion from facts.
+
+## Compare And Contrast Answer Pattern | compare contrast answer similarities differences table explain
+State both items purpose, similarities, key differences by same criteria, trade off, recommendation for use case. Example Both save money, A faster setup, B cheaper long term, choose A for deadline. Avoid listing features without criteria.
+
+## Cause Effect Answer Pattern | cause effect answer why happens chain evidence explain
+State effect, immediate cause, deeper cause, evidence, alternative explanations, confidence. Example Sales fell because traffic dropped after site outage, not price change same week. Correlation alone does not prove cause need timing mechanism comparison.
+
+## How To Answer Pattern Steps | how to answer steps instructions procedure explain task
+Give goal, prerequisites tools, numbered steps in order, warnings before risky step, check result, troubleshooting if fails. Keep each step one action verb. End with time cost estimate if known.
+
+## Fermi Estimation Steps | fermi estimate approximation order magnitude calculate guess
+Break unknown into factors you can estimate, round each to easy number, multiply, sanity check range low high. Example piano tuners city equals population households piano ownership tunings per year divided tuner capacity. Answer order magnitude not false precision.
+
+## Estimate Crowd Size Steps | estimate crowd size people area density count
+Estimate area length times width, multiply density about 1 person per 10 square feet loose crowd, 1 per 5 dense, 1 per 2.5 very packed. Example 100 by 50 feet equals 5000 square feet, loose crowd about 500 people. Sample count small section multiply sections.
+
+## Estimate Room Area Steps | estimate room area square feet pace measure floor
+Pace length width average pace about 2.5 feet, multiply paces convert feet then area, or use known tile 12 inch squares count. Example 5 paces by 4 paces about 12.5 by 10 feet equals 125 square feet. Measure tape before buying flooring.
+
+## Estimate Travel Time Steps | estimate travel time distance speed buffer traffic stops
+Time equals distance divided by realistic average speed not speed limit, add stops fuel food rest 15 minutes per 2 hours, traffic buffer 20 percent city peak. Example 240 miles at 60 average 4 hours plus 30 stops equals 4.5 hours. Leave earlier than estimate for deadline.
+
+## Estimate Project Time Multiplier | estimate project time multiplier buffer planning fallacy hours
+Estimate focused task hours, multiply by 1.5 for known work with interruptions, 2 to 3 for new unknown work, add waiting review dependencies separately. Track actual versus estimate to calibrate personal multiplier. Parkinson law work expands fill time set deadline.
+
+## Estimate Cost Range Steps | estimate cost range low high budget contingency quote
+List cost items, give low likely high for each, sum ranges, add contingency 10 percent known project 25 percent unknown. Present range not single fake precise number, state assumptions exclusions. Update estimate when scope changes.
+
+## Rounding For Mental Math | rounding mental math estimate approximate numbers quick
+Round to nearest friendly number, calculate, adjust direction, so 498 times 6 approx 500 times 6 equals 3000 minus 12 equals 2988. For division round both numbers same direction keep ratio. State approx when rounding used.
+
+## Doubling Halving Mental Math | doubling halving mental math multiply divide trick calculate
+To multiply by 5 multiply by 10 halve, by 25 multiply by 100 divide 4, by 15 multiply by 10 plus half that. Example 48 times 15 equals 480 plus 240 equals 720. Halving one factor doubling other keeps product, 16 times 25 equals 8 times 50 equals 400.
+
+## Percent Mental Math Anchors | percent mental math 10 5 1 anchors calculate tip tax
+Find 10 percent move decimal, 5 percent half of 10, 1 percent move decimal two places, combine anchors. Example 17 percent of 200 equals 10 percent 20 plus 5 percent 10 plus 1 percent 2 twice equals 34. Works tax tip discount estimates.
+
+## Check Answer Sanity Test | sanity check answer units magnitude reverse calculate verify
+Check units, sign, magnitude versus rough estimate, reverse operation returns start, edge cases zero huge. Example speed 600 mph driving signals unit error, percent over 100 may be possible growth but not discount. If sanity fails recheck formula inputs.
+
+## Ad Hominem Fallacy Spot | ad hominem fallacy attack person argument logic spot
+Ad hominem attacks person instead of argument, so claim false because speaker is flawed unpopular or biased alone. Respond return to evidence claim itself, credentials matter only for trust not proof. Example You cannot trust budget math because he is young.
+
+## Straw Man Fallacy Spot | straw man fallacy misrepresent argument easier attack
+Straw man distorts opponent position into weaker extreme version then attacks that. Spot by restating original accurately and asking if representation fair. Example Opponent wants some regulation, straw man claims they want ban everything.
+
+## False Dilemma Fallacy Spot | false dilemma either or only two options fallacy
+False dilemma presents only two options when more exist or both partly true. Ask what third option middle path phased approach exists. Example Either cut all spending or go broke ignores raise income renegotiate prioritize.
+
+## Slippery Slope Fallacy Spot | slippery slope fallacy chain consequences evidence logic
+Slippery slope claims small step inevitably leads extreme outcome without evidence each link. Test probability mechanism safeguards stopping points. Example Allowing one late assignment does not prove standards collapse.
+
+## Appeal To Authority Fallacy | appeal authority expert celebrity claim evidence fallacy
+Appeal to authority treats expert or famous endorsement as proof, especially outside their field or without evidence. Ask expert relevant, consensus, data, conflicts interest. Authority is clue to investigate not final proof.
+
+## Appeal To Popularity Fallacy | appeal popularity bandwagon everyone doing it fallacy
+Appeal to popularity claims true or good because many people believe buy or do it. Popularity can signal social proof but not safety accuracy value. Ask independent evidence outcomes base rates.
+
+## Hasty Generalization Fallacy | hasty generalization small sample stereotype conclusion fallacy
+Hasty generalization draws broad conclusion from tiny or biased sample. Ask sample size representative counterexamples base rate. Example Two rude drivers from city does not prove all drivers there rude.
+
+## Correlation Causation Fallacy | correlation causation fallacy linked causes evidence logic
+Two things moving together may share third cause reverse cause coincidence. Test timing mechanism controlled comparison dose response. Example Ice cream sales and drowning correlate through summer heat swimming.
+
+## Survivorship Bias Spot Steps | survivorship bias success stories missing failures spot check
+Ask who or what missing from sample because failed died quit not reported. Study failures alongside winners before copying traits. Example Old buildings seem stronger because weak ones demolished.
+
+## Confirmation Bias Check Steps | confirmation bias seek disconfirming evidence check belief
+Actively search evidence against your view, list what would change mind, weigh strongest opposing argument fairly. Ask if same evidence from other side would convince you. Precommit decision criteria before results.
+
+## Anchoring Bias Check Steps | anchoring bias first number influence negotiate estimate check
+First number heard pulls estimates toward it even if arbitrary. Counter by independent estimate before seeing price, range low high, comparable data. In negotiation anchor justified but recognize seller anchor effect.
+
+## Availability Bias Check Steps | availability bias vivid recent example risk estimate check
+Vivid recent memorable events feel more common than statistics show. Counter check base rate frequency data over long period. Example Plane crash news spikes fear though driving risk higher per trip.
+
+## Gamblers Fallacy Explained Steps | gamblers fallacy due win streak independent probability
+Past independent outcomes do not change next probability, coin heads five times still 50 percent heads fair coin next. Roulette red streak does not make black due. Systems cannot overcome house edge by chasing.
+
+## Coin Flip Probability Steps | coin flip probability heads tails chance calculate
+Fair coin each flip heads 1 of 2 equals 50 percent, two heads in row 0.5 times 0.5 equals 25 percent, at least one head in two flips equals 75 percent. Long run proportion approaches half, short streaks normal.
+
+## Dice Probability Steps | dice probability roll sum chance calculate six sided
+One fair die each face 1 of 6 about 16.7 percent, even number 3 of 6 equals 50 percent, two dice sum 7 has 6 of 36 combos about 16.7 percent most likely sum. Count favorable outcomes divide total equally likely outcomes.
+
+## Card Probability Basics Steps | card probability deck ace draw chance calculate poker
+Standard deck 52 cards, ace 4 of 52 equals 1 of 13 about 7.7 percent, red card 26 of 52 equals 50 percent, specific card 1 of 52 about 1.9 percent. Without replacement update remaining cards after each draw.
+
+## Independent Events Probability | independent events probability multiply and rule chance both
+Independent events probability both happen equals multiply probabilities, so two coin heads 0.5 times 0.5 equals 25 percent, rolling six twice 1/6 times 1/6 equals 1/36. Independence means one outcome does not affect other.
+
+## Conditional Probability Intuition | conditional probability given information update chance bayes intuition
+Conditional probability updates chance after new information narrows sample space. Example deck ace chance 4/52, given card is red aces 2 of 26 red equals 1/13 same, given face card ace chance zero. Always ask given what denominator changed.
+
+## Odds Versus Probability Steps | odds vs probability convert chance ratio betting explain
+Probability equals favorable divided total, odds for equals favorable to unfavorable. Example probability 25 percent equals odds 1 to 3, probability 50 percent odds 1 to 1, probability 75 percent odds 3 to 1. Convert odds a to b probability a divided a plus b.
+
+## Expected Loss Insurance Logic | insurance expected loss premium risk pool why buy logic
+Insurance premium exceeds average expected loss because company costs profit, buy to protect catastrophic unaffordable loss not small predictable expenses. Self insure small risks with emergency fund, insure health home auto liability large tail risk. Deductible higher lowers premium if cash reserve covers.
+
+## If Then Common Sense Rules | if then rules common sense heuristics decide everyday
+Use predecided if then rules reduce willpower, if bill arrives then autopay minimum, if tempted impulse buy then wait 24 hours, if tired angry then delay message overnight. Write rules for repeat situations. Review monthly keep rules that worked.
+
+## Safety First Decision Rule | safety first rule risk harm stop prevent decision
+When action could cause serious injury death major loss, stop verify safeguards, use protective equipment, get qualified help, choose safer alternative even slower costlier. No deadline justifies bypassing lockout gas electrical fall protection. If unsure treat as unsafe until checked.
+
+## Check Source Before Sharing | check source verify before sharing news claim fact check
+Find original source date author evidence, check other reputable outlets report same, watch edited image old photo satire account. If only screenshot anonymous claim urgency emotional, do not share yet. Correct publicly if shared wrong.
+
+## Too Good To Be True Test | too good true scam test guaranteed returns free money check
+Guaranteed high returns no risk, free money for fee, secret loophole, pressure secrecy are scam markers. Ask who pays profit why offered to you verify independent regulator company contact not provided link. Walk away if cannot verify.
+
+## Urgency Pressure Scam Test | urgency pressure scam pause verify payment gift card wire
+Scammers create urgency fear authority secrecy to stop thinking, pause hang up contact organization via official number card statement, never pay gift card wire crypto for government bank tech support demand. Legitimate urgent matters allow verification callback.
+
+## Read Contract Before Signing Steps | read contract signing terms cancellation fees auto renew check
+Read total cost term auto renewal cancellation fees penalties arbitration liability scope deliverables before signing, highlight clauses you do not understand ask written clarification. Photograph signed copy every page. Verbal promises add to contract or assume unenforceable.
+
+## Measure Twice Cut Once Steps | measure twice cut once verify before irreversible action
+Before irreversible cut send delete buy drill, remeasure recheck recipient amount address backup, mark clearly, test fit scrap. Extra minute prevents costly remake. Applies email attachments wire transfers publishing posts.
+
+## Test Small Before Scaling | test small pilot scale experiment validate before big spend
+Run smallest cheap test that can prove demand quality process, define success metric sample time, then scale winners kill losers. Example sell 10 units before ordering 1000, pilot one team before company rollout. Small test limits downside learning cost.
+
+## Backup Plan B Planning | backup plan b contingency alternative if fails prepare
+For critical plan name likely failure, trigger point to switch, backup resource contact, extra time money buffer. Example outdoor event rain venue tent decision by morning forecast. Plan B written before crisis prevents panic improvisation.
+
+## Buffer Time Planning Rule | buffer time planning leave early contingency schedule rule
+Add buffer 25 percent travel task estimate plus fixed 15 minutes transitions, more for unfamiliar parking security weather. Schedule backward from must arrive time not start drive hope. Buffer unused becomes calm preparation time.
+
+## Worst Case Best Case Plan | worst case best case likely case scenario planning range
+Estimate best likely worst outcomes cost time result, plan resources for likely, survival for worst, do not budget best case. Ask can I afford worst case, if not reduce risk size or insure. Update scenarios as facts arrive.
+
+## One Variable Change Test | one variable test experiment change isolate cause effect
+Change one variable at a time keep others constant measure before after same period, otherwise cannot know what caused result. Example test headline only not headline price audience together. Repeat enough sample avoid noise conclusion.
+
+## Write It Down Memory Rule | write down memory capture notes brain forget rule
+Brain is for thinking not storage, capture task idea appointment immediately in one trusted system, review daily weekly. Write exact next action owner date not vague topic. If not written assume forgotten under stress.
+
+## Ask Five Clarifying Questions | clarifying questions who what when why constraints ask before start
+Before starting work ask goal outcome, deadline, budget resources, constraints must avoid, success measure, decision maker. Five minutes clarification prevents days wrong work. Confirm answers back in writing summary.
+
+## Decide Act Review Loop | decide act review loop learn iterate improve decision cycle
+Decide with available evidence by deadline, act smallest meaningful step, measure result review date, adjust keep stop scale based data. Indecision is decision with cost. Log prediction before outcome to improve calibration.

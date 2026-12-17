@@ -1,18 +1,185 @@
-## Making a budget | budget how to budget 50 30 20 spending plan
-List take-home pay, then fixed bills, then the rest. A common starting split is 50 percent needs, 30 percent wants, 20 percent saving and debt. Automate the saving on payday and review monthly. Say “spent 12 on lunch” and I’ll track it.
-## Emergency fund | emergency savings how much save
-Aim first for one month of essential costs, then three to six months. Keep it in a separate high-yield savings account you can reach within a day or two.
-## Paying off debt | debt payoff avalanche snowball credit card
-Pay the minimum on everything, then put every spare dollar on one. Avalanche (highest interest first) costs least. Snowball (smallest balance first) gives quicker wins. Call the lender and ask for a lower rate.
-## Credit score | credit score improve build credit
-The biggest factors are paying on time and using a low share of your limits, ideally under 30 percent. Keep old accounts open, avoid many new applications, and check your reports free at annualcreditreport.com.
-## Compound interest and the rule of 72 | compound interest double money rule of 72
-Divide 72 by the yearly return to estimate years to double: at 8 percent, about 9 years. Time matters more than timing.
-## Retirement accounts | 401k roth ira retirement invest
-Common order: take any employer 401(k) match, clear high interest debt, then consider a Roth or traditional IRA, then more into the 401(k). Limits change each year, so check irs.gov. This is general information, not personal advice.
-## Self-employment taxes | self employed taxes quarterly 1099 estimated
-In the US, self-employment profit owes about 15.3 percent for Social Security and Medicare on top of income tax. Many set aside 25 to 30 percent and pay quarterly estimates, usually April, June, September and January. Keep receipts and mileage.
-## Tax documents to gather | taxes file documents w2 deductions
-W-2s and 1099s, interest and investment statements, business income and expenses, mortgage interest and property tax, donations, education costs and last year's return.
-## Spotting scams | scam phishing text email fraud gift card
-Warning signs: urgency, secrecy, unexpected links, and payment by gift card, crypto or wire. Do not reply. Contact the company using a number you find yourself. If you paid, call your bank immediately and report at reportfraud.ftc.gov.
+## Budget Basics | budget budgeting spending plan monthly money
+Track every dollar for 30 days first, then assign income before the month starts. A workable starting split is 50% needs, 30% wants, 20% saving and debt, adjusted to rent and income. Review weekly for 15 minutes; a budget fails when it is only checked after overspending.
+
+## Emergency Fund | emergency fund savings cushion rainy day
+Keep 3 to 6 months of essential expenses in a high-yield savings account, separate from checking. Start with $1,000, then one month, then build. Single-income or variable-income households should aim for 6 to 9 months. Refill it before extra investing after any withdrawal.
+
+## High-Yield Savings | hysa savings account interest apy bank
+A high-yield savings account pays far more than a traditional bank, often 3.5-5% APY versus 0.01-0.5%, with FDIC insurance up to $250,000 per depositor per bank. Use it for emergency funds and goals under 3 years. Compare at bankrate.com or doctorofcredit.com; watch withdrawal limits and teaser rates.
+
+## Compound Interest | compound interest growth doubling rule 72
+Money grows on prior growth: future value equals principal times (1+rate) to the years. The Rule of 72 estimates doubling time: 72 divided by annual return percent, so 8% doubles in about 9 years. Starting 10 years earlier usually beats doubling contributions later.
+
+## Credit Score Factors | credit score fico credit rating improve
+FICO scores run 300-850: payment history 35%, amounts owed 30%, length of history 15%, new credit 10%, mix 10%. Pay on time always, keep card utilization under 30% and ideally under 10%, and avoid opening several cards at once. Check free reports at annualcreditreport.com.
+
+## Credit Card Interest | credit card apr interest minimum payment trap
+APR is the yearly cost of carrying a balance; 24% APR on $5,000 costs roughly $100 in the first month. Paying only minimums can stretch repayment over a decade and double total cost. Pay statement balance in full by the due date to get the interest-free grace period.
+
+## Debt Avalanche | debt avalanche payoff highest interest first
+List debts by APR, pay minimums on all, and throw every extra dollar at the highest APR. This minimizes total interest and is mathematically optimal. Example: kill a 26% card before a 7% loan even if the loan balance is smaller.
+
+## Debt Snowball | debt snowball smallest balance motivation payoff
+List debts by balance smallest first, pay minimums on all, attack the smallest, then roll its payment into the next. It costs slightly more interest than avalanche but quick wins keep people going. Best when motivation, not math, is the bottleneck.
+
+## Debt Management Plan | dmp debt management nonprofit credit counseling
+A nonprofit credit counselor can negotiate lower APRs and one monthly payment over 3-5 years, usually for a small monthly fee. Cards are typically closed. Avoid for-profit debt settlement that requires going delinquent first; it wrecks credit and may trigger lawsuits and tax on forgiven debt.
+
+## Balance Transfer | balance transfer 0 apr card move debt
+A 0% APR balance transfer for 12-21 months can pause interest while you attack principal, usually with a 3-5% transfer fee. Divide balance plus fee by promo months to set the required payment. Do not add new purchases and do not miss a payment or the promo can end.
+
+## Index Funds | index fund etf investing stocks diversification
+An index fund owns hundreds or thousands of stocks matching a market index like the S&P 500, with fees often 0.03-0.10% yearly. Diversification removes single-company risk. Total US market funds like VTI or FSKAX and S&P 500 funds like VOO are common core holdings.
+
+## Expense Ratio | expense ratio fund fees cost investing
+Expense ratio is the yearly percentage a fund charges. 1% versus 0.05% on $100,000 is $1,000 versus $50 per year, compounding against you for decades. Prefer broad index funds under 0.20% unless there is a clear reason to pay more.
+
+## 401k Basics | 401k retirement employer match workplace plan
+A 401(k) lets employees contribute pre-tax or Roth money from payroll; 2025 employee limit was $23,500 under 50. Always contribute enough to capture the full employer match, which is an instant 50-100% return. Vesting schedules may delay ownership of employer money.
+
+## IRA And Roth IRA | ira roth retirement account contribution
+An IRA is a personal retirement account; 2025 limit was $7,000 under 50. Traditional IRA contributions may be tax-deductible and taxed on withdrawal; Roth IRA contributions are after-tax and qualified withdrawals are tax-free. Roth suits people expecting higher future tax rates.
+
+## HSA Triple Tax | hsa health savings account triple tax
+With a qualifying high-deductible health plan, an HSA gives pre-tax contributions, tax-free growth, and tax-free withdrawals for medical costs. 2025 limits were $4,300 individual and $8,550 family. Keep receipts; you can reimburse yourself years later, and after 65 non-medical withdrawals are taxed like an IRA.
+
+## Asset Allocation | asset allocation stocks bonds portfolio risk
+Allocation is your stock/bond/cash mix and drives most portfolio risk and return. A rough starting point is 110 minus age in stocks, adjusted for risk tolerance and goals. Rebalance yearly or when allocation drifts 5 percentage points from target.
+
+## Dollar Cost Averaging | dollar cost averaging dca invest regularly
+Invest a fixed amount on a schedule regardless of price, buying more shares when prices fall. It removes timing decisions and builds habit. For a lump sum, investing immediately has historically beaten spreading out about two-thirds of the time, but DCA is easier psychologically.
+
+## Bonds Basics | bonds treasury yield interest rates fixed income
+A bond is a loan paying interest; prices fall when market rates rise and rise when rates fall. US Treasuries are backed by the federal government; Series I bonds track inflation. Duration estimates price sensitivity: duration 6 means roughly 6% price move per 1% rate change.
+
+## US Tax Brackets | tax brackets marginal rate income tax federal
+Federal income tax is progressive: only income inside each bracket is taxed at that rate, so a raise never makes total take-home fall from bracket alone. Marginal rate is tax on the next dollar; effective rate is total tax divided by income. Check current brackets at irs.gov.
+
+## Standard Deduction | standard deduction itemize taxes filing
+Most filers take the standard deduction, a fixed amount subtracted from income, instead of itemizing mortgage interest, state taxes, and charity. Itemize only when those exceed the standard amount. The 2025 standard deduction was $15,750 single and $31,500 married filing jointly.
+
+## Capital Gains Tax | capital gains tax long term short term sell stock
+Gains on assets held over one year are long-term and taxed at 0%, 15%, or 20% federal for most people; under one year is short-term and taxed as ordinary income. Harvesting losses can offset gains plus up to $3,000 of ordinary income yearly. Mind wash-sale rules within 30 days.
+
+## W-2 Vs 1099 | w2 1099 employee contractor taxes withholding
+W-2 employees have taxes withheld and employer pays half of Social Security and Medicare. 1099 contractors pay both halves, 15.3% self-employment tax on net earnings, plus income tax, usually via quarterly estimated payments. Contractors should set aside 25-30% of income for taxes.
+
+## Tax Withholding | withholding w4 refund paycheck owe taxes
+Your W-4 controls paycheck withholding; a big refund means an interest-free loan to the government, while owing with penalties means too little withheld. Use the IRS withholding estimator after marriage, kids, or a second job. Aim to land within a few hundred dollars of zero.
+
+## Mortgage Basics | mortgage home loan interest principal amortization
+A mortgage payment covers principal, interest, taxes, and insurance (PITI). Early payments are mostly interest; extra principal payments cut years off the loan. A 15-year loan has higher payments but far less total interest than a 30-year at a similar rate.
+
+## Mortgage Rate Shopping | mortgage rate lender shop closing costs apr
+Get quotes from at least 3 lenders within a 14-45 day window; mortgage credit inquiries in that window count as one for scoring. Compare APR and total closing costs, not just rate. A 0.5% rate difference on $300,000 is about $100 per month.
+
+## Down Payment PMI | down payment pmi private mortgage insurance house
+20% down avoids private mortgage insurance on conventional loans, but PMI is not always bad if it lets you buy sooner; it often costs 0.5-1.5% of the loan yearly. PMI drops automatically at 78% loan-to-value on the original schedule. Keep an emergency fund instead of draining cash to reach 20%.
+
+## Rent Vs Buy | rent vs buy house renting owning cost
+Compare unrecoverable costs: rent versus mortgage interest, taxes, insurance, maintenance (budget 1% of home value yearly), and opportunity cost of down payment. Buying usually needs 5+ years in the home to overcome transaction costs of 8-10% round trip. Use a rent-vs-buy calculator with honest inputs.
+
+## Renters Insurance | renters insurance apartment liability theft
+Renters insurance covers belongings, liability, and temporary housing, often $15-30 per month for $30,000 property and $100,000 liability. Landlord insurance does not cover tenant property. Photograph valuables and keep an inventory list outside the home.
+
+## Auto Insurance | car insurance auto coverage deductible liability
+Liability coverage pays others when you are at fault; collision and comprehensive cover your car. State minimums are usually too low; 100/300/100 limits are a common floor. Raising deductible from $500 to $1,000 can cut premiums 10-20% if you can cover it in cash.
+
+## Health Insurance Terms | health insurance deductible copay out of pocket premium
+Premium is monthly cost; deductible is what you pay before insurance shares; copay is flat per visit; coinsurance is a percentage; out-of-pocket maximum caps yearly in-network spending. A low premium with a $7,000 deductible can cost more overall if you use care often.
+
+## Life Insurance Term | life insurance term whole life coverage
+Term life covers 10-30 years at low cost and fits most families: aim for 10-15 times income if others depend on you. Whole life mixes insurance with investing at high fees and low returns for most buyers. Buy term and invest the difference in index funds.
+
+## Disability Insurance | disability insurance income protection own occupation
+Disability insurance replaces 60-70% of income if illness or injury stops work; a working adult is more likely to be disabled than die early. Look for own-occupation definition and coverage to age 65. Employer group policies often cap benefits and are not portable.
+
+## Umbrella Insurance | umbrella policy liability extra coverage
+Umbrella insurance adds $1 million or more liability coverage above auto and home policies, often $150-300 per year. It protects assets and future wages from large lawsuits. Usually requires underlying auto liability limits of 250/500 or similar.
+
+## Negotiating Bills | negotiate bills cable internet phone lower rate
+Call retention departments, cite competitor prices, and ask for loyalty or promotional rates; internet, phone, insurance, and medical bills are negotiable. Script: I have been a customer X years, competitor offers Y, can you match before I switch? Set a calendar reminder when promos expire.
+
+## Subscription Audit | subscriptions cancel recurring charges audit
+List every recurring charge from bank and card statements; the average household underestimates subscriptions by 2-3 times. Cancel anything unused in 60 days, downgrade tiers, and share family plans legally. Review quarterly and before annual renewals.
+
+## Scam Red Flags | scams fraud phishing avoid money loss
+Red flags: urgency, secrecy, payment by gift card, wire, or crypto, guaranteed high returns, and unsolicited contact claiming to be a bank or government. Hang up and call the official number yourself. Never share one-time codes; legitimate firms do not ask for them.
+
+## Identity Theft Protection | identity theft credit freeze fraud protection
+Freeze credit free at Equifax, Experian, and TransUnion; it blocks new accounts in your name and can be lifted temporarily for applications. Use unique passwords, a password manager, and two-factor authentication. A freeze beats paid monitoring for prevention.
+
+## Retirement Number | retirement number fi fire 25x expenses
+A common target is 25 times annual spending, based on a 4% withdrawal rule over 30 years. Spending $60,000 yearly implies about $1.5 million invested. Social Security and part-time work reduce the needed portfolio. Savings rate matters more than income for time to retire.
+
+## Social Security Basics | social security benefits retirement age claiming
+Benefits are based on your highest 35 earning years; claiming at 62 reduces payments roughly 30% versus full retirement age 67, while delaying to 70 adds about 8% per year. Check your estimate at ssa.gov. Spousal and survivor rules can change the optimal claiming order for couples.
+
+## Student Loans | student loans federal repayment forgiveness interest
+Federal loans offer income-driven repayment, deferment, and possible Public Service Loan Forgiveness after 120 qualifying payments. Private loans lack those protections; refinancing federal into private forfeits them permanently. Pay extra toward highest-rate loans after capturing employer match.
+
+## Car Buying Total Cost | car buying loan total cost depreciation used
+Cars lose value fast; a reliable used car at 3-5 years old often costs half of new with most life left. Keep total car costs under 15-20% of take-home pay. Negotiate out-the-door price, arrange financing before the dealer, and decline add-ons in the finance office.
+
+## Grocery Saving | groceries food budget save meal plan
+Meal plan around sales, shop with a list, buy store brands, and use unit prices to compare. Food waste averages 30% of purchases; freeze leftovers and plan a clean-out meal weekly. A household can often cut grocery spend 15-25% without eating worse.
+
+## Sinking Funds | sinking fund save for expenses irregular bills
+Sinking funds save monthly for known irregular costs: car repairs, holidays, insurance premiums, home maintenance. Divide expected yearly cost by 12 and auto-transfer to labeled savings buckets. This converts emergencies back into planned expenses.
+
+## Pay Yourself First | pay yourself first automatic saving habit
+Automate transfers to savings and investments on payday before spending begins. People save what is automated, not what is left over. Raise the automatic amount 1% every few months or with every raise until it hurts slightly.
+
+## Net Worth Tracking | net worth assets liabilities track wealth
+Net worth equals assets minus debts; track it quarterly in a spreadsheet. It captures debt payoff and investing together better than income alone. Early on, savings rate drives it; later, market returns dominate.
+
+## Windfall Money | windfall bonus inheritance lump sum what to do
+Pause 30 days before spending a windfall. Then pay high-interest debt, top the emergency fund, capture tax-advantaged accounts, and invest the rest per allocation. Reserve tax money first for bonuses, crypto, or business income without withholding.
+
+## Joint Finances Couples | couples money joint accounts marriage finances
+Many couples use one joint account for shared bills plus personal accounts for no-questions spending. Agree on a threshold, like $200, above which purchases are discussed. Monthly 30-minute money dates prevent resentment and surprise debt.
+
+## Kids College 529 | 529 college savings kids education plan
+A 529 plan grows tax-free for education costs and many states give a tax deduction. You can change beneficiaries among family members and, since 2024, roll limited unused funds to the beneficiary Roth IRA under conditions. Fund your retirement before college; kids can borrow for school, you cannot borrow for retirement.
+
+## Estate Basics Will | will estate beneficiary power attorney documents
+Every adult needs a will, financial power of attorney, and healthcare directive; parents need guardians named for minor kids. Beneficiary designations on accounts override the will, so update them after marriage, divorce, or births. Review documents every 3-5 years.
+
+## Crypto Risk | crypto bitcoin risk investing speculation
+Crypto is volatile and speculative; treat it as money you can lose entirely and cap it at a small portfolio percentage like 1-5% if used at all. Use reputable exchanges, hardware wallets for large amounts, and never share seed phrases. Taxes apply to sales and many exchanges report to the IRS.
+
+## Real Estate Investing | rental property real estate investing cash flow landlord
+Rental returns come from cash flow, principal paydown, appreciation, and tax benefits, minus vacancy, repairs, management, and your time. Underwrite with 5-8% vacancy, 5-10% maintenance, and 8-10% management even if self-managing. The 1% rule (monthly rent near 1% of price) is a screening shortcut, not a guarantee.
+
+## Inflation And Cash | inflation purchasing power cash erode prices
+Inflation near 3% halves cash purchasing power in about 24 years. Keep only short-term money in cash; long-term goals need assets expected to outpace inflation like diversified stocks. TIPS and I bonds adjust with inflation for safer money.
+
+## Interest Rate Environment | interest rates fed federal reserve borrowing saving
+When the Federal Reserve raises rates, savings yields and loan rates rise, bond prices fall, and borrowing gets expensive. When it cuts, refinancing and borrowing get cheaper. Do not time markets around Fed meetings; adjust cash yields and debt decisions instead.
+
+## Refinancing Debt | refinance loan lower rate break even
+Refinancing makes sense when rate drops enough that monthly savings repay closing costs before you move or sell. Break-even months equals closing costs divided by monthly savings. Extending the term can lower payment while increasing total interest, so compare both.
+
+## Credit Utilization Trick | credit utilization statement balance score boost
+Utilization is reported balance divided by limit; paying before the statement closing date lowers reported utilization even if you pay in full monthly. Keeping reported use under 10% helps scores before a mortgage or auto application. Requesting higher limits also lowers utilization if spending stays flat.
+
+## Authorized User And Cosign | cosign authorized user credit help family
+Adding someone as authorized user can help their credit with low risk if you can remove them. Cosigning makes you fully liable for the debt and it counts against your borrowing capacity. Never cosign what you cannot afford to pay entirely yourself.
+
+## Payday And Title Loans | payday loan title loan predatory avoid
+Payday and title loans charge effective APRs of 300-400% and trap borrowers in rollovers. Alternatives: credit union small loans, payment plans with billers, selling items, or local assistance programs via 211. If already trapped, prioritize exit and stop new borrowing.
+
+## Buy Now Pay Later | buy now pay later affirm klarna installment debt
+Buy-now-pay-later splits purchases into installments, sometimes interest-free, but missed payments bring fees and credit damage as reporting expands. It encourages overspending and stacks obligations invisibly. Prefer saving first or a card paid in full with rewards.
+
+## Financial Advisor Fiduciary | financial advisor fiduciary fee only planner
+A fiduciary must act in your interest; fee-only advisors are paid by you, not commissions. Ask how they are paid, total costs, and whether they will put fiduciary duty in writing. Many people need only a one-time plan, not ongoing 1% assets-under-management fees.
+
+## Money Order Of Operations | financial order operations priority steps invest debt
+A common order: budget and starter emergency fund, employer match, high-interest debt, full emergency fund, HSA and IRA, then 401(k) beyond match, then taxable investing or extra mortgage principal. Adjust for taxes, job stability, and interest rates above roughly 7-8%.
+
+## Raising Income | raise income side hustle earn more negotiation
+Cutting spending has a floor; income has no ceiling. Skills tied to revenue (sales, coding, trades, management) raise pay fastest. Job switching every 2-3 years often beats internal raises of 3%. Side income works best when it reuses existing skills.
+
+## Lifestyle Creep | lifestyle creep spending raise inflation wants
+Lifestyle creep is spending rising with income so savings never grows. Pre-commit raises: save at least half of every increase automatically. Upgrade one or two things you truly value and keep the rest of life deliberately simple.

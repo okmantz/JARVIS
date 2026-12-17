@@ -25,30 +25,34 @@ export async function bridge(action, args = {}) {
 export const connected = service => { if (bridged()) return true; const t = token(); return !!t && (!service || (SCOPES[service] || []).every(s => t.scope.includes(s))); };
 export const configured = () => !!state.settings.googleClientId;
 
-export function connect() {
+export function connect({ quiet = false, back = '' } = {}) {
   const id = state.settings.googleClientId;
   if (!id) throw new Error('Add your Google OAuth client ID in Connect first.');
   const nonce = crypto.randomUUID();
   sessionStorage.setItem('jarvis.oauth', nonce);
+  sessionStorage.setItem('jarvis.oauth.quiet', quiet ? back || '#home' : '');
   const scope = Object.entries(state.settings.googleServices).filter(([, on]) => on).flatMap(([k]) => SCOPES[k] || []).join(' ');
-  location.assign(`${AUTH}?${new URLSearchParams({ client_id: id, redirect_uri: redirectUri(), response_type: 'token', scope, state: nonce, include_granted_scopes: 'true' })}`);
+  location.assign(`${AUTH}?${new URLSearchParams({ ...(quiet ? { prompt: 'none' } : {}), client_id: id, redirect_uri: redirectUri(), response_type: 'token', scope, state: nonce, include_granted_scopes: 'true' })}`);
 }
 /** Call on startup. Returns true / an error string when this page load was a Google redirect. */
 export function finishRedirect() {
   if (!/[#&](access_token|error)=/.test(location.hash)) return null;
   const p = new URLSearchParams(location.hash.slice(1));
   const expected = sessionStorage.getItem('jarvis.oauth');
-  history.replaceState(null, '', `${location.pathname}#connect`);
+  const quiet = sessionStorage.getItem('jarvis.oauth.quiet') || '';
+  sessionStorage.removeItem('jarvis.oauth.quiet');
+  history.replaceState(null, '', `${location.pathname}${quiet || '#connect'}`);
   if (!expected || p.get('state') !== expected) return 'Google sign-in was ignored because it did not start here.';
   sessionStorage.removeItem('jarvis.oauth');
-  if (p.get('error')) return `Google said: ${p.get('error')}`;
+  if (p.get('error')) return quiet ? null : `Google said: ${p.get('error')}`;
   setSecret('google', JSON.stringify({ access: p.get('access_token'), scope: p.get('scope') || '', exp: Date.now() + Number(p.get('expires_in') || 3600) * 1000 }));
-  return true;
+  state.settings.googleLinked = true; save(true);
+  return quiet ? null : true;
 }
 export function disconnect() {
   const t = token();
   if (t) fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t.access)}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' } }).catch(() => {});
-  setSecret('google', ''); save();
+  setSecret('google', ''); state.settings.googleLinked = false; save();
 }
 
 async function api(url, { method = 'GET', body, headers = {}, raw } = {}) {

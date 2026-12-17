@@ -6,6 +6,8 @@ import * as ai from './ai.js';
 import { research, weather, define, lookup, readPage } from './research.js';
 import { deepResearch } from './deep.js';
 import * as brain from './brain.js';
+import * as reason from './reason.js';
+import { lookUp, linksFor } from './sources.js';
 import * as builder from './builder.js';
 import { addOutput } from './library.js';
 import * as remote from './remote.js';
@@ -269,14 +271,17 @@ async function deepBrief(topic, results) {
 
 async function one(text) {
   const p = parse(text);
-  if (!p || (p.intent === 'fact' && needsAI())) return null;
+  // A small on-device model is slower and less reliable than a solid note, so notes are tried first then.
+  if (!p || (p.intent === 'fact' && needsAI() && !ai.isLocal())) return null;
   // What Jarvis was taught, or already knows, beats a web lookup.
   if (p.intent === 'fact') { const known = await fromBrain(text); if (known) return known; }
   return S[p.intent](p.args);
 }
 async function fromBrain(text) {
   const a = await brain.answer(text).catch(() => null);
-  return a && reply(a.say, { links: [...(a.url ? [{ name: 'Source', url: a.url }] : []), { name: 'Research this further', cmd: `research ${a.title.toLowerCase()}` }] });
+  if (!a) return null;
+  reason.remember({ title: a.title, id: a.id });
+  return reply(a.say, { links: [...(a.url ? [{ name: 'Source', url: a.url }] : []), ...(await linksFor(`${a.title} ${text}`, a.pack)), ...(a.related || []).map(t => ({ name: t, cmd: `tell me about ${t.toLowerCase()}` })), { name: 'Research this further', cmd: `research ${a.title.toLowerCase()}` }] });
 }
 
 /** Runs one built-in command for the AI's text-only fallback. */
@@ -304,7 +309,12 @@ async function handle(text, depth) {
   if (learned) return handle(learned, depth + 1);
   const routine = state.routines.find(r => r.phrase === s.toLowerCase() || `run ${r.phrase}` === s.toLowerCase());
   if (routine && depth < 2) return handle(routine.commands, depth + 1);
-  if (needsAI() && complex(s)) return agent(s, runIntent);
+  // Sums, logic, dates, comparisons and “tell me more” are worked out here: exact, instant and private.
+  const worked = await reason.solve(s).catch(() => null);
+  if (worked) { if (worked.title) reason.remember({ title: worked.title, id: brain.entries().find(e => e.title === worked.title)?.id }); return [reply(worked.say, { list: worked.list })]; }
+  const found = await lookUp(s).catch(() => null);
+  if (found) { const { say, ...extra } = found; return [reply(say, extra)]; }
+  if (needsAI() && !ai.isLocal() && complex(s)) return agent(s, runIntent);
 
   const whole = /^(?:browse|music_playlist)$/.test(parse(s)?.intent || '');
   const parts = whole || /^(?:every|each|log |i(?:'ve)? decided|create|start|build|launch|give sovereign|make a meal|plan (?:my )?meals|type |open .+ and (?:type|write|ask|search)|what|reply|how |deep research|tweet|linkedin|whatsapp)\b/i.test(s) ? [s] : split(s), out = [];
@@ -314,6 +324,7 @@ async function handle(text, depth) {
       if (nested) { out.push(...await handle(nested.commands, depth + 1)); continue; }
       let r = await one(part);
       if (r) { out.push(...[].concat(r)); continue; }
+      if (ai.isLocal() && knowledge.isQuestion(part)) { const note = await fromBrain(part); if (note) { out.push(note); continue; } }
       if (needsAI()) { out.push(...await agent(part, runIntent)); continue; }
       if (SITES[part.toLowerCase()]) { out.push(await S.open({ name: part, url: SITES[part.toLowerCase()] })); continue; }
       if (calculate(part) != null) { out.push(reply(String(calculate(part)))); continue; }

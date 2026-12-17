@@ -1,0 +1,600 @@
+## Simple Moving Average SMA | simple moving average sma average price trend line
+A simple moving average adds the last N closing prices and divides by N, so a 20 period SMA weights each close equally at 5 percent. Price above a rising SMA suggests an uptrend bias and below a falling SMA a downtrend bias, but it lags turns because old prices drop out slowly.
+
+## Exponential Moving Average Settings | ema exponential moving average settings fast slow
+An exponential moving average weights recent closes more heavily, with smoothing factor 2 divided by period plus 1, so a 9 EMA reacts faster than a 21 EMA. Common pairs are 9 and 21 for intraday trend and 50 and 200 for daily trend, and crossovers lag in sideways markets.
+
+## MACD Histogram Reading | macd histogram moving average convergence divergence signal
+MACD subtracts the 26 period EMA from the 12 period EMA, then compares that line to its 9 period signal line, and the histogram is the difference between them. A growing positive histogram shows upside momentum expanding, while shrinking bars warn momentum is fading even if price still rises.
+
+## Stochastic Oscillator | stochastic oscillator overbought oversold percent k d
+The stochastic oscillator places the close within the recent high low range, typically 14 periods, scaled from 0 to 100, with a 3 period smoothing for percent D. Readings above 80 are called overbought and below 20 oversold, but in strong trends it can stay extreme for many bars.
+
+## Average True Range ATR | atr average true range volatility stop distance
+Average true range averages the true range over usually 14 periods, where true range is the largest of high minus low, high minus prior close, and low minus prior close. Traders often set stops at 1.5 to 2 times ATR so the stop adapts to current volatility instead of a fixed point distance.
+
+## Bollinger Bands Squeeze | bollinger bands squeeze volatility expansion standard deviation
+Bollinger Bands plot a 20 period SMA plus and minus 2 standard deviations, so about 95 percent of prices fall inside in a normal distribution. When band width contracts to multi month lows it is a squeeze, often preceding a volatility expansion, but it does not predict direction.
+
+## Keltner Channels | keltner channels atr envelope ema volatility bands
+Keltner Channels plot a 20 period EMA plus and minus 2 times the 10 period ATR, giving smoother bands than Bollinger Bands because ATR ignores close to close standard deviation spikes. Price closing outside the channel signals a strong move, and repeated tags suggest trend continuation rather than reversal.
+
+## Ichimoku Cloud | ichimoku cloud tenkan kijun senkou chikou japanese
+Ichimoku uses a 9 period Tenkan conversion line, 26 period Kijun base line, and a cloud formed by two Senkou spans projected 26 periods ahead, plus a Chikou lagging line. Price above a green cloud is generally bullish context, below a red cloud bearish, and inside the cloud is treated as no clear trend.
+
+## Parabolic SAR | parabolic sar stop reverse dots trailing trend
+Parabolic SAR places dots below price in an uptrend and above price in a downtrend, accelerating by a step typically 0.02 up to a maximum 0.20 each period a new extreme prints. It works as a trailing stop in trends but whipsaws badly in ranges, flipping sides repeatedly.
+
+## ADX Trend Strength | adx average directional index trend strength di plus minus
+The average directional index measures trend strength from 0 to 100 without direction, using plus DI and minus DI to show which side dominates. ADX below 20 usually means a weak or ranging market, above 25 a developing trend, and above 40 a very strong trend that is late to chase.
+
+## On Balance Volume OBV | obv on balance volume accumulation distribution volume flow
+On balance volume adds the full bar volume on up closes and subtracts it on down closes, creating a running cumulative line. Rising OBV with rising price confirms accumulation, while price making new highs as OBV falls is a bearish divergence warning.
+
+## Chaikin Money Flow | chaikin money flow cmf accumulation distribution volume pressure
+Chaikin money flow sums money flow volume over usually 21 periods and divides by total volume, producing a value between minus 1 and plus 1. Sustained readings above zero show buying pressure and closes near bar highs, while below zero shows distribution and closes near bar lows.
+
+## Money Flow Index MFI | money flow index mfi volume weighted rsi overbought
+The money flow index is a volume weighted momentum oscillator from 0 to 100 using typical price times volume over 14 periods. Above 80 is overbought territory and below 20 oversold, and divergence against price can flag exhaustion earlier than RSI alone.
+
+## Commodity Channel Index CCI | cci commodity channel index momentum deviation cycle
+Commodity channel index measures how far typical price sits from its 20 period moving average in units of mean deviation, scaled by 0.015. Readings beyond plus or minus 100 mark unusually stretched momentum, and crossing back through those levels is a common timing trigger.
+
+## Williams Percent R | williams percent r williams r overbought oversold momentum
+Williams percent R is an inverted stochastic scaled from 0 to minus 100 over usually 14 periods, comparing the close to the highest high. Readings above minus 20 are overbought and below minus 80 oversold, and it reacts fast, so it suits timing pullbacks inside a larger trend.
+
+## Awesome Oscillator | awesome oscillator ao bill williams momentum histogram
+The awesome oscillator subtracts a 34 period SMA of bar midpoints from a 5 period SMA of midpoints and plots it as a histogram around zero. Green bars above zero show short term momentum exceeding long term momentum, and a saucer pattern is two red bars then a green bar above zero.
+
+## Relative Vigor Index | relative vigor index rvi vigor close open momentum
+Relative vigor index compares closing strength to the bar range, essentially close minus open divided by high minus low, smoothed over usually 10 periods with a signal line. It rises when closes finish near highs with conviction and falls when closes finish near lows.
+
+## Rate Of Change ROC | rate of change roc momentum percent change lookback
+Rate of change is the percent change in price over a set lookback, for example close today divided by close 12 periods ago minus 1 times 100. Rising ROC above zero means momentum accelerating upward, and ROC crossing zero marks momentum flipping sign.
+
+## Donchian Channels | donchian channels highest high lowest low breakout turtle
+Donchian Channels plot the highest high and lowest low of the last N periods, classically 20 for entries and 10 for exits in the Turtle system. A close above the 20 period upper channel is a breakout long signal, and the midline acts as a trailing reference.
+
+## Supertrend Indicator | supertrend indicator atr trailing stop trend flip
+Supertrend uses ATR, commonly 10 periods times a multiplier of 3, offset from the bar midpoint to draw a single trailing line that flips sides on a close through it. It stays green below price in uptrends and red above price in downtrends, and it whipsaws in choppy ranges.
+
+## Pivot Points Classic | pivot points classic floor pivots support resistance r1 s1
+Classic pivot points use prior day high, low, and close: pivot equals high plus low plus close divided by 3, R1 equals 2 times pivot minus low, and S1 equals 2 times pivot minus high. Floor traders watch reactions at R1, R2, S1, and S2 as intraday support and resistance.
+
+## Fibonacci Retracement Levels | fibonacci retracement 382 50 618 golden ratio pullback
+Fibonacci retracement levels mark 23.6, 38.2, 50, 61.8, and 78.6 percent pullbacks of a prior swing, with 61.8 percent called the golden ratio level. In an uptrend traders watch shallow 38.2 percent holds for strength and deep 78.6 percent tests for trend failure risk.
+
+## Fibonacci Extension Targets | fibonacci extension 1272 1618 projection target swing
+Fibonacci extensions project targets beyond a swing at 127.2, 161.8, 200, and 261.8 percent of the original move, measured from the retracement low or high. The 161.8 percent extension is the most watched target, and confluence with prior highs or lows raises its importance.
+
+## Anchored VWAP | anchored vwap avwap anchor event volume weighted average
+Anchored VWAP starts the volume weighted average price calculation from a chosen event such as an earnings gap, a swing low, or a news release instead of the session open. Price holding above an anchored VWAP from a major low shows buyers since that event are in profit on average.
+
+## VWAP Standard Deviation Bands | vwap bands standard deviation upper lower deviation
+VWAP bands plot standard deviation envelopes around VWAP, commonly 1, 2, and 3 deviations, widening as intraday volume dispersion grows. Touches of the 2 deviation band often mean revert in ranges, but in trend days price can ride the 1 deviation band for hours.
+
+## Cumulative Volume Delta | cumulative delta cvd bid ask aggressive buying selling
+Cumulative volume delta sums aggressive market buy volume minus aggressive market sell volume over time, using trades at the ask versus the bid. Price rising while delta falls suggests passive sellers absorbing buying, and price falling while delta rises suggests passive buyers absorbing selling.
+
+## Footprint Chart Basics | footprint chart bid ask volume imbalance cluster candle
+A footprint chart breaks each candle into price levels showing bid volume versus ask volume traded at each tick. Diagonal imbalances of 3 to 1 or more highlight aggressive initiative, and stacked imbalances across consecutive levels mark strong buying or selling zones.
+
+## Depth Of Market DOM Reading | dom depth of market order book ladder bids offers
+The depth of market ladder shows resting limit buy orders below price and limit sell orders above price, with size at each tick level. Large resting size can act as support or resistance but can be pulled instantly, so DOM size is intent, not a guarantee.
+
+## Time And Sales Tape Reading | time sales tape prints speed size aggression reading
+Time and sales lists every executed trade with price, size, and time, letting traders see print speed and whether large trades lift the offer or hit the bid. Accelerating green prints at highs show urgency, while slowing prints into a level show momentum exhaustion.
+
+## Volume Spike Confirmation | volume spike climax confirmation breakout unusual volume
+A volume spike is volume at least 2 to 3 times the recent average for that time of day, and it matters most at breakouts, climax reversals, and news releases. Breakouts on light volume fail more often, while climax volume after an extended move can mark exhaustion.
+
+## Head And Shoulders Pattern | head shoulders pattern neckline reversal top three peaks
+A head and shoulders top has a left shoulder, a higher head, and a lower right shoulder, with a neckline connecting the two troughs between them. A close below the neckline confirms the pattern, and the measured target is the head to neckline distance projected down from the break.
+
+## Inverse Head And Shoulders | inverse head shoulders bottom neckline reversal bullish
+An inverse head and shoulders bottom mirrors the top pattern with three troughs, the middle one deepest, and a neckline across the intervening peaks. A close above the neckline on expanding volume confirms it, with a target equal to the head depth projected upward.
+
+## Double Top Pattern | double top pattern m top resistance reversal neckline
+A double top forms two peaks near the same resistance with a trough between them, often shaped like the letter M. Confirmation is a close below the trough low, and the target is the peak to trough height subtracted from the breakdown point.
+
+## Double Bottom Pattern | double bottom pattern w bottom support reversal
+A double bottom forms two troughs near the same support with a peak between them, shaped like the letter W. A close above the middle peak confirms it, and the measured target adds the trough to peak height to the breakout level.
+
+## Triple Top And Bottom | triple top triple bottom three peaks troughs reversal
+Triple tops and bottoms test the same level three times before breaking the opposite boundary of the range, showing repeated rejection. They are less common than doubles, take longer to form, and measure targets the same way using the pattern height.
+
+## Ascending Triangle | ascending triangle flat resistance higher lows bullish
+An ascending triangle has flat resistance on top and rising higher lows below, showing buyers stepping up while sellers defend one price. A close above resistance confirms a bullish breakout, and the target is the triangle height at its widest point added to the break.
+
+## Descending Triangle | descending triangle flat support lower highs bearish
+A descending triangle has flat support below and falling lower highs above, showing sellers pressing down against one defended price. A close below support confirms a bearish breakdown, with a target equal to the widest height subtracted from the break.
+
+## Symmetrical Triangle | symmetrical triangle converging trendlines coil breakout
+A symmetrical triangle has converging descending highs and ascending lows, compressing range and volatility into an apex. Breakouts usually occur between one half and three quarters of the way to the apex, and direction is confirmed only by the closing break, not assumed.
+
+## Bull Flag Pattern | bull flag pole flag consolidation continuation breakout
+A bull flag starts with a sharp pole move up, then a shallow downward or sideways flag consolidation on lighter volume, typically retracing less than half the pole. A break above the flag high targets a move roughly equal to the pole length added to the breakout.
+
+## Bear Flag Pattern | bear flag pole flag consolidation continuation breakdown
+A bear flag starts with a sharp pole move down, then a shallow upward or sideways flag consolidation that retraces less than half the pole. A break below the flag low targets roughly the pole length subtracted from the breakdown price.
+
+## Pennant Pattern | pennant pattern small triangle pole continuation coil
+A pennant is a small symmetrical triangle after a sharp pole move, usually forming over 1 to 3 weeks on daily charts or minutes intraday. It is a continuation pattern, and the target projects the pole length from the pennant breakout point.
+
+## Rising Wedge | rising wedge converging up bearish reversal narrowing
+A rising wedge has both boundaries sloping up but converging, with each new high gaining less ground, often after an extended advance. A close below the lower boundary confirms a bearish reversal or continuation, targeting the wedge start or its widest height.
+
+## Falling Wedge | falling wedge converging down bullish reversal narrowing
+A falling wedge has both boundaries sloping down but converging, with downside momentum slowing as the range narrows. A close above the upper boundary confirms a bullish reversal, and the target is typically the widest height of the wedge added to the break.
+
+## Rectangle Range Pattern | rectangle range box sideways support resistance channel
+A rectangle is a sideways box between parallel horizontal support and resistance, traded by buying near support and selling near resistance until a closing break. The breakout target is the box height projected from the broken boundary, and false breaks back inside are common.
+
+## Cup And Handle | cup handle rounded base handle breakout william oneil
+A cup and handle has a rounded U shaped base, often 12 to 65 weeks on daily charts, followed by a shallow handle pullback of about one third of the cup depth. A breakout above the handle high on heavy volume targets the cup depth added to the pivot.
+
+## Rounding Bottom Saucer | rounding bottom saucer base gradual reversal accumulation
+A rounding bottom or saucer is a slow U shaped base where selling pressure gradually fades and buying builds, often over months. Volume tends to dry up in the middle of the saucer and expand on the right side as price breaks above the rim.
+
+## Broadening Formation | broadening formation megaphone expanding range volatility
+A broadening formation or megaphone has diverging boundaries with higher highs and lower lows, showing expanding volatility and disagreement. It is prone to false breaks on both sides, so traders reduce size or wait for a decisive close outside the pattern.
+
+## Diamond Top Pattern | diamond top broadening narrowing reversal distribution
+A diamond top first broadens with higher highs and lower lows, then narrows into a triangle, forming a diamond shape at a market high. A close below the lower right boundary confirms distribution, with a target equal to the diamond height.
+
+## Measured Move Projection | measured move ab cd projection equal legs target
+A measured move projects a second leg equal in length to the first leg, often called an AB equals CD pattern, after a corrective pullback. Traders place targets where the equal leg projection overlaps prior highs, lows, or Fibonacci extensions for confluence.
+
+## Breakout Retest Pattern | breakout retest throwback pullback hold support flip
+A breakout retest occurs when price breaks a level, then pulls back to test it from the other side before continuing, turning old resistance into support or old support into resistance. A successful retest with a rejection candle offers a lower risk entry than chasing the initial break.
+
+## False Breakout Trap | false breakout trap fakeout stop hunt reversal failed
+A false breakout pokes beyond a well watched level, triggers breakout entries and stop orders, then reverses back inside the range. Failed breakouts often move fast in the opposite direction because trapped traders must exit, adding fuel to the reversal.
+
+## Gap Types Trading | gap types breakaway runaway exhaustion common gap fill
+Common gaps fill quickly inside ranges, breakaway gaps start new trends from bases, runaway gaps occur mid trend, and exhaustion gaps appear near trend ends on climax volume. Futures gaps on the Sunday open and stock gaps on earnings behave differently because overnight news drives them.
+
+## Island Reversal | island reversal gap isolated cluster exhaustion reversal
+An island reversal is a cluster of bars separated by a gap up and later a gap down, or the reverse, leaving the cluster isolated like an island. It signals exhaustion after a vertical move, and the gaps often fill as price returns to the prior range.
+
+## Three Drives Pattern | three drives pattern three pushes exhaustion harmonic
+A three drives pattern pushes to three successive highs or lows with corrective pullbacks between, each drive extending about 127.2 or 161.8 percent of the prior correction. The third drive into confluence often exhausts, and reversal confirmation needs a structure break.
+
+## Harmonic Bat Pattern | harmonic bat pattern xabcd 886 retracement gartley
+The harmonic bat pattern is an XABCD structure where B retraces 38.2 to 50 percent of XA and D completes at an 88.6 percent retracement of XA. Traders define invalidation beyond X and look for reversal confirmation at D rather than entering blindly at the level.
+
+## Doji Candle Meaning | doji candle indecision open close equal small body
+A doji opens and closes at nearly the same price, leaving a tiny body with wicks on one or both sides, showing indecision after a move. A doji alone is not a reversal signal, but at support or resistance with follow through next bar it gains meaning.
+
+## Hammer Candle | hammer candle long lower wick bottom reversal bullish
+A hammer forms after a decline with a small body at the top of the range and a lower wick at least twice the body length. It shows sellers pushed price down but buyers recovered the close, and confirmation is a next bar close above the hammer high.
+
+## Hanging Man Candle | hanging man candle top warning long lower wick
+A hanging man looks identical to a hammer but appears after an advance at highs, warning that selling pressure is appearing. It needs bearish confirmation such as a gap down or a close below its low before it is treated as a reversal.
+
+## Shooting Star Candle | shooting star candle long upper wick top reversal bearish
+A shooting star forms after an advance with a small body at the bottom of the range and an upper wick at least twice the body. It shows buyers pushed price up but sellers forced the close back down, and confirmation is a close below its low.
+
+## Inverted Hammer Candle | inverted hammer candle bottom long upper wick bullish
+An inverted hammer forms after a decline with a small body at the bottom and a long upper wick, showing buyers attempted a rally. It is weaker than a hammer and needs a strong bullish confirmation bar closing above its high.
+
+## Bullish Engulfing Candle | bullish engulfing candle engulfs prior red body reversal
+A bullish engulfing pattern is a green candle whose body fully covers the prior red candle body, ideally at support after a decline. Larger engulfing bodies and higher volume strengthen it, and invalidation is a close below the engulfing candle low.
+
+## Bearish Engulfing Candle | bearish engulfing candle engulfs prior green body reversal
+A bearish engulfing pattern is a red candle whose body fully covers the prior green candle body, ideally at resistance after an advance. It shows sellers overwhelming buyers, and invalidation is a close above the engulfing candle high.
+
+## Morning Star Pattern | morning star three candle bottom reversal doji
+A morning star is a three candle bottom pattern: a long red candle, a small bodied star that gaps or sits lower, then a long green candle closing into the first body. It marks a shift from selling to buying and is strongest at major support.
+
+## Evening Star Pattern | evening star three candle top reversal doji
+An evening star is a three candle top pattern: a long green candle, a small bodied star near highs, then a long red candle closing into the first body. It marks distribution after an advance and is strongest at major resistance with volume expansion.
+
+## Three White Soldiers | three white soldiers three green candles advance bullish
+Three white soldiers are three consecutive long green candles, each opening within the prior body and closing near its high at a new high. After a decline or base it shows sustained buying, but after an extended run it can mark climax exhaustion.
+
+## Three Black Crows | three black crows three red candles decline bearish
+Three black crows are three consecutive long red candles, each opening within the prior body and closing near its low at a new low. After an advance it shows sustained selling, but after an extended decline it can mark capitulation.
+
+## Harami Candle Pattern | harami candle inside body pregnant pause reversal
+A harami is a small candle whose body fits entirely inside the prior large candle body, showing momentum pausing after a strong move. A bullish harami at lows needs a close above the large candle high to confirm, and a bearish harami needs the reverse.
+
+## Tweezer Tops And Bottoms | tweezer tops bottoms matching highs lows rejection pair
+Tweezer tops are two candles with matching highs at resistance, and tweezer bottoms are two candles with matching lows at support. The matched extreme shows a level defended twice, and a break beyond that extreme invalidates the rejection.
+
+## Marubozu Candle | marubozu candle no wick full body conviction open close
+A marubozu candle has little or no wick, opening at one extreme and closing at the other, showing one side controlled the entire period. A green marubozu closing at the high is strong buying conviction, and its midpoint often acts as later support.
+
+## Spinning Top Candle | spinning top candle small body long wicks indecision
+A spinning top has a small body with upper and lower wicks longer than the body, showing both sides pushed price but neither held the close. After an extended trend it warns momentum is stalling, while inside a range it carries little information.
+
+## Dragonfly And Gravestone Doji | dragonfly doji gravestone doji long wick rejection
+A dragonfly doji has a long lower wick and closes at the high near the open, showing buyers rejected lows, while a gravestone doji has a long upper wick and closes at the low, showing sellers rejected highs. Location at support or resistance decides which one matters.
+
+## Piercing Line Pattern | piercing line bullish reversal closes above midpoint
+A piercing line follows a long red candle with a green candle that opens below the prior low but closes above the midpoint of the red body. The deeper the close into the prior body, the stronger the bullish reversal signal at support.
+
+## Dark Cloud Cover | dark cloud cover bearish reversal closes below midpoint
+Dark cloud cover follows a long green candle with a red candle that opens above the prior high but closes below the midpoint of the green body. The deeper the close into the prior body, the stronger the bearish reversal signal at resistance.
+
+## Inside Bar Pattern | inside bar mother bar range compression breakout
+An inside bar has its high and low fully within the prior mother bar range, showing compression and indecision. A break above the mother bar high or below its low triggers direction, and stops are often placed beyond the opposite side of the mother bar.
+
+## Outside Bar Pattern | outside bar engulfing range expansion volatility break
+An outside bar exceeds both the high and low of the prior bar, showing range expansion and a fight for control. A close near its high favors buyers and near its low favors sellers, and it often appears at turning points or news releases.
+
+## Higher Highs Higher Lows | higher highs higher lows uptrend structure swing sequence
+An uptrend in market structure is a sequence of higher swing highs and higher swing lows, showing buyers paying up and defending pullbacks at higher prices. The trend is questioned when price breaks the most recent higher low and fails to reclaim it.
+
+## Lower Highs Lower Lows | lower highs lower lows downtrend structure swing sequence
+A downtrend in market structure is a sequence of lower swing highs and lower swing lows, showing sellers accepting lower prices and capping rallies earlier. The trend is questioned when price breaks the most recent lower high and holds above it.
+
+## Swing High Swing Low | swing high swing low pivot fractal turning point
+A swing high is a peak with lower highs on both sides, commonly 2 bars each side for a 5 bar fractal, and a swing low is the mirror. Connecting swing points defines trend, break levels, and where stops logically sit beyond invalidation.
+
+## Break Of Structure Failure | break structure failure failed bos trap reversal reclaim
+A break of structure failure occurs when price breaks a swing high or low but quickly closes back inside the prior range, trapping breakout traders. Reclaiming the broken level with displacement in the opposite direction often precedes a move toward the other side of the range.
+
+## Liquidity Sweep Reversal | liquidity sweep stop hunt grab reversal raid highs lows
+A liquidity sweep pushes price beyond equal highs or lows to trigger stop orders, then reverses sharply back inside, often leaving a long wick. Traders wait for a structure shift back through the sweep candle before treating it as a reversal rather than a breakout.
+
+## Equal Highs Equal Lows | equal highs equal lows double liquidity resting stops
+Equal highs are two or more peaks at nearly the same price, and equal lows are matching troughs, both marking pools of resting stop orders beyond them. Price is often drawn to sweep those pools before reversing or before a genuine breakout continues.
+
+## Inducement In Trading | inducement trap early entry smart money lure liquidity
+Inducement is a small pullback or minor swing that tempts early entries before price sweeps the liquidity beyond it. Waiting for the sweep of the inducement low or high, then a displacement back, avoids entering into the trap side of the move.
+
+## Mitigation Block | mitigation block failed order block return zone revisit
+A mitigation block forms when price returns to a prior order block area after breaking structure, allowing trapped traders to exit at breakeven. The revisit often produces a reaction in the new trend direction, and a close through the block invalidates it.
+
+## Breaker Block | breaker block failed support resistance flip order block
+A breaker block is a former bullish order block that price broke through, which then acts as resistance on a retest, or the bearish mirror acting as support. It represents trapped positioning flipping sides, and entries are planned at the retest with stops beyond the block.
+
+## Rejection Block | rejection block wick zone rejection candle body wick
+A rejection block is the wick portion of a candle that swept liquidity and rejected a level, treated as a zone price may revisit. A return into the wick that holds and displaces away confirms rejection, while acceptance through the wick extreme invalidates it.
+
+## Supply Zone Identification | supply zone sell zone base drop origin sellers
+A supply zone is a base of consolidation before a sharp drop, marking where sellers overwhelmed buyers, drawn from the base candles before displacement down. Fresh untested supply zones react more strongly than zones tested multiple times, which weaken with each visit.
+
+## Demand Zone Identification | demand zone buy zone base rally origin buyers
+A demand zone is a base of consolidation before a sharp rally, marking where buyers overwhelmed sellers, drawn from the base candles before displacement up. Fresh demand zones with a strong departure move and a liquidity sweep into them are rated highest quality.
+
+## Trendline Break And Retest | trendline break retest diagonal support resistance flip
+A trendline connects at least two swing highs or lows, with a third touch confirming it, and steeper lines break sooner than shallow ones. A closing break followed by a retest from the other side that holds confirms the flip from support to resistance or reverse.
+
+## Channel Trading Structure | channel parallel trendlines up down sideways boundaries
+A channel is two parallel trendlines containing price, sloping up in an uptrend, down in a downtrend, or flat in a range. Traders buy near the lower boundary and sell near the upper in ranges, but in strong trends they trade breakouts through the boundary instead.
+
+## Range Expansion Phase | range expansion volatility expansion breakout phase atr rising
+Range expansion is when bar ranges and ATR expand after compression, marking the transition from balance to imbalance and directional movement. The first expansion candle after a tight base often sets the direction, and chasing late expansion bars worsens entry location.
+
+## Accumulation Phase Wyckoff | wyckoff accumulation base spring markup schematic buying
+Wyckoff accumulation is a sideways base after a decline where large buyers absorb supply, marked by selling climax, automatic rally, secondary test, and a spring below support. A sign of strength rally through the base high with volume begins the markup phase.
+
+## Distribution Phase Wyckoff | wyckoff distribution top upthrust markdown schematic selling
+Wyckoff distribution is a sideways top after an advance where large sellers unload into demand, marked by buying climax, automatic reaction, secondary test, and an upthrust above resistance. A sign of weakness break below the base low with volume begins the markdown phase.
+
+## Spring And Upthrust Wyckoff | spring upthrust wyckoff false break shakeout test
+A Wyckoff spring is a brief break below accumulation support that quickly reclaims the range, shaking out weak holders before markup. An upthrust is the mirror above distribution resistance, and both need a fast reclaim and follow through to count as tests rather than breakouts.
+
+## Market Profile TPO Basics | market profile tpo time price opportunity value area poc
+Market profile organizes the session into 30 minute time price opportunities, building a bell shaped distribution where the point of control is the most traded price. The value area contains about 70 percent of activity, roughly one standard deviation, and single prints mark fast moves.
+
+## Initial Balance Range | initial balance first hour range ib extension breakout
+The initial balance is the high low range of the first hour of the regular session, typically 9:30 to 10:30 AM Eastern for US equities and index futures. Extensions beyond 1.5 to 2 times the initial balance range suggest a trend day rather than a rotational day.
+
+## MES Micro ES Specs | mes micro e-mini s&p specs tick value point five dollars
+MES is the Micro E-mini S and P 500 future, one tenth the ES contract, worth 5 dollars per point with a 0.25 point tick worth 1.25 dollars. It trades on CME Globex nearly 24 hours, and 10 MES contracts equal 1 ES contract in exposure.
+
+## MNQ Micro NQ Specs | mnq micro e-mini nasdaq specs tick value two dollars
+MNQ is the Micro E-mini Nasdaq 100 future, one tenth the NQ contract, worth 2 dollars per point with a 0.25 point tick worth 0.50 dollars. A 50 point MNQ move equals 100 dollars per contract before commissions and fees.
+
+## YM Dow Futures Specs | ym dow futures e-mini specs tick value five dollars
+YM is the E-mini Dow Jones Industrial Average future, worth 5 dollars per point with a 1 point tick worth 5 dollars per contract. It tracks 30 large US stocks, so it moves less smoothly than ES and reacts strongly to its highest priced components.
+
+## MYM Micro Dow Specs | mym micro dow futures specs tick fifty cents point
+MYM is the Micro E-mini Dow future, one tenth the YM contract, worth 0.50 dollars per point with a 1 point tick worth 0.50 dollars. Ten MYM contracts equal one YM contract, making it a smaller way to trade Dow exposure.
+
+## RTY Russell Futures Specs | rty russell 2000 futures specs tick value point fifty
+RTY is the E-mini Russell 2000 future tracking small cap US stocks, worth 50 dollars per point with a 0.10 point tick worth 5 dollars. It is more volatile and less liquid than ES, so spreads widen faster during news and overnight hours.
+
+## M2K Micro Russell Specs | m2k micro russell futures specs tick value five dollars point
+M2K is the Micro E-mini Russell 2000 future, one tenth the RTY contract, worth 5 dollars per point with a 0.10 point tick worth 0.50 dollars. Ten M2K contracts equal one RTY contract in notional exposure.
+
+## MGC Micro Gold Specs | mgc micro gold futures specs ten ounces tick dollar
+MGC is the Micro Gold future representing 10 troy ounces, one tenth the GC contract, with a 0.10 dollar per ounce tick worth 1 dollar per contract. A 10 dollar gold move equals 100 dollars per MGC contract before costs.
+
+## SI Silver Futures Specs | si silver futures specs five thousand ounces tick twenty five
+SI is the COMEX Silver future representing 5,000 troy ounces, with a 0.005 dollar per ounce tick worth 25 dollars per contract. Silver typically moves a larger percentage than gold, so position size must shrink relative to gold for equal dollar risk.
+
+## HG Copper Futures Specs | hg copper futures specs twenty five thousand pounds tick
+HG is the COMEX Copper future representing 25,000 pounds, with a 0.0005 dollar per pound tick worth 12.50 dollars per contract. Copper is economically sensitive and often tracked as a growth signal alongside equities and the dollar.
+
+## CL Crude Oil Specs | cl crude oil wti futures specs thousand barrels tick ten
+CL is the NYMEX WTI Crude Oil future representing 1,000 barrels, with a 0.01 dollar per barrel tick worth 10 dollars per contract. A 1 dollar oil move equals 1,000 dollars per CL contract, and weekly inventory reports on Wednesdays often spike volatility.
+
+## MCL Micro Crude Specs | mcl micro crude oil specs hundred barrels tick dollar
+MCL is the Micro WTI Crude Oil future representing 100 barrels, one tenth the CL contract, with a 0.01 dollar tick worth 1 dollar per contract. A 1 dollar oil move equals 100 dollars per MCL contract before commissions and fees.
+
+## NG Natural Gas Specs | ng natural gas futures specs mmbtu tick ten dollars
+NG is the NYMEX Henry Hub Natural Gas future representing 10,000 MMBtu, with a 0.001 dollar per MMBtu tick worth 10 dollars per contract. It is among the most volatile futures, with weekly storage reports on Thursdays and weather forecasts driving large percentage moves.
+
+## RB Gasoline Futures Specs | rb gasoline rbob futures specs gallons tick four twenty
+RB is the NYMEX RBOB Gasoline future representing 42,000 gallons, with a 0.0001 dollar per gallon tick worth 4.20 dollars per contract. It tracks wholesale gasoline prices and moves with crude oil, refinery outages, and seasonal driving demand.
+
+## ZB Treasury Bond Futures | zb treasury bond futures thirty year tick thirty one twenty five
+ZB is the CME 30 Year US Treasury Bond future on 100,000 dollars face value, with a tick of 1/32 of a point worth 31.25 dollars. Bond prices rise when long term yields fall, so ZB often moves opposite to stocks during risk off events.
+
+## ZN Ten Year Note Futures | zn ten year note futures tick fifteen sixty two yields
+ZN is the CME 10 Year US Treasury Note future on 100,000 dollars face value, with a tick of half of 1/32 of a point worth 15.625 dollars. It is the benchmark rates contract, reacting to inflation data, Federal Reserve policy, and Treasury auctions.
+
+## 6E Euro FX Futures | 6e euro fx futures specs 125000 euros tick six twenty five
+6E is the CME Euro FX future representing 125,000 euros, with a 0.00005 dollar tick worth 6.25 dollars per contract. It moves inversely to the US dollar index much of the time because the euro is the largest component of that index.
+
+## 6J Japanese Yen Futures | 6j japanese yen futures specs tick six twenty five carry
+6J is the CME Japanese Yen future representing 12,500,000 yen, quoted in dollars per yen, with a tick worth 6.25 dollars per contract. The yen often strengthens during risk off events as carry trades unwind, pressuring equity indexes at the same time.
+
+## 6B British Pound Futures | 6b british pound futures specs tick six twenty five cable
+6B is the CME British Pound future representing 62,500 pounds, with a 0.0001 dollar tick worth 6.25 dollars per contract. Nicknamed cable, it reacts to Bank of England policy, UK inflation data, and broad US dollar moves.
+
+## BTC Bitcoin Futures Specs | btc bitcoin futures cme five bitcoin tick twenty five
+BTC is the CME Bitcoin future representing 5 bitcoin, cash settled to a reference rate, with a 5 dollar per bitcoin tick worth 25 dollars per contract. It trades nearly 24 hours on Globex with a daily pause, and margin requirements are far higher than index futures.
+
+## MBT Micro Bitcoin Specs | mbt micro bitcoin futures point one bitcoin tick fifty cents
+MBT is the CME Micro Bitcoin future representing 0.1 bitcoin, one fiftieth the BTC contract, with a 5 dollar tick worth 0.50 dollars per contract. Fifty MBT contracts equal one BTC contract, allowing smaller crypto exposure with futures margin.
+
+## ZC Corn Futures Specs | zc corn futures specs five thousand bushels tick twelve fifty
+ZC is the CME Corn future representing 5,000 bushels, quoted in cents per bushel, with a quarter cent tick worth 12.50 dollars per contract. Prices react to USDA crop reports, planting and harvest weather, and export demand.
+
+## ZS Soybean Futures Specs | zs soybean futures specs five thousand bushels tick
+ZS is the CME Soybean future representing 5,000 bushels, quoted in cents per bushel, with a quarter cent tick worth 12.50 dollars per contract. It reacts to South American harvests, Chinese import demand, and USDA supply and demand reports.
+
+## ZW Wheat Futures Specs | zw wheat futures specs five thousand bushels tick chicago
+ZW is the CME Chicago Soft Red Winter Wheat future representing 5,000 bushels, with a quarter cent tick worth 12.50 dollars per contract. Global export disruptions and weather in major producing regions can move wheat sharply in short periods.
+
+## LE Live Cattle Futures | le live cattle futures specs forty thousand pounds tick ten
+LE is the CME Live Cattle future representing 40,000 pounds of fed cattle, quoted in cents per pound, with a 0.025 cent tick worth 10 dollars per contract. It reacts to feed costs, herd size, beef demand, and USDA cattle inventory reports.
+
+## Futures Expiration Rollover | futures expiration rollover contract month front month volume
+Futures contracts expire on set dates, quarterly for equity indexes in March, June, September, and December, and monthly for many commodities. Traders roll to the next contract when volume shifts, usually the week before expiration, and the price difference between contracts is the roll spread.
+
+## Covered Call Strategy | covered call strategy sell call against shares income premium
+A covered call sells a call option against 100 shares owned per contract, collecting premium while capping upside at the strike price. Maximum profit is premium plus strike minus purchase price, and downside remains stock loss minus premium collected.
+
+## Cash Secured Put | cash secured put sell put collateral assignment shares
+A cash secured put sells a put option while holding cash equal to strike times 100 to buy shares if assigned. Maximum profit is the premium collected, breakeven is strike minus premium, and assignment means owning the stock at the strike price.
+
+## Bull Call Spread | bull call spread debit spread buy sell call strikes
+A bull call spread buys a lower strike call and sells a higher strike call in the same expiration, paying a net debit. Maximum profit is strike width minus debit, maximum loss is the debit, and breakeven is the long strike plus debit.
+
+## Bear Put Spread | bear put spread debit spread buy sell put strikes
+A bear put spread buys a higher strike put and sells a lower strike put in the same expiration, paying a net debit. Maximum profit is strike width minus debit, maximum loss is the debit, and breakeven is the long strike minus debit.
+
+## Iron Condor Strategy | iron condor strategy sell put spread call spread range premium
+An iron condor sells an out of the money put spread and an out of the money call spread in the same expiration, collecting net credit. Maximum profit is the credit if price stays between short strikes, and maximum loss is wing width minus credit.
+
+## Iron Butterfly Strategy | iron butterfly strategy at money sell straddle wings credit
+An iron butterfly sells an at the money call and put, then buys out of the money wings on both sides for protection, collecting net credit. Maximum profit is the credit at the center strike, and maximum loss is wing width minus credit.
+
+## Long Straddle Strategy | long straddle buy call put same strike volatility move
+A long straddle buys a call and a put at the same strike and expiration, paying combined premium for a large move either direction. Breakevens are strike plus and minus total premium, and implied volatility falling after an event can hurt even if price moves.
+
+## Long Strangle Strategy | long strangle buy out money call put cheaper volatility
+A long strangle buys an out of the money call and an out of the money put in the same expiration, costing less than a straddle but needing a larger move. Breakevens are call strike plus premium above and put strike minus premium below.
+
+## Calendar Spread Options | calendar spread options time spread different expirations theta
+A calendar spread sells a near term option and buys a longer term option at the same strike, profiting from faster near term time decay. It benefits from price staying near the strike and implied volatility rising in the longer dated option.
+
+## Diagonal Spread Options | diagonal spread options different strike expiration poor man covered
+A diagonal spread buys a longer dated option and sells a shorter dated option at a different strike, combining calendar and vertical features. The poor mans covered call version buys a deep in the money long call and sells near term calls against it.
+
+## Butterfly Spread Options | butterfly spread options three strikes pin center debit
+A butterfly spread uses three strikes, buying one lower, selling two middle, and buying one upper call or put, for a small net debit. Maximum profit occurs at the middle strike at expiration, and maximum loss is the debit paid.
+
+## Collar Options Strategy | collar options strategy protective put covered call hedge
+A collar holds shares, buys a protective put below the market, and sells a covered call above it, often structured near zero net cost. It floors downside at the put strike and caps upside at the call strike until expiration.
+
+## Protective Put Strategy | protective put strategy insurance shares downside hedge premium
+A protective put buys a put option against owned shares, setting a floor sale price at the strike until expiration for the cost of premium. It works like insurance, where the premium is a drag in rising markets but limits loss in a crash.
+
+## Credit Spread Basics | credit spread sell spread collect premium max loss width
+A credit spread sells a nearer strike option and buys a farther strike option for protection, collecting net credit upfront. Maximum profit is the credit, maximum loss is strike width minus credit, and time decay generally helps the seller.
+
+## Debit Spread Basics | debit spread buy spread pay premium directional defined risk
+A debit spread buys a nearer strike option and sells a farther strike option, paying net debit for a directional move. Maximum loss is the debit, maximum profit is strike width minus debit, and it needs price movement before expiration to win.
+
+## Options Delta Hedging | delta hedging options shares neutral gamma rebalance
+Delta measures option price change per 1 dollar underlying move, from 0 to 1 for calls and 0 to minus 1 for puts. Delta hedging buys or sells shares equal to delta times 100 per contract to neutralize directional exposure, then rebalances as gamma changes delta.
+
+## Implied Volatility Rank | implied volatility rank iv rank percentile high low premium
+Implied volatility rank compares current implied volatility to its 52 week high and low range, scaled 0 to 100, while IV percentile counts days below current IV. High IV rank means options are expensive versus history, favoring premium selling structures over buying.
+
+## Options Theta Decay | theta decay options time value erosion expiration weekend
+Theta measures daily time value loss, negative for option buyers and positive for sellers, accelerating in the final 30 days before expiration. At the money options decay fastest, and a long option can lose value even when the underlying moves the right way slowly.
+
+## Assignment And Exercise Risk | assignment exercise risk short option early dividend american
+American style options can be exercised any time before expiration, so short in the money options carry assignment risk, especially short calls before an ex dividend date. Assignment on a short put means buying 100 shares per contract at the strike.
+
+## Options Expiration Pin Risk | pin risk expiration strike close assignment uncertainty friday
+Pin risk occurs when the underlying closes very near a short option strike at expiration, leaving assignment uncertain until after the close. Traders close or roll short options before expiration to avoid unexpected stock positions over the weekend.
+
+## Prop Firm Static Drawdown | prop firm static drawdown fixed floor balance threshold
+A static drawdown sets a fixed floor, for example a 50,000 dollar account that breaches below 48,000 dollars, and the floor never moves up with profits. It is more forgiving than trailing drawdown because winning days build a permanent cushion above the floor.
+
+## Prop Firm End Of Day Drawdown | end day drawdown prop firm eod trailing balance close
+End of day trailing drawdown updates the breach floor only from the closing balance each day, not intraday highs, so intraday spikes do not raise the floor. It is friendlier than intraday trailing because unrealized intraday profit cannot tighten the limit.
+
+## Prop Firm Intraday Trailing | intraday trailing drawdown prop firm unrealized high water
+Intraday trailing drawdown raises the breach floor with the highest unrealized account value, including open profit, sometimes tick by tick. Giving back open profit still leaves the floor raised, making it the strictest drawdown type and punishing round trips.
+
+## Funded Account Scaling Plan | scaling plan funded account contracts increase profit levels
+A scaling plan raises maximum allowed contracts as account profit grows through set levels, for example 2 contracts until 1,500 dollars profit, then 4 contracts. It prevents max size trading on a thin cushion and forces gradual growth of risk.
+
+## Prop Firm News Trading Rule | news trading rule prop firm red folder restriction minutes
+Some prop firms ban opening or closing trades within 2 minutes before and after high impact red folder news on funded accounts, while holding through may be allowed. Violations can void profits or breach the account, so the economic calendar must be checked daily.
+
+## Prop Firm Weekend Holding Rule | weekend holding rule prop firm flat friday close overnight
+Many futures prop firms require positions flat by the Friday close and ban weekend holding because Sunday gap risk cannot be managed. Overnight holding on weekdays may also be banned, requiring flat by a set time such as 4:59 PM Eastern.
+
+## Evaluation Reset Fee | evaluation reset fee prop firm restart failed challenge cost
+A reset fee restarts a failed evaluation account to its starting balance for less than a new purchase, commonly 50 to 100 dollars depending on account size. Repeated resets erase the cost advantage of evaluations, so total fees paid should be tracked like trading losses.
+
+## Activation Fee Funded Account | activation fee funded account prop firm one time setup
+An activation fee is a one time charge to convert a passed evaluation into a funded account, sometimes 100 to 200 dollars, while other firms fold it into monthly fees. It should be counted in the true cost of getting funded before comparing firms.
+
+## Profit Split Explained | profit split prop firm ninety ten eighty twenty payout share
+A profit split divides withdrawn profits between trader and firm, commonly 90 percent to the trader and 10 percent to the firm, or 80 20 on some accounts. A 1,000 dollar withdrawal at a 90 10 split pays the trader 900 dollars before taxes and fees.
+
+## Minimum Trading Days Rule | minimum trading days prop firm evaluation pass requirement days
+A minimum trading days rule requires trading on a set number of separate days, often 5 to 10, before passing an evaluation or requesting payout, even if the profit target is hit sooner. It prevents one lucky day from qualifying an account.
+
+## Maximum Contracts Prop Rule | maximum contracts prop firm position limit micros minis
+Prop firms cap maximum contracts by account size, for example 5 minis or 50 micros on a 50,000 dollar account, with micros often counting as one tenth a mini. Exceeding the cap can breach the account even on a winning trade.
+
+## Prop Firm Copy Trading Rules | copy trading prop firm own accounts copier allowed banned
+Copy trading your own prop accounts through a platform copier is allowed by some firms and banned by others, and copying another persons trades is widely prohibited. Rules must be checked in writing because a banned copier can void payouts across all linked accounts.
+
+## Kelly Criterion Formula | kelly criterion formula optimal bet fraction win rate payoff
+The Kelly fraction equals win rate minus loss rate divided by payoff ratio, or f equals p minus q over b, giving the growth optimal bet size. Full Kelly is volatile, so traders often use half Kelly or quarter Kelly to cut drawdowns sharply for modest growth cost.
+
+## Fixed Fractional Position Sizing | fixed fractional sizing risk percent account per trade method
+Fixed fractional sizing risks a set percent of current account equity per trade, commonly 0.5 to 1 percent, so size shrinks after losses and grows after wins. Risking 1 percent on a 10,000 dollar account means a 100 dollar maximum planned loss per trade.
+
+## Risk Of Ruin Formula | risk ruin formula probability blow account edge size simulation
+Risk of ruin estimates the probability of losing a set fraction of capital given win rate, payoff ratio, and risk per trade, rising steeply as risk per trade grows. Doubling risk per trade more than doubles ruin probability, which is why small sizing survives losing streaks.
+
+## Drawdown Recovery Percentages | drawdown recovery percent gain needed recover loss table
+Recovering a drawdown needs a larger percentage gain than the loss because the base shrank: down 10 percent needs up 11.1 percent, down 25 percent needs up 33.3 percent, down 50 percent needs up 100 percent, and down 75 percent needs up 300 percent.
+
+## Portfolio Heat Calculation | portfolio heat total open risk percent positions combined
+Portfolio heat is the sum of planned risk across all open positions as a percent of account equity, for example three trades risking 1 percent each equals 3 percent heat. Capping heat at 3 to 6 percent prevents correlated positions from becoming one oversized bet.
+
+## Correlation Risk Sizing | correlation risk sizing es nq same direction double exposure
+Correlated instruments like ES and NQ often move together with correlation above 0.8, so long both at full size is nearly double exposure to one idea. Sizing should treat correlated positions as one combined risk unit, not independent trades.
+
+## Stop Distance Contract Formula | stop distance contracts formula risk dollars tick value calculate
+Contracts equal risk dollars divided by stop distance in ticks times tick value: risking 300 dollars with a 20 tick stop on ES at 12.50 dollars per tick gives 300 divided by 250, or 1.2, rounded down to 1 contract. Always round down so planned risk is never exceeded.
+
+## Average Loss To Win Ratio | average win loss ratio payoff ratio expectancy inputs
+The payoff ratio is average winning trade divided by average losing trade, so a 400 dollar average win and 200 dollar average loss gives a ratio of 2. Breakeven win rate equals 1 divided by 1 plus payoff ratio, which is 33.3 percent at a ratio of 2.
+
+## Profit Factor Formula | profit factor gross profit gross loss formula backtest
+Profit factor equals gross winning dollars divided by gross losing dollars, so 12,000 dollars of wins against 8,000 dollars of losses gives 1.5. Below 1.0 loses money, 1.3 to 1.6 is solid after costs, and above 2.0 in backtests often signals overfitting or tiny samples.
+
+## Sharpe Ratio Formula | sharpe ratio return volatility risk adjusted formula annual
+The Sharpe ratio equals annualized return minus risk free rate, divided by annualized standard deviation of returns. A Sharpe near 1 is good, near 2 is excellent, and above 3 sustained in live trading is rare and should prompt checking for hidden tail risk.
+
+## Sortino Ratio Formula | sortino ratio downside deviation harmful volatility formula
+The Sortino ratio equals return minus a target return, divided by downside deviation, counting only negative return volatility. It penalizes harmful swings without punishing upside volatility, so trend strategies often show Sortino ratios well above their Sharpe ratios.
+
+## Calmar Ratio Formula | calmar ratio annualized return maximum drawdown formula
+The Calmar ratio equals annualized return divided by maximum drawdown over the same period, typically 3 years. A strategy returning 30 percent yearly with a 15 percent maximum drawdown has a Calmar of 2, and higher means more return per unit of worst pain.
+
+## Value At Risk VaR | value risk var confidence interval loss estimate portfolio
+Value at risk estimates the loss not expected to be exceeded over a horizon at a confidence level, for example 1 day 95 percent VaR of 2,000 dollars means losses worse than that about 1 day in 20. It says nothing about how bad losses beyond that threshold can get.
+
+## New York Open Session Times | new york open session times 930 eastern cash open volatility
+The New York cash session opens at 9:30 AM Eastern and closes at 4:00 PM Eastern, with the first 30 to 60 minutes typically the highest volume and volatility of the day. Index futures often set the daily direction or trap early breakouts during this window.
+
+## London Open Session Times | london open session times 3am eastern europe open forex
+London opens at 8:00 AM London time, which is 3:00 AM Eastern during standard alignment, starting the European session with rising volume in currencies, gold, and index futures. London often sweeps Asian session highs or lows before the real directional move.
+
+## Asia Session Trading Times | asia session times tokyo open evening eastern range
+The Asian session runs from Tokyo open at 9:00 AM Japan time, about 7:00 PM Eastern the prior evening, through the early European hours. Index futures usually range with lower volume, and the Asian high and low become liquidity targets for London and New York.
+
+## CME Globex Trading Hours | cme globex hours futures open sunday friday close daily halt
+CME Globex equity index futures trade from 6:00 PM Eastern Sunday to 5:00 PM Eastern Friday, with a daily halt from 5:00 to 6:00 PM Eastern. That is nearly 23 hours a day, 5 days a week, with reduced liquidity overnight compared to cash hours.
+
+## Equity Cash Open Close Times | equity cash open close 930 400 eastern regular session hours
+US stock exchanges run regular hours 9:30 AM to 4:00 PM Eastern, with premarket from 4:00 AM and after hours until 8:00 PM Eastern on many brokers. Futures react to cash open order flow, and the 4:00 PM Eastern close often brings index rebalancing volume.
+
+## Futures Settlement Times | futures settlement time daily close 400 500 eastern mark
+Equity index futures settle based on the 4:00 PM Eastern cash close window, while the Globex trading day ends at 5:00 PM Eastern for margin and statement purposes. Gold and oil have their own settlement windows earlier in the afternoon Eastern time.
+
+## Daylight Saving Session Shift | daylight saving session shift clocks spring fall london new york
+When the US and Europe change clocks on different weeks in March and October, the London New York session overlap shifts by one hour for a few weeks. Trading plans tied to London open must adjust to local time rather than a fixed Eastern offset during those gaps.
+
+## Holiday Early Close Futures | holiday early close futures thanksgiving christmas schedule cme
+CME futures close early or halt on US holidays such as Thanksgiving, Christmas, and New Years, with equity index futures often stopping at 1:00 PM Eastern the day before. Thin holiday liquidity widens spreads and exaggerates moves, so size should drop or trading pause.
+
+## Nonfarm Payrolls NFP Reading | nonfarm payrolls nfp jobs report first friday unemployment wages
+Nonfarm payrolls, released usually the first Friday of the month at 8:30 AM Eastern, reports net jobs added outside farming, plus unemployment rate and average hourly earnings. Surprises versus consensus move rates, the dollar, gold, and index futures within seconds.
+
+## Unemployment Rate Release | unemployment rate labor force percent jobs report household survey
+The unemployment rate is the percent of the labor force actively seeking work but not employed, from the household survey in the monthly jobs report. It can rise because more people enter the labor force, not only because jobs were lost, so context matters.
+
+## PPI Producer Price Index | ppi producer price index wholesale inflation pipeline prices
+The producer price index measures average price changes received by domestic producers, released monthly around mid month at 8:30 AM Eastern. It is a pipeline inflation signal that can feed into consumer prices later, and markets watch core PPI excluding food and energy.
+
+## PCE Price Index | pce price index personal consumption expenditures fed preferred inflation
+The PCE price index measures prices paid by consumers across a broader basket than CPI, and core PCE excluding food and energy is the Federal Reserves preferred inflation gauge. It is released monthly near month end with personal income and spending data.
+
+## Retail Sales Report | retail sales report consumer spending monthly commerce department
+Retail sales measures monthly change in receipts at retail stores, released mid month at 8:30 AM Eastern, with a control group figure feeding GDP calculations. Strong sales support growth expectations but can also keep inflation and interest rate fears alive.
+
+## ISM Manufacturing PMI | ism manufacturing pmi purchasing managers index fifty expansion
+The ISM manufacturing PMI surveys purchasing managers, with readings above 50 signaling expansion and below 50 contraction, released the first business day of the month at 10:00 AM Eastern. New orders and prices paid subindexes often move markets more than the headline.
+
+## Initial Jobless Claims | initial jobless claims weekly thursday unemployment filings labor
+Initial jobless claims counts new unemployment insurance filings each week, released Thursdays at 8:30 AM Eastern, with continuing claims showing people still receiving benefits. A rising 4 week average of claims is an early warning of labor market weakening.
+
+## GDP Growth Report | gdp growth report gross domestic product quarterly advance estimate
+Gross domestic product measures total economic output, reported quarterly with advance, second, and third estimates, expressed as an annualized growth rate. Two consecutive quarters of negative growth is a common shorthand for recession, though official dating uses broader data.
+
+## JOLTS Job Openings | jolts job openings labor turnover survey quits hires openings
+The JOLTS report measures job openings, hires, quits, and layoffs monthly with about a one month lag. The ratio of openings to unemployed workers is watched as a labor tightness gauge, and a high quits rate signals worker confidence.
+
+## Consumer Confidence Index | consumer confidence index conference board sentiment expectations survey
+The Conference Board consumer confidence index surveys households on current conditions and expectations, released late month at 10:00 AM Eastern. Expectations below 80 have historically preceded recessions, and confidence shifts can foreshadow consumer spending changes.
+
+## Housing Starts Report | housing starts building permits construction monthly census
+Housing starts measures new residential construction begun, reported monthly at 8:30 AM Eastern alongside building permits, which lead future starts. Housing is rate sensitive, so starts falling sharply often signals tighter financial conditions biting the economy.
+
+## Treasury Auction Yields | treasury auction yields bid cover indirect bidders demand bonds
+Treasury auctions sell new government debt, and weak demand shows up as a high yield tail versus pre auction pricing and a low bid to cover ratio. Weak auctions can push yields up and pressure stocks and gold, especially in 10 year and 30 year maturities.
+
+## Revenge Trading Scenario | revenge trading scenario loss anger win back oversize impulse
+Revenge trading scenario: after a 300 dollar loss, a trader doubles size on the next setup to win it back quickly, turning a normal loss into a daily limit breach. The fix is a hard rule such as a 30 minute break and unchanged size after any loss.
+
+## Overtrading After A Win | overtrading after win euphoria house money extra trades giveback
+Overtrading after a win scenario: a morning winner creates house money euphoria, leading to low quality afternoon trades that give back the profit. A daily trade cap, such as 2 to 3 trades, and a profit lock rule protect green days from themselves.
+
+## Hesitation At Entry Scenario | hesitation entry scenario freeze trigger missed setup fear
+Hesitation scenario: price reaches the planned level and triggers, but the trader freezes, then chases 20 ticks later at a worse price with a wider stop. Pre defining entry, stop, and size before the session and using limit orders removes in the moment negotiation.
+
+## Moving Stop Loss Scenario | moving stop loss scenario widen stop hope avoid loss blowup
+Moving stop scenario: a trade goes against the plan, and the trader drags the stop farther away to avoid realizing the loss, doubling planned risk. Stops should only move to reduce risk, such as to breakeven after a defined favorable move, never to increase it.
+
+## Averaging Down Losing Trade | averaging down losing trade add loser martingale blow account
+Averaging down scenario: adding contracts to a losing position to improve average entry feels cheaper but multiplies risk if the trend continues. Without a pre planned scaling rule and a hard total risk cap, averaging down is how small losses become account ending losses.
+
+## Boredom Trading Scenario | boredom trading scenario slow market force trade entertainment
+Boredom trading scenario: a slow midday range offers no setup, but the trader forces a trade for entertainment and pays spread and commissions for noise. Scheduling screen breaks during dead hours and grading setups A or pass keeps boredom from becoming a strategy.
+
+## Anchoring To Entry Price | anchoring entry price bias breakeven fixation exit decision
+Anchoring scenario: a trader refuses to exit a broken setup because price is below their entry and they want breakeven, even though the market does not know their entry. Exit decisions should compare current structure to the original invalidation, not to the entry price.
+
+## Loss Aversion In Trading | loss aversion trading psychology losses hurt twice gains behavior
+Loss aversion means losses feel roughly twice as painful as equal gains feel good, pushing traders to cut winners early and hold losers hoping to avoid realizing pain. Written exit rules and reviewing trades by process quality counteract this built in bias.
+
+## Walk Forward Analysis | walk forward analysis optimize test rolling windows out sample
+Walk forward analysis optimizes parameters on an in sample window, tests on the next unseen window, then rolls both forward repeatedly. Consistent walk forward results across many windows suggest robustness, while one good window surrounded by failures suggests curve fitting.
+
+## Out Of Sample Testing | out sample testing holdout data unseen validation backtest
+Out of sample testing reserves data the strategy was never optimized on, commonly the most recent 20 to 30 percent, for a final honest check. If out of sample profit factor collapses versus in sample, the strategy likely memorized noise instead of an edge.
+
+## In Sample Optimization Risk | in sample optimization risk overfit parameters data mining bias
+In sample optimization risk grows with every parameter and variant tested, because the best of thousands of random variants looks profitable by chance alone. Limiting parameters, requiring many trades, and validating out of sample reduces this data mining bias.
+
+## Backtest Slippage Assumptions | backtest slippage assumptions ticks fill worse price modeling
+Backtests should assume slippage, commonly 1 tick per side on liquid futures and more during news or thin hours, because market orders rarely fill at the exact signal price. A strategy that only works with zero slippage has no margin for real execution.
+
+## Backtest Commission Modeling | backtest commission modeling fees per contract round turn costs
+Commission modeling subtracts realistic round turn costs per contract, including exchange and clearing fees, often 2 to 5 dollars per futures contract depending on broker. High frequency strategies with small average wins can flip from profitable to losing once costs are included.
+
+## Maximum Adverse Excursion MAE | maximum adverse excursion mae heat drawdown trade analysis
+Maximum adverse excursion is the worst unrealized loss a trade reached before closing, measuring how much heat winners typically take. If most winners never exceed 0.5R adverse, a stop beyond 1R may be wider than needed, but tightening must be tested, not assumed.
+
+## Maximum Favorable Excursion MFE | maximum favorable excursion mfe giveback target analysis trade
+Maximum favorable excursion is the best unrealized profit a trade reached before closing, measuring how much profit was available versus captured. Large gaps between MFE and actual exits suggest targets or trailing rules leave money behind, or that exits need tightening.
+

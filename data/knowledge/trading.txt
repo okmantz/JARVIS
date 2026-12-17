@@ -1,12 +1,161 @@
-## Position sizing | position size risk per trade contracts
-Decide the dollar risk first, often a small fraction of the account or of the drawdown allowance, then divide by the loss per contract at your stop. Size comes from the stop, not from confidence.
-## Prop firm evaluations | prop firm evaluation drawdown funded account
-An evaluation pays out only if you hit the target without breaking the daily loss or trailing drawdown rules. Read how drawdown trails (intraday or end of day), consistency rules and payout terms before buying. Most attempts fail, so count the fees.
-## Backtesting pitfalls | backtest overfitting lookahead slippage walk forward
-Watch for lookahead bias, survivorship bias, missing commissions and slippage, and tuning until it fits. Keep untouched out-of-sample data, use walk-forward testing and prefer few parameters.
-## Expectancy | expectancy win rate reward risk r multiple
-Expectancy per trade is win rate times average win minus loss rate times average loss. A 40 percent win rate with 2R winners and 1R losers is 0.2R before costs.
-## Futures contract values | es nq mes mnq tick value futures
-ES is 50 dollars per point (12.50 a tick), MES 5 dollars. NQ is 20 dollars per point (5 a tick), MNQ 2 dollars. CL is 1,000 barrels (10 dollars a cent). GC is 100 ounces.
-## Trading discipline | revenge trading tilt journal discipline
-Write the daily loss limit and number of trades before the session, stop when either is hit, and journal the setup, emotion and whether you followed the plan.
+## Futures Basics | futures contract expiration margin leverage exchange
+Futures are standardized contracts to buy or sell an asset at a set price on a future date, traded on exchanges like CME with daily mark-to-market. Margin is a performance bond, often 3-10% of contract value, creating leverage that magnifies gains and losses. Most traders close before expiration.
+
+## ES Contract Specs | es e-mini s&p 500 tick value point contract specs
+E-mini S&P 500 (ES): $50 per index point, tick 0.25 points worth $12.50, trades nearly 24 hours Sunday evening to Friday. A 10-point move equals $500 per contract. Micro MES is one-tenth: $5 per point, $1.25 per tick.
+
+## NQ Contract Specs | nq e-mini nasdaq tick value point specs
+E-mini Nasdaq-100 (NQ): $20 per point, tick 0.25 points worth $5, volatile tech-heavy index. A 50-point move equals $1,000 per contract. Micro MNQ is one-tenth: $2 per point, $0.50 per tick. NQ ranges often double ES in points.
+
+## GC Gold Specs | gc gold futures tick value point contract specs
+COMEX Gold (GC): 100 troy ounces, $100 per $1 move, tick $0.10 worth $10. A $10 gold move equals $1,000 per contract. Micro MGC is 10 ounces: $10 per $1, tick worth $1. Gold reacts to real yields, dollar, and crisis demand.
+
+## Micro Contracts | micro futures mes mnq mgc smaller size learning
+Micros are one-tenth size of minis, letting traders learn and size risk precisely with less capital. Commissions per dollar of exposure are higher, but survival while learning matters more. Prop firms often allow micros in evaluations.
+
+## Tick And Point Value | tick point value pip contract size calculate
+Tick is minimum price increment; point value times points moved equals profit or loss per contract. Always compute dollar risk before entry: stop distance in ticks times tick value times contracts. If you cannot state dollar risk instantly, do not trade.
+
+## Margin And Leverage | margin leverage futures buying power liquidation
+Initial margin opens a position; maintenance margin keeps it. Losses reduce account equity in real time and brokers liquidate below maintenance. Leverage means a 1% adverse index move can cost 10-30% of a small account at full size. Size by risk, never by margin available.
+
+## Position Sizing Formula | position sizing risk per trade contracts calculate size
+Contracts equal dollar risk allowed divided by stop distance value per contract, rounded down. Example: risk $300, ES stop 6 points equals $300 per contract, so trade 1 ES or equivalent micros for finer control. Fixed fractional risk of 0.5-1% per trade suits most accounts.
+
+## R Multiple | r multiple risk reward units expectancy trades
+R is initial risk on a trade; outcomes measured in R make trades comparable across sizes. A $300 risk trade making $900 is +3R; losing stop is -1R. Track average R, not just win rate, to judge a system.
+
+## Expectancy Math | expectancy win rate average win loss edge formula
+Expectancy per trade equals win rate times average win minus loss rate times average loss. 40% wins averaging +2.5R and 60% losses at -1R gives +0.4R per trade. Positive expectancy after fees and slippage is the minimum requirement for a system.
+
+## Win Rate Illusion | win rate profitable losing high accuracy trap
+High win rate can still lose: 90% wins of +0.1R and 10% losses of -2R equals negative expectancy. Low win rate can profit with large winners. Judge by expectancy, drawdown, and sample size, never win rate alone.
+
+## Risk Reward Ratio | risk reward ratio rr target stop 1 to 2 1 to 3
+Risk-reward compares potential gain to stop distance. At 1:2, breakeven win rate before costs is 33%; at 1:3 it is 25%. Demanding huge RR lowers hit rate; the pair must be judged together through expectancy.
+
+## Drawdown Math | drawdown loss recovery percent account decline
+A 20% drawdown needs 25% gain to recover; 50% needs 100%; 80% needs 400%. This asymmetry is why risk limits and daily stops exist. Maximum drawdown in backtests usually understates live drawdown; plan for 1.5-2 times worse.
+
+## Daily Loss Limit | daily loss limit stop trading halt discipline rule
+Set a daily loss cap, such as 2-3R or a fixed dollar amount, and stop when hit, no exceptions. It prevents tilt spirals that cause most account blowups. Prop firms enforce daily loss limits; personal accounts need self-enforcement.
+
+## Prop Firm Evaluation | prop firm evaluation funded account challenge rules
+Prop evaluations test reaching a profit target without breaching drawdown rules, often for a fee, then funded accounts share profits 80-90% to trader. Read rules exactly: trailing versus static drawdown, consistency, news, overnight, and payout conditions decide real difficulty.
+
+## Trailing Drawdown | trailing drawdown threshold high water mark prop
+Trailing drawdown rises with account high-water mark, sometimes intraday unrealized, sometimes end-of-day. Intraday trailing punishes giving back open profit. Know whether threshold locks at starting balance plus buffer and when payouts reset it.
+
+## Consistency Rule | consistency rule prop firm biggest day percent payout
+Consistency rules cap one day share of total profit, commonly biggest day under 30-50% for payout eligibility. It forces repeatable trading over one lucky day. Exceeding usually delays payout until more profit dilutes the big day, not account breach, but rules vary.
+
+## Payout Rules Prop | payout withdrawal prop firm winning days split minimum
+Payouts often require minimum winning days (for example 5 days of $200+), profit split, minimum withdrawal, and maximum per request. Verify scaling plans and whether withdrawals reset drawdown. Education only: most evaluation buyers never reach payout.
+
+## Order Types Market Limit | market order limit order entry fill slippage
+Market orders execute immediately at best available price with slippage risk in fast markets. Limit orders fill only at your price or better but may not fill. Stop-market triggers a market order; stop-limit can skip in gaps. Know your platform order behavior before live trading.
+
+## Stop Loss Placement | stop loss placement invalidation structure risk exit
+Place stops where the trade idea is proven wrong: beyond swing, zone, or displacement candle extreme, not arbitrary round numbers or too-tight noise. Then size position to that distance. Moving stops wider mid-trade converts planned risk into hope.
+
+## Take Profit And Breakeven | take profit target breakeven partial exit management
+Targets should sit at opposing liquidity, prior highs/lows, or measured moves offering required RR. Moving stop to breakeven after halfway or structural break protects capital but can shake out winners. Partial profits reduce variance and emotional pressure.
+
+## Trading Sessions | sessions asia london new york open hours volatility
+Asia session is quieter range; London open brings volatility and directional moves; New York open 9:30am ET is most volatile for US indices; afternoon often trends or reverses into close. Gold moves on London and US data. Trade your setup hours, not all hours.
+
+## Economic News Events | cpi fomc nfp news events calendar volatility release
+CPI inflation, FOMC rate decisions, Nonfarm Payrolls, PCE, retail sales, and jobless claims move futures violently in seconds. Spreads widen and stops slip. Many prop firms ban trading minutes around red-folder news. Check an economic calendar daily, times in your timezone.
+
+## FOMC And Rates | fomc federal reserve interest rates decision press conference
+FOMC sets federal funds rate eight times yearly; markets trade the surprise versus expectations and forward guidance. Dot plot, statement language, and press conference can reverse initial moves. Index and gold volatility stays elevated through the press conference.
+
+## CPI Inflation Release | cpi inflation report consumer prices market reaction
+CPI measures consumer price change; hotter than expected inflation pushes rate expectations up, often pressuring stocks and gold initially, cooler does opposite. Core CPI excludes food and energy. First spike frequently reverses; wait for structure.
+
+## Liquidity Concept | liquidity buy side sell side stops highs lows sweep
+Liquidity pools where stops cluster: above equal highs (buy-side) and below equal lows (sell-side). Price often sweeps these pools to fill large orders before reversing or continuing. A sweep with rejection differs from a close-through breakout.
+
+## Market Structure BOS | bos break structure higher high lower low trend
+Break of structure is a candle close beyond a prior swing in trend direction: higher highs and higher lows for uptrend, lower highs and lower lows for downtrend. Wick through without close is a sweep, not a break. Structure defines bias before entries.
+
+## CHoCH Change Character | choch change character reversal structure shift
+Change of character is first break against prevailing structure, signaling possible reversal or retracement. Confirm with displacement and follow-through; single CHoCH in chop means little. Lower timeframe CHoCH at higher timeframe zone is a common entry trigger.
+
+## Order Blocks | order block supply demand zone institutional candle
+An order block is the last opposing candle before strong displacement that breaks structure, marking a supply or demand zone where price may react on return. Quality improves with imbalance, liquidity sweep before, and unmitigated first touch. Zones fail; stops belong beyond them.
+
+## Fair Value Gap FVG | fvg fair value gap imbalance inefficiency fill
+A fair value gap is a three-candle imbalance where candle one and three wicks do not overlap, showing aggressive one-sided delivery. Price often retraces into the gap before continuing. Trade reaction at gap with confirmation, not blind limit orders everywhere.
+
+## Displacement | displacement momentum candle large body break
+Displacement is large-bodied candles with little overlap moving price decisively through structure or liquidity. It signals institutional urgency versus drift. Retracement to displacement midpoint (50%) with rejection is a core execution model in several methods.
+
+## Premium Discount | premium discount equilibrium range buy low sell high
+In a dealing range, above 50% midpoint is premium (expensive, favor sells) and below is discount (cheap, favor buys). Align entries with higher timeframe direction: buy discount in uptrends, sell premium in downtrends. Midrange chop offers poor location.
+
+## Support Resistance Zones | support resistance levels zones reaction price memory
+Support and resistance are areas, not exact lines, where prior reactions, volume, and orders cluster. Role reversal occurs when broken resistance becomes support. More touches can weaken a level as orders get consumed. Combine with structure and liquidity.
+
+## VWAP | vwap volume weighted average price intraday benchmark
+VWAP is average price weighted by volume, used by institutions as execution benchmark. Price above VWAP suggests intraday buyers in control; reclaims and rejections at VWAP are common day-trading triggers. Anchored VWAP from events or session opens adds context.
+
+## Moving Averages EMA | ema moving average 50 200 trend filter crossover
+Exponential moving averages weight recent prices; 20/50 for short trend, 200 for long bias. Price above rising 200 EMA favors longs. EMAs lag and whipsaw in ranges; use as context and dynamic support, not standalone signals.
+
+## RSI And Divergence | rsi relative strength overbought oversold divergence
+RSI measures momentum 0-100; above 70 overbought, below 30 oversold, but strong trends stay extreme. Divergence (price new high, RSI lower high) warns momentum fading. Use with structure; never short strength on RSI alone.
+
+## Volume Profile | volume profile poc value area high volume node
+Volume profile shows traded volume by price: point of control is highest volume price, value area holds about 70% of volume. High-volume nodes attract price and act as support/resistance; low-volume areas move fast. Useful for targets and invalidation.
+
+## Backtesting Basics | backtesting strategy test historical data rules sample
+Backtesting applies fixed rules to historical data to estimate expectancy and drawdown. Need enough trades (100+ minimum, more better), realistic fees and slippage, and out-of-sample periods. A backtest is a hypothesis check, not proof of future profit.
+
+## Overfitting Curve Fitting | overfitting curve fitting optimization parameters backtest trap
+Overfitting tunes parameters until history looks perfect and future fails. Warning signs: many parameters, tiny sample, best-of-thousands selection, fragile results when settings shift slightly. Prefer simple rules, walk-forward tests, and untouched holdout data.
+
+## Lookahead Bias | lookahead bias future data backtest cheating repainting
+Lookahead bias uses information unavailable at decision time: future candles, revised data, repainting indicators, or fills at impossible prices. It inflates backtests dramatically. Audit code and manual tests to ensure every decision uses only closed, known data.
+
+## Survivorship And Selection Bias | survivorship bias selection data backtest sample
+Testing only surviving stocks, winning strategies, or chosen periods overstates results. Include delisted names, losing periods, and all signals meeting rules. Pre-register rules before testing to avoid cherry-picking.
+
+## Monte Carlo Simulation | monte carlo simulation randomness paths risk ruin
+Monte Carlo shuffles trade order or outcomes thousands of times to estimate drawdown distribution and risk of ruin for a given risk per trade. It shows luck range around expectancy. If ruin probability is meaningful at your size, reduce risk.
+
+## Trading Journal | trading journal log review trades mistakes data
+Journal every trade: setup, entry, stop, target, size, screenshot, emotions, rule adherence, outcome in R. Review weekly for repeated mistakes and best setups. Process grades separate from P&L prevent outcome bias. Data turns opinions into decisions.
+
+## Trading Psychology Tilt | psychology tilt revenge trading emotions discipline fear greed
+Tilt is emotional trading after losses or wins: revenge trades, size increases, rule breaks. Counter with daily stop, mandatory break after two losses, pre-written plan, and smaller size. The market does not owe recovery; protect capital and mental state.
+
+## FOMO And Chasing | fomo chasing missed move entry discipline patience
+Chasing extended moves gives worst location and widest stops. Missed trades cost nothing; forced trades cost capital. Wait for retracement to planned zone or next setup. There is always another session.
+
+## Scaling In And Out | scaling partial position add reduce pyramiding risk
+Scaling out banks partial profit and lets remainder run; scaling in adds only to winning, confirmed positions with total risk pre-planned. Averaging down losers without a plan is how small losses become account events. Define total risk before first entry.
+
+## Correlation ES NQ Gold | correlation es nq gold dollar yields relationship markets
+ES and NQ usually move together, NQ with higher beta; trading both same direction doubles index exposure. Gold often moves inverse to dollar and real yields but correlations shift in crises. Count correlated positions as one risk bucket.
+
+## Volatility VIX | vix volatility index fear options implied movement
+VIX measures expected S&P 500 volatility from options; roughly, VIX divided by square root of 252 estimates daily percent move. High VIX means larger ranges: widen stops and cut size or stand aside. Volatility regime should change position size.
+
+## Options Basics Greeks | options calls puts greeks delta theta gamma iv
+Calls gain when underlying rises, puts when it falls. Delta is price sensitivity, theta time decay, gamma delta change, vega implied volatility sensitivity. Options can expire worthless; defined-risk spreads cap loss. Education only; options add complexity beyond futures direction.
+
+## Algorithmic Trading | algo automated trading bot backtest execution risk
+Algorithms execute rules without emotion but amplify bugs, data errors, and overfit strategies at machine speed. Need kill switches, position limits, logging, and paper-forward testing. Many prop firms ban full automation; check rules before deploying any bot.
+
+## Paper Trading Forward Test | paper trading sim forward test demo validate
+Paper trading tests execution and psychology without capital risk, but fills are kinder than live. Forward test a backtested system for 50+ trades meeting pre-set criteria before live size. Then start minimum size and scale only on evidence.
+
+## Taxes Trading US | trading taxes futures 60 40 section 1256 wash sale
+US futures are Section 1256 contracts taxed 60% long-term and 40% short-term regardless of holding period, marked to market yearly. Stocks use capital gains and wash-sale rules. Prop firm payouts may be contractor income. Consult a tax professional; keep broker statements.
+
+## Scams Trading Education | trading scam guru guaranteed profits signal seller fraud
+Red flags: guaranteed returns, rented lifestyle marketing, no audited track record, pressure to buy courses or fund accounts, and signals without risk disclosure. Most retail traders lose money; education should teach risk and process, not promise income. Verify claims independently.
+
+## Building A Trading Plan | trading plan rules setup risk routine checklist
+A plan defines markets, hours, setup criteria, entry trigger, stop, target, size, daily limits, news rules, and review process in writing. If a trade is not in the plan, it does not exist. Review and revise monthly from journal data, not mid-session emotion.

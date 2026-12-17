@@ -26,7 +26,8 @@ test('different wordings mean the same thing', () => {
 test('built-in knowledge answers, and stays quiet when it does not know', async () => {
   brain.useEntries(readdirSync(file('data/knowledge')).flatMap(n => brain.parsePack(readFileSync(file(`data/knowledge/${n}`), 'utf8'), n.replace('.txt', ''))));
   assert.match((await brain.answer('how do I unclog a drain'))?.say || '', /plunge/i);
-  assert.equal(await brain.answer('what is the capital of peru'), null);
+  assert.match((await brain.answer('what is the capital of peru'))?.say || '', /lima/i);
+  assert.equal(await brain.answer('what did zorblax the unicyclist say to quimby'), null);
 });
 
 test('browser requests become steps, and risky clicks are recognised', () => {

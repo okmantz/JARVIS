@@ -5,7 +5,35 @@ import { appUrl } from './apps.js';
 export const root = () => appUrl('chess');
 const at = path => new URL(path, new URL(root(), location.href)).href;
 export const pieceSrc = p => at(`assets/pieces/${p.color}${p.type}.svg`);
-export const LEVELS = { beginner: [0, 3], easy: [4, 6], medium: [10, 10], hard: [16, 13], max: [20, 16] };
+/** Eight steps from someone who has barely learned the moves to full strength. */
+export const LEVELS = [
+  { n: 1, name: 'Newcomer', blurb: 'Moves almost at random' },
+  { n: 2, name: 'Beginner', blurb: 'Grabs free pieces, misses plans' },
+  { n: 3, name: 'Casual', blurb: 'Plays sensibly, slips often', depth: 4, pick: [.4, .25, .2, .15] },
+  { n: 4, name: 'Club', blurb: 'Solid, with mistakes', skill: 3, depth: 5 },
+  { n: 5, name: 'Intermediate', blurb: 'Punishes loose pieces', skill: 6, depth: 8 },
+  { n: 6, name: 'Advanced', blurb: 'Strong amateur', skill: 10, depth: 10 },
+  { n: 7, name: 'Expert', blurb: 'Very hard to beat', skill: 15, depth: 12 },
+  { n: 8, name: 'Master', blurb: 'Full strength', skill: 20, depth: 16 },
+];
+const WORDS = { beginner: 2, easy: 3, medium: 5, hard: 7, max: 8, hardest: 8 };
+export const levelOf = v => LEVELS[Math.min(8, Math.max(1, Number(v) || WORDS[String(v || '').toLowerCase()] || 3)) - 1];
+const WORTH = { p: 1, n: 3, b: 3.2, r: 5, q: 9, k: 0 };
+/** A very simple player for the first levels (and if the engine can't load): takes what's free, else wanders. */
+export function simpleMove(g, care = 1, random = Math.random) {
+  const moves = g.moves({ verbose: true });
+  if (!moves.length) return null;
+  const any = moves[random() * moves.length | 0];
+  if (random() > care) return any;
+  const score = m => {
+    g.move(m);
+    let v = g.isCheckmate() ? 1000 : (m.captured ? WORTH[m.captured] : 0) + (m.promotion ? 8 : 0);
+    if (v < 1000 && g.moves({ verbose: true }).some(r => r.to === m.to)) v -= WORTH[m.promotion || m.piece];
+    g.undo();
+    return v + (/[de][45]/.test(m.to) ? .15 : 0) + random() * .3;
+  };
+  return moves.map(m => [score(m), m]).sort((a, b) => b[0] - a[0])[0][1];
+}
 const NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 
 let lib = null, engine = null, game = null;
@@ -33,13 +61,13 @@ export async function current() {
   return game;
 }
 function persist(extra) {
-  state.settings.chess = { side: 'w', level: 'medium', ...saved(), ...extra, pgn: game.pgn(), fen: game.fen() };
+  state.settings.chess = { side: 'w', level: 3, ...saved(), ...extra, pgn: game.pgn(), fen: game.fen() };
   save();
 }
 export async function newGame(side = 'w', level = '') {
   const { Chess } = await library();
   game = new Chess();
-  persist({ side, level: level || saved()?.level || 'medium' });
+  persist({ side, level: levelOf(level || saved()?.level).n, puzzle: null });
   const reply = side === 'b' ? await engineMove() : null;
   return { reply };
 }
@@ -87,14 +115,32 @@ export async function play(move) {
 }
 export async function engineMove() {
   const g = await current();
-  if (g.isGameOver()) return null;
-  const [skill, depth] = LEVELS[saved()?.level] || LEVELS.medium;
-  const fen = g.fen(), res = await (await brain()).go({ fen, depth, options: { 'Skill Level': skill } });
-  if (g.fen() !== fen || !res.bestmove) return null;
-  const made = g.move({ from: res.bestmove.slice(0, 2), to: res.bestmove.slice(2, 4), promotion: res.bestmove[4] || 'q' });
+  // Never move for the player: two requests can arrive at once when a new game starts.
+  if (g.isGameOver() || g.turn() === (saved()?.side || 'w')) return null;
+  const L = levelOf(saved()?.level), fen = g.fen();
+  let choice = null;
+  if (L.depth) {
+    try {
+      const res = await (await brain()).go({ fen, depth: L.depth, multipv: L.pick ? L.pick.length : 1, options: { 'Skill Level': L.skill ?? 20 } });
+      let uci = res.bestmove;
+      if (L.pick && res.lines.length > 1) {
+        let r = Math.random();
+        const line = res.lines.find((l, i) => (r -= L.pick[i] || 0) <= 0);
+        if (line?.pv?.[0]) uci = line.pv[0];
+      }
+      if (uci) choice = { from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' };
+    } catch (e) { note = `${e.message} Playing a simpler game until it loads.`; }
+  }
+  // The game may have been restarted or changed while we were thinking.
+  if (g !== game || g.fen() !== fen || g.turn() === (saved()?.side || 'w')) return null;
+  choice ||= simpleMove(g, L.n === 1 ? .25 : L.n === 2 ? .75 : 1);
+  if (!choice) return null;
+  const made = g.move({ from: choice.from, to: choice.to, promotion: choice.promotion || 'q' });
   persist();
   return made;
 }
+let note = '';
+export const takeNote = () => { const n = note; note = ''; return n; };
 export async function undo() {
   const g = await current();
   if (!g.undo()) return false;
@@ -111,7 +157,7 @@ export const evalText = w => w.mate != null ? (w.mate === 0 ? 'checkmate' : `mat
 export async function analyze(depth = 14) {
   const g = await current(), fen = g.fen();
   if (g.isGameOver()) return { verdict: result(g), lines: [] };
-  const res = await (await brain()).go({ fen, depth, multipv: 3 });
+  const res = await (await brain()).go({ fen, depth, multipv: 3, options: { 'Skill Level': 20 } });
   const lines = await Promise.all(res.lines.map(async l => ({ eval: evalText(l.white), moves: await sanLine(fen, l.pv) })));
   return { verdict: lines[0]?.eval || '', lines, turn: g.turn() === 'w' ? 'White' : 'Black' };
 }
@@ -125,7 +171,7 @@ export async function review(progress) {
     const c = new Chess(fen);
     if (c.isCheckmate()) return { s: c.turn() === 'w' ? -10000 : 10000, best: '' };
     if (c.isGameOver()) return { s: 0, best: '' };
-    const r = await eng.go({ fen, depth: 10 });
+    const r = await eng.go({ fen, depth: 10, options: { 'Skill Level': 20 } });
     return { s: score(r.lines[0].white), best: (await sanLine(fen, [r.bestmove], 1))[0] || '' };
   };
   let before = await look(moves[0].before);

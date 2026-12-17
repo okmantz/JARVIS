@@ -1,16 +1,122 @@
-## What Jarvis can do | help what can you do features capabilities
-I handle schedules, reminders, tasks, research, a guided business builder, music, food, films, live news and markets, email drafts, documents, chess, languages and browser tasks. Say “help” for examples.
-## Wake word and listening | wake word not hearing listening microphone pause mishear
-Turn on the wake word with the ear button. Say “Jarvis” and your request, or just ask a clear question. I wait until you pause; change how long under Settings, then Listening. Teach me a word I get wrong with “when you hear chesapeake I mean ChatGPT”.
-## Natural voices | voice robotic sound natural better install
-Under Settings, then Voice, pick a style or an exact device voice. Edge and Safari have the most natural ones. On Windows add Natural voices under Narrator settings; on Mac or iPhone download Enhanced or Premium voices under Accessibility, Spoken Content. Studio voices use an OpenAI key.
-## JARVIS Hands | hands extension browser control install click type
-Hands is a browser extension that lets me open a window, click, type and read pages. Open Setup and tap Download Hands, unzip it, open your browser's extensions page, turn on Developer mode, choose Load unpacked and pick the folder. I never type passwords or card numbers.
-## Desktop companion | companion computer remote control download run
-The companion lets me control your computer and view it from your phone. Open Setup, download JARVIS desktop, unzip, and run the start file in the companion folder. Python 3 is required.
-## Teaching Jarvis | teach train learn source add knowledge study
-Open Study, then Knowledge. Paste text, upload a file or add a web address, or say “learn that our office closes at five”. I search what you add before anything else, without AI.
-## Where things are saved | saved where drafts outputs find documents
-Email drafts, documents, research reports and business files are under Library, then Outputs.
-## Privacy | data private stored where keys
-Your data stays in this browser. Export a backup under Settings, then Your data. API keys are never included in backups.
+## What Jarvis Is | jarvis assistant what is explain overview
+Jarvis is Owen's voice-driven personal assistant, published as a static progressive web app from github.com/okmantz/JARVIS and hosted on GitHub Pages. It is designed to work without AI for core jobs such as reminders, routines, memory, tasks, documents, and local knowledge search. Optional Ollama or API-key models can add open-ended reasoning, drafting, and research help, but they are enhancements rather than requirements. Think of Jarvis as a local-first command layer for daily life and for sister apps FOODIE, PILOT, and SOVEREIGN.
+
+## Opening and Installing Jarvis | open launch install home screen pwa app
+Open Jarvis in a modern browser from its GitHub Pages address, then use the browser install or add-to-home-screen option if you want it to behave like an app. A progressive web app can be pinned on phone or desktop, opened full-screen, and updated from the hosted files without an app-store download. First use usually needs microphone permission if you plan to speak, and notification permission if you want reminder alerts. If the page looks stale after an update, reload once and, if needed, clear site data only after exporting anything important.
+
+## Working Without AI | no ai offline no key free local works
+Jarvis should remain useful with no AI model connected, because deterministic features do not need a language model. Reminders, timers, tasks, routines, saved memory, document lookup, and keyword search can run from rules, local storage, and indexed text. Without AI, answers are narrower and phrasing matters more, so short direct commands work better than vague conversation. Adding Ollama or an API key mainly improves flexible questions, summarising, rewriting, and multi-step reasoning.
+
+## Voice First Basics | voice speak talk microphone listen command
+Voice is the primary input: activate listening, speak one clear request, then pause so Jarvis can detect the end of speech. Keep commands concrete, naming the object, time, and action, for example a reminder time, a task title, or a memory fact to save. Background noise, distance from the microphone, and overlapping speech are the most common causes of mishearing. If a transcript appears, glance at names, numbers, and times before confirming anything important.
+
+## Wake Word | wake word hey jarvis listen activate hands free
+The wake word lets Jarvis start listening hands-free when it hears its name, similar to saying hey Jarvis before a request. Wake-word listening depends on browser microphone access, the tab or app staying alive, and the device not putting the page to sleep. It works best in a quiet room, at normal volume, with the device unlocked and Jarvis in the foreground or recently used. If wake detection is unreliable, use manual listening instead of repeating the phrase louder and louder.
+
+## Push To Talk Fallback | push talk tap button manual listen start
+Manual or push-to-talk listening is the reliable fallback when the wake word misses, the room is noisy, or privacy matters. Tap to listen, wait for the listening state, speak, and stop or pause when finished so the command is processed once. Manual control also prevents accidental activation from television, podcasts, or other people saying similar words. For long dictation, speak in short sentences and review the result before saving or sending anything.
+
+## Speaking Commands Clearly | phrasing say how commands wording clear
+Use verb-first phrasing: remind me, add a task, remember that, start my routine, search my documents, or tell me about a topic. Put critical details early, spell unusual names if needed, and say times unambiguously, such as 6 30 PM rather than half six. Avoid stacking several unrelated jobs into one breath, because one misheard clause can corrupt the whole command. If Jarvis misunderstands, rephrase shorter rather than repeating the identical sentence at higher volume.
+
+## Question Command Patterns | ask question tell me what when where how
+Question patterns include what is, when is, where did I save, how do I, and tell me about, followed by the topic or item name. Local questions should search memory, tasks, reminders, routines, and knowledge packs before relying on a general AI answer. Specific nouns improve retrieval, so ask about Ollama origins, wake word troubleshooting, or PILOT funnels instead of just that thing. If the answer is thin, add a synonym, a date, a person, or the module name to narrow the search.
+
+## Action Command Patterns | do add create set start complete delete action
+Action patterns pair a verb with an object and any deadline, such as add a task, set a reminder, start a routine, complete a task, or delete a reminder. Destructive actions deserve confirmation, especially deleting memory, clearing tasks, or overwriting exported data. Jarvis should repeat back the parsed time, title, and target when the consequence matters, so errors are caught before execution. When in doubt, ask Jarvis what it understood before telling it to proceed.
+
+## Memory Remembering Facts | remember memory save fact note store teach
+Memory stores durable facts you explicitly teach Jarvis, such as preferences, people, project names, routines, addresses you choose to save, and recurring constraints. Say remember that followed by one complete fact, rather than a fragment whose meaning will be unclear months later. Good memories are specific, dated when time-sensitive, and free of secrets you do not want in browser storage. Review saved memory periodically, because stale facts produce confident but wrong answers.
+
+## Recalling Memory | recall what did i say memory search remember
+Recall works best when your question contains the same key nouns used when the fact was saved, plus likely synonyms. Ask what do I prefer, what did I save about, or remind me of the details for a named person or project. If several memories match, Jarvis should show or read the closest ones so you can pick rather than silently guessing. Add context words such as work, home, trading, food, or travel to separate similar facts.
+
+## Correcting and Forgetting Memory | forget correct update delete memory wrong change
+When a fact changes, tell Jarvis to update or forget the old version and save the replacement as a fresh complete statement. Do not leave two contradictory memories active, because retrieval may surface either one depending on wording. Forgetting should remove the item from active memory, but old exports or backups may still contain it until those files are deleted. After a correction, ask a recall question immediately to verify the new fact is the one returned.
+
+## Creating Reminders | reminder remind me alarm alert schedule time
+Create reminders with an action and a clear time, for example remind me to call the dentist tomorrow at 9 AM. Relative times such as in 20 minutes, tonight, and next Friday should be converted to an absolute date and time and read back for confirmation. Recurring reminders need the repeat pattern stated plainly, such as every weekday, every Monday, or the first of each month. A reminder is only useful if notifications are allowed and the device is not silencing the browser or app.
+
+## Managing Reminders | snooze complete dismiss cancel reminders list
+Ask Jarvis to list upcoming reminders before changing one, especially when several have similar titles or times. Snooze moves an alert later, complete marks it done, and cancel or delete removes future firing, so use the exact verb you mean. If a reminder fired while the device was asleep, check the list rather than assuming it was delivered and heard. For critical deadlines, pair Jarvis with a calendar or phone alarm instead of relying on one browser notification path.
+
+## Tasks and To Dos | task todo to do list add complete priority
+Tasks capture work without necessarily firing an alert, while reminders are time-based prompts to act. Add tasks with a short title, optional due date, and priority words such as urgent, today, or later when that ordering matters. Review the list daily, complete finished items promptly, and split vague projects into next physical actions that can be done in one sitting. If a task has a hard time, also create a reminder so it surfaces even when you are not looking at the list.
+
+## Morning and Evening Routines | routine morning evening start day night checklist
+Routines are repeatable sequences for moments such as waking up, starting work, winding down, or preparing to leave. A morning routine might review reminders, tasks, weather or calendar context if connected, priorities, and a first focus block. An evening routine might capture loose tasks, review tomorrow, save a short note, and set the first reminder for the next day. Keep routines short enough to finish on a bad day, because a five-step routine done daily beats a twenty-step routine abandoned.
+
+## Building Routine Steps | build routine steps sequence customise customize edit
+Build a routine from ordered steps, each step being one prompt, check, announcement, or action rather than a paragraph. Put time-sensitive checks first, then planning, then optional items that can be skipped without breaking the sequence. Test a new routine once immediately, fix awkward wording, and remove steps that duplicate information you already see elsewhere. Routines should adapt by day type when needed, such as weekday, weekend, travel, or training versions.
+
+## Documents and Knowledge Packs | documents knowledge pack files notes search library
+Documents and knowledge packs give Jarvis searchable reference material, such as manuals, project notes, policies, recipes, or personal playbooks. Plain-text packs with clear titles and keywords are ideal because they are portable, inspectable, and easy to update in version control. Each entry should cover one topic, use the words you would actually speak, and include numbers, steps, and exceptions. Keep packs focused by domain so a cooking question does not compete with trading, CRM, or troubleshooting entries.
+
+## Research Questions | research look up investigate compare sources answer
+Research mode is for questions needing synthesis, comparison, or current information beyond saved memory and packs. State the decision, constraints, budget, deadline, and what a good answer must include, so Jarvis does not return generic background. When AI or web access is connected, ask for sources, dates, and uncertainty on claims that affect money, health, law, or travel. Save durable findings back into memory or a knowledge pack so the same research is not repeated.
+
+## Offline BM25 Search | bm25 offline search keywords ranking local retrieval
+BM25 is a classic keyword-ranking method that scores documents by how often query terms appear, how rare those terms are, and how long each entry is. It runs offline, is fast on small personal corpora, and needs no embeddings, server, or API key. Titles and keyword lines matter because spoken synonyms bridge the gap between your phrasing and the written entry. BM25 cannot understand meaning beyond shared words, so include aliases, abbreviations, plurals, and common misphrasings in keywords.
+
+## Teaching Jarvis New Knowledge | teach train add knowledge learn update pack
+Teaching Jarvis means adding or editing memory, documents, or knowledge-pack entries, not retraining a model. Write entries in the words you will say aloud, one topic per entry, with concrete steps, numbers, names, and warnings. After adding material, ask test questions using different phrasing to confirm retrieval finds the right entry first. Version-controlled text packs are easy to diff, back up, and move between devices compared with opaque chat history.
+
+## Privacy and Local First | privacy local first data private tracking offline
+Local-first means your memory, tasks, reminders, routines, and packs are intended to live on your device or in files you control, not in a vendor cloud by default. Static hosting serves the app code, while personal data should stay in browser storage or exports unless you connect an AI or connector service. Any text sent to a cloud API leaves the device, so treat API mode differently from offline mode. Review permissions, connected services, and exported files as part of privacy, not just the app itself.
+
+## Backups Export and Import | backup export import restore save copy download
+Export creates a portable copy of memory, tasks, reminders, routines, settings, or module data that can be restored after a browser reset or device change. Keep dated backups in at least two places, such as a synced folder and an external drive, and test import before you urgently need it. Before importing over existing data, export the current state first so a bad file cannot destroy the only copy. Treat backup files as sensitive if they contain personal memory, contacts, finances, or API configuration.
+
+## Optional API Keys | api key keys openai anthropic cloud model connect
+API keys unlock cloud AI providers for stronger reasoning, writing, and research, but they introduce cost, network dependence, and data leaving the device. Paste keys only into Jarvis settings on a device you control, never into chat, documents, screenshots, or public repositories. Set provider spending limits, use the cheapest model that passes your real tasks, and revoke a key immediately if it is exposed. If answers fail after adding a key, check balance, model name, provider status, and whether the key was copied with spaces.
+
+## Ollama Local AI Setup | ollama local ai setup install model llama
+Ollama runs open models locally, letting Jarvis use AI without per-token cloud cost and with prompts staying on your machine or home network. Install Ollama, pull a model sized for your RAM and speed needs, keep the Ollama service running, then point Jarvis at the local Ollama endpoint in its AI settings. Smaller models answer faster but reason and write worse, while larger models may be slow or swap heavily on modest hardware. Test with a short prompt first, then a real Jarvis question, before changing several settings at once.
+
+## Ollama Origins CORS Fix | ollama origins cors blocked github pages fix
+Because Jarvis is hosted at https://okmantz.github.io, the browser blocks calls to local Ollama unless Ollama allows that web origin. Set the environment variable OLLAMA_ORIGINS=https://okmantz.github.io, then fully restart Ollama so the new setting takes effect. On Windows this is usually a user environment variable followed by quitting and relaunching Ollama, while on macOS or Linux it may be set in the shell or service configuration. If it still fails, confirm Ollama is running, the model is pulled, and no VPN, firewall, or mixed-content rule is blocking localhost.
+
+## Connectors Concept | connectors connect services integrations accounts sync
+Connectors link Jarvis or its modules to outside services such as calendars, email, files, or business tools when you explicitly authorise access. Each connector adds capability and risk, so connect the fewest accounts needed, prefer read-only access, and review scopes before approving. A connector failure should degrade gracefully, leaving local memory, tasks, and packs usable. Disconnect services you no longer use, and rotate credentials if a device or token is lost.
+
+## Companion Computer Control Helper | companion computer control helper desktop agent local
+The companion helper is a local program concept that lets Jarvis request actions on your own computer that a static web page cannot perform alone. Typical jobs include opening apps or files, running approved scripts, reading local project state, or bridging to tools on the desktop. The web app sends a request, the helper validates it locally, performs the allowed action, and returns a result. Keep the helper updated, bound to localhost where possible, and never expose its port directly to the public internet.
+
+## Companion Safety and Permissions | companion safety permission approve allow control risk
+Computer control is powerful, so Jarvis should ask before destructive, irreversible, or outward-facing actions such as deleting files, sending messages, or running unknown commands. Use allowlists for safe repeated actions, keep an audit log of what ran and when, and provide an obvious stop or disable switch. Voice mishearing is a real risk, so confirm names, paths, recipients, and amounts before execution. If a request sounds like it came from a document or webpage rather than from you, treat it as untrusted instruction.
+
+## Modules Overview | modules foodie pilot sovereign apps sister overview
+FOODIE, PILOT, and SOVEREIGN are sister apps that Jarvis can conceptually sit above as a voice and memory layer. FOODIE handles meal planning and groceries, PILOT handles CRM, funnels, and ad creative work, and SOVEREIGN handles agent direction with a local sidecar. Keeping modules separate lets each app stay focused, local-first, and usable on its own if Jarvis is unavailable. Shared conventions such as exportable data, plain language, and offline search make the suite feel like one system.
+
+## FOODIE Meal Planner | foodie meal planner meals recipes week plan cooking
+FOODIE is a local-first meal planner for deciding what to cook across a week without turning dinner into a daily negotiation. Plan around constraints such as budget, cooking time, dietary needs, leftovers, and ingredients already at home. A good week mixes fast defaults, one or two enjoyable cooks, and a fallback meal for low-energy nights. Jarvis can help by voice: ask what is planned tonight, add a meal idea, or capture a preference to remember next week.
+
+## FOODIE Grocery Lists | foodie grocery list shopping ingredients store buy
+FOODIE grocery planning turns planned meals into a shopping list, ideally grouped by store section and merged so quantities add up. Check pantry staples before buying duplicates, and mark items already owned so the list reflects only what is missing. Voice capture is ideal for running-low items: say it when you notice, rather than trusting memory at the store. Export or share the list before shopping if someone else may buy, and keep the master list in one place to avoid split versions.
+
+## PILOT CRM and Funnels | pilot crm funnel leads customers pipeline sales
+PILOT is a local-first CRM and funnel tool using IndexedDB, suited to tracking leads, customers, stages, notes, and follow-ups in the browser. A funnel view shows where people drop off between first contact, qualification, offer, and purchase, so fixes target the weakest stage. Keep each record current with next action and date, because a CRM without next steps is just an address book. Export PILOT data regularly, since IndexedDB is browser-bound and clearing site data can erase the pipeline.
+
+## PILOT Ad Studio | pilot ad studio ads creative copy campaign marketing
+PILOT ad studio concepts cover drafting ad angles, hooks, copy variants, and campaign assets alongside the CRM and funnel data they are meant to feed. Start from the audience pain, proof, offer, and call to action, then generate variants that change one variable at a time. Track which creative produced which leads so winners are based on conversions, not opinions. Keep claims accurate and substantiated, and save final approved copy separately from experimental drafts.
+
+## SOVEREIGN Director Agent | sovereign director agent orchestrate tasks agents manage
+SOVEREIGN is an agent Director concept: a coordinating layer that plans work, assigns tasks to agents or tools, tracks state, and reports results. The Director should break goals into bounded jobs, define done criteria, prevent duplicate work, and escalate decisions that need Owen. Good direction includes budgets, time limits, allowed tools, and verification steps, not just an ambitious prompt. Jarvis can act as the voice front door, while SOVEREIGN handles heavier multi-step execution behind the scenes.
+
+## SOVEREIGN Node Sidecar | sovereign sidecar node localhost 8787 server local
+SOVEREIGN uses a local Node sidecar at localhost:8787, meaning a small server process running on your own computer for jobs a static page cannot do. The sidecar can mediate file access, process control, local APIs, and agent tooling while the interface stays in the browser. If SOVEREIGN cannot connect, check the sidecar is running, the port 8787 is free, and firewall or antivirus software is not blocking localhost. Never port-forward the sidecar to the internet without authentication, because local agent control is effectively computer control.
+
+## Troubleshooting Microphone | microphone mic not working permission denied audio
+If Jarvis cannot hear you, first check the browser site permission for microphone, the operating system privacy setting, and that the correct input device is selected. Test the same microphone in another app, close other tabs or calls that may hold the device, and reload Jarvis after changing permissions. Headsets, Bluetooth devices, and virtual microphones can silently become the default input after reconnecting. On phones, confirm the browser is allowed microphone access in system settings, not only inside the page.
+
+## Troubleshooting Wake Word | wake word not hearing not responding hey jarvis fix
+If the wake word fails, verify microphone permission, keep Jarvis foregrounded, reduce background noise, and speak at a normal pace from a consistent distance. Browser tab sleeping, screen lock, battery saver, and another app using the microphone can all stop continuous listening. Say the wake phrase, pause briefly, then give the command, rather than running everything together. If it remains unreliable, switch to push-to-talk and treat wake word as convenience, not the only path.
+
+## Troubleshooting Popups and Permissions | popup blocked permission notifications allow browser prompt
+Popups and permission prompts usually come from the browser, so allow microphone, notifications, and popups only for the Jarvis origin you trust. If you previously blocked a permission, the page may not ask again until you change it in site settings and reload. Notification reminders also need operating-system focus, do-not-disturb, and battery settings to permit alerts. Avoid granting broad permissions to lookalike pages, and check the address bar domain before approving anything.
+
+## Troubleshooting No Response Offline | no response offline not answering stuck loading fix
+If Jarvis does not respond, separate input, processing, and output: did it hear you, did local search find anything, and is speech or display failing. Try a simple deterministic command such as listing reminders, then a knowledge question, then an AI question to isolate the broken layer. Offline use should still support local features, but cloud AI, connectors, and fresh web research will fail without network. Reloading fixes many stale-tab issues, while clearing storage is a last resort after export.
+
+## Troubleshooting Ollama Connection | ollama not connecting error localhost cors fix
+For Ollama errors, confirm the Ollama app or service is running, a model is pulled, Jarvis points to the local endpoint, and OLLAMA_ORIGINS=https://okmantz.github.io is set before restarting Ollama. Test Ollama outside Jarvis with a tiny prompt to separate model problems from browser origin or CORS problems. Large models can time out on first load, so warm the model up and allow extra time for the first answer. Check VPNs, firewalls, browser private windows, and extensions that block localhost requests.

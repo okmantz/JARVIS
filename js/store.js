@@ -22,12 +22,12 @@ export const defaults = () => ({
     pause: 1.8, listenStyle: 'smart', followUp: true, listenLang: 'en-US', fixes: {}, myWords: [], guided: false, keepListening: true, chime: 'arc', design: 'stark',
     autoOpen: true, shareContext: true, rememberKeys: true,
     provider: 'ollama',
-    models: { ollama: '', anthropic: 'claude-sonnet-5-5', openai: '', gemini: '', openrouter: '', custom: '' },
+    models: { local: '', ollama: '', anthropic: 'claude-sonnet-5-5', openai: '', gemini: '', openrouter: '', custom: '' },
     urls: { ollama: 'http://localhost:11434', custom: '' },
     remoteUrl: '', relayUrl: '', webReader: true, webSearch: true,
     googleClientId: '', googleServices: { calendar: true, drive: true, sheets: true, gmail: true }, syncCalendar: true,
     notionParent: '', telegramChat: '', webhooks: [],
-    ntfyTopic: '', ntfyServer: '', liveRepo: '', bibleVersion: 'bsb', lang: {}, chess: null, puzzles: 0, links: [],
+    localReady: false, think: true, guessed: false, googleLinked: false, ntfyTopic: '', ntfyServer: '', liveRepo: '', bibleVersion: 'bsb', lang: {}, chess: null, puzzles: 0, links: [],
   },
 });
 
