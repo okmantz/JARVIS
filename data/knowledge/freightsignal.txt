@@ -11,10 +11,13 @@ Open the load and say "grab this load", or paste the details into the Jarvis com
 Jarvis asks what weight to post. Say a number or "keep it". Say "always post weight 42000" to stop being asked, and "stop changing the weight" to be asked again.
 
 ## Uploading to DAT | freight signal dat csv upload bulk posting download
-Say "upload the csv to DAT" or "download the csvs". With the JARVIS Hands extension, Jarvis attaches the file on your open DAT page; say "press upload" if DAT is waiting, and "it's up" once it is posted so Freight Signal marks it. Without the extension, Jarvis downloads the file for DAT's bulk posting tool.
+Say "upload the csv to DAT". Jarvis downloads the DAT bulk-upload file and opens DAT; you drop the file into DAT's bulk upload yourself, then say "it's up" so Freight Signal marks those loads posted. "Download the csvs" just saves the file.
+
+## Why Jarvis does not click in DAT | dat terms automation bot scraping extension login automatic hands free
+DAT's terms forbid automated tools, including browser extensions, on its service without written approval, and breaking them can end your account. So Jarvis never reads, clicks or signs in on DAT, and does not keep a DAT password. For full automation, ask DAT about written approval or its API.
 
 ## Taking down postings | freight signal take down delete covered cancel posting dat
-Say "take down Texas to California". Jarvis asks whether it was covered or should be deleted. "Covered at 2200" logs it in the Cover Log. Then "take it off DAT" selects the postings on your DAT page, and "delete them" presses Delete there.
+Say "take down Texas to California". Jarvis asks whether it was covered or should be deleted. "Covered at 2200" logs it in the Cover Log. Then "take it off DAT" opens DAT and lists the lanes to delete; delete them there and say "it's off".
 
 ## Changing a rate or weight | freight signal change rate weight reprice update
 Say "set the rate on Texas to California to 2600" or "change the weight on Texas to California to 40000". The DAT postings keep the old value until you upload the file again.
@@ -29,4 +32,10 @@ The target rate is one number per load. It is posted as the DAT rate (unless tha
 Freight Signal shares a folder with an Outlook macro, which matches carrier e-mails to postings and drafts replies. Sending is off until you switch it on in Freight Signal. If you use the macro, keep a Freight Signal tab open so new loads reach Outlook.
 
 ## Freight voice commands | freight signal commands help list jarvis load board
-Post A to B today. Grab this load. This is my load board. This is my DAT page. What's on my freight board. Set the rate on A to B to 2500. Download the csvs. Upload the csv to DAT. Take down A to B. Take it off DAT. Cancel stops whatever Jarvis is asking.
+Post A to B today. Grab this load. This is my load board. What's on my freight board. Set the rate on A to B to 2500. Download the csvs. Upload the csv to DAT. Take down A to B. Take it off DAT. It's up. It's off. Cancel stops whatever Jarvis is asking.
+
+## Where Freight Signal runs | freight signal website desktop url address tab not answering link connect
+Jarvis talks to the hosted Freight Signal page on the same site as Jarvis (your GitHub Pages address, /FREIGHT-SIGNAL/), in the same browser profile. A copy opened as a file on disk, or in another browser, cannot be reached. Freight Signal needs the version with the Jarvis link; reload its tab after updating.
+
+## In-app browser | jarvis browser login sign in website automate task password saved credentials
+The Browser screen is a separate browser that Jarvis drives on your computer through the companion. Ask a connected AI that can use tools to do a task on a website. Logins are saved in your computer's password store and typed only on the exact site you saved; the AI sees the login's name, never the password. Jarvis asks before anything that buys, sends, deletes or submits. Do CAPTCHAs and texted codes yourself on the Browser screen. It will not open DAT.
