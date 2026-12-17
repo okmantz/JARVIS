@@ -96,3 +96,4 @@ canvas.web{display:block;width:100%;height:min(68vh,760px);touch-action:none;cur
 .ready-list{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-direction:column;gap:6px}
 .ready-list li{display:flex;gap:10px;align-items:flex-start}
 .ready-list .ico{color:var(--ok);width:18px;height:18px;flex:none;margin-top:2px}
+.browser-view .bar input{flex:1;min-width:0}
