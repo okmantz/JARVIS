@@ -32,6 +32,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import jarvis_browser  # noqa: E402 - the browser JARVIS drives, kept in its own file
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path.home() / ".jarvis_companion.json"
 OS = platform.system()  # Windows, Darwin, Linux
@@ -726,6 +729,8 @@ class Handler(BaseHTTPRequestHandler):
             if view_only:
                 return self.json(403, {"error": "The companion is in view-only mode"})
             return self.json(200, tailscale_serve(port))
+        if path.startswith("/api/browser/"):
+            return self.browser_api(method, path.removeprefix("/api/browser/"))
         if path.startswith("/api/notion/"):
             return self.notion(method, path.removeprefix("/api/notion"), url.query)
         if path.startswith("/api/canva/"):
@@ -735,6 +740,39 @@ class Handler(BaseHTTPRequestHandler):
         if (method, path) in (("GET", "/ollama/api/tags"), ("POST", "/ollama/api/chat")):
             return self.ollama(method, path.removeprefix("/ollama"))
         return self.json(404, {"error": "Not found"})
+
+    def browser_api(self, method, name):
+        browser = self.server.browser
+        try:
+            if (method, name) == ("GET", "status"):
+                return self.json(200, browser.status())
+            if self.server.view_only:
+                return self.json(403, {"error": "The companion is in view-only mode"})
+            if (method, name) == ("GET", "screen"):
+                return self.send(200, browser.screenshot(), "image/jpeg")
+            if (method, name) == ("GET", "logins"):
+                return self.json(200, {"logins": browser.vault.list()})
+            if method != "POST":
+                return self.json(404, {"error": "Not found"})
+            data = self.body_json()
+            if name == "act":
+                return self.json(200, browser.act(data.get("op"), data))
+            if name == "manual":
+                return self.json(200, browser.manual(data))
+            if name == "login":
+                return self.json(200, browser.login(data.get("name")))
+            if name in ("stop", "resume"):
+                browser.stopped = name == "stop"
+                return self.json(200, {"ok": True})
+            if name == "logins/save":
+                browser.vault.add(data.get("name"), data.get("url"), data.get("username"), data.get("password"), browser.blocked)
+                return self.json(200, {"ok": True})
+            if name == "logins/remove":
+                browser.vault.remove(data.get("name"))
+                return self.json(200, {"ok": True})
+            return self.json(404, {"error": "Not found"})
+        except jarvis_browser.BrowserError as exc:
+            raise BadRequest(str(exc)) from None
 
     def notion(self, method, path, query):
         token = self.headers.get("X-Notion-Token", "")
@@ -840,6 +878,7 @@ def make_server(args, cfg):
     server.ollama = args.ollama.rstrip("/")
     server.sovereign = args.sovereign.rstrip("/")
     server.canva = Canva(cfg, args.port or server.server_address[1])
+    server.browser = jarvis_browser.Browser(cfg, save_config, show=args.show_browser)
     server.apps = {**DEFAULT_APPS.get(OS, {}), **{k.lower(): v for k, v in cfg.get("apps", {}).items() if isinstance(v, list) and v}}
     return server
 
@@ -848,6 +887,7 @@ def parser():
     ap = argparse.ArgumentParser(description="JARVIS desktop companion")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--lan", action="store_true", help="accept connections from your local network (plain HTTP; trusted networks only)")
+    ap.add_argument("--show-browser", action="store_true", help="show the window of the browser JARVIS drives")
     ap.add_argument("--view-only", action="store_true", help="allow screen viewing but no control")
     ap.add_argument("--origin", action="append", default=[], help="extra web page allowed to connect")
     ap.add_argument("--allow-host", action="append", default=[], help="extra host name this computer is reached by")
@@ -872,6 +912,7 @@ def main():
     print(f"  This computer:  http://localhost:{args.port}/#pair={cfg['token']}")
     if args.lan:
         print(f"  Local network:  http://{socket.gethostname()}:{args.port}  (or this computer's IP address)")
+    print(f"  In-app browser: {'ready' if jarvis_browser.sync_playwright else 'OFF (pip install playwright keyring, then: playwright install chromium)'}")
     print(f"\n  Phone (recommended): run  tailscale serve --bg {args.port}{'' if ts else '   (install Tailscale first)'}")
     print("  then open  https://<your-computer>.<your-tailnet>.ts.net/#pair=<token>")
     print(f"\n  Pairing token:  {cfg['token']}   <- treat it like a password")

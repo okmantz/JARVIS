@@ -3,3 +3,5 @@ pillow>=10
 pyautogui>=0.9.54
 pyperclip>=1.8
 qrcode>=7
+playwright>=1.45
+keyring>=24
