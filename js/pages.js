@@ -1,3 +1,4 @@
+import { icon } from './icons.js';
 // Profile, apps, businesses, memory and autopilot screens.
 import * as auth from './auth.js';
 import { avatar, avatarPicker, questionnaire } from './account.js';
@@ -40,7 +41,7 @@ export function appsView({ command, toast, go }) {
     e.target.value = '';
   } });
   const open = id => { if (!show(id)) window.open(publicUrl(id), '_blank', 'noopener'); };
-  const tile = (glyph, name, blurb, onclick) => h('button', { class: 'apptile', onclick }, h('span', { class: 'glyph' }, glyph), h('b', {}, name), h('small', {}, blurb));
+  const tile = (glyph, name, blurb, onclick) => h('button', { class: 'apptile', onclick }, h('span', { class: 'glyph' }, icon(glyph)), h('b', {}, name), h('small', {}, blurb));
   return h('div', { class: 'page' }, head('Apps', 'Your other apps, inside Jarvis.'),
     h('div', { class: 'appgrid' }, Object.entries(APPS).map(([id, a]) => tile(a.glyph, a.name, a.blurb, () => open(id)))),
     card('Do it from here',

@@ -19,6 +19,17 @@ const P = {
   trash: '<path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/>',
   back: '<path d="m14.500 6-6 6 6 6"/>',
   check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  film: '<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M8 5v14M16 5v14M3.500 9.500H8M3.500 14.500H8M16 9.500h4.500M16 14.500h4.500"/>',
+  meal: '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.500 1.500-3.500 4-3.500 8H17"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  business: '<rect x="3.500" y="8" width="17" height="12" rx="2.500"/><path d="M9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M3.500 13h17"/>',
+  mail: '<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/>',
+  scissors: '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.500 9 20 18M8.500 15 20 6"/>',
+  rocket: '<path d="M14 4c4-1 6-1 6-1s0 2-1 6l-6 7-5-5ZM8 11H4l3-4h4M13 16v4l4-3v-4M6 16l-2 4 4-2"/>',
+  crown: '<path d="m3 7 4.500 4L12 4l4.500 7L21 7l-2 12H5Z"/>',
+  up: '<path d="M7 11v9H4v-9ZM7 11l4-8a2 2 0 0 1 2 2v4h5.500a2 2 0 0 1 2 2.400l-1.400 7a2 2 0 0 1-2 1.600H7"/>',
+  down: '<path d="M17 13V4h3v9ZM17 13l-4 8a2 2 0 0 1-2-2v-4H5.500a2 2 0 0 1-2-2.400l1.400-7A2 2 0 0 1 6.900 4H17"/>',
 };
 export function icon(name) {
   const t = document.createElement('template');

@@ -11,9 +11,9 @@ export const BACKGROUNDS = {
   espresso: { label: 'Espresso', bg: '#0d0806', panel: '#241812', glow: '#9a5a2c' },
   wine:     { label: 'Bordeaux', bg: '#0f0408', panel: '#2a0f19', glow: '#9b2247' },
 };
-export const PATTERNS = { grid: 'Circuit grid', dots: 'Dot matrix', lines: 'Scan lines', hex: 'Honeycomb', none: 'Clean' };
+export const PATTERNS = { none: 'Clean', grid: 'Circuit grid', dots: 'Dot matrix', lines: 'Scan lines', hex: 'Honeycomb' };
 export const ACCENTS = {
-  arc:      { label: 'Arc', a: '#6fd6ff', b: '#9b8cff' },
+  arc:      { label: 'Arc', a: '#62e6ff', b: '#2f8fff' },
   gold:     { label: 'Champagne', a: '#f0cf8e', b: '#c9965a' },
   emerald:  { label: 'Emerald', a: '#5fe3ae', b: '#38bdc8' },
   violet:   { label: 'Amethyst', a: '#c4a1ff', b: '#f08bd8' },
@@ -46,6 +46,6 @@ export function applyTheme(doc = document) {
   const bg = BACKGROUNDS[state.settings.theme?.bg] || BACKGROUNDS.midnight, [a, b] = accentPair(), s = doc.documentElement.style;
   s.setProperty('--bg', bg.bg); s.setProperty('--panel-rgb', rgb(bg.panel).join(',')); s.setProperty('--glow-rgb', rgb(bg.glow).join(','));
   s.setProperty('--accent', a); s.setProperty('--accent-2', b); s.setProperty('--accent-rgb', rgb(a).join(',')); s.setProperty('--accent2-rgb', rgb(b).join(','));
-  doc.body.dataset.pattern = state.settings.theme?.pattern || 'grid';
+  doc.body.dataset.pattern = state.settings.theme?.pattern || 'none';
   doc.querySelector('meta[name=theme-color]')?.setAttribute('content', bg.bg);
 }

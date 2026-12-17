@@ -83,10 +83,10 @@ export function view({ refresh, toast }) {
       h('button', { onclick: () => send({ type: 'scroll', amount: 5 }) }, 'Scroll ↑'), h('button', { onclick: () => send({ type: 'scroll', amount: -5 }) }, 'Scroll ↓')),
     wrap, h('p', { class: 'muted' }, 'Tap to click · double tap to open · hold for right click · drag to drag (when not zoomed)'),
     typing,
-    h('div', { class: 'keys' }, key('Enter', ['enter']), key('⌫', ['backspace']), key('Tab', ['tab']), key('Esc', ['esc']), key('↑', ['up']), key('↓', ['down']), key('←', ['left']), key('→', ['right']),
-      key('Copy', ['ctrl', 'c']), key('Paste', ['ctrl', 'v']), key('Alt+Tab', ['alt', 'tab']), key('Win / ⌘', ['win'])),
+    h('div', { class: 'keys' }, key('Enter', ['enter']), key('Delete', ['backspace']), key('Tab', ['tab']), key('Esc', ['esc']), key('Up', ['up']), key('Down', ['down']), key('Left', ['left']), key('Right', ['right']),
+      key('Copy', ['ctrl', 'c']), key('Paste', ['ctrl', 'v']), key('Alt+Tab', ['alt', 'tab']), key('Win / Cmd', ['win'])),
     h('h3', {}, 'Media & power'),
-    h('div', { class: 'keys' }, act('Vol −', 'volume_down'), act('Vol +', 'volume_up'), act('Mute', 'mute'), act('⏮', 'previous'), act('⏯', 'play_pause'), act('⏭', 'next'), act('Lock', 'lock'), act('Sleep', 'sleep')));
+    h('div', { class: 'keys' }, act('Vol −', 'volume_down'), act('Vol +', 'volume_up'), act('Mute', 'mute'), act('Previous', 'previous'), act('Play', 'play_pause'), act('Next', 'next'), act('Lock', 'lock'), act('Sleep', 'sleep')));
 
   return h('div', { class: 'page' }, h('h1', {}, 'Remote'), ...(remote.paired() ? [controls, pair] : [pair, controls]));
 }

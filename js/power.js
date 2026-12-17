@@ -62,7 +62,7 @@ async function openSite(say, url, label) {
 }
 export function ventureCard(v) {
   const bare = t => t.replace(/^# .*\n/, '');
-  return { type: 'business', icon: '🏢', title: v.name, sub: v.tagline, badge: `$${v.price}`,
+  return { type: 'business', title: v.name, sub: v.tagline, badge: `$${v.price}`,
     facts: [`Offer: ${v.offer}`], text: v.solution, chips: [v.audience].filter(Boolean), more: 'Business plan, ad copy and website',
     sections: [{ h: 'Business plan', md: true, text: bare(ventures.plan(v)) }, { h: 'Ad copy and funnel messages', md: true, text: bare(ventures.ads(v)) },
       { h: 'Website', text: `Four pages with a lead magnet (“${v.leadMagnet}”), ready to preview and publish from the Businesses screen.` }],

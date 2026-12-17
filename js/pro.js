@@ -73,7 +73,7 @@ export function proSkills(ai, undo) {
       if (!h.log.includes(dayKey())) h.log.push(dayKey());
       save(); const n = habitStreak(h); return reply(`${h.name} logged. ${n} day streak.`);
     },
-    habits_show: () => state.habits.length ? reply('Your habits:', { list: state.habits.map(h => `${h.log.includes(dayKey()) ? '✓' : '○'} ${h.name} · ${habitStreak(h)} day streak`) }) : reply('No habits yet. Say “track habit reading”.'),
+    habits_show: () => state.habits.length ? reply('Your habits:', { list: state.habits.map(h => `${h.name} (${h.log.includes(dayKey()) ? 'done today' : 'not yet'}) · ${habitStreak(h)} day streak`) }) : reply('No habits yet. Say “track habit reading”.'),
     expense_add({ amount, what }) {
       state.expenses.unshift({ id: uid(), amount, what, at: Date.now() }); save();
       return reply(`Logged ${money(amount)} for ${what}. ${money(spending().total)} so far this month.`);
@@ -251,4 +251,4 @@ export function proSkills(ai, undo) {
     },
   };
 }
-export const mailCard = x => ({ type: 'mail', icon: '✉️', title: x.subject, sub: x.from, text: x.snippet || '', actions: [{ name: 'Draft a reply', cmd: `draft a reply to message ${x.id}` }, { name: 'Open', url: `https://mail.google.com/mail/u/0/#inbox/${x.id}` }] });
+export const mailCard = x => ({ type: 'mail', title: x.subject, sub: x.from, text: x.snippet || '', actions: [{ name: 'Draft a reply', cmd: `draft a reply to message ${x.id}` }, { name: 'Open', url: `https://mail.google.com/mail/u/0/#inbox/${x.id}` }] });

@@ -1,4 +1,4 @@
-import { h, fmtWhen, slug } from './util.js';
+import { h, fmtWhen, slug, plain } from './util.js';
 import { state, save, subscribe, uid, setSecret } from './store.js';
 import * as ai from './ai.js';
 import * as voice from './voice.js';
@@ -78,7 +78,7 @@ function beep() {
   try { audio ||= new AudioContext(); [0, .18, .36].forEach((t, i) => { const o = audio.createOscillator(), g = audio.createGain(); o.connect(g).connect(audio.destination); o.frequency.value = [660, 880, 1320][i]; g.gain.setValueAtTime(.12, audio.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t + .25); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .25); }); } catch { /* audio unavailable */ }
 }
 function alertUser(title) {
-  beep(); toast(`⏰ ${title}`, 20000); voice.speak(`Reminder: ${title}`);
+  beep(); toast(`Reminder: ${title}`, 20000); voice.speak(`Reminder: ${title}`);
   if (globalThis.Notification?.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification('JARVIS', { body: title, icon: 'icons/icon-192.png' })).catch(() => {});
 }
 const askNotify = () => { if (globalThis.Notification?.permission === 'default') Notification.requestPermission(); };
@@ -89,7 +89,7 @@ function drawTimers() {
   $('#timers').replaceChildren(...(state.timers || []).map(t => {
     const s = Math.max(0, Math.round((t.end - Date.now()) / 1000));
     return h('button', { class: 'timer', title: 'Cancel timer', onclick: () => { state.timers = state.timers.filter(x => x !== t); save(true); drawTimers(); } },
-      h('span', {}, t.label), h('b', {}, `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`), '✕');
+      h('span', {}, t.label), h('b', {}, `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`), icon('close'));
   }));
 }
 const clockText = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -136,8 +136,8 @@ function progress(text) {
 function bubble(m) {
   const el = h('div', { class: `msg ${m.who}` });
   if (m.steps?.length) el.append(h('div', { class: 'steps' }, m.steps.map(s => h('span', {}, icon('check'), s))));
-  el.append(h('div', { class: 'text' }, m.text));
-  if (m.list) el.append(h('ul', {}, m.list.map(x => h('li', {}, x))));
+  el.append(h('div', { class: 'text' }, m.who === 'me' ? m.text : plain(m.text)));
+  if (m.list) el.append(h('ul', {}, m.list.map(x => h('li', {}, m.who === 'me' ? x : plain(x)))));
   if (m.image) el.append(h('img', { class: 'shot', src: m.image, alt: 'What Jarvis saw' }));
   if (m.cards?.length) { el.classList.add('wide'); el.append(h('div', { class: 'results' }, m.cards.map(c => cardEl(c, cardActions)))); }
   const actions = [];
@@ -176,7 +176,7 @@ function scrollToAnswer() {
 }
 function command(text, { auto = false } = {}) {
   text = text.trim(); if (!text) return Promise.resolve();
-  state.chat.push({ who: 'me', text: auto ? `⏱ ${text}` : text }); save(true);
+  state.chat.push({ who: 'me', text: auto ? `Autopilot: ${text}` : text }); save(true);
   const exec = async () => {
     background = auto ? text : null;
     const known = new Set(state.memory.map(m => m.id));
@@ -217,27 +217,37 @@ function home() {
   const open = state.tasks.filter(t => !t.done), up = skills.upcoming();
   const mine = { business: 'Create a business', work: 'Draft replies', trading: 'Show my trades', health: 'What should I make for dinner', learning: 'Deep research', content: 'Edit a video', home: 'What should we watch' };
   const chips = ['Good morning', 'What should I watch', 'What’s on my screen', 'Plan my day', ...(auth.me()?.uses || []).map(u => mine[u]).slice(0, 3), google.connected('gmail') ? 'Check my email' : 'News', 'Help'];
-  const ideas = state.settings.hands === 'quiet' ? [] : suggestions(history_, new Date(), 3);
+  const ideas = state.settings.hands === 'quiet' ? [] : suggestions(history_, new Date(), 2);
   const suggest = h('div', { class: 'suggest', 'aria-label': 'Suggested' }, ideas.map(s => h('div', { class: 'item' },
     h('button', { class: 'go', onclick: () => { took(s.id); if (/ $/.test(s.command)) { const i = $('#input'); i.value = s.command; i.focus(); typed(); } else command(s.command); } }, h('span', {}, s.title), h('small', {}, s.why)),
-    h('button', { class: 'icon-btn', 'aria-label': `Dismiss ${s.title}`, onclick: () => { dismiss(s.id); render(); } }, '✕'))));
+    h('button', { class: 'icon-btn', 'aria-label': `Dismiss ${s.title}`, onclick: () => { dismiss(s.id); render(); } }, icon('close')))));
   const tile = (n, label, view) => h('button', { class: 'tile', onclick: () => go(view) }, h('b', {}, String(n)), h('small', {}, label));
+  // Jarvis sits in the middle; a panel of equal width on each side keeps it there.
+  const speaking = state.settings.wake && voice.canListen;
+  const meter = (title, value, level, view, symbol) => h('button', { class: 'hud', onclick: () => view === 'wake' ? toggleWake() : go(view) },
+    h('span', { class: 'hud-title' }, icon(symbol), title), h('span', { class: 'hud-value' }, value),
+    h('span', { class: 'hud-bars', 'aria-hidden': 'true' }, Array.from({ length: 16 }, (_, i) => h('i', { style: `--h:${Math.round(22 + 78 * Math.abs(Math.sin(i * 1.7 + title.length)) * level)}%;--d:${(i % 7) * .14}s` }))));
+  const known = history_.length, links = [google.connected(), hands.available(), ai.status.online].filter(Boolean).length;
   return h('div', { class: 'home' },
+    h('aside', { class: 'side left', 'aria-label': 'System status' },
+      meter('Voice', speaking ? 'Listening for “Jarvis”' : 'Tap to talk', speaking ? 1 : .45, 'wake', 'mic'),
+      meter('Memory', known ? `${known} ${known === 1 ? 'entry' : 'entries'}` : 'Learning as you go', Math.min(1, .3 + known / 200), 'memory', 'library'),
+      meter('Tools', links ? `${links} connected, 6 apps` : '6 apps ready', Math.min(1, .55 + links / 6), 'connect', 'apps'),
+      suggest),
     h('div', { class: 'stage', 'data-state': orbState() },
       h('div', { class: 'hello' }, h('h1', {}, greeting()), h('p', {}, 'How can I help?')),
       h('div', { class: 'orb-wrap' }, orb),
       h('div', { class: 'orb-status', id: 'orb-status' }),
-      h('div', { class: 'caption', id: 'caption', 'aria-hidden': 'true' }),
-      suggest,
-      h('div', { class: 'glance' }, tile(open.length, 'Open tasks', 'tasks'), tile(up.length, 'Upcoming', 'calendar'), tile(state.docs.length, 'Documents', 'documents')),
-      h('div', { id: 'chat', 'aria-live': 'polite' }),
-      h('div', { class: 'chips' }, chips.map(c => h('button', { onclick: () => c === 'Create a business' || c === 'Deep research' ? prefill(c === 'Deep research' ? 'deep research ' : 'create a business for ') : command(c.replace('’', "'")) }, c)),
-        state.chat.length ? h('button', { class: 'quiet', onclick: () => command('clear chat') }, 'Clear chat') : null)),
-    h('aside', { class: 'side' },
-      h('section', { class: 'card' }, h('div', { class: 'clock', id: 'clock' }, clockText()),
-        h('div', { class: 'muted' }, new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }))),
-      h('section', { class: 'card' }, h('h2', {}, 'Next up'), up.length ? up.slice(0, 4).map(e => h('div', { class: 'row' }, h('span', { class: 'grow' }, e.title, h('div', { class: 'muted' }, fmtWhen(e.at))))) : h('p', { class: 'muted' }, 'A clear horizon.')),
-      h('section', { class: 'card' }, h('h2', {}, 'Priority tasks'), open.length ? open.slice(0, 5).map(t => h('label', { class: 'row' }, h('input', { type: 'checkbox', onchange: () => { t.done = true; save(); } }), h('span', { class: 'grow' }, t.title))) : h('p', { class: 'muted' }, 'Nothing pending.'))));
+      h('div', { class: 'caption', id: 'caption', 'aria-hidden': 'true' })),
+    h('div', { class: 'rail' },
+      h('aside', { class: 'side right' },
+        h('section', { class: 'card' }, h('div', { class: 'clock', id: 'clock' }, clockText()),
+          h('div', { class: 'muted' }, new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }))),
+        h('section', { class: 'card' }, h('h2', {}, 'Next up'), up.length ? up.slice(0, 3).map(e => h('div', { class: 'row' }, h('span', { class: 'grow' }, e.title, h('div', { class: 'muted' }, fmtWhen(e.at))))) : h('p', { class: 'muted' }, 'A clear horizon.')),
+        h('section', { class: 'card' }, h('h2', {}, 'Priority tasks'), open.length ? open.slice(0, 4).map(t => h('label', { class: 'row' }, h('input', { type: 'checkbox', onchange: () => { t.done = true; save(); } }), h('span', { class: 'grow' }, t.title))) : h('p', { class: 'muted' }, 'Nothing pending.'))),
+      h('div', { id: 'chat', 'aria-live': 'polite' })),
+    h('div', { class: 'chips' }, chips.slice(0, 7).map(c => h('button', { onclick: () => c === 'Create a business' || c === 'Deep research' ? prefill(c === 'Deep research' ? 'deep research ' : 'create a business for ') : command(c.replace('’', "'")) }, c)),
+      state.chat.length ? h('button', { class: 'quiet', onclick: () => command('clear chat') }, 'Clear chat') : null));
 }
 function prefill(text) { go('home'); const i = $('#input'); i.value = text; i.focus(); typed(); }
 const approve = a => { state.approvals = state.approvals.filter(x => x !== a); save(true); go('home'); command(a.command); };
@@ -348,7 +358,7 @@ async function askPicture(file) {
   const url = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
   go('home');
   const question = $('#input').value.trim() || 'What is in this picture?'; $('#input').value = ''; typed();
-  state.chat.push({ who: 'me', text: `📎 ${question}` }); busy++; drawChat(); statusLine();
+  state.chat.push({ who: 'me', text: `Picture: ${question}` }); busy++; drawChat(); statusLine();
   let say; try { say = await ai.see(question, url); } catch (e) { say = `I couldn’t read that picture: ${e.message}`; }
   busy--; const m = { who: 'jarvis', text: say }; Object.defineProperty(m, 'image', { value: url });
   state.chat.push(m); save(true); drawChat(); statusLine(); voice.speak(say);
@@ -445,7 +455,7 @@ async function watchMail() {
       state.chat.push({ who: 'jarvis', text: `New email from ${fresh[0].from}.`, cards: fresh.slice(0, 3).map(mailCard) }); save(true); drawChat();
       hands.emit({ type: 'reply', text: `New email from ${fresh[0].from}: ${fresh[0].subject}` });
     }
-    if (seenMail.size && fresh.length) { toast(`✉️ ${fresh[0].from}: ${fresh[0].subject}`); if (globalThis.Notification?.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification('New mail', { body: `${fresh[0].from}: ${fresh[0].subject}` })).catch(() => {}); }
+    if (seenMail.size && fresh.length) { toast(`New mail from ${fresh[0].from}: ${fresh[0].subject}`); if (globalThis.Notification?.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification('New mail', { body: `${fresh[0].from}: ${fresh[0].subject}` })).catch(() => {}); }
     unread.forEach(m => seenMail.add(m.id));
     if (state.learn.unread !== unread.length) { state.learn.unread = unread.length; save(); }
     if (state.settings.mailDrafts && fresh.length) { const made = await draftReplies(ai); if (made.length) toast(`Saved ${made.length} reply draft${made.length > 1 ? 's' : ''}.`); }

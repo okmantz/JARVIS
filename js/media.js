@@ -71,7 +71,7 @@ export function movieCard(m, extra = {}) {
   if (m.pl?.length) sections.push({ h: 'Streaming on', text: m.pl.join(', ') });
   if (m.keywords?.length) sections.push({ h: 'Themes', text: m.keywords.join(', ') });
   return {
-    type: 'media', image: m.poster || '', icon: '🎬', title: m.title, sub: meta, badge: extra.match ? `${extra.match}% match` : '', text: m.description || '', chips: m.genres || [], sections,
+    type: 'media', image: m.poster || '', title: m.title, sub: meta, badge: extra.match ? `${extra.match}% match` : '', text: m.description || '', chips: m.genres || [], sections,
     rate: { kind: 'movies', id: m.id },
     actions: [
       { name: 'Trailer', url: `https://www.youtube.com/results?search_query=${q(`${name} official trailer`)}` },
@@ -146,8 +146,8 @@ async function rhythm() {
 const playing = new Map(); // track id -> {list, at}
 export function trackCard(t, note = '') {
   playing.has(t.id) || playing.set(t.id, { list: [t], at: 0 });
-  return { type: 'track', image: t.artBig || t.art || '', icon: '🎵', title: t.title, sub: [t.artist, t.album].filter(Boolean).join(' · '), badge: note,
-    actions: [{ name: '▶ Play', track: t.id, q: `${t.title} ${t.artist}` }, { name: 'Pause', cmd: 'pause the music' }, { name: 'Next', cmd: 'next song' }, ...(t.link ? [{ name: 'Full song', url: t.link }] : [])] };
+  return { type: 'track', image: t.artBig || t.art || '', title: t.title, sub: [t.artist, t.album].filter(Boolean).join(' · '), badge: note,
+    actions: [{ name: 'Play', track: t.id, q: `${t.title} ${t.artist}` }, { name: 'Pause', cmd: 'pause the music' }, { name: 'Next', cmd: 'next song' }, ...(t.link ? [{ name: 'Full song', url: t.link }] : [])] };
 }
 export async function play(query) {
   const R = await rhythm();

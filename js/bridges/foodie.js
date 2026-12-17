@@ -9,7 +9,7 @@ function card(r, slot = '') {
   const d = r.d || {}, n = d.nut || {}, photo = images.photoFor(r.id);
   const ingredients = r.i.map(([id, qty]) => id.startsWith('~') ? `${qty} ${id.slice(1)}` : pantry.INGREDIENTS[id] ? `${units.fmtQty(pantry.INGREDIENTS[id], qty, system)} ${pantry.INGREDIENTS[id].name}` : id);
   return {
-    type: 'recipe', id: r.id, title: r.n, image: photo ? absolute(photo.thumb) : '', note: photo?.credit?.a || '', icon: r.e || '🍽️',
+    type: 'recipe', id: r.id, title: r.n, image: photo ? absolute(photo.thumb) : '', note: photo?.credit?.a || '', 
     sub: [slot, r.c, d.time && `${d.time} min`, `serves ${r.s}`].filter(Boolean).join(' · '),
     facts: [n.kcal && `${Math.round(n.kcal)} kcal`, n.pro && `${Math.round(n.pro)} g protein`, n.carb && `${Math.round(n.carb)} g carbs`, n.fat && `${Math.round(n.fat)} g fat`, d.cost && `about $${d.cost.toFixed(2)} a serving`].filter(Boolean),
     chips: [d.easy && 'Easy', d.diets?.vegetarian && 'Vegetarian', d.diets?.vegan && 'Vegan', d.diets?.glutenFree && 'Gluten free', d.diets?.highProtein && 'High protein'].filter(Boolean),

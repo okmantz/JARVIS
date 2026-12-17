@@ -16,9 +16,9 @@ export const defaults = () => ({
   ], chat: [],
   approvals: [], jobs: [], ventures: [], learn: { used: {}, dismissed: {}, aliases: {} },
   settings: {
-    theme: { bg: 'midnight', accent: 'arc', orb: 'auto', custom: '' }, hands: 'suggest',
+    theme: { bg: 'midnight', accent: 'arc', orb: 'auto', custom: '', pattern: 'none' }, hands: 'suggest',
     appsBase: '', sovereignUrl: '', bridgeUrl: '', mailWatch: true, mailDrafts: false, mcp: [], githubRepo: '',
-    name: '', city: '', units: 'f', speak: true, wake: false, voice: '', voicePreset: 'butler', pitch: .95, rate: 1.02, keepListening: true, chime: 'arc', core: 'neural',
+    name: '', city: '', units: 'f', speak: true, wake: false, voice: '', voicePreset: 'butler', pitch: .95, rate: 1.02, keepListening: true, chime: 'arc', design: 'stark',
     autoOpen: true, shareContext: true, rememberKeys: true,
     provider: 'ollama',
     models: { ollama: '', anthropic: 'claude-sonnet-5-5', openai: '', gemini: '', openrouter: '', custom: '' },

@@ -140,7 +140,7 @@ The first quiz asks. Change it under Settings → Listening. It works while a Ja
 Gmail only, through Connect → Google, or `google/JarvisBridge.gs` for checks every 5 minutes. New mail appears as cards with draft buttons. Nothing is sent until you confirm.
 
 ### Voices and looks
-Settings has a live preview, eight voice styles (built from the voices on your device), pitch and speed, chimes, four core designs, colours and background patterns.
+Settings has a live preview, eight voice styles (built from the voices on your device), pitch and speed, chimes, seven 3D core designs (drag to rotate; Stark is the default), colours and background patterns (Clean is the default).
 
 ### Learning
 It remembers likes and dislikes, what you usually do next, and the wording you pick when it misunderstands. It does not rewrite its own code.

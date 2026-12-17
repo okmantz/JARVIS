@@ -3,12 +3,12 @@ import { state } from './store.js';
 import { h } from './util.js';
 
 export const APPS = {
-  foodie:  { name: 'FOODIE', dir: 'FOODIE/', glyph: '🥗', blurb: 'Meal plans, shopping lists, recipes', bridge: 'foodie.js' },
-  movies:  { name: 'Movie Night', dir: 'MOVIE-NIGHT/', glyph: '🎬', blurb: 'What to watch tonight' },
-  rhythm:  { name: 'RHYTHM', dir: 'RHYTHM/', glyph: '🎧', blurb: 'Music, mixes, listening parties' },
-  eden:    { name: 'EDEN Studio', dir: 'EDEN-VIDEO/docs/', glyph: '✂️', blurb: 'One-tap video editing' },
-  pilot:   { name: 'PILOT', dir: 'PILOT/', glyph: '🚀', blurb: 'CRM, funnels, ads, websites', bridge: 'pilot.js' },
-  sovereign: { name: 'SOVEREIGN', dir: '', glyph: '👑', blurb: 'Agent station (runs on your computer)' },
+  foodie:  { name: 'FOODIE', dir: 'FOODIE/', glyph: 'meal', blurb: 'Meal plans, shopping lists, recipes', bridge: 'foodie.js' },
+  movies:  { name: 'Movie Night', dir: 'MOVIE-NIGHT/', glyph: 'film', blurb: 'What to watch tonight' },
+  rhythm:  { name: 'RHYTHM', dir: 'RHYTHM/', glyph: 'music', blurb: 'Music, mixes, listening parties' },
+  eden:    { name: 'EDEN Studio', dir: 'EDEN-VIDEO/docs/', glyph: 'scissors', blurb: 'One-tap video editing' },
+  pilot:   { name: 'PILOT', dir: 'PILOT/', glyph: 'rocket', blurb: 'CRM, funnels, ads, websites', bridge: 'pilot.js' },
+  sovereign: { name: 'SOVEREIGN', dir: '', glyph: 'crown', blurb: 'Agent station (runs on your computer)' },
 };
 const PUBLIC = 'https://okmantz.github.io/';
 /** The apps can only be driven when they are served from the same origin as JARVIS. */
@@ -26,7 +26,7 @@ let box = null;
 function workspace() {
   if (box) return box;
   box = h('div', { id: 'workspace', class: 'tucked' },
-    h('header', {}, h('button', { class: 'small', onclick: hide }, '← Jarvis'), h('strong', { id: 'ws-title' }),
+    h('header', {}, h('button', { class: 'small', onclick: hide }, 'Back to Jarvis'), h('strong', { id: 'ws-title' }),
       h('a', { class: 'btn small', id: 'ws-pop', target: '_blank', rel: 'noopener noreferrer', style: 'margin-left:auto' }, 'New tab')),
     h('div', { class: 'frames' }));
   document.body.append(box); return box;
