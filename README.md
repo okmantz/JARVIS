@@ -179,6 +179,34 @@ Add a pattern to `R` in `js/nlu.js` and a handler with the same name to `S` in `
 
 ---
 
+## What's new in version 7: it works on its own, on any site, and remembers you
+
+**Missions.** Ask for a whole job: *"Check my Google Calendar, find the project I'm working on in Notion, make a Canva presentation about it and email it to my team."* JARVIS writes a plan and asks once. After you approve it, it creates drafts, documents, pages and designs without stopping, and still asks before anything that sends, posts, deletes, pays or submits. It keeps results in a scratchpad between steps, works through up to 80 steps, and if it is interrupted say **"continue"** to pick the plan back up. Needs a cloud AI that can use tools (Claude, ChatGPT, Gemini, OpenRouter).
+
+- **Presentations.** `create_presentation` builds a real .pptx in the browser (no libraries). With the desktop companion and Canva connected it is imported into Canva as an editable design; otherwise it is uploaded to Google Drive (opens in Slides); either way the file can be attached to an email.
+- **Calendar and people.** Events now carry attendees, description, location and meeting link, and `find_contacts` turns "my team" into email addresses. Email takes several recipients, Cc and attachments.
+- **Google bridge:** paste the new `google/JarvisBridge.gs` into your Apps Script and redeploy for attachments, attendees and uploads.
+
+**Any website, the same way Freight Signal works.** Every page is read by one shared page agent (`extension/pageagent.js`) that names controls by their labels, tells repeated buttons apart by their row ("Edit" in the Boise load), sees pop-ups, dropdowns and shadow DOM, reads validation errors, and never reads or types into password or card fields. It runs in both browsers: JARVIS's own on your computer (saved logins, live view on the Browser screen) and your own Chrome (already signed in, through JARVIS Hands). It asks before anything that buys, sends, deletes, submits or downloads, and hands CAPTCHAs and texted codes to you.
+
+- **Each site gets faster.** JARVIS keeps short notes per site and can save what worked as a **routine** ("save that as post-load"). Routines replay by label, not by position, take inputs (`{{city}}`), ask before risky steps, and stop with the page in view if something changed.
+- **Teach by showing.** Say "watch me", do the job once in Chrome, say you're done. Passwords and card boxes are never recorded.
+- **Your own apps.** Add `bridge-kit/jarvis-bridge.js` to any app you build and list its actions (about twenty lines, see the file). JARVIS finds your open apps and uses them. Anything marked `risky` asks first. Same-site only.
+- DAT stays blocked everywhere (JARVIS, the companion and the extension).
+
+**Memory that knows you.** `js/mind.js` sits on top of the permanent log:
+- **Recall** ranks by relevance (BM25 plus embedding similarity), recency (45-day half-life) and importance (goals and decisions beat chatter), then removes near-duplicates.
+- **Embeddings:** your local Ollama model (`nomic-embed-text`, `ollama pull nomic-embed-text`) when Ollama is your AI; otherwise a built-in hashed embedder that needs nothing and catches typos and near-words (it is not a language model). To use OpenAI or Gemini embeddings set `settings.embedder` to `openai` or `gemini`; that sends your memory text to that company, so it is never chosen automatically.
+- **Graph:** people, projects and companies, and what connects them, built from the log. Ask *"what do you know about Sarah?"* (answered on this device).
+- **Facts change.** "I moved to Denver" replaces "I live in Austin" and keeps it as history. A contradiction with no sign of change (a deadline that suddenly differs) is flagged, and JARVIS asks you which is right.
+- **Conversation:** the agent now gets as much recent chat as fits a size budget plus a rolling summary, instead of the last 11 messages.
+
+Settings with no screen yet (defaults work): `settings.browserDriver` (`auto`, `jarvis`, `mine`), `settings.embedder`, `settings.embedModel`, `settings.browserBlocked` (a list of sites JARVIS must never open).
+
+**Updating.** Replace the changed files, **keep the whole repository together** (the companion reads `extension/pageagent.js`), and reload the Hands extension from `chrome://extensions` (it is now 4.0.0). Restart the companion.
+
+**Not verified here:** live Canva import, Google/Notion calls, and real-world sites behind logins. The page agent, the companion's browser and the extension were tested against local pages in real Chrome.
+
 ## What's new in version 6
 
 **Listening**
