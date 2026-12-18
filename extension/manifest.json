@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "JARVIS Hands",
-  "description": "Floating JARVIS on every page, plus reading, clicking and typing in your tabs when you ask.",
-  "version": "3.2.0",
+  "description": "Floating JARVIS on every page, plus seeing, reading, clicking and typing in your tabs when you ask.",
+  "version": "4.0.0",
   "permissions": [
     "tabs",
     "scripting"
@@ -24,6 +24,23 @@
         "bridge.js"
       ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "exclude_matches": [
+        "https://okmantz.github.io/JARVIS/*",
+        "http://localhost:8765/*",
+        "http://127.0.0.1:8765/*",
+        "https://*.dat.com/*"
+      ],
+      "js": [
+        "pageagent.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
     },
     {
       "matches": [

@@ -159,6 +159,68 @@ async function settle(id) {
 }
 const act = async (id, func, args) => { const r = await inPage(id, func, args); await settle(id); return r; };
 
+
+// ---- the universal page agent (pageagent.js): the same eyes and hands on every site ----
+const STEP = 1000, MAX_FRAMES = 6;
+const frameMap = new Map(); // tab id -> the frame ids of the last look, main frame first
+const runAgent = (op, args) => (globalThis.__jv ? globalThis.__jv.run(op, args) : { error: 'The page agent is not loaded on this page. Reload the tab.' });
+async function ensureAgent(id) {
+  await target(id);
+  try {
+    const [r] = await chrome.scripting.executeScript({ target: { tabId: id }, func: () => !!globalThis.__jv });
+    if (!r?.result) await chrome.scripting.executeScript({ target: { tabId: id, allFrames: true }, files: ['pageagent.js'] });
+  } catch (e) { throw new Error(`I can't work in that tab: ${e.message}`); }
+}
+async function inFrame(id, frameId, op, args) {
+  const [r] = await chrome.scripting.executeScript({ target: { tabId: id, frameIds: [frameId] }, func: runAgent, args: [op, args] });
+  const out = r?.result;
+  if (!out) throw new Error('That part of the page did not answer.');
+  if (out.error) throw new Error(out.error);
+  return out;
+}
+/** Looks in every frame of the tab and numbers what it sees: frame N's controls start at N * 1000. */
+async function lookAll(id, op, args) {
+  await ensureAgent(id);
+  const results = await chrome.scripting.executeScript({ target: { tabId: id, allFrames: true }, func: runAgent, args: [op, args] });
+  const ok = results.filter(r => r.result && !r.result.error).sort((a, b) => a.frameId - b.frameId);
+  const main = ok.find(r => r.frameId === 0);
+  if (!main) throw new Error(results[0]?.result?.error || 'I could not read that page.');
+  const frames = [0], merged = op === 'find' ? { matches: [...main.result.matches] } : { ...main.result };
+  for (const r of ok) {
+    if (r.frameId === 0 || frames.length >= MAX_FRAMES) continue;
+    const list = op === 'find' ? r.result.matches : r.result.elements;
+    if (!list?.length) continue;
+    const k = frames.push(r.frameId) - 1;
+    const shifted = list.slice(0, 60).map(e => ({ ...e, ref: k * STEP + e.ref, frame: k }));
+    if (op === 'find') merged.matches.push(...shifted); else { merged.elements.push(...shifted); merged.total += r.result.total; if (r.result.text) merged.text = `${merged.text}\n[frame ${k}] ${r.result.text}`.slice(0, 5000); }
+  }
+  frameMap.set(id, frames);
+  if (op === 'find') merged.matches.sort((a, b) => (b.score || 0) - (a.score || 0));
+  else merged.frames = frames.length;
+  return merged;
+}
+/** Runs one action on the control a look numbered, in whichever frame holds it. */
+async function agentOp(id, op, args) {
+  if (op === 'look' || op === 'find') return lookAll(id, op, args);
+  await ensureAgent(id);
+  const ref = args?.ref;
+  if (typeof ref === 'number' && ref >= STEP) {
+    const frameId = frameMap.get(id)?.[Math.floor(ref / STEP)];
+    if (frameId === undefined) throw new Error('That part of the page is gone. Look at the page again.');
+    return inFrame(id, frameId, op, { ...args, ref: ref % STEP });
+  }
+  return inFrame(id, 0, op, args);
+}
+let recording = null; // { tabId, steps } while you are teaching JARVIS a routine
+const clean = (v, n = 120) => String(v ?? '').slice(0, n);
+function stepFrom(rec) {
+  const t = rec.target ? { role: clean(rec.target.role, 30), name: clean(rec.target.name, 80), ...(rec.target.ctx ? { ctx: clean(rec.target.ctx, 60) } : {}) } : undefined;
+  return { op: clean(rec.op, 12), ...(t ? { target: t } : {}), ...(rec.value !== undefined ? { value: clean(rec.value, 500) } : {}), ...(rec.key ? { key: clean(rec.key, 12) } : {}), ...(rec.checked !== undefined ? { checked: !!rec.checked } : {}), ...(rec.note ? { note: clean(rec.note, 100) } : {}) };
+}
+chrome.tabs.onUpdated?.addListener((id, info, tab) => {
+  if (recording && id === recording.tabId && info.url && web(info.url)) recording.steps.push({ op: 'navigate', url: clean(info.url, 300) });
+});
+
 const OPS = {
   // A separate window for Jarvis to work in, so your own tabs are left alone.
   window: async ({ url }) => { if (!web(url)) throw new Error('Only web addresses.'); const w = await chrome.windows.create({ url, focused: true, width: 1200, height: 860 }); const id = w.tabs[0].id; await settle(id); return { id }; },
@@ -169,6 +231,29 @@ const OPS = {
   search: ({ id, text }) => act(id, searchPage, [String(text)]),
   enter: ({ id }) => act(id, pressEnter, []),
   scroll: ({ id, dir }) => inPage(id, scrollPage, [String(dir)]),
+  // The universal page agent: look, find, click, type, select, check, press, scroll, wait, fill_form, extract, inspect, dismiss...
+  settle: async ({ id }) => { await target(id); await settle(id); return true; },
+  agent: ({ id, op, args }) => agentOp(id, String(op), args || {}),
+  // A picture of a tab, for pages a person would judge by eye (canvas editors, charts).
+  shot: async ({ id }) => {
+    const tab = await target(id);
+    await chrome.tabs.update(id, { active: true }); await chrome.windows.update(tab.windowId, { focused: true });
+    await new Promise(r => setTimeout(r, 250));
+    return { image: await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 70 }) };
+  },
+  // Teach by showing: you do it once in a tab, JARVIS keeps the steps (never what you type into a password or card box).
+  record_start: async ({ id }) => {
+    const tab = await target(id); await ensureAgent(id);
+    recording = { tabId: id, steps: [{ op: 'navigate', url: clean(tab.url, 300) }] };
+    await inFrame(id, 0, 'record', { on: true });
+    return { recording: true };
+  },
+  record_stop: async () => {
+    if (!recording) return { steps: [] };
+    const { tabId, steps } = recording; recording = null;
+    await inFrame(tabId, 0, 'record', { on: false }).catch(() => {});
+    return { steps };
+  },
   tabs: async () => (await chrome.tabs.query({})).filter(t => web(t.url) && !trusted(t.url)).map(t => ({ id: t.id, title: t.title, url: t.url, active: t.active })),
   open: async ({ url }) => { if (!web(url)) throw new Error('Only web addresses.'); const t = await chrome.tabs.create({ url }); return { id: t.id }; },
   activate: async ({ id }) => { const t = await chrome.tabs.get(id); if (!web(t.url) || trusted(t.url)) throw new Error('I can’t switch to that tab.'); await chrome.tabs.update(id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); return true; },
@@ -210,6 +295,9 @@ chrome.runtime.onMessage.addListener((msg, sender, send) => {
     return true;
   }
   if (msg?.toPanel) return false;
+  // From the page agent in the tab you are teaching with: what you did, minus anything secret.
+  if (msg?.recq) { send({ on: !!recording && recording.tabId === sender.tab?.id }); return false; }
+  if (msg?.rec) { if (recording && recording.tabId === sender.tab?.id && recording.steps.length < 300 && msg.rec) recording.steps.push(stepFrom(msg.rec)); send({}); return false; }
   if (!trusted(sender.url)) { send({ error: 'Refused' }); return false; }
   // From Jarvis: what it is doing and saying, mirrored to the floating panels.
   if (msg?.event) { chrome.runtime.sendMessage({ toPanel: msg.event }).catch(() => {}); send({}); return false; }
