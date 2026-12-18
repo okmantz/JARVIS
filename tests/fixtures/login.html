@@ -1,0 +1,5 @@
+<!doctype html><html><head><title>Sign in</title></head><body>
+<div id="cookie" style="position:fixed;bottom:0;left:0;right:0;background:#eee;padding:10px">We use cookies <button onclick="this.parentElement.remove()">Reject all</button></div>
+<form id="lf" onsubmit="event.preventDefault(); if (this.u.value==='me' && this.p.value==='s3cret') { document.body.innerHTML='<h1>Welcome back</h1><button>Log out</button>'; } else { document.getElementById('e').textContent='Wrong password'; }">
+<label>Username <input name="u" autocomplete="username"></label><label>Password <input name="p" type="password"></label><button>Sign in</button></form>
+<p id="e" role="alert"></p></body></html>

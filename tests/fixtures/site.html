@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dispatch Portal</title>
+<style>
+  body{font:14px sans-serif;margin:0;padding:16px 16px 120px}
+  #cookie{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:12px;z-index:50}
+  .pointer{cursor:pointer;display:inline-block;padding:4px;border:1px solid #999}
+  #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100}
+  #overlay.on{display:block}
+  #dlg{background:#fff;margin:80px auto;padding:20px;width:300px}
+  .menu{display:none;border:1px solid #999;list-style:none;padding:0;margin:0;width:160px}
+  .menu.open{display:block}
+  .menu li{padding:4px}
+  .chk input{position:absolute;opacity:0;width:1px;height:1px}
+  .chk label{cursor:pointer}
+  #msg{border:1px solid #888;min-height:30px;padding:4px}
+  table{border-collapse:collapse} td,th{border:1px solid #ccc;padding:4px}
+</style></head>
+<body>
+<h1>Dispatch Portal</h1>
+<div id="cookie" role="region">We use cookies to improve your experience.
+  <button id="acc">Accept all</button> <button id="rej">Reject all</button></div>
+
+<form role="search" action="#" onsubmit="document.getElementById('log').textContent='searched:'+this.q.value;return false">
+  <input type="search" name="q" placeholder="Search loads"><button>Go</button></form>
+
+<h2>Loads</h2>
+<table id="loads"><thead><tr><th>Lane</th><th>Rate</th><th></th></tr></thead><tbody>
+  <tr><td>Reno NV to Dallas TX</td><td>$2400</td><td><button onclick="log('edit reno')">Edit</button> <button onclick="log('delete reno')">Delete</button></td></tr>
+  <tr><td>Phoenix AZ to Tampa FL</td><td>$3100</td><td><button onclick="log('edit phoenix')">Edit</button> <button onclick="log('delete phoenix')">Delete</button></td></tr>
+  <tr><td>Boise ID to Denver CO</td><td>$1800</td><td><button onclick="log('edit boise')">Edit</button> <button onclick="log('delete boise')">Delete</button></td></tr>
+</tbody></table>
+
+<h2>New contact</h2>
+<form id="f" onsubmit="return send(event)">
+  <label for="nm">Full name</label><input id="nm" name="nm">
+  <label>Email <input name="email" type="email" required></label>
+  <div>Phone</div><input name="ph1">
+  <label for="st">State</label><select id="st"><option>Choose</option><option>Nevada</option><option>Texas</option><option>Florida</option></select>
+  <div>Carrier type</div>
+  <button type="button" id="ct" aria-haspopup="listbox" onclick="document.getElementById('ctm').classList.toggle('open')">Select type</button>
+  <ul class="menu" id="ctm" role="listbox"><li role="option" onclick="pick('Dry van')">Dry van</li><li role="option" onclick="pick('Reefer')">Reefer</li><li role="option" onclick="pick('Flatbed')">Flatbed</li></ul>
+  <span class="chk"><input type="checkbox" id="ins"><label for="ins">Has insurance</label></span>
+  <div id="sw" role="switch" aria-checked="false" tabindex="0" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')!=='true')">Auto-reply</div>
+  <label>Password <input type="password" name="pw"></label>
+  <div id="msg" contenteditable="true" aria-label="Message"></div>
+  <button type="submit">Save contact</button>
+</form>
+
+<span class="pointer" id="gear" onclick="log('settings opened')">Open settings</span>
+<button onclick="document.getElementById('overlay').classList.add('on')">Open dialog</button>
+<my-widget></my-widget>
+<p id="log"></p><p id="result"></p><div id="err" role="alert"></div>
+<div style="height:1500px"></div><a href="/other/page-two">Page two</a>
+
+<div id="overlay"><div id="dlg" role="dialog" aria-modal="true" aria-label="Confirm removal"><p>Remove this load?</p>
+  <button onclick="log('confirmed');document.getElementById('overlay').classList.remove('on')">Confirm</button>
+  <button onclick="document.getElementById('overlay').classList.remove('on')">Cancel</button></div></div>
+<script>
+  const log = t => { document.getElementById('log').textContent = t; };
+  const pick = v => { document.getElementById('ct').textContent = v; document.getElementById('ctm').classList.remove('open'); };
+  document.getElementById('acc').onclick = () => { log('accepted cookies'); document.getElementById('cookie').remove(); };
+  document.getElementById('rej').onclick = () => { log('rejected cookies'); document.getElementById('cookie').remove(); };
+  function send(e) {
+    e.preventDefault(); const f = e.target;
+    if (!f.email.value) { document.getElementById('err').textContent = 'Email is required'; return false; }
+    document.getElementById('err').textContent = '';
+    document.getElementById('result').textContent = JSON.stringify({ name: f.nm.value, email: f.email.value, phone: f.ph1.value, state: f.st.value, type: document.getElementById('ct').textContent, insured: f.ins.checked, auto: document.getElementById('sw').getAttribute('aria-checked'), msg: document.getElementById('msg').textContent, pw: f.pw.value });
+    return false;
+  }
+  customElements.define('my-widget', class extends HTMLElement { connectedCallback() { const r = this.attachShadow({ mode: 'open' }); r.innerHTML = '<button id="sb">Shadow save</button>'; r.getElementById('sb').onclick = () => log('shadow saved'); } });
+</script></body></html>
