@@ -29,6 +29,12 @@ function setup() {
   Logger.log('KEY: ' + p.getProperty('KEY'));
 }
 
+function mailOpts_(a) {
+  var o = {};
+  if (a.cc) o.cc = a.cc;
+  if (a.attachments && a.attachments.length) o.attachments = a.attachments.slice(0, 5).map(function (f) { return Utilities.newBlob(Utilities.base64Decode(f.b64), f.mime || 'application/octet-stream', f.name); });
+  return o;
+}
 function label_(name) { return GmailApp.getUserLabelByName(name) || GmailApp.createLabel(name); }
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -61,16 +67,17 @@ var ACTIONS = {
     });
   },
   'mail.read': function (a) { var m = GmailApp.getMessageById(a.id); return { from: m.getFrom(), subject: m.getSubject(), text: m.getPlainBody().slice(0, 6000) }; },
-  'mail.draft': function (a) { GmailApp.createDraft(a.to, a.subject, a.body); return true; },
+  'mail.draft': function (a) { GmailApp.createDraft(a.to, a.subject, a.body, mailOpts_(a)); return true; },
   'mail.draftReply': function (a) { var m = GmailApp.getMessageById(a.id); m.createDraftReply(a.body); m.getThread().addLabel(label_(DRAFTED)); return true; },
   'mail.send': function (a) {
     if (PropertiesService.getScriptProperties().getProperty('ALLOW_SEND') !== 'yes') throw new Error('Sending is off. Set the script property ALLOW_SEND to yes, or send from your drafts.');
-    GmailApp.sendEmail(a.to, a.subject, a.body); return true;
+    GmailApp.sendEmail(a.to, a.subject, a.body, mailOpts_(a)); return true;
   },
   'calendar.list': function (a) {
-    var from = new Date(), to = new Date(Date.now() + (a.days || 7) * 864e5);
+    var from = new Date(Date.now() - (a.back || 0) * 864e5), to = new Date(Date.now() + (a.days || 7) * 864e5);
     return CalendarApp.getDefaultCalendar().getEvents(from, to).slice(0, 40).map(function (e) {
-      return { id: e.getId(), title: e.getTitle() || '(no title)', at: e.getStartTime().getTime(), allDay: e.isAllDayEvent() };
+      return { id: e.getId(), title: e.getTitle() || '(no title)', at: e.getStartTime().getTime(), allDay: e.isAllDayEvent(), location: e.getLocation() || '', description: String(e.getDescription() || '').replace(/<[^>]+>/g, ' ').slice(0, 1200),
+        attendees: e.getGuestList().slice(0, 30).map(function (g) { return { name: g.getName ? g.getName() : '', email: g.getEmail(), response: String(g.getGuestStatus()) }; }) };
     });
   },
   'calendar.create': function (a) {
@@ -89,6 +96,10 @@ var ACTIONS = {
     var out = [];
     while (it.hasNext() && out.length < 10) { var f = it.next(); out.push({ id: f.getId(), name: f.getName(), mimeType: f.getMimeType(), webViewLink: f.getUrl() }); }
     return out;
+  },
+  'drive.upload': function (a) {
+    var f = DriveApp.createFile(Utilities.newBlob(Utilities.base64Decode(a.b64), a.mime, a.name));
+    return { id: f.getId(), name: f.getName(), webViewLink: f.getUrl() };
   },
   'drive.read': function (a) {
     var f = DriveApp.getFileById(a.id), type = f.getMimeType(), text;
