@@ -2,7 +2,8 @@
 // Freight Signal does the freight logic and the extension works the websites; this file is the conversation.
 // Nothing here is sent to an AI model.
 import { parseLane, parseNumber, takeDate, extractLoads, looksLikeLoad, fmtDate } from './freighttext.js';
-import { interpret, findLoads, tidySpeech } from './freightcmd.js';
+import { interpret, findLoads, tidySpeech, fixPlaceWords } from './freightcmd.js';
+import { matchBroker } from './freightlang.js';
 
 const LIFETIME = 10 * 60000;
 const DAT_HOME = 'https://one.dat.com/';
@@ -83,7 +84,7 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
   function asTyped(data, note) {
     const { from, to, date } = data.want;
     if (!(from.city && to.city)) return null;
-    return read({ ...data, pre: note ? [note] : [] }, `${from.city} ${from.state} to ${to.city} ${to.state} ${date}`.trim());
+    return read({ ...data, auto: true, pre: note ? [note] : [] }, `${from.city} ${from.state} to ${to.city} ${to.state} ${date}`.trim());
   }
   /** Load details sitting on the clipboard that match the lane asked for. */
   async function fromClipboard(data) {
@@ -140,6 +141,8 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
   }
   function next(data) {
     const f = data.fields, lane = `${f.originCity}, ${f.originState} to ${f.destCity}, ${f.destState}`;
+    // A lane you said out loud ("post Aiken SC to Fletcher OK") is added right away: no weight or rate quiz. Say the rate any time after.
+    if (data.auto && !data.asked) return add({ ...data, weightDone: true, noRate: !data.rate });
     if (!data.weight && !data.weightDone) {
       if (cfg().weight) data = { ...data, weight: +cfg().weight };
       else return ask('weight', data, `Got ${lane}. ${[...data.notes].join(' ')} The weight is ${lbs(+f.weight)}. What should I post? Say a number, or “keep it”.`);
@@ -161,7 +164,7 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
     if (!file.ok) return done(`Added to Freight Signal, but the CSV failed: ${file.error}`);
     last.file = file;
     const trouble = [r.note, ...file.problems.slice(0, 3)].filter(Boolean);
-    return ask('upload', { file, id: r.load.id }, `Added ${last.title}${data.broker ? ` to ${data.broker}’s board` : ''} with ${r.matrix} posting${r.matrix > 1 ? 's' : ''}. The DAT file is ready. Say “upload it to DAT” or “download it”.`, { list: trouble });
+    return ask('upload', { file, id: r.load.id }, `Added ${last.title}${data.broker ? ` to ${data.broker}’s board` : ''} with ${r.matrix} posting${r.matrix > 1 ? 's' : ''}${data.rate ? ` at ${money(data.rate)}` : ', no rate yet'}. The DAT file is ready. Say “upload it to DAT” or “download it”.`, { list: trouble });
   }
 
   /* ---------- DAT ---------- */
@@ -287,6 +290,42 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
   }
   async function show(args) { try { return (await fs.call('show', args)).ok !== false; } catch { return false; } }
 
+
+  /** Click buttons and menu items, pick from dropdowns, read what a menu holds: on one load when you name it. */
+  async function controlOp(cmd) {
+    let id = '', steps = cmd.steps || [cmd.text], scopeNote = '';
+    const scopeWords = cmd.alt?.about || cmd.about || '';
+    if (scopeWords) {
+      const board = await fs.call('board');
+      known = [...(board.brokers || []), ...board.loads.flatMap(l => [l.originCity, l.destCity])].filter(Boolean);
+      const f = findLoads(scopeWords, board, last?.id);
+      if (cmd.alt && f.loads.length && f.how !== 'unknown') { steps = cmd.alt.steps; }
+      if (f.loads.length && (f.how === 'lane' || f.how === 'implied' || f.how === 'ordinal' || f.how === 'broker') && f.how !== 'broker') {
+        const pick = f.loads.find(l => l.id === last?.id) || f.loads[0];
+        id = pick.id; last = { id, title: pick.title };
+        if (f.loads.length > 1) scopeNote = ` (on ${pick.title}, the first of ${f.loads.length} matches)`;
+      } else if (!cmd.alt && f.how === 'unknown') return done(`I couldn’t match “${f.words}” to a load on your board.`, { list: board.loads.slice(0, 8).map(line) });
+    } else if (last?.id) id = last.id;
+    if (cmd.op === 'choose') {
+      const r = await screen('choose', { label: cmd.label, value: cmd.value, id: id || undefined });
+      if (r.ok === false) return done(r.error, { list: (r.options || []).slice(0, 12) });
+      return done(`Set ${r.label || cmd.label} to ${r.chose || cmd.value}${scopeNote}.`);
+    }
+    if (cmd.op === 'controls') {
+      const r = await screen('controls', { text: cmd.text, id: id || undefined });
+      if (r.ok === false) return done(r.error, { list: (r.options || []).slice(0, 14) });
+      return done(r.name ? `${r.name} has ${r.items.length} choice${r.items.length === 1 ? '' : 's'}${scopeNote}.` : `${r.items.length} things to click${scopeNote}.`, { list: r.items.slice(0, 24) });
+    }
+    const did = [];
+    for (const step of steps) {
+      const r = await screen('click', { text: step, id: id || undefined });
+      if (r.ok === false) return done(`${did.length ? `${did.join(', then ')}. Then ` : ''}${r.error}`, { list: (r.options || []).slice(0, 14) });
+      did.push(`${r.clicked || step}`);
+      if (r.items?.length && steps.length === 1) return done(`Opened ${r.clicked || step}${scopeNote}. It has: ${r.items.slice(0, 12).join(', ')}. Say which one to click.`, { list: r.items.slice(0, 24) });
+    }
+    return done(`Clicked ${did.join(', then ')}${scopeNote}.`);
+  }
+
   async function command(cmd, named) {
     const { op } = cmd;
     fsAt = +now();
@@ -308,11 +347,7 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
     if (op === 'appearance') { const r = await screen('appearance', cmd.look); return done(r.ok === false ? r.error : (r.said || 'Done.'), { list: r.note ? [r.note] : [] }); }
     if (op === 'view') { const r = await screen('view', cmd.view); return done(r.ok === false ? r.error : (r.said || 'Done.')); }
     if (op === 'setting') { const r = await fs.call('setting', { key: cmd.key, value: cmd.value }); return done(r.ok === false ? r.error : (r.said || 'Changed that setting.')); }
-    if (op === 'click') {
-      const r = await screen('click', { text: cmd.text });
-      if (r.ok === false) return done(r.error, { list: (r.options || []).slice(0, 12) });
-      return done(`Clicked ${r.clicked || cmd.text}.`);
-    }
+    if (op === 'click' || op === 'choose' || op === 'controls') return controlOp(cmd);
     if (op === 'fill') { const r = await screen('fill', { label: cmd.label, value: cmd.value }); return done(r.ok === false ? r.error : `Typed it into ${r.filled || cmd.label}.`); }
     if (op === 'csv' && cmd.broker && !cmd.about) cmd = { ...cmd, about: `${cmd.broker} board` };
 
@@ -433,8 +468,8 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
       else if (field === 'pickup' || field === 'delivery') [args, said] = [field === 'pickup' ? { pickup: cmd.date || undefined, pickupTime: cmd.time || undefined } : { delivery: cmd.date || undefined, deliveryTime: cmd.time || undefined }, `${field} ${[cmd.date, cmd.time].filter(Boolean).join(' ')}`];
       else if (field === 'broker') {
         const b = await fs.call('board');
-        const hit = findLoads(value, b).broker;
-        if (hit == null) return done(`I don’t have a broker called ${value}. Say “add a broker ${value}” first.`);
+        const hit = matchBroker(value, b.brokers || [])?.broker ?? findLoads(value, b).broker;
+        if (hit == null) return cmd.weak ? null : done(`I don’t have a broker called ${value}. Say “add a broker ${value}” first.`, { list: (b.brokers || []).map(x => `${x}’s board`) });
         [args, said] = [{ broker: hit }, `broker ${hit || 'unassigned'}`];
       } else if (field === 'equip' && cmd.text) [args, said] = [{ equipText: cmd.text }, `equipment ${cmd.text}`];
       else [args, said] = [{ [field]: value }, field === 'note' ? `note “${value}”` : `${field === 'equip' ? 'equipment' : field} ${value}`];
@@ -513,15 +548,27 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
         { list: loads.slice(0, 15).map(l => `${l.title}, ${l.pickup}${l.targetRate ? `, ${money(l.targetRate)}` : ''}${l.posted ? '' : ' (not uploaded yet)'}`) });
     }
     if ((m = t.match(/^(?:re ?)?post (.+)$|^(?:find|pull up|grab|get|load)(?: me)? (?:the |a )?load (?:from )?(.+)$/i))) {
-      let phrase = m[1] || m[2], broker = '';
-      const bm = phrase.match(/\s+(?:for|on|onto|to|under|in)\s+(?:the\s+)?(.+?)(?:'s|s)?\s+(?:board|tab)$/i);
-      if (bm) {
-        const b = await fs.call('board');
-        const hit = findLoads(bm[1], b);
-        if (hit.how !== 'broker' || !hit.broker) return done(`I don’t have a board for ${bm[1]}.`, { list: (b.brokers || []).map(x => `${x}’s board`) });
-        broker = hit.broker; phrase = phrase.slice(0, bm.index);
+      let phrase = fixPlaceWords(m[1] || m[2]), broker = '', rate = 0;
+      const board = await fs.call('board').catch(() => ({ brokers: [], loads: [] }));
+      // "... and assign it to Connor Maly's board", "... for Connor Maly's board", "... on Paul's tab"
+      const tail = phrase.match(/(?:[ ,]+(?:and |then )?(?:assign|put|move|give|file)(?: it| that)?)?\s+(?:for|on|onto|to|under|in)\s+(?:the\s+)?([a-z.'-]+(?: [a-z.'-]+){0,2}?)(?:'s|s)?\s+(?:board|tab|list)$/i)
+        || phrase.match(/[ ,]+(?:and |then )?(?:assign|put|move|give|file)(?: it| that)? (?:to|under|on|onto) (?:the )?([a-z.'-]+(?: [a-z.'-]+){0,2}?)(?:'s|s)?$/i);
+      if (tail) {
+        const hit = matchBroker(tail[1], board.brokers || []);
+        if (!hit?.broker) return done(`I don’t have a board for ${tail[1]}.`, { list: (board.brokers || []).map(x => `${x}’s board`) });
+        broker = hit.broker; phrase = phrase.slice(0, tail.index);
       }
-      const lane = parseLane(phrase, now());
+      // "... for 900", "... at $900"
+      const rm = phrase.match(/\s+(?:for|at|with|rate(?: of)?|priced at)\s+(\$?\d[\d,]*(?:\.\d+)?(?: ?k\b| ?grand)?)(?: dollars| bucks)?(?= |$)/i);
+      if (rm) { rate = parseNumber(rm[1]) || 0; phrase = phrase.slice(0, rm.index) + phrase.slice(rm.index + rm[0].length); }
+      let lane = parseLane(phrase.trim(), now());
+      // "post madera ca to reno nv for connor maly" (no word "board"): the last words may be a broker, not a place
+      if (!broker && lane.from && lane.to && (board.brokers || []).length) {
+        const bm = phrase.match(/\s+(?:for|to|under)\s+(?:the\s+)?([a-z .'-]+?)(?:'s|s)?$/i);
+        const hit = bm && matchBroker(bm[1], board.brokers);
+        if (hit?.broker && hit.score >= .9) { const l2 = parseLane(phrase.slice(0, bm.index).trim(), now()); if (l2.from && l2.to) { lane = l2; broker = hit.broker; } }
+      }
+      if (rate && !lane.rate) lane = { ...lane, rate };
       if (lane.from && lane.to) { fsAt = +now(); return post({ ...lane, broker }, t); }
     }
     return null;

@@ -384,6 +384,7 @@ export function settings({ toast, float, refresh }) {
       ...Object.entries(s.fixes || {}).map(([wrong, right]) => h('div', { class: 'row' }, h('span', { class: 'grow' }, `“${wrong}” means “${right}”`), h('button', { class: 'icon-btn danger', 'aria-label': `Forget ${wrong}`, onclick: () => { delete s.fixes[wrong]; save(true); refresh(); } }, icon('trash')))),
       empty('You can also say “when you hear chesapeake I mean ChatGPT”.'),
       toggle('Keep listening when I’m in another tab', s, 'keepListening'),
+      toggle('Studio listening: a second, sharper pass at what you said (needs an OpenAI key; a whisper is levelled up first)', s, 'studio'),
       !voice.canListen && empty('This browser has no speech recognition. Try Chrome, Edge, or Safari.')),
     card('Initiative', field('How hands-on', h('select', { onchange: e => { s.hands = e.target.value; save(true); } }, [['suggest', 'Suggest things'], ['prepare', 'Prepare drafts and plans'], ['quiet', 'Only when asked']].map(([v, l]) => h('option', { value: v, selected: s.hands === v }, l))))),
     card('What Jarvis has learned',

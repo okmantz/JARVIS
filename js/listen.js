@@ -1,5 +1,7 @@
 // The thinking behind listening: wake word, pauses, and mishearings. Pure text functions, no browser APIs.
 
+import { similarity } from './phonetic.js';
+
 // Browsers rarely spell "Jarvis" the same way twice, and the first sound is often clipped when listening restarts ("arvis").
 const NAMES = new Set('jarvis jarvas jarves jarvus jarvi jervis jervas javis jarviss jarbis garvis travis charvis jarvey jarv jarves jervais gervais gervas jarvice jarvist jarvie jarvez jarvys jarviz arvis arvas ervis harvis yarvis'.split(' '));
 // Same sound, other spellings: a j/g/ch/y/d start (or none, when clipped), an "ar/er" vowel, v (or b/f), and an s/z ending.
@@ -8,6 +10,23 @@ const NAME_SHAPE = /^(?:j|g|ch|y|d|dj|gh)?[aeiou]{1,2}r{1,2}[vbf][aeiouy]{1,2}(?
 const SPLIT_A = /^(?:jar|jer|jarv|jarr|char|gar|ger|yar|dar|jarve)$/, SPLIT_B = /^(?:vis|vas|vus|ves|viss|vice|bis|is)$/;
 const HEY = new Set(['hey', 'hi', 'ok', 'okay', 'yo', 'hay', 'hello', 'eh']);
 export const isName = w => { const t = String(w || '').toLowerCase().replace(/'s?$/, ''); return NAMES.has(t) || NAME_SHAPE.test(t); };
+
+
+// A whisper or a quick "Jarvis" gets heard as "Harvest", "Travis", "Service", "Jarvik". Those words only count as the name when they open
+// the sentence and what follows is plainly a command, so "harvest the crops" and "customer service" never wake it.
+const LOOSE = new Set('harvest harvis service travis charvis chavis jarvik jarbus jarvic jarvas jarvisk yarvis gervase gervas garbis herbis jervic jarvin jarvits jarvus yarvas yervis'.split(' '));
+const COMMANDY = /^(?:please |can you |could you )?(?:post|repost|jump|go|click|press|tap|show|pull|bring|take|move|switch|navigate|open|close|assign|change|set|make|raise|lower|bump|delete|download|upload|scroll|choose|select|find|read|copy|mark|undo|start|stop|reshuffle|shuffle|build|add|put|give|list|what|how|who|when|where|play|pause|remind|call|text|e-?mail|search|look|check|turn|expand|collapse|sort|filter|clear|confirm|cover|rate)\b/i;
+function looseWake(text, toks) {
+  const first = toks[0];
+  if (!first) return null;
+  const hey = HEY.has(first.w) && toks[1] ? toks[1] : first, idx = hey === first ? 0 : 1;
+  const w = hey.w;
+  if (!(LOOSE.has(w) || (w.length >= 5 && similarity(w, 'jarvis') >= .75))) return null;
+  if (idx === 1 && !/^[ ,]*$/.test(text.slice(first.end, hey.start))) return null;
+  const rest = text.slice(hey.end).replace(/^[ ,.!?:]+/, '').trim();
+  if (rest.split(/\s+/).length < 2 || !(COMMANDY.test(rest) || ASK.test(rest))) return null;
+  return { rest, loose: true };
+}
 
 /** Finds the wake word. Returns { rest } with whatever followed it (or preceded it, as in "what time is it, Jarvis"). */
 export function findWake(text) {
@@ -19,7 +38,7 @@ export function findWake(text) {
     if (isName(t.w)) { at = i; span = 1; }
     else if (n && SPLIT_A.test(t.w) && SPLIT_B.test(n.w) && /^[ ,]*$/.test(text.slice(t.end, n.start)) && (n.w !== 'is' || t.w === 'jarv')) { at = i; span = 2; }
   }
-  if (at < 0) return null;
+  if (at < 0) return looseWake(text, toks);
   let start = toks[at].start;
   const prev = toks[at - 1];
   if (prev && (HEY.has(prev.w) || (at === 1 && prev.w === 'a')) && /^[ ,]*$/.test(text.slice(prev.end, start))) start = prev.start;

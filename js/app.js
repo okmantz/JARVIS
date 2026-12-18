@@ -25,6 +25,8 @@ import { cardEl } from './cards.js';
 import { mailCard } from './pro.js';
 import * as media from './media.js';
 import * as learn from './learn.js';
+import * as speechlearn from './speechlearn.js';
+import { loadPlaces } from './places.js';
 import * as hands from './hands.js';
 import { freight } from './freightapp.js';
 import { looksLikeLoad } from './freighttext.js';
@@ -134,6 +136,14 @@ setInterval(() => {
   const clock = $('#clock'); if (clock) clock.textContent = clockText();
 }, 1000);
 
+/** Keep the difference between what was heard and what was meant, so that mishearing is fixed next time. */
+function learnWords(heard, meant) {
+  const fresh = speechlearn.remember(state.settings.fixes ||= {}, speechlearn.learnFrom(heard, meant));
+  if (!fresh.length) return;
+  state.settings.myWords = [...new Set([...(state.settings.myWords || []), ...fresh.map(f => f.right).filter(w => !/\s/.test(w))])].slice(-400);
+  save(true); toast(`Learned: “${fresh[0].wrong}” means “${fresh[0].right}”.`, 3500);
+}
+
 /* ---------- Conversation ---------- */
 const orbState = () => voice.isSpeaking() ? 'speaking' : busy ? 'thinking' : voice.listening() === 'once' ? 'listening' : 'idle';
 const statusText = () => voice.isSpeaking() ? 'Speaking · tap to stop' : busy ? 'Working' : voice.listening() === 'once' ? 'Listening' : voice.listening() === 'wake' ? 'Say “Jarvis…”' : 'Tap to talk';
@@ -201,8 +211,18 @@ function scrollToAnswer() {
   const c = $('#chat'), last = c?.lastElementChild;
   if (last?.classList.contains('wide')) c.scrollTop = last.offsetTop - c.offsetTop - 8;
 }
-function command(text, { auto = false, named = true } = {}) {
+// What was heard last, so a correction ("no, I said ...", or typing what you meant) teaches the speech fixes.
+let lastSpoken = null;
+const FAILED = /not sure what you meant|don[’']t know that one|couldn[’']t match|don[’']t see .* on your board|don[’']t have a (?:board|broker)|couldn[’']t understand|something went wrong|I don[’']t see a .* button/i;
+function command(text, { auto = false, named = true, spoken = '' } = {}) {
   text = text.trim(); if (!text) return Promise.resolve();
+  if (!auto) {
+    const fix = speechlearn.correctionOf(text);
+    const before = lastSpoken && Date.now() - lastSpoken.at < 120000 ? lastSpoken : null;
+    if (fix && before) { learnWords(before.text, fix); text = fix; }
+    else if (!spoken && before?.failed && text.split(/\s+/).length >= 2) learnWords(before.text, text);
+    lastSpoken = spoken ? { text: spoken, at: Date.now(), failed: false } : null;
+  }
   state.chat.push({ who: 'me', text: auto ? `Autopilot: ${text}` : text }); save(true);
   const exec = async () => {
     background = auto ? text : null;
@@ -229,6 +249,7 @@ function command(text, { auto = false, named = true } = {}) {
       if (current !== 'home') toast(r.say.slice(0, 240));
     }
     const said = replies.map(r => r.say).filter(Boolean).join(' ');
+    if (lastSpoken && !auto) lastSpoken.failed = FAILED.test(said);
     const phrases = replies.flatMap(r => r.speech || []);
     // Keep storage light: only recent replies keep their cards.
     state.chat.filter(m => m.cards).slice(0, -8).forEach(m => delete m.cards);
@@ -441,6 +462,7 @@ function parseCSV(src) {
 skills.setUI({ openFolder: screens.openFolder, openConnection: views.openConnection, openUrl, go, progress, toast, addTimer, askNotify, confirm: confirmBox, stop: () => voice.hush(), widget: () => { if (!widget.canFloat() || !navigator.userActivation?.isActive || widget.isPhone()) return false; float(); return true; } });
 // Speech that didn't start with "Jarvis" only runs harmless things.
 const NEEDS_NAME = new Set(['browse', 'browse_continue', 'tab_click', 'tab_type', 'tab_close', 'email', 'slack', 'discord', 'telegram', 'webhook', 'clear', 'lock', 'type', 'click', 'undo', 'fact', 'password']);
+loadPlaces().catch(() => {}); // the zip map: every US city, county and zip, loaded once and kept by the service worker
 voice.init({
   understands: t => { const p = parse(t); return !!p && !NEEDS_NAME.has(p.intent) && !/\b(?:delete|remove|erase|send|post|pay|buy|clear)\b/i.test(t); },
   hearing: () => { pulse(1.1); },

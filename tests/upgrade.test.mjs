@@ -54,3 +54,12 @@ test('the wake word survives clipped and misspelled hearings, and freight words 
   assert.match(correct('download the see ess vee', {}), /CSV/);
   for (const w of ['service', 'curves', 'harvest', 'I saw a jar this morning']) assert.ok(!findWake(w), w);
 });
+
+test('a clipped or whispered name still wakes it, but only when a command follows', async () => {
+  const { findWake } = await import('../js/listen.js');
+  assert.equal(findWake('harvest post aiken sc to fletcher ok')?.rest, 'post aiken sc to fletcher ok');
+  assert.equal(findWake('travis go back to the load board')?.rest, 'go back to the load board');
+  assert.equal(findWake('hey jarvik click on find trucks')?.rest, 'click on find trucks');
+  for (const t of ['harvest', 'service', 'customer service', 'harvest the crops tomorrow', 'curves', 'I saw a jar this morning'])
+    assert.ok(!findWake(t), t);
+});

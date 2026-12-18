@@ -130,7 +130,16 @@ test('DAT CSV lanes are read by header name', () => {
 test('a typed city lane goes into Freight Signal as typed, with no extension or clipboard', async () => {
   const r = rig({ settings: {}, onBoard: false });
   const say = await r.say('Jarvis, post Madera CA to Reno NV');
-  assert.match(say, /weight is .*What should I post/);
+  assert.match(say, /Added .*9 postings.*no rate yet/);
   assert.ok(r.ops().includes('typeLoad'));
+  assert.ok(r.ops().includes('add'), 'a lane you said out loud is added without pressing anything');
   assert.deepEqual(r.log.find(x => x[0] === 'read')[1].text.slice(0, 20), 'Madera CA to Reno NV');
+});
+
+test('post a lane with a rate and a broker, all in one sentence', async () => {
+  const r = rig({ settings: {}, onBoard: false });
+  const board = r.log; // (the rig board has no brokers: a named one is refused politely)
+  assert.match(await r.say('post madera ca to reno nv for 900 for connor maly\u2019s board'), /don.t have a board for connor maly/i);
+  assert.ok(!r.ops().includes('add'));
+  assert.ok(board);
 });

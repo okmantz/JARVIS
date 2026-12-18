@@ -1,33 +1,41 @@
 // Understanding freight talk: lanes, dates, rates, weights and pasted load details. Pure functions, no browser.
-export const STATES = {
-  AL: 'alabama', AK: 'alaska', AZ: 'arizona', AR: 'arkansas', CA: 'california', CO: 'colorado', CT: 'connecticut', DE: 'delaware', DC: 'district of columbia',
-  FL: 'florida', GA: 'georgia', HI: 'hawaii', ID: 'idaho', IL: 'illinois', IN: 'indiana', IA: 'iowa', KS: 'kansas', KY: 'kentucky', LA: 'louisiana', ME: 'maine',
-  MD: 'maryland', MA: 'massachusetts', MI: 'michigan', MN: 'minnesota', MS: 'mississippi', MO: 'missouri', MT: 'montana', NE: 'nebraska', NV: 'nevada',
-  NH: 'new hampshire', NJ: 'new jersey', NM: 'new mexico', NY: 'new york', NC: 'north carolina', ND: 'north dakota', OH: 'ohio', OK: 'oklahoma', OR: 'oregon',
-  PA: 'pennsylvania', RI: 'rhode island', SC: 'south carolina', SD: 'south dakota', TN: 'tennessee', TX: 'texas', UT: 'utah', VT: 'vermont', VA: 'virginia',
-  WA: 'washington', WV: 'west virginia', WI: 'wisconsin', WY: 'wyoming',
-};
+import { STATES, STATE_LIST } from './states.js';
+import { cityIn, citiesNamed, placesLoaded } from './places.js';
+export { STATES };
 // Longest names first, so "west virginia" is not read as "virginia".
-const NAMES = Object.entries(STATES).sort((a, b) => b[1].length - a[1].length);
+const NAMES = STATE_LIST;
 const title = s => s.replace(/\b[a-z]/g, c => c.toUpperCase());
 
 // Big freight markets you can name without a state. Anything else needs one ("Aiken SC").
 const MARKETS = Object.fromEntries(Object.entries({ TX: 'dallas,houston,san antonio,austin,fort worth,el paso,laredo,mcallen,lubbock', CA: 'los angeles,fresno,sacramento,san diego,san francisco,stockton,oakland,bakersfield', IL: 'chicago,joliet', GA: 'atlanta,savannah', TN: 'memphis,nashville,knoxville,chattanooga', NC: 'charlotte,greensboro,raleigh', FL: 'miami,orlando,tampa,jacksonville', AZ: 'phoenix,tucson', CO: 'denver', UT: 'salt lake city', WA: 'seattle,spokane', OR: 'portland', NV: 'las vegas,reno', MO: 'st louis,saint louis', IN: 'indianapolis,fort wayne', OH: 'cleveland,cincinnati,toledo', MI: 'detroit,grand rapids', PA: 'philadelphia,pittsburgh,allentown,harrisburg', NJ: 'newark', MA: 'boston', MD: 'baltimore', MN: 'minneapolis', WI: 'milwaukee', OK: 'oklahoma city,tulsa', AR: 'little rock', LA: 'new orleans,shreveport,baton rouge', AL: 'mobile,montgomery', NE: 'omaha', IA: 'des moines', KY: 'louisville' }).flatMap(([st, list]) => list.split(',').map(c => [c, st])));
 
-/** "texas", "TX", "aiken sc", "dallas, texas" -> { state, city, name }. null when no state is named. */
+/** "texas", "TX", "aiken sc", "dallas, texas" -> { state, city, name }. null when no state is named.
+ *  With the zip map loaded, a city is spelled the way it really is ("aikin sc" is Aiken, SC) and a lone big-enough city name finds its state. */
 export function parsePlace(text) {
   const t = String(text || '').toLowerCase().replace(/\bd\.c\./g, 'dc').replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim()
-    .replace(/^(?:the )?(?:state of )?/, '').replace(/\b([a-z]) ([a-z])$/, (m, a, b) => (STATES[(a + b).toUpperCase()] ? a + b : m));
+    .replace(/^(?:the )?(?:state of )?/, '').replace(/\b([a-z]) ([a-z])$/, (m, a, b) => (STATES[(a + b).toUpperCase()] ? a + b : m)).replace(/\bokay$/, 'ok');
   if (!t) return null;
+  const known = (city, state) => {
+    const hit = placesLoaded() ? cityIn(city, state) : null;
+    const nice = hit ? hit.city.name : title(city);
+    return { state, city: nice, name: `${nice}, ${state}` };
+  };
   for (const [code, name] of NAMES) {
     if (t === name) return { state: code, city: '', name: title(name) };
-    if (t.endsWith(` ${name}`)) { const city = title(t.slice(0, -name.length - 1)); return { state: code, city, name: `${city}, ${code}` }; }
+    if (t.endsWith(` ${name}`)) return known(t.slice(0, -name.length - 1), code);
   }
   if (MARKETS[t]) return { state: MARKETS[t], city: title(t), name: `${title(t)}, ${MARKETS[t]}` };
   const words = t.split(' '), code = words.at(-1).toUpperCase();
-  if (!STATES[code]) return null;
-  const city = title(words.slice(0, -1).join(' '));
-  return { state: code, city, name: city ? `${city}, ${code}` : title(STATES[code]) };
+  if (STATES[code]) {
+    const city = words.slice(0, -1).join(' ');
+    return city ? known(city, code) : { state: code, city: '', name: title(STATES[code]) };
+  }
+  // a city said without its state: the biggest one by that name ("Fletcher" is Fletcher, OK). A near-miss spelling of a state is a state ("nevadah").
+  if (placesLoaded()) {
+    const hit = citiesNamed(t)[0];
+    if (hit) return { state: hit.st, city: hit.name, name: `${hit.name}, ${hit.st}`, guessed: true };
+  }
+  return null;
 }
 
 const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');

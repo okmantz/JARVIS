@@ -9,6 +9,7 @@ import * as brain from './brain.js';
 import * as reason from './reason.js';
 import * as think from './think.js';
 import { freight } from './freightapp.js';
+import * as places from './places.js';
 import { lookUp, linksFor } from './sources.js';
 import * as builder from './builder.js';
 import { addOutput } from './library.js';
@@ -314,6 +315,9 @@ async function handle(text, depth) {
   // Sums, logic, dates, comparisons and “tell me more” are worked out here: exact, instant and private.
   const worked = await reason.solve(s).catch(() => null);
   if (worked) { if (worked.title) reason.remember({ title: worked.title, id: brain.entries().find(e => e.title === worked.title)?.id }); return [reply(worked.say, { list: worked.list })]; }
+  // The zip map: zip codes, counties, time zones, distances between any two towns
+  const mapped = places.answer(s);
+  if (mapped) return [reply(mapped.say, mapped.list ? { list: mapped.list } : {})];
   const found = await lookUp(s).catch(() => null);
   if (found) { const { say, ...extra } = found; return [reply(say, extra)]; }
   // "Add the playbook steps for <goal>": turns a plan Jarvis offered into tasks.

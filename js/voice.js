@@ -2,6 +2,7 @@
 import { state } from './store.js';
 import { matchVoice, VOICES, speakable, chunk, cloudVoice } from './voices.js';
 import { later, cancel, every } from './timers.js';
+import * as studio from './studio.js';
 import { findWake, stripWake, joinSegments, pauseFor, correct, bestGuess, soundsLikeAsk, SEND_NOW, VOCABULARY } from './listen.js';
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -11,6 +12,9 @@ export const canSpeak = 'speechSynthesis' in window;
 let rec = null, mode = 'off', speaking = false, handlers = {}, restartTimer, silenceTimer;
 let generation = 0, fakeTimers = [], pinned = false, player = null;
 let carried = [], segments = [], interimText = '', capturing = false, followUntil = 0, startedAt = 0, failures = 0;
+let announced = false, firstHeardAt = 0, studioWarned = 0;
+const phone = /Android|iPhone|iPad|iPod/i.test(globalThis.navigator?.userAgent || '');
+const studioOn = () => !!state.settings.studio && !phone && studio.recording();
 const hidden = () => document.hidden && !pinned && !state.settings.keepListening; // the floating widget keeps the wake word alive
 const basePause = () => Math.max(.8, Number(state.settings.pause) || 1.8) * 1000;
 
@@ -37,11 +41,18 @@ const words = () => [...(state.settings.myWords || []), ...state.contacts.map(c 
 const tune = text => correct(text, { fixes: state.settings.fixes || {}, words: words() });
 const heardSoFar = () => joinSegments([...carried, ...segments, interimText]);
 
-function reset() { cancel(silenceTimer); carried = []; segments = []; interimText = ''; capturing = false; }
+function reset() { cancel(silenceTimer); carried = []; segments = []; interimText = ''; capturing = false; announced = false; firstHeardAt = 0; }
+
+/** The studio's second opinion on the same sentence, or '' when it has none (then the browser's hearing stands). */
+async function studioText(since) {
+  if (!studioOn()) return '';
+  try { return await studio.hear(Date.now() - (since || Date.now() - 4000) + 1300, words()); }
+  catch (e) { if (studioWarned++ < 2) handlers.error?.(`Studio listening: ${e.message}. Using the browser’s hearing for now.`); return ''; }
+}
 
 /** Called after you have been quiet long enough: act on everything heard. */
 function finish() {
-  const heard = heardSoFar(), wasTap = mode === 'once', invited = capturing;
+  const heard = heardSoFar(), wasTap = mode === 'once', invited = capturing, since = firstHeardAt, already = announced;
   reset(); handlers.interim?.('');
   if (wasTap) { stopRec(); mode = 'off'; if (state.settings.wake) restartTimer = later(() => begin('wake'), 600); handlers.state?.(); }
   else restart(); // a fresh session, so this sentence can't be heard twice
@@ -55,9 +66,15 @@ function finish() {
   // An answer to a question Jarvis just asked ("2400", "post it") doesn't need its name again.
   const allowed = named || invited || style === 'open' || handlers.expects?.(text) || (style === 'smart' && soundsLikeAsk(text) && handlers.understands?.(text));
   if (!allowed) return;
-  if (!text) { followUntil = Date.now() + 9000; handlers.awake?.(); return; }
+  if (!text) { followUntil = Date.now() + 12000; if (!already) handlers.awake?.(); return; }
   followUntil = 0;
-  handlers.command(text, { named });
+  if (!studioOn()) return handlers.command(text, { named, spoken: heard });
+  handlers.interim?.(text);
+  studioText(since).then(better => {
+    let t = text;
+    if (better) { const w = findWake(tune(better)); const b = (w ? w.rest : tune(better)).trim(); if (b) t = b; }
+    handlers.command(t, { named, spoken: t === text ? heard : better });
+  });
 }
 
 function onResult(e) {
@@ -72,8 +89,11 @@ function onResult(e) {
   const heard = heardSoFar();
   if (!heard) return;
   handlers.heard?.();
+  if (!firstHeardAt) firstHeardAt = Date.now();
   const woke = !!findWake(heard);
+  // The name is heard: answer at once (a chime), don't wait for the end of the sentence. That is what made it feel like saying "Jarvis" twice.
   if (woke && !capturing && mode === 'wake') { capturing = true; handlers.hearing?.(); }
+  if (woke && !announced && mode === 'wake') { announced = true; handlers.awake?.(); }
   if (mode === 'wake' && Date.now() < followUntil) capturing = true;
   const shown = tune(heard);
   handlers.interim?.(capturing || mode === 'once' ? stripWake(shown) || 'Yes?' : shown);
@@ -81,7 +101,7 @@ function onResult(e) {
   if (SEND_NOW.test(heard)) return finish();
   const said = stripWake(shown);
   // "Jarvis" on its own: give time to say the rest.
-  silenceTimer = later(finish, woke && !said ? Math.max(3500, basePause()) : pauseFor(said, basePause()));
+  silenceTimer = later(finish, woke && !said ? Math.max(7000, basePause() * 2.5) : pauseFor(said, basePause()));
 }
 
 function open() {
@@ -90,6 +110,8 @@ function open() {
   r.continuous = true;
   r.interimResults = true;
   r.maxAlternatives = 5;
+  // Chrome can lean toward your own words (cities, brokers, Freight Signal terms) when the browser supports it.
+  try { if (globalThis.SpeechRecognitionPhrase && 'phrases' in r) r.phrases = [...new Set([...VOCABULARY, ...words()])].slice(0, 400).map(w => new globalThis.SpeechRecognitionPhrase(w, 4)); } catch { /* not supported here */ }
   r.onresult = onResult;
   r.onerror = e => {
     if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) {
@@ -116,6 +138,7 @@ function open() {
 }
 function begin(newMode) {
   stopRec(); reset();
+  if (state.settings.studio && !phone && !studio.recording()) studio.start();
   if (!SR) return handlers.error?.('Voice input is not supported in this browser. Use Chrome, Edge, or Safari.');
   mode = newMode;
   open();
@@ -136,7 +159,7 @@ export function toggleTalk() {
 export function setWake(on) {
   state.settings.wake = on;
   if (on) { yielded = false; claim(); holdMic(); begin('wake'); }
-  else { releaseMic(); stopRec(); reset(); mode = 'off'; handlers.state?.(); }
+  else { releaseMic(); studio.stop(); stopRec(); reset(); mode = 'off'; handlers.state?.(); }
 }
 export function resume() { if (state.settings.wake && !speaking && !hidden() && !rec && !yielded) begin('wake'); }
 
@@ -152,7 +175,7 @@ async function holdMic() {
     micStream = s;
   } catch { micWanted = false; /* speech recognition reports the permission problem itself */ }
 }
-function releaseMic() { micWanted = false; micStream?.getTracks().forEach(t => t.stop()); micStream = null; }
+function releaseMic() { studio.stop(); micWanted = false; micStream?.getTracks().forEach(t => t.stop()); micStream = null; }
 
 // Only one Jarvis tab listens at a time, so one sentence is never acted on twice. The tab you used last wins.
 let yielded = false;
