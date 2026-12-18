@@ -74,11 +74,13 @@ const q = encodeURIComponent;
 
 /* Calendar */
 const CAL = 'https://www.googleapis.com/calendar/v3/calendars/primary/events';
-export async function events(days = 7) {
-  if (bridged()) return bridge('calendar.list', { days });
-  const from = new Date(), to = new Date(Date.now() + days * 864e5);
+export async function events(days = 7, back = 0) {
+  if (bridged()) return bridge('calendar.list', { days, back });
+  const from = new Date(Date.now() - back * 864e5), to = new Date(Date.now() + days * 864e5);
   const j = await api(`${CAL}?singleEvents=true&orderBy=startTime&maxResults=25&timeMin=${q(from.toISOString())}&timeMax=${q(to.toISOString())}`);
-  return (j.items || []).map(e => ({ id: e.id, title: e.summary || '(no title)', at: new Date(e.start.dateTime || `${e.start.date}T00:00`).getTime(), allDay: !e.start.dateTime, url: e.htmlLink }));
+  return (j.items || []).map(e => ({ id: e.id, title: e.summary || '(no title)', at: new Date(e.start.dateTime || `${e.start.date}T00:00`).getTime(), allDay: !e.start.dateTime, url: e.htmlLink,
+    description: String(e.description || '').replace(/<[^>]+>/g, ' ').slice(0, 1200), location: e.location || '', link: e.hangoutLink || '',
+    attendees: (e.attendees || []).filter(a => !a.resource).slice(0, 30).map(a => ({ name: a.displayName || '', email: a.email, me: !!a.self, response: a.responseStatus })) }));
 }
 export function addEvent({ title, at, duration = 36e5, repeat }) {
   if (bridged()) return bridge('calendar.create', { title, at, duration, repeat });
@@ -113,6 +115,14 @@ export function createDoc(title, text, type = 'document') {
   const mime = type === 'spreadsheet' ? 'application/vnd.google-apps.spreadsheet' : 'application/vnd.google-apps.document';
   const body = [`--${boundary}`, 'Content-Type: application/json; charset=UTF-8', '', JSON.stringify({ name: title, mimeType: mime }),
     `--${boundary}`, `Content-Type: ${type === 'spreadsheet' ? 'text/csv' : 'text/plain'}; charset=UTF-8`, '', text, `--${boundary}--`].join('\r\n');
+  return api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink', { method: 'POST', raw: true, body, headers: { 'content-type': `multipart/related; boundary=${boundary}` } });
+}
+
+/** Upload a binary file. A .pptx can be converted to Google Slides on the way in. */
+export async function uploadFile(name, mime, bytes, { convertTo } = {}) {
+  if (bridged()) return bridge('drive.upload', { name, mime, b64: btoa(Array.from(bytes, c => String.fromCharCode(c)).join('')) });
+  const boundary = `jarvis${Date.now()}`;
+  const body = new Blob([`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, ...(convertTo ? { mimeType: convertTo } : {}) })}\r\n--${boundary}\r\nContent-Type: ${mime}\r\n\r\n`, bytes, `\r\n--${boundary}--`]);
   return api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink', { method: 'POST', raw: true, body, headers: { 'content-type': `multipart/related; boundary=${boundary}` } });
 }
 
@@ -151,10 +161,18 @@ export async function readMail(id) {
   const walk = p => p.mimeType === 'text/plain' && p.body?.data ? unb64(p.body.data) : (p.parts || []).map(walk).find(Boolean);
   return { from: header(m, 'from'), subject: header(m, 'subject'), text: (walk(m.payload) || m.snippet || '').slice(0, 6000) };
 }
-export function mimeMessage(to, subject, body) {
+const wrap76 = b => b.replace(/(.{76})/g, '$1\r\n');
+/** attachments: [{name, mime, b64}]. With none this is the plain text message it always was. */
+export function mimeMessage(to, subject, body, attachments = [], { cc = '' } = {}) {
   const clean = s => String(s).replace(/[\r\n]+/g, ' '); // no header injection
   const subj = /^[\x20-\x7e]*$/.test(subject) ? clean(subject) : `=?UTF-8?B?${btoa(String.fromCharCode(...new TextEncoder().encode(clean(subject))))}?=`;
-  return b64url(`To: ${clean(to)}\r\nSubject: ${subj}\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n${body}`);
+  const head = `To: ${clean(to)}\r\n${cc ? `Cc: ${clean(cc)}\r\n` : ''}Subject: ${subj}\r\nMIME-Version: 1.0\r\n`;
+  if (!attachments.length) return b64url(`${head}Content-Type: text/plain; charset=UTF-8\r\n\r\n${body}`);
+  const edge = `jarvis_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  const text = btoa(String.fromCharCode(...new TextEncoder().encode(body)));
+  const parts = [`--${edge}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap76(text)}`,
+    ...attachments.map(a => { const name = String(a.name).replace(/[^\w .()-]/g, '_'); return `--${edge}\r\nContent-Type: ${a.mime || 'application/octet-stream'}; name="${name}"\r\nContent-Disposition: attachment; filename="${name}"\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap76(a.b64)}`; })];
+  return b64url(`${head}Content-Type: multipart/mixed; boundary="${edge}"\r\n\r\n${parts.join('\r\n')}\r\n--${edge}--`);
 }
-export const sendMail = (to, subject, body) => bridged() ? bridge('mail.send', { to, subject, body }) : api(`${GM}/messages/send`, { method: 'POST', body: { raw: mimeMessage(to, subject, body) } });
-export const draftMail = (to, subject, body) => bridged() ? bridge('mail.draft', { to, subject, body }) : api(`${GM}/drafts`, { method: 'POST', body: { message: { raw: mimeMessage(to, subject, body) } } });
+export const sendMail = (to, subject, body, attachments = [], opts = {}) => bridged() ? bridge('mail.send', { to, subject, body, attachments, cc: opts.cc }) : api(`${GM}/messages/send`, { method: 'POST', body: { raw: mimeMessage(to, subject, body, attachments, opts) } });
+export const draftMail = (to, subject, body, attachments = [], opts = {}) => bridged() ? bridge('mail.draft', { to, subject, body, attachments, cc: opts.cc }) : api(`${GM}/drafts`, { method: 'POST', body: { message: { raw: mimeMessage(to, subject, body, attachments, opts) } } });

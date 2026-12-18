@@ -16,7 +16,9 @@ import { addOutput } from './library.js';
 import * as remote from './remote.js';
 import * as google from './google.js';
 import { proSkills } from './pro.js';
-import { agent } from './agent.js';
+import { agent, RESUME } from './agent.js';
+import * as mind from './mind.js';
+import * as missions from './missions.js';
 import { extraSkills, intercept } from './skills2.js';
 import * as folders from './folders.js';
 import * as knowledge from './knowledge.js';
@@ -297,7 +299,11 @@ export async function runIntent(command, allowed) {
 
 // Long, multi-step requests are better planned by the AI than matched by pattern.
 // Commands whose trailing text is free-form must not be cut at "and" / "then".
-const complex = s => !/^(?:create|start|build|launch|log |make a|i decided|every|each|type |play |deep research)\b/i.test(s) && s.split(/\s+/).length > 14 && /\b(and|then|after that|also)\b/i.test(s) && !/^(?:note|take|remember|remind|when|whenever|send|post|email|text|slack|discord|telegram)\b/i.test(s);
+const APPWORDS = /\b(calendar|notion|canva|gmail|e-?mail|drive|sheets?|slack|presentation|deck|slides|web ?site|browser|log ?in|sign ?in|spreadsheet|google docs?|crm|portal)\b/gi;
+// Two or more apps in one request ("check my calendar, then make a deck in Canva and email it") is a job for the agent, even when short.
+const multiApp = s => s.split(/\s+/).length > 7 && new Set((s.match(APPWORDS) || []).map(w => w.toLowerCase().replace(/^e-?mail$/, 'gmail'))).size >= 2 && /\b(and|then|,|after)\b/i.test(s) && !/^(?:when|whenever|every|each|remind|note|remember)\b/i.test(s);
+const complex0 = s => !/^(?:create|start|build|launch|log |make a|i decided|every|each|type |play |deep research)\b/i.test(s) && s.split(/\s+/).length > 14 && /\b(and|then|after that|also)\b/i.test(s) && !/^(?:note|take|remember|remind|when|whenever|send|post|email|text|slack|discord|telegram)\b/i.test(s);
+const complex = s => complex0(s) || multiApp(s);
 
 async function handle(text, depth) {
   const s = clean(text);
@@ -308,6 +314,11 @@ async function handle(text, depth) {
     const answered = await intercept(s).catch(e => [reply(`That didn't work: ${e.message}`)]);
     if (answered) return answered;
   }
+  // Picking up an interrupted mission, or learning a site by watching the user do it once
+  if (!depth && needsAI() && !ai.isLocal() && (missions.pending() && RESUME.test(s) || /^(?:watch me|learn (?:this|how i)|let me show you|i(?:'ll| will) show you)\b/i.test(s))) return agent(s, runIntent);
+  // "What do you know about Sarah?" is answered from the memory graph, on this device, with no AI needed.
+  const know = !depth && s.match(/^what (?:do|did) you (?:know|remember|have)(?: on| about)? (?!me\b)(.{2,40}?)\??$|^what do you know about me\??$/i);
+  if (know) { const a = mind.about(know[1] || 'me'); if (a && (a.now.length || a.known)) return [reply(`${a.name}${a.role ? ` (${a.role})` : ''}: ${a.now.length ? 'here is what I have.' : 'I only know the name so far.'}`, { list: [...a.now.map(f => `${f.attr.replace(/_/g, ' ')}: ${f.value}`), ...a.before.slice(0, 2).map(f => `used to be ${f.attr.replace(/_/g, ' ')}: ${f.value}`), ...(a.linked.length ? [`connected to ${a.linked.join(', ')}`] : [])] })]; }
   const learned = depth < 2 && learn.meaning(s);
   if (learned) return handle(learned, depth + 1);
   const routine = state.routines.find(r => r.phrase === s.toLowerCase() || `run ${r.phrase}` === s.toLowerCase());

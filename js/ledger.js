@@ -19,10 +19,15 @@ async function op(store, mode, fn) {
   return new Promise((res, rej) => { const q = fn(d.transaction(store, mode).objectStore(store)); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
 }
 
+const listeners = new Set();
+/** Others (the memory graph) hear about new events. {rebuild:true} means the whole log changed. */
+export const onChange = fn => { listeners.add(fn); };
+const tell = ev => { for (const f of listeners) try { f(ev); } catch { /* a listener must never break writing memory */ } };
+
 export async function record(kind, text, extra = {}) {
   const e = { id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, t: Date.now(), kind, text: String(text).slice(0, 2000), ...extra };
   if (await db()) await op('events', 'readwrite', s => s.put(e)); else mem.push(e);
-  mirrorSoon();
+  mirrorSoon(); tell(e);
   return e;
 }
 export async function all() { return ((await db()) ? await op('events', 'readonly', s => s.getAll()) : mem.slice()).sort((a, b) => a.t - b.t); }
@@ -45,9 +50,9 @@ export async function importJSONL(text) {
     if (await db()) await op('events', 'readwrite', s => s.put(e)); else mem.push(e);
     n++;
   }
-  mirrorSoon(); return n;
+  mirrorSoon(); tell({ rebuild: true }); return n;
 }
-export const clear = async () => { mem.length = 0; await op('events', 'readwrite', s => s.clear()); };
+export const clear = async () => { mem.length = 0; await op('events', 'readwrite', s => s.clear()); tell({ rebuild: true }); };
 
 /* ---------- mirror to a folder ---------- */
 export const canMirror = () => typeof globalThis.showDirectoryPicker === 'function';

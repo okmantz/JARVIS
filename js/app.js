@@ -231,7 +231,7 @@ function command(text, { auto = false, named = true, spoken = '' } = {}) {
     let replies;
     let slow;
     // One stuck step must never leave everything typed or said after it waiting forever.
-    const limit = new Promise((_, no) => { slow = setTimeout(() => no(new Error('that took too long, so I stopped waiting. Try again.')), 600000); });
+    const limit = new Promise((_, no) => { slow = setTimeout(() => no(new Error('that took too long, so I stopped waiting. Try again.')), 1800000); });
     try { replies = await Promise.race([skills.run(text, { named: named && !auto }), limit]); clearTimeout(slow); } catch (e) { replies = [{ say: `Something went wrong: ${e.message}` }]; }
     busy--; background = null;
     // Permanent memory: what you asked and what you asked to be remembered. Never replies that hold secrets.
