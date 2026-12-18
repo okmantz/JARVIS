@@ -36,13 +36,19 @@ function loadHidden() {
   document.body.append(frame);
 }
 
+/** An old Freight Signal tab only knows the first few commands. Say so instead of failing oddly. */
+function current(target) {
+  if ((target.version || 1) < 2) throw new Error('That Freight Signal tab is the old version. Upload the new Freight Signal files to GitHub, then hard-refresh its tab (Ctrl+Shift+R).');
+  return target;
+}
+
 async function connect() {
   if (!bus) throw new Error('This browser can’t link the two apps. Use Chrome or Edge.');
   if (!apps.embeddable('freight')) throw new Error('Freight Signal must be published on the same site as Jarvis for me to work with it.');
   let target = pick(await copies());
-  if (target) return target;
+  if (target) return current(target);
   loadHidden();
-  for (let i = 0; i < 30; i++) { if ((target = pick(await copies(400)))) return target; }
+  for (let i = 0; i < 30; i++) { if ((target = pick(await copies(400)))) return current(target); }
   frame?.remove(); frame = null;
   apps.show('freight');
   throw new Error('Freight Signal needs you to sign in. I opened it: sign in, then ask me again.');

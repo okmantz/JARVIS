@@ -17,5 +17,8 @@ export const freight = createFreight({
   hands: { available: hands.available, call: hands.hands },
   settings: { get: () => state.settings.freight || {}, set: patch => { state.settings.freight = { ...state.settings.freight, ...patch }; save(true); } },
   download,
+  clipboard: navigator.clipboard?.readText ? () => navigator.clipboard.readText() : null,
+  copy: navigator.clipboard?.writeText ? text => navigator.clipboard.writeText(text) : null,
+  open: url => { const w = window.open('about:blank', '_blank'); if (!w) return false; w.opener = null; w.location.replace(url); return true; },
   progress: text => ui.progress(text),
 });

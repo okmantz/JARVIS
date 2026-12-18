@@ -154,6 +154,7 @@
 "js/folders.js",
 "js/freight.js",
 "js/freightapp.js",
+"js/freightcmd.js",
 "js/freightsignal.js",
 "js/freighttext.js",
 "js/google.js",

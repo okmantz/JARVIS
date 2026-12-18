@@ -38,7 +38,7 @@ test('load details are cut out of a page, with labels and values on separate lin
   assert.equal(extractLoads(`${PAGE}\n${PAGE}`).length, 2);
 });
 
-function rig({ rows = 1, settings = { boardUrl: 'https://board.example/loads' } } = {}) {
+function rig({ rows = 1, onBoard = true, clipboard = null, settings = { boardUrl: 'https://board.example/loads' } } = {}) {
   const log = [];
   const load = { id: 'L1', title: 'Dallas, TX to Fresno, CA', originCity: 'Dallas', originState: 'TX', destCity: 'Fresno', destState: 'CA', pickup: '12/17/2026', postings: 9, targetRate: '', posted: false };
   const file = { ok: true, filename: 'dat.csv', content: 'Origin City*,Origin State*,Destination City*,Destination State*\nDallas,TX,Fresno,CA\nPlano,TX,Selma,CA', count: 2, withRate: 2, ids: ['p1', 'p2'], problems: [] };
@@ -47,7 +47,8 @@ function rig({ rows = 1, settings = { boardUrl: 'https://board.example/loads' } 
     if (op === 'read') return { quick: false, warnings: [], loads: [{ fields: { originCity: 'Dallas', originState: 'TX', destCity: 'Fresno', destState: 'CA', pickupEarliest: '12/17/2026 08:00', weight: '38000' }, missing: [] }] };
     if (op === 'add') return { ok: true, load, matrix: 9 };
     if (op === 'export') return file;
-    if (op === 'find') return { loads: [load] };
+    if (op === 'find') return { loads: onBoard ? [load] : [] };
+    if (op === 'board') return { loads: [load], brokers: [], stats: { today: 0, week: 0, floor: 50 } };
     return { ok: true, title: load.title };
   } };
   const hands = { available: () => true, call: async (op, args) => {
@@ -59,7 +60,7 @@ function rig({ rows = 1, settings = { boardUrl: 'https://board.example/loads' } 
     return { id: 9 };
   } };
   const saved = { ...settings }, downloads = [];
-  const freight = createFreight({ fs, hands, now: () => NOW, settings: { get: () => saved, set: p => Object.assign(saved, p) }, download: n => downloads.push(n) });
+  const freight = createFreight({ fs, hands, clipboard: clipboard && (async () => clipboard), now: () => NOW, settings: { get: () => saved, set: p => Object.assign(saved, p) }, download: n => downloads.push(n) });
   const say = async (t, named = true) => (await freight.handle(t, { named }))?.say ?? null;
   return { freight, say, log, saved, downloads, ops: () => log.map(x => x[0]) };
 }
@@ -91,7 +92,7 @@ test('several matching loads are offered by number; rate and weight given up fro
 });
 
 test('without a saved board it asks for the details, and pasted details carry on', async () => {
-  const r = rig({ settings: {} });
+  const r = rig({ settings: {}, onBoard: false });
   assert.match(await r.say('post Texas to California'), /grab this load/);
   assert.match(await r.say('this is my load board'), /Saved https:\/\/board\.example/);
   assert.equal(r.saved.boardUrl, 'https://board.example/loads');
@@ -99,14 +100,14 @@ test('without a saved board it asks for the details, and pasted details carry on
   assert.match(await r.say('cancel'), /Cancelled/);
 });
 
-test('taking down: covered, then a DAT checklist; delete needs an exact yes', async () => {
+test('taking down: covered, then a DAT checklist; an unnamed delete needs an exact yes', async () => {
   const r = rig();
   assert.match(await r.say('take down Texas to California'), /covered, or should I delete/);
   assert.match(await r.say('covered at 2200'), /Marked .* covered at \$2,200/);
   assert.match(await r.say('take it off DAT'), /Delete these 2 postings/);
   assert.ok(r.ops().every(o => !['hands.rows', 'hands.tick', 'hands.click'].includes(o)), 'DAT is never read or clicked');
   assert.match(await r.say('it\'s off'), /fully taken down/);
-  assert.match(await r.say('delete Texas to California'), /can’t be undone/);
+  assert.match(await r.say('delete Texas to California', false), /Say “delete it”/);
   assert.equal(await r.say('sure', false), null);
   assert.ok(!r.ops().includes('delete'));
   assert.match(await r.say('delete it', false), /Deleted/);

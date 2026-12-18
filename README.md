@@ -37,6 +37,11 @@ Freight commands are handled by rules in this app. Load details are not sent to 
 
 **Limits:** the load board steps read whatever is on those pages and have only been tested against stand-in pages. Check each load before saying "post it". Ask your IT department before using the extension on company systems.
 
+**Anything on the board, by name.** Name a load by city, state or broker, or say “this load”:
+change the California Nevada rate to 900 · move pickup to tomorrow at 10am · delete the Reno posting · undo · mark it covered at 950 · shuffle the postings · start carrier outreach · start auto rescue up to 1100 · find carriers in that area · download the CSV for Paul Dotolo’s board. Say “freight help” for more.
+
+Loads from the desktop TQL Load Manager: copy the load details there, then say “post the load I copied”.
+
 ## The in-app browser
 
 A separate browser on your computer that a connected AI drives to finish web tasks, shown live on the **Browser** screen.

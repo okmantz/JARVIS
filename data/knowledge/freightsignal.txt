@@ -16,11 +16,20 @@ Say "upload the csv to DAT". Jarvis downloads the DAT bulk-upload file and opens
 ## Why Jarvis does not click in DAT | dat terms automation bot scraping extension login automatic hands free
 DAT's terms forbid automated tools, including browser extensions, on its service without written approval, and breaking them can end your account. So Jarvis never reads, clicks or signs in on DAT, and does not keep a DAT password. For full automation, ask DAT about written approval or its API.
 
-## Taking down postings | freight signal take down delete covered cancel posting dat
-Say "take down Texas to California". Jarvis asks whether it was covered or should be deleted. "Covered at 2200" logs it in the Cover Log. Then "take it off DAT" opens DAT and lists the lanes to delete; delete them there and say "it's off".
+## Taking down postings | freight signal take down delete covered cancel posting dat undo
+Say "delete the California Nevada posting" and it is deleted; "undo" brings it back. "Delete posting B-C on the Reno load" removes one of the nine. Deleting everything, or a broker's board, asks first. "Mark this load covered at 2200 with Swift" logs it in the Cover Log. "Take down Texas to California" asks which of the two you meant. Then "take it off DAT" opens DAT and lists the lanes; delete them there and say "it's off".
 
-## Changing a rate or weight | freight signal change rate weight reprice update
-Say "set the rate on Texas to California to 2600" or "change the weight on Texas to California to 40000". The DAT postings keep the old value until you upload the file again.
+## Changing a load | freight signal change rate weight pickup delivery time equipment broker priority reprice update
+Say "change the California Nevada rate from 800 to 900", "raise the rate by 50", "change the weight to 42000", "move pickup to tomorrow at 10am", "change delivery to Friday 8 to 5", "make it a reefer", "set high priority", "move the Reno load to Paul Dotolo's board" or "add a note: call first". DAT keeps the old values until you upload the file again.
+
+## Carriers and follow-up | freight signal carriers outreach truck check call list auto rescue shuffle reshuffle
+Say "find carriers in that area", "show the call list", "start carrier outreach", "send a second wave", "run a truck check", "start auto rescue up to 1100", "stop auto rescue", "shuffle the postings", "open rate view" or "any replies on this load". E-mails are only drafted, never sent.
+
+## Downloads and pages | freight signal download csv board broker show open
+Say "download the CSV for all postings", "download the CSV for Paul Dotolo's board", "show Paul's board", "open the cover log" or "how many covers today".
+
+## How Jarvis picks the load | freight signal which load this it that area
+Name a city or state ("the Reno load", "Texas to California"), a broker's board, or say "this load" or "that area" for the one you just worked on. If two loads fit, Jarvis asks which. If nothing fits a place you named, it changes nothing.
 
 ## The 3 by 3 matrix | freight signal 3x3 matrix nine postings nearby cities three
 Each load becomes nine postings: the original plus eight nearby city pairs, labelled A-A to C-C. System, then 3 x 3 matrix, can switch to three postings (A-A, B-B, C-C). If the nearby cities look odd, Jarvis leaves one posting and you use Build 3x3 on the load card.
@@ -32,7 +41,10 @@ The target rate is one number per load. It is posted as the DAT rate (unless tha
 Freight Signal shares a folder with an Outlook macro, which matches carrier e-mails to postings and drafts replies. Sending is off until you switch it on in Freight Signal. If you use the macro, keep a Freight Signal tab open so new loads reach Outlook.
 
 ## Freight voice commands | freight signal commands help list jarvis load board
-Post A to B today. Grab this load. This is my load board. What's on my freight board. Set the rate on A to B to 2500. Download the csvs. Upload the csv to DAT. Take down A to B. Take it off DAT. It's up. It's off. Cancel stops whatever Jarvis is asking.
+Say "freight help" for the list, and "check Freight Signal" to test the link. Post A to B today. Post the load I copied. Delete, cover, change, shuffle, download, upload, carriers, outreach, auto rescue, undo. Cancel stops whatever Jarvis is asking.
+
+## Loads from TQL Load Manager | tql load manager desktop copy clipboard paste
+Jarvis Hands reads web pages, not desktop programs. In Load Manager, copy the load details, then say "post the load I copied". The text needs "Pickup:" and "Delivery:" lines. Once Load Manager is a website, open it and say "this is my load board".
 
 ## Where Freight Signal runs | freight signal website desktop url address tab not answering link connect
 Jarvis talks to the hosted Freight Signal page on the same site as Jarvis (your GitHub Pages address, /FREIGHT-SIGNAL/), in the same browser profile. A copy opened as a file on disk, or in another browser, cannot be reached. Freight Signal needs the version with the Jarvis link; reload its tab after updating.
