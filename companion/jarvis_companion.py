@@ -202,6 +202,33 @@ class Canva:
         return self.call("/designs", {"type": "type_and_asset", "design_type": {"type": "preset", "name": preset},
                                       "title": title[:255] or "Untitled"}).get("design", {})
 
+    PPTX = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+    def import_deck(self, title, raw):
+        """Turn a PowerPoint file JARVIS built into a real Canva design you can edit. Canva reads it in the background."""
+        if not isinstance(title, str) or not 0 < len(raw) <= MAX_BODY:
+            raise BadRequest("Nothing to import")
+        meta = json.dumps({"title_base64": base64.b64encode(title[:50].encode()).decode(), "mime_type": self.PPTX})
+        c = self.require()
+        with canva_lock:
+            if not c.get("refresh_token"):
+                raise BadRequest("Sign in to Canva first (Connect tab).")
+            if c.get("expires", 0) < time.time():
+                self.token({"grant_type": "refresh_token", "refresh_token": c["refresh_token"]})
+        head = {"Authorization": f"Bearer {c['access_token']}"}
+        job = fetch_json(f"{CANVA_API}/imports", raw, {**head, "Content-Type": "application/octet-stream", "Import-Metadata": meta}).get("job", {})
+        for _ in range(30):
+            if job.get("status") == "success":
+                designs = (job.get("result") or {}).get("designs") or []
+                if not designs:
+                    raise BadRequest("Canva finished but returned no design")
+                return {"title": designs[0].get("title") or title, "urls": designs[0].get("urls", {})}
+            if job.get("status") == "failed":
+                raise BadRequest(f"Canva couldn't import it: {(job.get('error') or {}).get('message') or 'unknown reason'}")
+            time.sleep(1.5)
+            job = fetch_json(f"{CANVA_API}/imports/{job.get('id', '')}", None, head).get("job", {})
+        raise BadRequest("Canva is still working on it. Check your Canva home page in a minute.")
+
 
 def save_config(cfg):
     CONFIG.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
@@ -764,6 +791,8 @@ class Handler(BaseHTTPRequestHandler):
             if name in ("stop", "resume"):
                 browser.stopped = name == "stop"
                 return self.json(200, {"ok": True})
+            if name == "files":
+                return self.json(200, browser.put_file(data.get("name"), data.get("b64")))
             if name == "logins/save":
                 browser.vault.add(data.get("name"), data.get("url"), data.get("username"), data.get("password"), browser.blocked)
                 return self.json(200, {"ok": True})
@@ -809,6 +838,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(200, {"url": canva.login_url()})
         if (method, path) == ("GET", "/api/canva/designs"):
             return self.json(200, {"designs": canva.designs(parse_qs(query).get("query", [""])[0])})
+        if (method, path) == ("POST", "/api/canva/import"):
+            if self.server.view_only:
+                return self.json(403, {"error": "The companion is in view-only mode"})
+            data = self.body_json()
+            try:
+                raw = base64.b64decode(str(data.get("b64") or ""), validate=True)
+            except ValueError:
+                raise BadRequest("That file wasn't readable") from None
+            return self.json(200, {"design": canva.import_deck(data.get("title"), raw)})
         if (method, path) == ("POST", "/api/canva/designs"):
             data = self.body_json()
             return self.json(200, {"design": canva.create(data.get("title"), data.get("preset"))})

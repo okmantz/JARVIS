@@ -1,5 +1,8 @@
 """JARVIS's own browser: a real Chromium on this computer, driven by the app, with saved logins.
 
+It sees every page through extension/pageagent.js (the same script the Chrome extension uses), so it handles
+tables, pop-ups, custom drop-downs, shadow DOM and frames on any site, not just ones it was built for.
+
 Needs:  pip install playwright keyring   then   playwright install chromium
 It keeps its own profile (~/.jarvis_browser), separate from your everyday browser, so sites stay signed in here.
 Passwords go into the operating system's credential store (Windows Credential Manager, macOS Keychain, Secret Service).
@@ -7,6 +10,7 @@ They are never sent back to the app, never written to a file and never shown to 
 """
 import base64
 import ipaddress
+import json
 import queue
 import re
 import socket
@@ -30,7 +34,8 @@ DOWNLOADS = Path.home() / "Downloads" / "JARVIS"
 # Sites whose terms forbid automated tools. JARVIS does not open them in the browser it drives, or keep their passwords.
 ALWAYS_BLOCKED = ("dat.com",)
 RISKY = re.compile(r"\b(buy|purchase|pay|order|checkout|send|delete|remove|submit|confirm|book|bid|accept|agree|apply|subscribe|"
-                   r"transfer|withdraw|post|publish|sign ?up|register|unsubscribe|cancel|download|export|trade|sell)\b", re.I)
+                   r"transfer|withdraw|post|publish|sign ?up|register|unsubscribe|cancel|download|export|trade|sell|share|invite|authorize|approve|"
+                   r"reply|forward|upload|place)\b", re.I)
 WIDTH, HEIGHT = 1200, 800
 
 
@@ -126,29 +131,19 @@ class Vault:
         return entry, password
 
 
-# Runs inside the page: numbers what can be used and reports it. Field values are never read for secrets.
-SNAPSHOT = """() => {
-  const seen = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none'; };
-  const label = e => (e.getAttribute('aria-label') || (e.labels && e.labels[0] && e.labels[0].innerText) || e.innerText || e.placeholder
-      || e.getAttribute('title') || e.name || (/^(submit|button)$/.test(e.type) ? e.value : '') || '').replace(/\\s+/g, ' ').trim().slice(0, 80);
-  document.querySelectorAll('[data-jv]').forEach(e => e.removeAttribute('data-jv'));
-  const all = [...document.querySelectorAll('a[href],button,input,textarea,select,[role=button],[role=link],[role=tab],[role=menuitem],[role=checkbox],[contenteditable=true],summary')]
-    .filter(e => e.type !== 'hidden' && seen(e)).slice(0, 120);
-  const elements = all.map((e, i) => { e.setAttribute('data-jv', i + 1); return { ref: i + 1, kind: e.tagName === 'INPUT' ? 'input:' + e.type : e.tagName.toLowerCase(), label: label(e) }; });
-  return { url: location.href, title: document.title, text: (document.body ? document.body.innerText : '').slice(0, 5000), elements };
-}"""
+PAGE_AGENT = Path(__file__).resolve().parent.parent / "extension" / "pageagent.js"
+MAX_FRAMES = 6
+STEP = 1000  # element numbers inside the Nth frame start at N * STEP
+SAFE_KEYS = ("Enter", "Tab", "Escape", "ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "PageDown", "PageUp", "Backspace", "Space", "Home", "End")
+NEEDS_YOU = re.compile(r"captcha|verify (that )?you are (a )?human|not a robot|verification code|security code|one-time|authenticator|"
+                       r"two-factor|2-step|check your (email|phone)|enter the code|texted you", re.I)
 
-# What a click or Enter would do, so the app can ask first.
-PROBE = """(e) => {
-  const text = (e.getAttribute('aria-label') || e.innerText || e.value || e.getAttribute('title') || '').replace(/\\s+/g, ' ').trim();
-  const form = e.form || e.closest('form');
-  const search = !!form && (form.getAttribute('role') === 'search' || !!form.querySelector('input[type=search], input[name=q]'));
-  const submits = !!form && !search && (e.type === 'submit' || (e.tagName === 'BUTTON' && !e.getAttribute('type')) || e.tagName === 'INPUT');
-  return { label: text.slice(0, 80), submits, download: e.hasAttribute('download') };
-}"""
 
-SECRET_FIELD = """e => e.type === 'password' || /cc-|card.?num|cvv|cvc|ssn|social.?sec|passw|one-time-code|otp|routing|account.?num/i
-  .test([e.autocomplete, e.name, e.id, e.getAttribute('aria-label'), e.placeholder].join(' '))"""
+def page_agent_source():
+    try:
+        return PAGE_AGENT.read_text(encoding="utf-8")
+    except OSError:
+        raise BrowserError("extension/pageagent.js is missing. Download the whole JARVIS repo again, not just the companion folder") from None
 
 
 class Browser:
@@ -160,6 +155,7 @@ class Browser:
         self.jobs, self.worker, self.lock = queue.Queue(), None, threading.Lock()
         self.stopped, self.download_until, self.saved = False, 0, []
         self.context = self.page = None
+        self.frames = {}  # the frames of the last look, by number
 
     @property
     def blocked(self):
@@ -167,7 +163,7 @@ class Browser:
 
     def status(self):
         return {"available": sync_playwright is not None, "logins": keyring is not None or self.vault.store is not None,
-                "running": self.context is not None, "stopped": self.stopped, "downloads": self.saved[-5:]}
+                "running": self.context is not None, "stopped": self.stopped, "downloads": self.saved[-5:], "pageagent": PAGE_AGENT.exists()}
 
     # ---- the worker thread ----
     def _run(self):
@@ -216,6 +212,7 @@ class Browser:
             except Exception:  # noqa: BLE001
                 self.context = pw.chromium.launch_persistent_context(str(self.profile), **options)
             self.context.set_default_timeout(15000)
+            self.context.add_init_script(page_agent_source())  # every page and frame gets the same eyes and hands
             self.context.route("**/*", self._route)
             self.context.on("page", self._adopt)
             self.context.on("close", lambda *_: setattr(self, "context", None))
@@ -260,12 +257,67 @@ class Browser:
         except Exception:  # noqa: BLE001 - busy pages never go idle
             pass
 
-    def _snapshot(self, pw):
+    # ---- seeing: the page agent, in every visible frame ----
+    def _agent(self, frame, op, args=None):
+        got = frame.evaluate("([o, a]) => window.__jv ? window.__jv.run(o, a) : { error: 'The page agent is not loaded on this page' }", [op, args or {}])
+        if isinstance(got, dict) and got.get("error"):
+            raise BrowserError(got["error"])
+        return got
+
+    def _frame_list(self, page):
+        frames = [page.main_frame]
+        for f in page.frames:
+            if f is page.main_frame or f.is_detached():
+                continue
+            try:
+                box = f.frame_element().bounding_box()
+            except Exception:  # noqa: BLE001
+                continue
+            if box and box["width"] >= 40 and box["height"] >= 30:
+                frames.append(f)
+            if len(frames) >= MAX_FRAMES:
+                break
+        return frames
+
+    def _look(self, page, query="", offset=0, limit=120):
+        look = self._agent(page.main_frame, "look", {"query": query, "offset": offset, "limit": limit})
+        self.frames = {0: page.main_frame}
+        for k, frame in enumerate(self._frame_list(page)[1:], 1):
+            try:
+                inner = self._agent(frame, "look", {"query": query, "limit": 60})
+            except Exception:  # noqa: BLE001 - a frame that is still loading or refuses scripts
+                continue
+            self.frames[k] = frame
+            look["elements"] += [{**e, "ref": k * STEP + e["ref"], "frame": k} for e in inner["elements"]]
+            look["total"] += inner["total"]
+            if inner.get("text"):
+                look["text"] = (look["text"] + f"\n[frame {k}] " + inner["text"])[:5000]
+            look["alerts"] = (look.get("alerts", []) + inner.get("alerts", []))[:4]
+        look["frames"] = len(self.frames)
+        return look
+
+    def _snapshot(self, pw, query="", offset=0):
         page = self._page(pw)
         self._settle(page)
         page = self._page(pw)
         self._recheck(page)
-        return page.evaluate(SNAPSHOT)
+        look = self._look(page, query, offset)
+        entry = self._saved_login_for(page.url)
+        if entry:
+            look["saved_login"] = entry
+        blob = " ".join([look.get("text", ""), " ".join(e.get("name", "") for e in look["elements"])])
+        if NEEDS_YOU.search(blob) and (re.search(r"captcha|robot|human", blob, re.I) or any(e.get("secret") or e.get("role") == "textbox" for e in look["elements"])):
+            look["needs_you"] = "A code or a CAPTCHA may be waiting. Those are yours: take over on the Browser screen, then ask me to carry on."
+        look["tabs"] = len([p for p in self.context.pages if not p.is_closed()])
+        return look
+
+    def _saved_login_for(self, url):
+        here = urlsplit(url)
+        origin = f"{here.scheme}://{here.netloc}".lower()
+        for name, entry in self.cfg.get("logins", {}).items():
+            if entry.get("origin") == origin:
+                return name
+        return None
 
     def _recheck(self, page):
         """A redirect skips the request filter, so the address actually reached is checked again before anything is read."""
@@ -277,66 +329,186 @@ class Browser:
             page.goto("about:blank")
             raise
 
-    def _element(self, page, ref):
-        if not isinstance(ref, int) or not 1 <= ref <= 500:
+    def _element(self, ref):
+        if not isinstance(ref, int) or not 1 <= ref <= 9 * STEP + 999:
             raise BrowserError("Pick an element number from the last look at the page")
-        found = page.query_selector(f'[data-jv="{ref}"]')
+        frame = self.frames.get(ref // STEP)
+        if frame is None or frame.is_detached():
+            raise BrowserError("That part of the page is gone. Look at the page again.")
+        found = frame.query_selector(f'[data-jv="{ref % STEP}"]')
         if not found:
+            # The page may have redrawn itself: ask the page agent to find the same control again.
             raise BrowserError("That element is gone. Look at the page again.")
-        return found
+        return frame, ref % STEP, found
 
     def _guard_stop(self):
         if self.stopped:
             raise BrowserError("The user pressed Stop")
 
+    def _approval(self, page, label):
+        return {"needs_approval": label or "this button", "host": host_of(page.url)}
+
     # ---- what the AI may do ----
     def act(self, op, data):
         self._guard_stop()
+        data = data or {}
 
         def job(pw):
             self._guard_stop()
             page = self._page(pw)
-            if op != "open":
+            if op not in ("open", "tabs", "switch_tab"):
                 self._recheck(page)
+            approved = bool(data.get("approved"))
+            extra = None
             if op == "open":
                 page.goto(check_url(data.get("url"), self.blocked, self.allow_private), wait_until="domcontentloaded", timeout=30000)
             elif op == "look":
-                pass
+                return self._snapshot(pw, str(data.get("query") or ""), int(data.get("offset") or 0))
+            elif op == "reload":
+                page.reload(wait_until="domcontentloaded")
             elif op == "back":
                 page.go_back()
+            elif op == "forward":
+                page.go_forward()
+            elif op == "tabs":
+                return {"tabs": [{"index": i, "title": p.title()[:80], "url": p.url, "current": p == self.page}
+                                 for i, p in enumerate(q for q in self.context.pages if not q.is_closed())]}
+            elif op == "switch_tab":
+                pages = [p for p in self.context.pages if not p.is_closed()]
+                index = data.get("index")
+                if not isinstance(index, int) or not 0 <= index < len(pages):
+                    raise BrowserError("There is no tab with that number")
+                self.page = pages[index]
+                self.page.bring_to_front()
+                self._recheck(self.page)
+            elif op == "close_tab":
+                if len([p for p in self.context.pages if not p.is_closed()]) > 1:
+                    page.close()
+                    self.page = None
+                self._page(pw)
+            elif op == "find":
+                return self._frame_find(page, data)
+            elif op == "extract":
+                return self._agent(page.main_frame, "extract", {k: v for k, v in data.items() if k in ("what", "limit")})
+            elif op in ("dismiss", "wait", "fill_form"):
+                if op != "dismiss":
+                    self._look(page, limit=1)  # number the fields the request refers to
+                extra = self._agent(page.main_frame, op, {k: v for k, v in data.items() if k in ("text", "gone", "ms", "fields")})
             elif op == "scroll":
-                page.mouse.wheel(0, -HEIGHT * 0.85 if data.get("dir") == "up" else HEIGHT * 0.85)
-            elif op == "click":
-                el = self._element(page, data.get("ref"))
-                info = el.evaluate(PROBE)
-                if data.get("approved") and (info["download"] or RISKY.search(info["label"])):
-                    self.download_until = time.time() + 30
-                elif RISKY.search(info["label"]) or info["submits"]:
-                    return {"needs_approval": info["label"] or "this button", "host": host_of(page.url)}
-                el.click()
-            elif op in ("type", "select"):
-                el = self._element(page, data.get("ref"))
-                if el.evaluate(SECRET_FIELD):
-                    raise BrowserError("That is a password or card box. Use a saved login, or type it yourself on the Browser screen.")
-                if op == "select":
-                    el.select_option(label=str(data.get("value", "")))
-                else:
-                    el.fill(str(data.get("text", ""))[:5000])
+                direction = data.get("dir") if data.get("dir") in ("up", "down", "top", "bottom") else "down"
+                self._look(page, limit=1)
+                extra = self._agent(page.main_frame, "scroll", {"dir": direction})
             elif op == "press":
                 key = data.get("key")
-                if key not in ("Enter", "Tab", "Escape", "ArrowDown", "ArrowUp", "PageDown", "PageUp"):
+                if key not in SAFE_KEYS:
                     raise BrowserError("Unknown key")
-                if key == "Enter" and not data.get("approved"):
-                    el = page.evaluate_handle("document.activeElement").as_element()
-                    info = el.evaluate(PROBE) if el else None
+                if key == "Enter" and not approved:
+                    info = self._inspect_handle(page, page.evaluate_handle("document.activeElement").as_element())
                     if info and info["submits"]:
-                        return {"needs_approval": "submit this form", "host": host_of(page.url)}
+                        return self._approval(page, "submit this form")
                 page.keyboard.press(key)
+            elif op == "upload":
+                _, _, el = self._element(data.get("ref"))
+                el.set_input_files(self._outgoing(data.get("name")))
             else:
-                raise BrowserError("Unknown browser action")
-            return self._snapshot(pw)
+                frame, local, el = self._element(data.get("ref"))
+                wait = self._act_on(page, frame, local, el, op, data, approved)
+                if wait:
+                    return wait
+            snap = self._snapshot(pw)
+            if extra:
+                snap["result"] = extra
+            return snap
 
         return self.call(job)
+
+    def _frame_find(self, page, data):
+        self._look(page, limit=1)  # number everything first, in every frame
+        out = []
+        for k, frame in self.frames.items():
+            try:
+                for m in self._agent(frame, "find", {"text": data.get("text", ""), "role": data.get("role", ""), "within": data.get("within", ""), "limit": 8})["matches"]:
+                    out.append({**m, "ref": k * STEP + m["ref"]})
+            except BrowserError:
+                continue
+        out.sort(key=lambda m: -m.get("score", 0))
+        return {"matches": out[:8]}
+
+    def _inspect_handle(self, page, el):
+        if not el:
+            return None
+        try:
+            return el.evaluate("""e => { const f = e.form || e.closest('form'); if (!f) return { submits: false };
+              const search = f.getAttribute('role') === 'search' || !!f.querySelector('input[type=search], input[name=q]');
+              return { submits: !search && (e.type === 'submit' || (e.tagName === 'BUTTON' && !e.getAttribute('type')) || e.tagName === 'INPUT') }; }""")
+        except Exception:  # noqa: BLE001
+            return None
+
+    def _act_on(self, page, frame, local, el, op, data, approved):
+        """Click, type, choose, tick or hover. Returns an approval request when a person has to say yes first."""
+        info = self._agent(frame, "inspect", {"ref": local})
+        if info.get("secret") and op != "hover":
+            raise BrowserError("That is a password or card box. Use a saved login, or type it yourself on the Browser screen.")
+        if op == "click":
+            risky = bool(RISKY.search(info["label"] or "")) or info["download"] or info["submits"]
+            if risky and not approved:
+                return self._approval(page, info["label"])
+            if approved and (info["download"] or RISKY.search(info["label"] or "")):
+                self.download_until = time.time() + 30
+            try:
+                el.scroll_into_view_if_needed(timeout=3000)
+                el.click(timeout=8000, button="right" if data.get("right") else "left", click_count=2 if data.get("double") else 1)
+            except Exception as exc:  # noqa: BLE001
+                if "intercepts pointer events" in str(exc):
+                    raise BrowserError("Something is on top of that. Dismiss the pop-up or banner first (browser_dismiss).") from None
+                raise
+        elif op == "hover":
+            el.hover(timeout=8000)
+        elif op == "type":
+            if data.get("submit") and not approved:
+                inside = self._inspect_handle(page, el)
+                if inside and inside["submits"]:
+                    return self._approval(page, "submit this form")
+            text = str(data.get("text", ""))[:5000]
+            if info.get("role") == "combobox" or data.get("slow"):
+                el.fill("")
+                el.press_sequentially(text[:200], delay=15)
+            else:
+                el.fill(text)
+            if data.get("submit"):
+                el.press("Enter")
+        elif op == "select":
+            if el.evaluate("e => e.tagName") == "SELECT":
+                try:
+                    el.select_option(label=str(data.get("value", "")))
+                    return None
+                except Exception:  # noqa: BLE001 - a looser match: the page agent picks the nearest option
+                    pass
+            self._agent(frame, "select", {"ref": local, "value": str(data.get("value", ""))})
+        elif op == "check":
+            self._agent(frame, "check", {"ref": local, "checked": data.get("checked", True) is not False})
+        else:
+            raise BrowserError("Unknown browser action")
+        return None
+
+    def _outgoing(self, name):
+        """Files JARVIS may hand to a web page: only what it saved itself in Downloads/JARVIS/outgoing."""
+        folder = (DOWNLOADS / "outgoing").resolve()
+        target = (folder / Path(str(name or "")).name).resolve()
+        if folder not in target.parents or not target.is_file():
+            raise BrowserError("There is no such file in Downloads/JARVIS/outgoing")
+        return str(target)
+
+    def put_file(self, name, b64):
+        """The app hands over a file it made (a deck, a CSV) so it can be uploaded on a website."""
+        raw = base64.b64decode(b64 or "", validate=True)
+        if not 0 < len(raw) <= 1_400_000:
+            raise BrowserError("That file is empty or over 1.4 MB")
+        folder = DOWNLOADS / "outgoing"
+        folder.mkdir(parents=True, exist_ok=True)
+        clean = re.sub(r"[^\w. -]", "_", Path(str(name or "file")).name).lstrip(".") or "file"
+        (folder / clean).write_bytes(raw)
+        return {"name": clean}
 
     def login(self, name):
         self._guard_stop()
@@ -356,6 +528,10 @@ class Browser:
                                        "or save the login with that page's address.")
 
             same_site(page.url)
+            try:  # a cookie banner is often on top of the form
+                self._agent(page.main_frame, "dismiss")
+            except BrowserError:
+                pass
             user = page.locator('input[autocomplete=username]:visible, input[type=email]:visible, input[name*=user i]:visible, '
                                 'input[name*=email i]:visible, input[id*=user i]:visible, input[type=text]:visible').first
             secret = page.locator("input[type=password]:visible").first
@@ -371,7 +547,7 @@ class Browser:
             secret.press("Enter")
             self._settle(page)
             shot = self._snapshot(pw)
-            shot["signed_in"] = not any(e["kind"] == "input:password" for e in shot["elements"])
+            shot["signed_in"] = not any(e.get("secret") for e in shot["elements"])
             return shot
 
         return self.call(job)
