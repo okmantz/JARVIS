@@ -122,3 +122,27 @@ test('delete all asks even with one load, and undo belongs to the last thing you
   assert.equal(await r.say('undo'), null);
   assert.match(await r.say("delete everything on James Poll's board"), /Delete 1 load .*“delete them”/);
 });
+
+test('Freight Signal fields work with no load named and no earlier load', () => {
+  let c = interpret('change the target rate to 800');
+  assert.equal(c.op, 'update'); assert.equal(c.field, 'rate'); assert.equal(c.value, 800);
+  c = interpret('change the equipment to a sprinter van');
+  assert.equal(c.field, 'equip'); assert.equal(c.value, 'SV'); assert.equal(c.about.trim().replace(/\s+/g, ' '), 'the');
+});
+
+test('rates on named postings: A-C and C-A', () => {
+  const c = interpret('add $2600 rate to A-C and C-A of madera ca to reno nv');
+  assert.equal(c.op, 'rates'); assert.deepEqual(c.labels, ['A-C', 'C-A']); assert.equal(c.value, 2600); assert.equal(c.about, 'madera ca to reno nv');
+  assert.equal(interpret('put 2500 rate on posting see a of madera to reno').labels.join(), 'C-A');
+  const x = interpret('clear the rate on posting b c of madera to reno');
+  assert.equal(x.clear, true); assert.deepEqual(x.labels, ['B-C']);
+});
+
+test('screen commands only mean Freight Signal when you say so or are already there', () => {
+  assert.equal(interpret('scroll down'), null);
+  assert.equal(interpret('scroll down', { inFreight: true }).op, 'scroll');
+  assert.equal(interpret('switch to dark mode in freight signal').look.mode, 'dark');
+  assert.equal(interpret('change the theme to dark'), null);
+  assert.equal(interpret('sort by pickup date on freight signal').view.sortBy, 'pickup');
+  assert.equal(interpret('download paul dotolo\'s board').broker, 'paul dotolo');
+});

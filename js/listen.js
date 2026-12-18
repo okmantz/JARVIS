@@ -1,15 +1,31 @@
 // The thinking behind listening: wake word, pauses, and mishearings. Pure text functions, no browser APIs.
 
-// Browsers rarely spell "Jarvis" the same way twice.
-const NAMES = 'jarvis|jarvas|jarves|jarvus|jarvi|jervis|jervas|javis|jarviss|jarbis|garvis|travis|charvis|jarvey|jar vis|jarv';
-const WAKE = new RegExp(`(?:^|\\b)(?:(?:hey|hi|ok|okay|yo)[ ,]+)?(?:${NAMES})(?:'s)?\\b[ ,.!?:]*`, 'i');
+// Browsers rarely spell "Jarvis" the same way twice, and the first sound is often clipped when listening restarts ("arvis").
+const NAMES = new Set('jarvis jarvas jarves jarvus jarvi jervis jervas javis jarviss jarbis garvis travis charvis jarvey jarv jarves jervais gervais gervas jarvice jarvist jarvie jarvez jarvys jarviz arvis arvas ervis harvis yarvis'.split(' '));
+// Same sound, other spellings: a j/g/ch/y/d start (or none, when clipped), an "ar/er" vowel, v (or b/f), and an s/z ending.
+const NAME_SHAPE = /^(?:j|g|ch|y|d|dj|gh)?[aeiou]{1,2}r{1,2}[vbf][aeiouy]{1,2}(?:[sz]{1,2}|ce|se)$/;
+// Two words that sound like one: "jar vis", "char vis", "jar this".
+const SPLIT_A = /^(?:jar|jer|jarv|jarr|char|gar|ger|yar|dar|jarve)$/, SPLIT_B = /^(?:vis|vas|vus|ves|viss|vice|bis|is)$/;
+const HEY = new Set(['hey', 'hi', 'ok', 'okay', 'yo', 'hay', 'hello', 'eh']);
+export const isName = w => { const t = String(w || '').toLowerCase().replace(/'s?$/, ''); return NAMES.has(t) || NAME_SHAPE.test(t); };
 
 /** Finds the wake word. Returns { rest } with whatever followed it (or preceded it, as in "what time is it, Jarvis"). */
 export function findWake(text) {
-  const m = String(text || '').match(WAKE);
-  if (!m) return null;
-  const after = text.slice(m.index + m[0].length).trim();
-  const before = text.slice(0, m.index).trim();
+  text = String(text || '');
+  const toks = [...text.matchAll(/[A-Za-z][A-Za-z']*/g)].map(m => ({ w: m[0].toLowerCase().replace(/'s?$/, ''), start: m.index, end: m.index + m[0].length }));
+  let at = -1, span = 1;
+  for (let i = 0; i < toks.length && at < 0; i++) {
+    const t = toks[i], n = toks[i + 1];
+    if (isName(t.w)) { at = i; span = 1; }
+    else if (n && SPLIT_A.test(t.w) && SPLIT_B.test(n.w) && /^[ ,]*$/.test(text.slice(t.end, n.start)) && (n.w !== 'is' || t.w === 'jarv')) { at = i; span = 2; }
+  }
+  if (at < 0) return null;
+  let start = toks[at].start;
+  const prev = toks[at - 1];
+  if (prev && (HEY.has(prev.w) || (at === 1 && prev.w === 'a')) && /^[ ,]*$/.test(text.slice(prev.end, start))) start = prev.start;
+  const end = toks[at + span - 1].end;
+  const after = text.slice(end).replace(/^[ ,.!?:]+/, '').trim();
+  const before = text.slice(0, start).trim();
   return { rest: after || (/^(?:what|who|when|where|why|how|can|could|would|will|is|are|do|does|did|play|open|show|tell|set|remind|add|create|make|stop|pause)\b/i.test(before) ? before.replace(/[ ,]+$/, '') : '') };
 }
 export const stripWake = text => { const w = findWake(text); return w ? w.rest : String(text || '').trim(); };
@@ -50,6 +66,13 @@ const ALWAYS = [
   [/\b(?:git hub|get hub)\b/gi, 'GitHub'], [/\byou tube\b/gi, 'YouTube'], [/\bgee ?mail\b|\bg mail\b/gi, 'Gmail'],
   [/\bpine ?script\b/gi, 'Pine Script'], [/\btrading ?view\b/gi, 'TradingView'], [/\btail scale\b/gi, 'Tailscale'],
   [/\bkal ?shee\b|\bcall she\b(?= (?:market|bot|bet))/gi, 'Kalshi'], [/\bt ?58\b|\btea fifty ?eight\b/gi, 'T58'],
+  // Freight words
+  [/\bsee ?(?:s|ess|ass|as) ?(?:v|vee)'?s\b/gi, 'CSVs'], [/\bsee ?(?:s|ess|ass|as) ?(?:v|vee)\b/gi, 'CSV'],
+  [/\bdee ?ay ?tee\b|\bd\.? ?a\.? ?t\.?(?= |$)/gi, 'DAT'], [/\bt\.? ?q\.? ?l\.?(?= |$)|\btea queue el\b/gi, 'TQL'],
+  // "posting" is the word that gets heard as "post it": after "this / the / each / every / a ..." nobody means "post it"
+  [/\b(this|that|the|these|those|each|every|all|first|second|third|fourth|fifth|last|other|which)\s+(?:post[ -]?its?|post in|post ?ing it)\b/gi, (m, d) => `${d} posting`],
+  [/\b(all|the|these|those|every|both|nine|9|three|3|other)\s+(?:post[ -]?ins|post ings|post inks?|post ends)\b/gi, (m, d) => `${d} postings`],
+  [/\bsprint (?:her|er)\b/gi, 'sprinter'], [/\b(?:reefa|reaper)\b(?= (?:load|van|trailer|truck|posting))/gi, 'reefer'],
 ];
 const TOOL = '(?:open|ask|launch|use|connect|connect to|go to|talk to|log ?in to|sign ?in to|pull up|switch to)';
 const CONTEXT = [
@@ -99,7 +122,10 @@ export function bestGuess(alternatives, vocabulary = []) {
   });
   return best;
 }
-export const VOCABULARY = ['Jarvis', 'ChatGPT', 'Claude', 'Gemini', 'Ollama', 'GitHub', 'Gmail', 'YouTube', 'Notion', 'Canva', 'Slack', 'Discord', 'Telegram', 'Todoist', 'Tailscale',
+export const FREIGHT_WORDS = ['posting', 'postings', 'freight', 'signal', 'load', 'loads', 'lane', 'board', 'broker', 'carrier', 'carriers', 'outreach', 'rescue', 'reshuffle', 'shuffle',
+  'covered', 'cover', 'reefer', 'sprinter', 'flatbed', 'stepdeck', 'pickup', 'delivery', 'equipment', 'target', 'rate', 'weight', 'csv', 'dat', 'download', 'upload', 'matrix', 'ratevew',
+  'delete', 'undo', 'scroll', 'sidebar', 'background', 'theme', 'details', 'copy', 'tql', 'ronald', 'connor', 'paul', 'james'];
+export const VOCABULARY = [...FREIGHT_WORDS, 'Jarvis', 'ChatGPT', 'Claude', 'Gemini', 'Ollama', 'GitHub', 'Gmail', 'YouTube', 'Notion', 'Canva', 'Slack', 'Discord', 'Telegram', 'Todoist', 'Tailscale',
   'Rhythm', 'Foodie', 'Pilot', 'Eden', 'Lingua', 'Sovereign', 'TradingView', 'Pine', 'Kalshi', 'remind', 'schedule', 'calendar', 'research', 'business', 'funnel', 'website', 'playlist', 'email', 'draft'];
 
 // Without the wake word, only act on speech that is plainly aimed at an assistant.

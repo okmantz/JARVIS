@@ -51,3 +51,18 @@ Jarvis talks to the hosted Freight Signal page on the same site as Jarvis (your 
 
 ## In-app browser | jarvis browser login sign in website automate task password saved credentials
 The Browser screen is a separate browser that Jarvis drives on your computer through the companion. Ask a connected AI that can use tools to do a task on a website. Logins are saved in your computer's password store and typed only on the exact site you saved; the AI sees the login's name, never the password. Jarvis asks before anything that buys, sends, deletes or submits. Do CAPTCHAs and texted codes yourself on the Browser screen. It will not open DAT.
+
+## Typing a lane into Freight Signal | post lane typed paste box madera reno city state
+Say "post Madera CA to Reno NV" and Jarvis types it into Freight Signal's "Paste load data here" box, which already reads lanes like "madera ca to reno nv". It then asks the weight and the rate, and adds the load with its postings. State-only lanes such as "Texas to California" need real load details: Jarvis searches your load board page (with the Hands extension), or uses what you copied. Add "for Paul's board" to post it on another broker's tab.
+
+## Rates and fields | freight signal target rate equipment pickup delivery weight per posting a-c c-a
+"Change the target rate to 800", "make it a sprinter van", "move pickup to tomorrow 8am", "change the weight to 42,000". Postings are named A-A through C-C. "Add $2600 rate to A-C and C-A of Madera CA to Reno NV" puts a DAT rate on only those postings; "clear the rate on posting B-C" removes it. Postings without a rate still go to DAT without one. "Mark it covered at 750", "copy the details", "shuffle the postings", "start auto rescue", "start carrier outreach", "find carriers in that area".
+
+## Moving around Freight Signal | freight signal scroll navigate sidebar page dark mode light background icon theme click
+Say "freight signal" in the command (or keep working in it, or switch to another tab) and Jarvis can: open any sidebar page, scroll up, down, to the top or bottom, switch dark or light mode, change the background, theme, accent, profile icon, animations, sidebar size and text size, sort by pickup date, search or filter the board, collapse or expand all loads, and click a visible button or menu item by its name ("click Download all"). It never presses delete, remove, wipe, sign out or send buttons that way: use the named commands for those. Without "freight signal" or being in it, "scroll down" and "dark mode" still mean Jarvis itself.
+
+## DAT | dat upload csv bulk take down postings website
+DAT is a website. Its terms forbid automated tools, so Jarvis never reads or clicks DAT. Jarvis downloads the CSV (all postings, one load, or one broker's board), opens DAT, and you drop the file into bulk upload and say "it's up". To take postings down, Jarvis lists them and opens DAT, and you delete them there.
+
+## Updating | freight signal jarvis update version hard refresh
+New commands need both apps updated: upload the new files to both GitHub repos, then hard-refresh each tab (Ctrl+Shift+R). An older Freight Signal says it is too old for the new commands.

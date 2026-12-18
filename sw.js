@@ -1,5 +1,5 @@
 // Network first, so a new commit shows up right away; cache is only the offline fallback.
-const CACHE = 'jarvis-v13';
+const CACHE = 'jarvis-v14';
 const FILES = ['./', 'index.html', 'css/styles.css', 'manifest.webmanifest', 'icons/icon-192.png',
   ...['sora-latin-wght-normal', 'michroma-latin-400-normal'].map(n => `assets/fonts/${n}.woff2`),
   ...['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'].map(n => `assets/avatars/${n}.webp`),

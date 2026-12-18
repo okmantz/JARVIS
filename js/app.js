@@ -444,7 +444,7 @@ const NEEDS_NAME = new Set(['browse', 'browse_continue', 'tab_click', 'tab_type'
 voice.init({
   understands: t => { const p = parse(t); return !!p && !NEEDS_NAME.has(p.intent) && !/\b(?:delete|remove|erase|send|post|pay|buy|clear)\b/i.test(t); },
   hearing: () => { pulse(1.1); },
-  command, expects: t => freight.expects(t), state: chrome, interim: statusLine, caption, word: pulse,
+  command, expects: t => freight.expects(t), words: () => freight.words(), state: chrome, interim: statusLine, caption, word: pulse,
   heard: () => pulse(.55 + Math.random() * .3),
   awake: () => { chime(state.settings.chime); pulse(1.2); statusLine('Yes?'); hands.emit({ type: 'status', text: 'Yes?' }); },
   error: m => { toast(m); chrome(); },

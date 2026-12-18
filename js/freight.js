@@ -30,12 +30,17 @@ const HELP = [
   'Download the CSV for Paul Dotolo’s board · Upload it to DAT',
   'Shuffle the postings · Start carrier outreach · Start auto rescue up to 900',
   'Find carriers in that area · Call list · Truck check · Open rate view',
+  'Add $2600 rate to A-C and C-A of Madera CA to Reno NV · Change the target rate to 800 · Make it a sprinter van',
+  'Post Madera CA to Reno NV for Paul’s board · Copy the details · Scroll down in Freight Signal',
+  'Dark mode in Freight Signal · Click Download all · Sort by pickup date · Collapse all loads',
   'Show Paul’s board · Open the cover log · How many covers today',
 ];
 
-export function createFreight({ fs, hands, settings, download, clipboard = null, copy = null, open: openPage = null, now = () => new Date(), progress = () => {} }) {
+export function createFreight({ fs, hands, settings, download, clipboard = null, copy = null, open: openPage = null, now = () => new Date(), progress = () => {}, away = () => false }) {
   let undoAt = 0;
-  const CHANGES = new Set(['delete', 'cover', 'deletePosting', 'update', 'reprice', 'confirmTarget', 'datAvg', 'matrix', 'reshuffle', 'rescue', 'add']);
+  let fsAt = 0; // when a Freight Signal command last worked: screen commands (scroll, dark mode, click) then mean that app
+  const inFreight = () => away() || (fsAt > 0 && +now() - fsAt < LIFETIME);
+  const CHANGES = new Set(['delete', 'cover', 'deletePosting', 'update', 'reprice', 'confirmTarget', 'datAvg', 'matrix', 'reshuffle', 'rescue', 'add', 'rates']);
   const bridge = fs;
   fs = { ...bridge, call: async (op, args) => { const r = await bridge.call(op, args); if (CHANGES.has(op) && r?.ok !== false) undoAt = +now(); return r; } };
 
@@ -50,7 +55,7 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
   /* ---------- finding the load ---------- */
   async function post(lane, text) {
     const want = { from: lane.from, to: lane.to, date: lane.date || fmtDate(now()) };
-    const data = { want, weight: lane.weight, rate: lane.rate, noRate: lane.noRate };
+    const data = { want, weight: lane.weight, rate: lane.rate, noRate: lane.noRate, broker: lane.broker };
     if (hands.available() && cfg().boardUrl) {
       progress('Searching the load board…');
       const found = await hands.call('rows', { url: cfg().boardUrl, lanes: [[want.from, want.to]], date: want.date });
@@ -60,6 +65,7 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
         return ask('pick', { ...data, tab: found.id, rows }, `I see ${found.rows.length} loads from ${want.from.name} to ${want.to.name}. Which one? Say first, second and so on.`, { list: rows.map((r, i) => `${i + 1}. ${r.text.slice(0, 160)}`) });
       }
       return (await fromClipboard(data)) || (await alreadyOnBoard(want, lane.date))
+        || asTyped(data, `I didn’t find a ${want.from.name} to ${want.to.name} load for ${want.date} on the load board page, so I used the lane as you said it.`)
         || needDetails(data, `I don’t see a ${want.from.name} to ${want.to.name} load for ${want.date} on the load board page.`);
     }
     // TQL Load Manager on the desktop: copy the load there and the clipboard has it.
@@ -67,8 +73,17 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
     if (copied) return copied;
     const there = await alreadyOnBoard(want, lane.date);
     if (there) return there;
+    // Nothing to search and nothing copied: Freight Signal reads "madera ca to reno nv" by itself, so type that into its paste box.
+    const typed = await asTyped(data, '');
+    if (typed) return typed;
     const why = !hands.available() ? 'I can’t search your load board without the JARVIS Hands extension. Copy the load and say “post the load I copied”.' : 'I don’t know which page is your load board yet: open it and say “this is my load board”, or copy the load and say “post the load I copied”.';
     return needDetails(data, why, text);
+  }
+  /** City-level lanes ("Madera CA to Reno NV") go to Freight Signal's paste box as typed. State-only lanes need real load details. */
+  function asTyped(data, note) {
+    const { from, to, date } = data.want;
+    if (!(from.city && to.city)) return null;
+    return read({ ...data, pre: note ? [note] : [] }, `${from.city} ${from.state} to ${to.city} ${to.state} ${date}`.trim());
   }
   /** Load details sitting on the clipboard that match the lane asked for. */
   async function fromClipboard(data) {
@@ -113,12 +128,13 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
   /* ---------- the questions ---------- */
   async function read(data, text) {
     progress('Reading it in Freight Signal…');
+    try { await fs.call('typeLoad', { text }); } catch { /* an older Freight Signal, or no tab to type in: reading still works */ }
     const { loads } = await fs.call('read', { text });
     if (!loads.length) return needDetails(data, 'Freight Signal couldn’t read that as a load.');
     if (loads.length > 1) return done('That is more than one load. Paste them on the Freight Signal load board, or give me one at a time.');
     const load = loads[0];
     if (load.missing?.length) return needDetails(data, `The load is missing ${load.missing.join(', ')}.`);
-    const f = load.fields, notes = [];
+    const f = load.fields, notes = [...(data.pre || [])];
     if (data.want?.date && f.pickupEarliest && takeDate(f.pickupEarliest, now())[0] !== data.want.date) notes.push(`Note: it picks up ${f.pickupEarliest}, not ${data.want.date}.`);
     return next({ ...data, fields: f, quick: load.quick, notes, warnings: load.warnings });
   }
@@ -136,15 +152,16 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
   async function add(data, force = false) {
     progress('Adding it to Freight Signal…');
     const changed = data.weight && data.weight !== +data.fields.weight;
-    const r = await fs.call('add', { fields: data.fields, weight: data.weight || undefined, rate: data.rate || undefined, noRate: data.noRate, force, rebuildDetails: data.quick && changed });
+    const r = await fs.call('add', { fields: data.fields, weight: data.weight || undefined, rate: data.rate || undefined, noRate: data.noRate, force, broker: data.broker || undefined, rebuildDetails: data.quick && changed });
     if (r.duplicate) return ask('duplicate', data, `${r.error} Say “post it anyway” or “cancel”.`);
     if (!r.ok) return done(r.error);
+    try { await fs.call('typeLoad', { text: '', clear: true }); } catch { /* nothing to clear */ }
     last = { id: r.load.id, title: `${r.load.originCity}, ${r.load.originState} to ${r.load.destCity}, ${r.load.destState}` };
     const file = await fs.call('export', { ids: [r.load.id] });
     if (!file.ok) return done(`Added to Freight Signal, but the CSV failed: ${file.error}`);
     last.file = file;
     const trouble = [r.note, ...file.problems.slice(0, 3)].filter(Boolean);
-    return ask('upload', { file, id: r.load.id }, `Added ${last.title} with ${r.matrix} posting${r.matrix > 1 ? 's' : ''}. The DAT file is ready. Say “upload it to DAT” or “download it”.`, { list: trouble });
+    return ask('upload', { file, id: r.load.id }, `Added ${last.title}${data.broker ? ` to ${data.broker}’s board` : ''} with ${r.matrix} posting${r.matrix > 1 ? 's' : ''}. The DAT file is ready. Say “upload it to DAT” or “download it”.`, { list: trouble });
   }
 
   /* ---------- DAT ---------- */
@@ -261,10 +278,18 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
   const names = loads => (loads.length === 1 ? loads[0].title : `${loads.length} loads`);
   const linkTo = (name, url) => (url ? [{ name, url }] : []);
   async function visit(url) { if (!url) return false; try { if (openPage && openPage(url)) return true; if (hands.available()) { await hands.call('open', { url }); return true; } } catch { /* the link is still offered */ } return false; }
+  /** Screen commands need the new Freight Signal; say so plainly if it is still the old one. */
+  async function screen(op, args) {
+    try { return await fs.call(op, args); } catch (e) {
+      if (/unknown|not supported|know that/i.test(e.message)) return { ok: false, error: 'This Freight Signal is too old for that. Upload the new Freight Signal files to GitHub and hard-refresh it (Ctrl+Shift+R).' };
+      return { ok: false, error: e.message };
+    }
+  }
   async function show(args) { try { return (await fs.call('show', args)).ok !== false; } catch { return false; } }
 
   async function command(cmd, named) {
     const { op } = cmd;
+    fsAt = +now();
     if (op === 'help') return done('Here is what I can do on Freight Signal.', { list: HELP });
     if (op === 'check') {
       const b = await fs.call('board');
@@ -279,8 +304,20 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
     if (op === 'laneScan') { const r = await fs.call('laneScan'); return done(`Lane scan drafted ${r.created} e-mail${r.created === 1 ? '' : 's'}. Nothing was sent; they are in Drafts.`); }
     if (op === 'addBroker') { const r = await fs.call('addBroker', { name: cmd.name }); return done(r.ok ? `Added a board for ${cmd.name}.` : r.error); }
     if (op === 'page') { return done(await show({ page: cmd.page }) ? 'It’s up on Freight Signal.' : 'Open Freight Signal in a tab so I can show you.'); }
+    if (op === 'scroll') { const r = await screen('scroll', { dir: cmd.dir, pages: cmd.pages, to: cmd.to, text: cmd.text }); return done(r.ok === false ? r.error : 'Scrolled.'); }
+    if (op === 'appearance') { const r = await screen('appearance', cmd.look); return done(r.ok === false ? r.error : (r.said || 'Done.'), { list: r.note ? [r.note] : [] }); }
+    if (op === 'view') { const r = await screen('view', cmd.view); return done(r.ok === false ? r.error : (r.said || 'Done.')); }
+    if (op === 'setting') { const r = await fs.call('setting', { key: cmd.key, value: cmd.value }); return done(r.ok === false ? r.error : (r.said || 'Changed that setting.')); }
+    if (op === 'click') {
+      const r = await screen('click', { text: cmd.text });
+      if (r.ok === false) return done(r.error, { list: (r.options || []).slice(0, 12) });
+      return done(`Clicked ${r.clicked || cmd.text}.`);
+    }
+    if (op === 'fill') { const r = await screen('fill', { label: cmd.label, value: cmd.value }); return done(r.ok === false ? r.error : `Typed it into ${r.filled || cmd.label}.`); }
+    if (op === 'csv' && cmd.broker && !cmd.about) cmd = { ...cmd, about: `${cmd.broker} board` };
 
     const board = await fs.call('board');
+    known = [...(board.brokers || []), ...board.loads.flatMap(l => [l.originCity, l.destCity])].filter(Boolean);
     let found = findLoads(cmd.about, board, last?.id);
     if (cmd.brokerOnly || (op === 'show' && found.how === 'broker')) {
       if (found.how !== 'broker') return null;
@@ -331,6 +368,14 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
       if (!one) return ask('choose', { cmd, named, loads: loads.slice(0, 6) }, 'Which one was covered?', { list: loads.slice(0, 6).map(line) });
       if (!named) return ask('cover', { load, cmd }, `Mark ${load.title} covered${cmd.rate ? ` at ${money(cmd.rate)}` : ''}? Say “yes, mark it”.`);
       return remove(load, 'cover', cmd.rate, cmd.carrier);
+    }
+    if (op === 'rates') {
+      if (!one) return ask('choose', { cmd, named, loads: loads.slice(0, 6) }, 'Which load?', { list: loads.slice(0, 6).map(line) });
+      const r = await fs.call('rates', { id, labels: cmd.labels, rate: cmd.clear ? undefined : cmd.value, clear: cmd.clear || undefined });
+      if (r.ok === false) return done(r.error);
+      const what = cmd.clear ? `Cleared the rate on ${cmd.labels.join(' and ')}` : `Set ${money(cmd.value)} on ${cmd.labels.join(' and ')}`;
+      const miss = r.missing?.length ? ` (no posting ${r.missing.join(', ')})` : '';
+      return refreshed(loads, `${what} for ${load.title}${miss}.${r.note ? ` ${r.note}` : ''}`, [], load.posted);
     }
     if (op === 'update' || op === 'reprice' || op === 'confirmTarget' || op === 'datAvg') return change(cmd, loads);
     if (op === 'reshuffle' || op === 'matrix') {
@@ -391,7 +436,8 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
         const hit = findLoads(value, b).broker;
         if (hit == null) return done(`I don’t have a broker called ${value}. Say “add a broker ${value}” first.`);
         [args, said] = [{ broker: hit }, `broker ${hit || 'unassigned'}`];
-      } else [args, said] = [{ [field]: value }, field === 'note' ? `note “${value}”` : `${field === 'equip' ? 'equipment' : field} ${value}`];
+      } else if (field === 'equip' && cmd.text) [args, said] = [{ equipText: cmd.text }, `equipment ${cmd.text}`];
+      else [args, said] = [{ [field]: value }, field === 'note' ? `note “${value}”` : `${field === 'equip' ? 'equipment' : field} ${value}`];
     }
     const name = op === 'reprice' ? 'reprice' : op === 'confirmTarget' ? 'confirmTarget' : op === 'datAvg' ? 'datAvg' : 'update';
     const extra = op === 'reprice' ? { step: cmd.step } : op === 'datAvg' ? { rate: value } : args;
@@ -453,9 +499,9 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
     }
     if (/^(?:stop changing (?:the )?weights?|ask me (?:about )?the weight)$/i.test(t)) { settings.set({ weight: 0 }); return done('I’ll ask about the weight again.'); }
 
-    let cmd = !looksLikeLoad(t) && interpret(t, { hasLast: !!(last?.id || last?.undo), now: now() });
+    let cmd = !looksLikeLoad(t) && interpret(t, { hasLast: !!(last?.id || last?.undo), now: now(), inFreight: inFreight() });
     if (cmd?.op === 'undo' && !(now() - undoAt < 600000)) cmd = null;
-    if (cmd) { const r = await command(cmd, named); if (r) return r; }
+    if (cmd) { const r = await command(cmd, named); if (r) { fsAt = +now(); return r; } }
 
     if (/^(?:upload|put|send) (?:the |my |all (?:the )?)?(?:dat )?(?:csvs?|files?|loads|postings)(?: (?:to|on|onto) dat)?$/i.test(t) && /dat|csv/i.test(t)) return upload(await exportFor());
     if (/^(?:upload|put) (?:it|that)(?: (?:to|on|onto))? dat$/i.test(t) && last?.file) return upload(last.file);
@@ -467,8 +513,16 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
         { list: loads.slice(0, 15).map(l => `${l.title}, ${l.pickup}${l.targetRate ? `, ${money(l.targetRate)}` : ''}${l.posted ? '' : ' (not uploaded yet)'}`) });
     }
     if ((m = t.match(/^(?:re ?)?post (.+)$|^(?:find|pull up|grab|get|load)(?: me)? (?:the |a )?load (?:from )?(.+)$/i))) {
-      const lane = parseLane(m[1] || m[2], now());
-      if (lane.from && lane.to) return post(lane, t);
+      let phrase = m[1] || m[2], broker = '';
+      const bm = phrase.match(/\s+(?:for|on|onto|to|under|in)\s+(?:the\s+)?(.+?)(?:'s|s)?\s+(?:board|tab)$/i);
+      if (bm) {
+        const b = await fs.call('board');
+        const hit = findLoads(bm[1], b);
+        if (hit.how !== 'broker' || !hit.broker) return done(`I don’t have a board for ${bm[1]}.`, { list: (b.brokers || []).map(x => `${x}’s board`) });
+        broker = hit.broker; phrase = phrase.slice(0, bm.index);
+      }
+      const lane = parseLane(phrase, now());
+      if (lane.from && lane.to) { fsAt = +now(); return post({ ...lane, broker }, t); }
     }
     return null;
   }
@@ -509,7 +563,10 @@ export function createFreight({ fs, hands, settings, download, clipboard = null,
       default: return false;
     }
   }
-  return { handle, expects, pending: () => live()?.step || '', reset: () => { s = null; } };
+  /** Names Freight Signal knows, so the microphone can listen for them. */
+  let known = [];
+  const words = () => known;
+  return { handle, expects, words, pending: () => live()?.step || '', reset: () => { s = null; } };
 }
 
 /** Origin/destination pairs in a DAT CSV, found by its header names. */

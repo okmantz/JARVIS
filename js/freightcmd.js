@@ -2,6 +2,8 @@
 // Instead of fixed sentences: find the action word, pull out the new value, then match what is left against the loads on your board.
 import { STATES, parseNumber, takeDate } from './freighttext.js';
 
+const GRID_LETTER = w => ({ see: 'C', sea: 'C', bee: 'B', be: 'B' }[String(w).toLowerCase()] || String(w).toUpperCase());
+
 /** Fix what speech recognition gets wrong about freight words, and drop the politeness. */
 export function tidySpeech(text) {
   return String(text || '').trim()
@@ -16,6 +18,14 @@ export function tidySpeech(text) {
     .replace(/\bauto[- ]?rescue\b/gi, 'auto rescue').replace(/\bre[- ]shuffle/gi, 'reshuffle')
     // "delete the California Nevada post it" is "posting"
     .replace(/^((?:delete|remove|take down|pull down|cancel|kill|get rid of)\b.*?)\s+(?:post it|posted|post in|post)$/i, '$1 posting')
+    // "this post it", "all the post ins": nobody means "post it" after those words
+    .replace(/\b(this|that|the|these|those|each|every|all|first|second|third|fourth|fifth|last|other|which)\s+(?:post[ -]?its?|post in|post ?ing it)\b/gi, '$1 posting')
+    .replace(/\b(all|the|these|those|every|both|nine|9|three|3|other)\s+(?:post[ -]?ins|post ings|post inks?)\b/gi, '$1 postings')
+    // spoken grid names: "posting b c", "posting bc", "posting b dash c", "posting be see" -> "posting B-C"
+    .replace(/\b(postings?|rows?)\s+(a|b|c|see|sea|bee|be)\s*(?:-|dash|to)?\s*(a|b|c|see|sea|bee|be)\b/gi, (m, w, a, b) => `${w} ${GRID_LETTER(a)}-${GRID_LETTER(b)}`)
+    .replace(/\b(postings?|rows?)\s+([abc])([abc])\b/gi, (m, w, a, b) => `${w} ${a.toUpperCase()}-${b.toUpperCase()}`)
+    // "upload it to that", "take it off dad": the site is DAT
+    .replace(/\b((?:upload|put|send|push|take|pull|remove|delete)\b.*?\b(?:to|on|onto|off|from|of))\s+(?:that|dad|debt|date|dot|dat's)$/i, '$1 DAT')
     .replace(/\s+/g, ' ').trim();
 }
 
@@ -68,7 +78,8 @@ const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 // Words that say nothing about which load. Anything left over means "you named something I don't know".
 const FILLER = new Set(('a an the this that these those it its them current same my our your all every everything each of on off for to from in at with and '
   + 'load loads posting postings post posts lane lanes freight board signal one ones whole entire please now just new dat csv csvs file files '
-  + 'pickup pick up delivery drop rate price weight date time appointment broker carriers carrier trucks truck area there here is as be so').split(' '));
+  + 'pickup pick up delivery drop rate price weight date time appointment broker carriers carrier trucks truck area there here is as be so '
+  + 'target equipment equip trailer type reply note priority contact method dollars bucks details info expand open collapse').split(' '));
 
 /**
  * Which loads does this phrase mean?
@@ -136,22 +147,40 @@ export function takeTime(text, bare = false) {
   }
   return ['', t];
 }
-const EQUIPMENT = [[/power[- ]?only/, 'PO'], [/step[- ]?deck/, 'SD'], [/hot[- ]?shot/, 'HS'], [/conestoga/, 'CN'], [/low[- ]?boy/, 'LB'], [/box truck|straight truck/, 'SB'], [/reefer|refrigerated/, 'R'], [/flat ?bed/, 'F'], [/dry van|\bvan\b/, 'V']];
-const PAGES = [[/cover (?:log|history)/, 'covers'], [/cover desk/, 'coverdesk'], [/spare/, 'spare'], [/carrier (?:database|list|page)|^carriers$/, 'carriers'], [/customers?/, 'customers'], [/inquir/, 'inquiry'], [/drafts?/, 'drafts'], [/truck board/, 'trucks'], [/load rescue/, 'rescue'], [/lane intel/, 'lanes'], [/channels?/, 'channels'], [/team/, 'team'], [/zip map/, 'zipmap'], [/user manual/, 'manual'], [/(?:system|settings) ?(?:page)?$/, 'system'], [/^(?:freight signal )?home$/, 'home'], [/(?:load|freight) board|^freight ?signal$/, 'board']];
+const EQUIPMENT = [[/sprinter|cargo van/, 'SV'], [/power[- ]?only/, 'PO'], [/step[- ]?deck/, 'SD'], [/hot[- ]?shot/, 'HS'], [/conestoga/, 'CN'], [/low[- ]?boy/, 'LB'], [/box truck|straight truck/, 'SB'], [/reefer|refrigerated/, 'R'], [/flat ?bed/, 'F'], [/dry van|\bvan\b/, 'V']];
+const PAGES = [[/account(?: settings)?|appearance|profile|look and feel/, 'account'], [/cover (?:log|history)/, 'covers'], [/cover desk/, 'coverdesk'], [/spare/, 'spare'], [/carrier (?:database|list|page)|^carriers$/, 'carriers'], [/customers?/, 'customers'], [/inquir/, 'inquiry'], [/drafts?/, 'drafts'], [/truck board/, 'trucks'], [/load rescue/, 'rescue'], [/lane intel/, 'lanes'], [/channels?/, 'channels'], [/team/, 'team'], [/zip map/, 'zipmap'], [/user manual/, 'manual'], [/(?:system|settings) ?(?:page)?$/, 'system'], [/^(?:freight signal )?home$/, 'home'], [/(?:load|freight) board|^freight ?signal$/, 'board']];
 
 const NOUNS = /\b(?:load|loads|posting|postings|lane|csv|csvs|dat|freight|carriers?|outreach|auto rescue|reshuffle|covered|truck check|call list|rate ?view|cover log|load board|freight board|broker)\b/i;
 const HERE = /\b(?:this|that|it|them|these|those)\b/i;
+// Grid names as people say them: "A-C", "a c", "ac", "a dash c", "see a" (C-A).
+const L1 = '(?:[abc]|see|sea|bee|be)';
+const LABEL = `(?:${L1}(?:-| |\\s?dash\\s?)${L1}|[abc]{2})`;
+const LABELS = `${LABEL}(?:\\s*(?:,|and|&|plus)\\s*${LABEL})*`;
+const LABEL_AT = new RegExp(`\\b(?:postings?|rows?)\\s+(${LABELS})(?![a-z0-9])|\\b(?:to|on|for|in)\\s+(?:the\\s+)?(?:postings?\\s+|rows?\\s+)?(${LABELS})(?![a-z0-9])`);
+/** "a-c and c-a" -> ['A-C', 'C-A'] */
+export function gridLabels(text) {
+  const out = [];
+  for (const m of String(text).toLowerCase().replace(/dash/g, ' ').matchAll(new RegExp(LABEL, 'g'))) {
+    const l = m[0].match(/see|sea|bee|be|[abc]/g).map(GRID_LETTER);
+    if (l.length === 2 && !out.includes(l.join('-'))) out.push(l.join('-'));
+  }
+  return out;
+}
+// Words that only mean a Freight Signal load, so "change the target rate to 800" works with no load named and nothing worked on yet.
+const FS_SPECIFIC = /\b(?:target rate|dat rate|equipment|reply note|copy (?:the )?(?:load )?details|pick ?up (?:date|time)|delivery (?:date|time)|(?:the )?(?:a|b|c)-[abc]\b)/i;
 
 /**
  * -> { op, about, strong, ...values } or null when this isn't about Freight Signal.
  * `about` is the part that names the load. `strong` means it is clearly freight even without knowing the board.
  */
-export function interpret(text, { hasLast = false, now = new Date() } = {}) {
+export function interpret(text, { hasLast = false, now = new Date(), inFreight = false } = {}) {
   const raw = tidySpeech(text);
   const t = raw.toLowerCase();
+  // Screen commands ("scroll down", "light mode", "click Download all") only mean Freight Signal when you say so, or when it is the page you are on.
+  const ctx = inFreight || /\bfreight\b/i.test(String(text || ''));
   if (!t || /^(?:re ?)?post\b|^(?:grab|read|get|pull|use) (?:this|the|that) load\b/.test(t) || /^(?:what|how|why|when|who)\b.*\b(?:mean|work|should|would)\b/.test(t)) return null;
   const places = mentions(raw).length;
-  const strong = NOUNS.test(t) || places >= 2 || /\b(?!chess\b|white\b)[a-z]+'s (?:board|tab)\b/.test(t) && !/\b(?:chess|vision|mood|score) ?board\b/.test(t);
+  const strong = NOUNS.test(t) || FS_SPECIFIC.test(t) || places >= 2 || /\b(?!chess\b|white\b)[a-z]+'s (?:board|tab)\b/.test(t) && !/\b(?:chess|vision|mood|score) ?board\b/.test(t);
   const out = (op, extra = {}) => ({ op, about: raw, strong, ...extra });
   // Commands that are only freight when the words say so, or when you are clearly still talking about a load.
   const ok = strong || (hasLast && HERE.test(t));
@@ -162,7 +191,67 @@ export function interpret(text, { hasLast = false, now = new Date() } = {}) {
   if (/^(?:undo|undo (?:that|it|the last (?:one|change))|(?:bring|put) (?:it|that|them|the load) back|restore (?:it|that|the load))$/.test(t)) return hasLast ? out('undo') : null;
   if (/\bhow many\b.*\bcover|\bmy (?:cover )?(?:pace|numbers)\b|\bcovers (?:today|this week)\b/.test(t) && !/^(?:show|open|go to)\b/.test(t)) return out('stats', { strong: true });
 
+  // ----- on screen: scroll, look, buttons (only when it's Freight Signal you mean) -----
+  if (ctx) {
+    if ((m = t.match(/^(?:scroll|go|jump|page|move)(?: (?:the )?(?:page|screen))?(?: all the way)? (up|down)(?: (?:a )?(little|bit|lot|page|screen|way))?(?: a (little|bit|lot))?$/)) || (m = t.match(/^page (up|down)$/))) {
+      const amount = m[2] || m[3] || '', pages = /little|bit/.test(amount) ? 0.35 : /lot|way/.test(amount) || /all the way/.test(t) ? 1.8 : 0.85;
+      return out('scroll', { dir: m[1], pages, strong: true });
+    }
+    if ((m = t.match(/^(?:scroll|go|jump|take me|get me|back)(?: (?:to|up to|down to))?(?: the)? (top|bottom)(?: of (?:the |this )?(?:page|screen|board))?$/))) return out('scroll', { to: m[1], strong: true });
+    if ((m = t.match(/^scroll (?:to|down to|up to) (.+)$/))) return out('scroll', { text: m[1].replace(/^the /, ''), strong: true });
+    // looks
+    const look = {};
+    let said = false;
+    if (/\b(?:flip|toggle|swap)\b.*\b(?:theme|mode|colors?|colours?|light|dark)\b|\bother mode\b/.test(t)) { look.mode = 'toggle'; said = true; }
+    else if ((m = t.match(/\b(light|dark|auto|automatic)(?: ?mode| theme)\b|\b(?:switch|go|change|set|turn|make it)\b.*?\b(?:to )?(light|dark|auto(?! ?rescue))\b(?! (?:blue|green|red|gold))/)) && !/\b(?:background|skin|accent|icon|picture)\b/.test(t)) { look.mode = (m[1] || m[2]).replace('automatic', 'auto'); said = true; }
+    if ((m = t.match(/\b(?:background|backdrop|scene|wallpaper)\b.*?\b(?:to|as|with)\s+(?:the |a |an )?(.+?)(?: background| scene)?$|^(?:use|show|put on|switch to|set) (?:the |a )?(.+?) (?:background|scene|wallpaper)$/))) { look.bg = (m[1] || m[2]).trim(); said = true; }
+    else if (/\b(?:no|remove|turn off|hide)(?: the)? (?:background|backdrop|scene|wallpaper)\b/.test(t)) { look.bg = 'plain'; said = true; }
+    if ((m = t.match(/\b(?:theme|skin|color scheme|colour scheme|look)\b.*?\b(?:to|as)\s+(?:the |a )?(.+?)(?: theme| skin)?$/)) && !look.mode && !look.bg && !/\b(?:light|dark)$/.test(m[1])) { look.skin = m[1].trim(); said = true; }
+    if ((m = t.match(/\b(?:accent(?: colou?r)?|(?:highlight|button) colou?r)\b.*?\b(?:to|as)\s+(.+?)$/))) { look.accent = m[1].replace(/^(?:the |a )/, '').trim(); said = true; }
+    if ((m = t.match(/\b(?:icon|avatar|profile (?:picture|pic|photo|icon)|picture|photo|pic)\b.*?\b(?:to|as)\s+(?:the |a |an |my )?(.+?)(?: piece| icon| picture)?$/)) && !/\bbackground\b/.test(t)) { look.pic = m[1].trim(); said = true; }
+    if (/\b(?:turn|switch)\b.*\b(?:animations?|motion|effects)\b.*\boff\b|\b(?:stop|no|disable)\b.*\b(?:animations?|motion|effects)\b|\b(?:turn|switch)\b.*\boff\b.*\b(?:animations?|motion|effects)\b/.test(t)) { look.motion = false; said = true; }
+    else if (/\b(?:turn|switch)\b.*\bon\b.*\b(?:animations?|motion|effects)\b|\b(?:animations?|motion|effects)\b.*\bon\b|\b(?:enable|start)\b.*\b(?:animations?|motion|effects)\b/.test(t)) { look.motion = true; said = true; }
+    if (/\b(?:compact|collapse|shrink|narrow)\b.*\bsidebar\b|\bsidebar\b.*\bcompact\b/.test(t)) { look.sidebar = 'compact'; said = true; }
+    else if (/\b(?:full|expand|widen|open)\b.*\bsidebar\b|\bsidebar\b.*\bfull\b/.test(t)) { look.sidebar = 'full'; said = true; }
+    if ((m = t.match(/\b(?:text|font) size\b.*?\b(?:to )?(small|default|normal|medium|large|big|bigger|larger)\b|\b(bigger|larger|smaller) (?:text|font)\b/))) { const v = m[1] || m[2]; look.size = /small/.test(v) ? 'sm' : /large|big/.test(v) ? 'lg' : 'md'; said = true; }
+    if (said) return out('appearance', { look, strong: true });
+    // pressing and typing
+    if ((m = raw.match(/^(?:click|press|tap|hit|push)(?: on)?(?: the)? (.+?)(?: (?:button|tab|link|menu|option|toggle))?(?: (?:on|in|for|of) (.+))?$/i))) {
+      const label = m[1].trim();
+      const page = PAGES.find(([re]) => re.test(label.toLowerCase()));
+      if (page && !m[2]) return out('page', { page: page[1], about: label, strong: true });
+      return out('click', { text: label, about: m[2] || '', strong: true });
+    }
+    if ((m = raw.match(/^(?:type|enter|put|fill(?: in)?|write)\s+["“]?(.+?)["”]?\s+(?:in|into|in the|into the|on the)\s+(?:the\s+)?(.+?)(?: box| field| input| bar)?(?: (?:on|for|of) (?:the )?(.+))?$/i)) && !/\b(?:load|lane)s?$/i.test(m[2]))
+      return out('fill', { value: m[1], label: m[2], about: m[3] || '', strong: true });
+  }
+  // the board on screen: search, filter, sort, fold
+  if (ctx || /\b(?:board|lanes?|loads?)\b/.test(t)) {
+    if (/^(?:clear|reset|remove)(?: the)? (?:search|filter|filters)(?: box)?$|^(?:show|bring back)(?: me)? (?:everything|all (?:the )?loads|all of them)$/.test(t)) return out('view', { view: { filter: '', quick: '' }, strong: true });
+    const QUICK = [[/need(?:s)?(?: my)? attention|urgent/, 'attention'], [/ready to book|hot/, 'hot'], [/(?:pick ?up )?closing/, 'closing'], [/aging|old|no inquiries past/, 'aging'], [/weather/, 'weather'], [/no (?:target )?rate/, 'norate'], [/no inquir/, 'noinquiry']];
+    if ((m = t.match(/^(?:show|filter|display)(?: me)?(?: only)?(?: the)? (?:loads? |lanes? )?(?:that |which )?(?:are |have |with )?(.+?)(?: loads?| lanes?)?$/)) && !/\b(?:board|page|desk|log|map|manual|settings|carriers?)\b/.test(m[1])) {
+      const hit = QUICK.find(([re]) => re.test(m[1]));
+      if (hit) return out('view', { view: { quick: hit[1] }, strong: true });
+    }
+    if ((m = t.match(/^sort\b(?: the)?(?: (?:loads?|board|lanes?))?(?: by| on)? ?(.*)$/)) && (ctx || /\b(?:board|loads?|lanes?)\b/.test(t) || /pick ?up|date|board order/.test(m[1]))) {
+      const w = m[1];
+      const sortBy = /board order|default|original|normal/.test(w) ? '' : /latest|newest|last|descending|furthest/.test(w) ? 'pickupDesc' : /pick ?up|date|soonest|earliest|first|next/.test(w) ? 'pickup' : null;
+      if (sortBy !== null) return out('view', { view: { sortBy }, strong: true });
+    }
+    if ((m = t.match(/^(collapse|fold|close|shrink|expand|unfold|open|unroll)(?: up)? (?:all|every|each)(?: of)?(?: the)?(?: loads?| lanes?| cards?)?$/))) return out('view', { view: { collapse: /^(?:collapse|fold|close|shrink)/.test(m[1]) ? 'all' : 'none' }, strong: true });
+    if ((m = raw.match(/^(?:search|filter|find|look)(?: (?:the )?(?:board|loads?|lanes?))?(?: for| to| by| on)? (.+)$/i)) && !/\b(?:carriers?|trucks?|csvs?|dat|rate ?view|google|youtube)\b/i.test(m[1]) && (ctx || /\b(?:board|lanes?)\b/.test(t)) && !/^(?:find|look) (?:me )?(?:a|an|some|the best)\b/i.test(raw))
+      return out('view', { view: { filter: m[1].replace(/^(?:the |any |all )/i, '').trim() }, strong: true });
+  }
+  // settings that live on the System page
+  if ((m = t.match(/^(?:turn|switch|set)\s+(on|off)\s+(?:the\s+)?(?:(?:posting|post|putting)\s+)?(?:the\s+)?target rate\s+(?:on|in)\s+(?:the\s+)?(?:dat|csv)(?: file| csv)?$/)) || (m = t.match(/^(?:turn|switch)\s+(?:the\s+)?(?:(?:posting|post)\s+)?(?:the\s+)?target rate\s+(?:on|in)\s+(?:the\s+)?(?:dat|csv)(?: file)?\s+(on|off)$/)))
+    return out('setting', { key: 'postTargetOnDat', value: m[1] === 'on', strong: true });
+  if ((m = t.match(/^(?:use|make it|post|switch to|set (?:it )?to)\s+(three|3|nine|9)(?: postings?| per load)?(?: only| per load)?$/)) && /post/.test(t))
+    return out('setting', { key: 'matrixLayout', value: /^(?:three|3)/.test(m[1]) ? 'diag3' : 'grid9', strong: true });
+
   // ----- files -----
+  // "download all", "download paul's board": the board as a CSV even without saying CSV
+  if ((m = t.match(/^(?:download|export|get|pull)\s+(?:me\s+)?(?:(?:all|every|everything|the whole board|the board|all (?:of )?(?:the |my )?(?:postings|loads))|(?:(.+?)(?:'s|s)\s+(?:board|tab|postings|loads)))(?:\s+(?:to|as|into)\s+(?:a\s+)?(?:csv|dat file))?$/)) && (ctx || /\b(?:board|postings)\b/.test(t)))
+    return out('csv', { about: '', all: !m[1], broker: m[1] || '', strong: true });
   if ((m = t.match(/^(?:download|export|save|pull|get|give me|send me)\b(.*)\b(?:csvs?|dat files?)\b(.*)$/))) {
     const which = `${raw.slice(raw.search(/\s/) + 1)}`;
     const posting = which.match(/\bposting ([a-c]-[a-c])\b/i)?.[1]?.toUpperCase();
@@ -207,6 +296,24 @@ export function interpret(text, { hasLast = false, now = new Date() } = {}) {
 
   const takes = /^(?:change|set|update|make|move|push|switch|edit|reschedule|bump|raise|increase|lower|drop|decrease|reduce|add|take|put|remove|clear|post)\b/.test(t);
   const rateTalk = /\b(?:rate|price|pay|money)\b/.test(t) || /\$\s?\d/.test(t);
+  // A rate on certain postings of a load: "add $2600 rate to A-C and C-A of Madera CA to Reno NV", "clear the rate on posting B-C"
+  if (takes && (rateTalk || /^(?:clear|remove)\b/.test(t)) && !/\bpick ?up|\bdelivery/.test(t) && /\b(?:rate|rates|\$\s?\d|dollars|bucks|price)\b/.test(t)) {
+    const lab = t.match(LABEL_AT);
+    const labels = lab ? gridLabels(lab[1] || lab[2]) : [];
+    if (labels.length) {
+      const rest = t.slice(0, lab.index) + ' ' + t.slice(lab.index + lab[0].length);
+      const amount = rest.match(new RegExp(AMOUNT, 'i'));
+      const clear = /^(?:remove|clear|take (?:off|out)|delete|drop)\b/.test(t) && !amount;
+      const value = amount ? parseNumber(amount[0]) || 0 : 0;
+      if (clear || value > 0) {
+        let about = raw.slice(0, lab.index) + ' ' + raw.slice(lab.index + lab[0].length);
+        if (amount) about = about.replace(new RegExp(AMOUNT, 'i'), ' ');
+        about = about.replace(/\b(?:add|put|set|change|update|make|give|apply|clear|remove|take|off|out|delete|drop|rate|rates|price|dollars?|bucks|posting|postings|row|rows|new)\b/gi, ' ')
+          .replace(/^(?:\s|of|on|for|in|to|at|with|the|a|and|,)+/i, '').replace(/(?:\s|of|on|for|in|to|at|with|the|a|and|,)+$/i, '');
+        return out('rates', { labels, value, clear, strong: true, about });
+      }
+    }
+  }
   if (takes && rateTalk && !/\bpick ?up|\bdelivery/.test(t)) {
     if (/^(?:remove|clear|take (?:off|out)|drop)\b.*\b(?:the )?(?:rate|price)\b/.test(t) && !new RegExp(`\\bby ${AMOUNT}`).test(t))
       return ok ? out('update', { field: 'clearRate', about: raw.replace(/\b(?:remove|clear|take|off|out|drop|rate|price)\b/gi, ' ') }) : null;
@@ -241,10 +348,11 @@ export function interpret(text, { hasLast = false, now = new Date() } = {}) {
     if (!date && !time) return null;
     return out('update', { field: kind, date, time, about: without.replace(/\b(?:change|set|update|make|move|push|switch|edit|reschedule|pick ?up|delivery|deliver|drop ?off|date|time|appointment|appt|window|back)\b|\b(?:to|at)\s*$/gi, ' ') });
   }
-  if (takes && /\b(?:equipment|trailer|truck type)\b|\b(?:to|a) (?:reefer|flat ?bed|dry van|step ?deck|power ?only|conestoga|hot ?shot)\b/.test(t)) {
-    const tail = t.match(/\b(?:to|a|an)\s+([a-z -]+)$/)?.[1] || t;
+  if (takes && /\b(?:equipment|trailer|truck type)\b|\b(?:to|a|an) (?:sprinter(?: van)?|cargo van|reefer|flat ?bed|dry van|step ?deck|power ?only|conestoga|hot ?shot|box truck)\b/.test(t)) {
+    const tm = t.match(/\b(?:to|a|an)\s+(?:an?\s+)?([a-z -]+)$/);
+    const tail = tm?.[1] || t;
     const eq = EQUIPMENT.find(([re]) => re.test(tail));
-    if (eq && ok) return out('update', { field: 'equip', value: eq[1], about: raw.replace(new RegExp(eq[0].source, 'i'), ' ').replace(/\b(?:change|set|update|make|switch|edit|equipment|trailer|type)\b|\b(?:to|a|an)\s*$/gi, ' ') });
+    if (eq && ok) return out('update', { field: 'equip', value: eq[1], about: (tm ? raw.slice(0, raw.toLowerCase().lastIndexOf(tm[0])) : raw.replace(new RegExp(eq[0].source, 'i'), ' ')).replace(/\b(?:change|set|update|make|switch|edit|equipment|trailer|type)\b|\b(?:to|a|an)\s*$/gi, ' ') });
   }
   if ((m = t.match(/\b(high|medium|low) priority\b|\bpriority\b.*?\b(high|medium|low)\b/)) && takes && ok) {
     const value = m[1] || m[2];

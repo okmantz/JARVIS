@@ -21,4 +21,5 @@ export const freight = createFreight({
   copy: navigator.clipboard?.writeText ? text => navigator.clipboard.writeText(text) : null,
   open: url => { const w = window.open('about:blank', '_blank'); if (!w) return false; w.opener = null; w.location.replace(url); return true; },
   progress: text => ui.progress(text),
+  away: () => !!globalThis.document?.hidden,
 });

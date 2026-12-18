@@ -54,8 +54,10 @@ async function connect() {
   throw new Error('Freight Signal needs you to sign in. I opened it: sign in, then ask me again.');
 }
 
+const NEEDS_V3 = new Set(['rates', 'setting', 'view', 'scroll', 'click', 'fill', 'typeLoad', 'appearance']);
 export async function call(op, args = {}) {
   const target = await connect(), id = uid();
+  if (NEEDS_V3.has(op) && (target.version || 1) < 3) throw new Error('This Freight Signal is too old for that. Upload the new Freight Signal files to GitHub and hard-refresh it (Ctrl+Shift+R).');
   return new Promise((resolve, reject) => {
     const timer = later(() => { waiting.delete(id); reject(new Error('Freight Signal did not answer. Reload it and try again.')); }, 30000);
     waiting.set(id, { resolve, reject, timer });

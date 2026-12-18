@@ -46,3 +46,11 @@ test('everything the app offers to download or cache exists', () => {
     assert.ok(readFileSync(file('sw.js'), 'utf8').includes(`'${name.slice(0, -3)}'`), `sw.js is missing ${name}`);
   }
 });
+
+const { isName, correct, findWake } = listen;
+test('the wake word survives clipped and misspelled hearings, and freight words are fixed', () => {
+  for (const w of ['jarvis', 'arvis', 'gervais', 'jervis', 'jar vis', 'hey jarvis']) assert.ok(findWake(w), w);
+  assert.equal(correct('delete the madera posting it', {}).includes('posting'), true);
+  assert.match(correct('download the see ess vee', {}), /CSV/);
+  for (const w of ['service', 'curves', 'harvest', 'I saw a jar this morning']) assert.ok(!findWake(w), w);
+});

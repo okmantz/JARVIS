@@ -32,7 +32,8 @@ function pickVoice() {
   return all.find(v => v.name === state.settings.voice) || matchVoice(all, state.settings.voicePreset);
 }
 
-const words = () => [...(state.settings.myWords || []), ...state.contacts.map(c => c.name.split(' ')[0])];
+// Your own words, your contacts, and the cities and brokers on your Freight Signal board, so "Madera" is not heard as "Madeira".
+const words = () => [...(state.settings.myWords || []), ...state.contacts.map(c => c.name.split(' ')[0]), ...(handlers.words?.() || [])];
 const tune = text => correct(text, { fixes: state.settings.fixes || {}, words: words() });
 const heardSoFar = () => joinSegments([...carried, ...segments, interimText]);
 
@@ -121,7 +122,7 @@ function begin(newMode) {
   if (newMode === 'once') silenceTimer = later(finish, 9000); // nothing said at all
   handlers.state?.();
 }
-function restart() { if (mode !== 'wake') return; stopRec(); restartTimer = later(() => mode === 'wake' && !speaking && !rec && open(), 150); }
+function restart() { if (mode !== 'wake') return; stopRec(); restartTimer = later(() => mode === 'wake' && !speaking && !rec && open(), 60); }
 function stopRec() {
   cancel(restartTimer);
   if (rec) { rec.onend = rec.onresult = rec.onerror = null; try { rec.abort(); } catch { /* ignore */ } rec = null; }

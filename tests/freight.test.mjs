@@ -126,3 +126,11 @@ test('csv commands, and ordinary commands are left alone', async () => {
 test('DAT CSV lanes are read by header name', () => {
   assert.deepEqual(lanesIn('"Origin City*",Origin State*,Destination City*,Destination State*,Comment\nDallas,TX,Fresno,CA,"a, b"'), [[{ city: 'Dallas', state: 'TX' }, { city: 'Fresno', state: 'CA' }]]);
 });
+
+test('a typed city lane goes into Freight Signal as typed, with no extension or clipboard', async () => {
+  const r = rig({ settings: {}, onBoard: false });
+  const say = await r.say('Jarvis, post Madera CA to Reno NV');
+  assert.match(say, /weight is .*What should I post/);
+  assert.ok(r.ops().includes('typeLoad'));
+  assert.deepEqual(r.log.find(x => x[0] === 'read')[1].text.slice(0, 20), 'Madera CA to Reno NV');
+});
